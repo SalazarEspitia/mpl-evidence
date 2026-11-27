@@ -1,16 +1,83 @@
-# The MPL builds this pack uses: a short name, the branch on the fork, and the exact commit.
-# Sourced by build.sh and lib.sh; the workflow's build matrix repeats the names.
-EV_REPO=${MPL_REPO:-https://github.com/SalazarEspitia/mpl}
+# The MPL builds the folders use, by name. Sourced by build.sh and lib.sh (bash 3.2 or later).
+#
+# A build is a recipe, "BASE [+ REF ...]". Each part is SOURCE:COMMIT, with the full 40-digit commit, and the
+# REFs are merged onto BASE in order when the build is made. A recipe with no "+" is that commit alone. SOURCE
+# says where the commit is fetched from:
+#   up    MPLLang/mpl, for commits that are upstream (merged PRs, upstream main);
+#   fork  SalazarEspitia/mpl, for fork branches.
+# TREE is the git tree of the result. build.sh checks it after the merge, so a recipe can't drift, and keys
+# its cache on it, so a build is found again without fetching anything.
+#
+#   ev_def NAME TREE "RECIPE" ["LABEL"]  define (or redefine: the last one counts) a build. LABEL says what it
+#                                     is, for people: the branch names, a PR. A folder's run.sh can define its
+#                                     own builds the same way after sourcing lib.sh. TREE may be "-" while a
+#                                     recipe is new: build.sh then prints the tree to record.
+#   ref_tree NAME, ref_recipe NAME, ref_label NAME
+#   ref_names                         every defined name, in order
+#   ref_commit NAME                   the commit of a one-commit recipe (empty for a merge); ref_branch NAME is
+#                                     its LABEL. Both are kept for the pack's workflow.
+#   ev_parts RECIPE                   one "SOURCE COMMIT" line per part; exit status 1 if RECIPE is malformed
+#   ev_source_url SOURCE              the repository URL of up or fork
+#
+# Settings: MPL_UP_REPO and MPL_FORK_REPO (the two repositories' URLs; MPL_REPO, the pack's setting, still sets
+# the fork's).
 
-# name  branch                  commit
-EV_REFS="
-base    cc261-base              5336a5cc46110cb6523b87bb2c5856fd5165d7cc
-weak    cc-suspects-weakcells   c08f29257f96ddf372c922937de3727da9dfad7d
-hint    heapaddr-hint           757d675aa961e69ae45e163c7ab91a9ecdc3c926
-main    main                    73b576a619fb7ac725c56622e3b0cb3012a168d2
-ebr     gc-ebr-align            fb5828e01964a14c8d05b967c7e074d761db9377
-weak0   cc-suspects-weakcells~1 f57e866d8ae6ab2a5e02ea46c17a2ab25d4adc5e
+EV_SRC_UP=${MPL_UP_REPO:-https://github.com/MPLLang/mpl}
+EV_SRC_FORK=${MPL_FORK_REPO:-${MPL_REPO:-https://github.com/SalazarEspitia/mpl}}
+EV_REPO=$EV_SRC_FORK   # the pack's name for it
+EV_REFS=""
+EV_TAB=$(printf '\t')
+
+ev_def() {
+  [ $# -ge 3 ] || { echo "ev_def: usage: ev_def NAME TREE \"RECIPE\" [\"LABEL\"]" >&2; return 2; }
+  EV_REFS="$EV_REFS$1$EV_TAB$2$EV_TAB$3$EV_TAB${4:-}
 "
+}
+ev__field() { printf '%s' "$EV_REFS" | awk -F'\t' -v n="$1" -v f="$2" '$1 == n { v = $f } END { if (v != "") print v }'; }
+ref_tree() { ev__field "$1" 2; }
+ref_recipe() { ev__field "$1" 3; }
+ref_label() { ev__field "$1" 4; }
+ref_branch() { ref_label "$1"; }
+ref_names() { printf '%s' "$EV_REFS" | awk -F'\t' '$1 != "" && !($1 in s) { s[$1] = 1; print $1 }'; }
+ref_commit() {
+  local r; r=$(ref_recipe "$1")
+  case $r in *+*|"") return 0 ;; esac
+  echo "${r#*:}"
+}
 
-ref_commit() { echo "$EV_REFS" | awk -v n="$1" '$1 == n { print $3 }'; }
-ref_branch() { echo "$EV_REFS" | awk -v n="$1" '$1 == n { print $2 }'; }
+ev_parts() {
+  echo "$1" | tr '+' '\n' | awk '
+    { gsub(/^[ \t]+|[ \t]+$/, "") }
+    $0 == "" { bad = 1; next }
+    {
+      n = split($0, a, ":")
+      if (n == 1) { s = "any"; c = a[1] } else if (n == 2) { s = a[1]; c = a[2] } else { bad = 1; next }
+      if ((s != "up" && s != "fork" && s != "any") || c !~ /^[0-9a-f]+$/ || length(c) != 40) { bad = 1; next }
+      print s, c
+    }
+    END { exit bad }'
+}
+ev_source_url() {
+  case $1 in
+    up) echo "$EV_SRC_UP" ;;
+    fork) echo "$EV_SRC_FORK" ;;
+    *) return 1 ;;
+  esac
+}
+
+# --- the pack's six builds: the same commits; upstream's are now fetched from MPLLang/mpl
+#      name   tree of the result                         recipe                                              label
+ev_def main  1040ce6d6e26c6646b957ed646e7c5d8ecbb6d56 "up:73b576a619fb7ac725c56622e3b0cb3012a168d2"   "main"
+ev_def base  59cb3af8e2ad282f9c99325911b4b8bcd4fccd64 "fork:5336a5cc46110cb6523b87bb2c5856fd5165d7cc" "cc261-base"
+ev_def weak  e8ed213808db8682c93c56183bbfe762b1f54f6e "fork:c08f29257f96ddf372c922937de3727da9dfad7d" "cc-suspects-weakcells"
+ev_def weak0 9dd8bc485f39b7fe17adeac96c0ab21b39d9934e "fork:f57e866d8ae6ab2a5e02ea46c17a2ab25d4adc5e" "cc-suspects-weakcells~1"
+ev_def hint  7735f378e8c5d4c36091c7099e42dfb8fecd4343 "fork:757d675aa961e69ae45e163c7ab91a9ecdc3c926" "heapaddr-hint"
+ev_def ebr   8d8a715d4d6ba9fe3b9b9d2db14f3c4faf853044 "fork:fb5828e01964a14c8d05b967c7e074d761db9377" "gc-ebr-align"
+
+# --- upstream main after PR 267, and fork PR 5 (the boot chunk) merged onto it
+ev_def up-dc5d fc31b98461886fb65188c70618f067ff483be162 \
+  "up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42" \
+  "upstream main dc5ddf163 (PR 267's merge)"
+ev_def f5-dc5d c50b1aa854853278ab6a5a5ba12b31f5a7e1ea5f \
+  "up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42 + fork:28c4bef9bf01ff55d50054d8544ef54634722ab5" \
+  "upstream main dc5ddf163 + fix-boot-depth0-chunk (fork PR 5)"
