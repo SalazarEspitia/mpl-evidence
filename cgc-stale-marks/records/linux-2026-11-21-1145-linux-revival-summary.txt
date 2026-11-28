@@ -1,0 +1,32 @@
+date: 2026-11-21 11:45 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+5fc8b6d33 = 5fc8b6d33 default max-cc-depth to 1
+668a529ca = 668a529ca scheduler: count fast joins inside the atomic section
+refs/bundle/fix-revival-stale-marks = 0d85c4fca CGC: log marked values in unmarkList only, so marking still ends
+fork/fix-cgc-stale-marks = 9d1a9d950 CGC: say what keeps other collectors off the marks until the sweep
+cases: C2 C3 C4 C5 C6 ; runs per case: 8; right answer: 1099149
+== C2. 668a529ca (Sam's #258), default thresholds
+rev2, procs 4: 8 of 8 right
+== C3. 668a529ca, cc-seq-threshold-ratio 2
+rev2-t2, procs 4, cc-seq-threshold-ratio 2: 0 of 8 right; wrong: [exit139 no result] [exit0 procs 4 1099093] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result]
+rev2-t2, procs 2, cc-seq-threshold-ratio 2: 0 of 8 right; wrong: [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result]
+      BAD step 25245091 slot 15212: length 19, expected 18; last visit 25596749; reset at 29105867 dropping a list headed 29143761; element 17 = 25590826, element 18 = 25612565
+      BAD step 25239197 slot 88781: length 37, expected 21; last visit 25280888; reset at 28758849 dropping a list headed 28823786; element 20 = 25272270, element 21 = 25402393
+      BAD step 24520522 slot 51780: length 25, expected 21; last visit 24782350; reset at 28466165 dropping a list headed 28482343; element 20 = 24530399, element 21 = 24633486
+      BAD step 22266627 slot 36246: length 23, expected 21; last visit 22443795; reset at 25869601 dropping a list headed 25886520; element 20 = 22345807, element 21 = 22523804
+      BAD step 26320723 slot 53766: length 23, expected 21; last visit 26529759; reset at ~1 dropping a list headed ~1; element 20 = 27190060, element 21 = 27417243
+rev2-t2-check, procs 4, cc-seq-threshold-ratio 2: 0 of 3 right; wrong: [exit139 no result] [exit139 no result] [exit139 no result]
+== C4. 668a529ca + the fix, cc-seq-threshold-ratio 2
+fix-t2, procs 4, cc-seq-threshold-ratio 2: 8 of 8 right
+fix-t2, procs 2, cc-seq-threshold-ratio 2: 8 of 8 right
+fix-t2-check, procs 4, cc-seq-threshold-ratio 2: 3 of 3 right
+== C5. 668a529ca + the fix, default thresholds
+fix, procs 4: 8 of 8 right
+fix, procs 1: 2 of 2 right
+== C6. 668a529ca + #246 (records the marked objects, clears exactly those)
+f246-t2, procs 4, cc-seq-threshold-ratio 2: 8 of 8 right
+f246-t2, procs 2, cc-seq-threshold-ratio 2: 8 of 8 right
+f246-t2-check, procs 4, cc-seq-threshold-ratio 2: 3 of 3 right
+f246, procs 4: 8 of 8 right
+f246, procs 1: 2 of 2 right
+done: ~/mpl-gc/repro/out/linux-revival/20261121-114447

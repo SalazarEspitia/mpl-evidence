@@ -1,0 +1,14 @@
+date: 2026-11-21 13:01 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+5fc8b6d33 = 5fc8b6d33 default max-cc-depth to 1
+668a529ca = 668a529ca scheduler: count fast joins inside the atomic section
+refs/bundle/fix-revival-stale-marks = 0d85c4fca CGC: log marked values in unmarkList only, so marking still ends
+fork/fix-cgc-stale-marks = 9d1a9d950 CGC: say what keeps other collectors off the marks until the sweep
+cases: C7 ; runs per case: 8; right answer: 1099149
+== C7. 668a529ca + the sweep (design 3: clears marks by walking the saved chunks)
+sweep-t2, procs 4, cc-seq-threshold-ratio 2: 8 of 8 right
+sweep-t2, procs 2, cc-seq-threshold-ratio 2: 8 of 8 right
+sweep-t2-check, procs 4, cc-seq-threshold-ratio 2: 3 of 3 right
+sweep, procs 4: 8 of 8 right
+sweep, procs 1: 2 of 2 right
+done: ~/mpl-gc/repro/out/linux-revival/20261121-130104

@@ -1,0 +1,34 @@
+Times are the median repetition time, then the median over rounds; ratio = build / main (above 1 is slower),
+over the rounds where both builds finished (marked * where that's fewer than all rounds).
+bench	procs	main_s	main_MB	cnt258_s	cnt258_ratio	cnt258_MB	cnt246_s	cnt246_ratio	cnt246_MB	cntours_s	cntours_ratio	cntours_MB
+bignum-add-opt	1	1.6345	1447	1.7267	1.056	1440	1.7093	1.046	1441	1.7273	1.057	1442
+dense-matmul	1	0.6634	24	0.7688	1.159	24	0.7624	1.149	23	0.7640	1.152	24
+integrate-opt	1	1.2577	8	1.2394	0.985	6	1.2171	0.968	6	1.2298	0.978	6
+linearrec	1	3.8579	3175	3.8497	0.998	3169	3.2681	0.847	3164	4.0534	1.051	3174
+linefit-opt	1	0.7196	7663	0.7235	1.005	7643	0.7306	1.015	7641	0.7309	1.016	7642
+mcss-opt	1	1.4945	3829	1.5099	1.010	3825	1.5158	1.014	3825	1.5291	1.023	3826
+msort	1	2.6445	480	2.6520	1.003	478	2.6411	0.999	477	2.6128	0.988	478
+msort-strings	1	1.2182	413	1.1864	0.974	411	1.1679	0.959	411	1.1647	0.956	412
+nqueens	1	0.6363	8	0.6270	0.985	5	0.6347	0.997	4	0.6330	0.995	5
+ocaml-binarytrees5	1	0.7811	74	0.8001	1.024	69	0.8363	1.071	75	0.7644	0.979	73
+ocaml-game-of-life	1	0.4679	36	0.4789	1.024	36	0.4845	1.035	36	0.4827	1.032	36
+ocaml-lu-decomp	1	0.2705	4	0.2664	0.985	4	0.2668	0.986	4	0.2671	0.987	4
+ocaml-nbody-imm	1	1.3163	4	1.3639	1.036	4	1.3693	1.040	4	1.3694	1.040	4
+palindrome	1	0.4778	29	0.4713	0.986	29	0.4654	0.974	30	0.4724	0.989	30
+primes	1	0.7815	150	0.8258	1.057	150	0.8185	1.047	154	0.8208	1.050	154
+range-tree	1	16.5372	3378	16.7081	1.010	3332	16.8620	1.020	3350	16.8290	1.018	3318
+raytracer	1	1.9968	78	1.9448	0.974	32	1.9977	1.000	33	1.9173	0.960	38
+reverb	1	0.8282	1036	0.7245	0.875	861	0.7146	0.863	861	0.8063	0.974	1035
+seam-carve	1	5.2128	56	5.1917	0.996	55	5.1466	0.987	55	5.1519	0.988	55
+sparse-mxv-opt	1	0.8629	3997	0.8621	0.999	3998	0.8499	0.985	3998	0.8739	1.013	3996
+suffix-array	1	2.1357	606	2.2106	1.035	605	2.1930	1.027	605	2.1784	1.020	605
+tinykaboom	1	1.2590	7	1.2525	0.995	6	1.2479	0.991	5	1.2555	0.997	6
+tokens	1	0.8500	789	0.8552	1.006	786	0.8615	1.014	787	0.8585	1.010	787
+
+geomean time ratio cnt246/main, procs 1: 1.000 over 23 benchmarks
+geomean time ratio cnt258/main, procs 1: 1.007 over 23 benchmarks
+geomean time ratio cntours/main, procs 1: 1.011 over 23 benchmarks
+
+output of suffix-array at procs 1: DIFFERS between builds (see runs/suffix-array.p1.*)
+output of tokens at procs 1: DIFFERS between builds (see runs/tokens.p1.*)
+outputs compared for 23 benchmark/procs pairs; any difference is listed above

@@ -1,0 +1,34 @@
+Times are the median repetition time, then the median over rounds; ratio = build / main (above 1 is slower),
+over the rounds where both builds finished (marked * where that's fewer than all rounds).
+bench	procs	main_s	main_MB	r258_s	r258_ratio	r258_MB	r258f246_s	r258f246_ratio	r258f246_MB	r258ours_s	r258ours_ratio	r258ours_MB	r258sweep_s	r258sweep_ratio	r258sweep_MB
+msort-strings	1	1.1849	540	1.1159	0.942	540	1.1251	0.949	558	1.1308	0.954	540	1.1234	0.948	545
+msort-strings	4	0.5466	599	0.5112	0.935	596	0.5003	0.915	636	0.5050	0.924	635	0.5052	0.924	585
+msort-strings	8	0.3872	804	0.3646	0.942	807	0.2681	0.692	787	0.3734	0.964	1056	0.2706	0.699	758
+msort-strings	16	0.2119	1885	0.2068	0.976	1917	0.1969	0.929	1615	0.2180	1.029	3337	0.1961	0.925	1589
+ocaml-binarytrees5	1	0.7748	81	0.7863	1.015	82	0.7566	0.977	81	0.7831	1.011	83	0.7753	1.001	82
+ocaml-binarytrees5	4	0.4149	309	0.4017	0.968	325	0.3817	0.920	274	0.4001	0.964	331	0.3786	0.912	278
+ocaml-binarytrees5	8	0.2857	603	0.2815	0.985	608	0.2641	0.924	542	0.2809	0.983	594	0.2723	0.953	506
+ocaml-binarytrees5	16	0.1809	663	0.1782	0.985	754	0.1781	0.985	636	0.1803	0.997	704	0.1766	0.976	608
+range-tree	1	16.3696	3445	16.5158	1.009	3469	16.6570	1.018	3471	16.5032	1.008	3463	16.5055	1.008	3451
+range-tree	4	4.6707	4781	4.6581	0.997	4782	4.6996	1.006	4793	4.7168	1.010	4900	4.6886	1.004	4755
+range-tree	8	2.4056	5684	2.4092	1.001	5680	2.3874	0.992	5561	2.4190	1.006	5664	2.4103	1.002	5410
+range-tree	16	1.2799	6237	1.3151	1.027	6241	1.2390	0.968	5836	1.3252	1.035	6343	1.2400	0.969	5873
+
+geomean time ratio r258/main, procs 1: 0.988 over 3 benchmarks
+geomean time ratio r258/main, procs 4: 0.966 over 3 benchmarks
+geomean time ratio r258/main, procs 8: 0.976 over 3 benchmarks
+geomean time ratio r258/main, procs 16: 0.996 over 3 benchmarks
+geomean time ratio r258f246/main, procs 1: 0.981 over 3 benchmarks
+geomean time ratio r258f246/main, procs 4: 0.946 over 3 benchmarks
+geomean time ratio r258f246/main, procs 8: 0.860 over 3 benchmarks
+geomean time ratio r258f246/main, procs 16: 0.960 over 3 benchmarks
+geomean time ratio r258ours/main, procs 1: 0.991 over 3 benchmarks
+geomean time ratio r258ours/main, procs 4: 0.965 over 3 benchmarks
+geomean time ratio r258ours/main, procs 8: 0.984 over 3 benchmarks
+geomean time ratio r258ours/main, procs 16: 1.020 over 3 benchmarks
+geomean time ratio r258sweep/main, procs 1: 0.985 over 3 benchmarks
+geomean time ratio r258sweep/main, procs 4: 0.946 over 3 benchmarks
+geomean time ratio r258sweep/main, procs 8: 0.874 over 3 benchmarks
+geomean time ratio r258sweep/main, procs 16: 0.956 over 3 benchmarks
+
+outputs compared for 12 benchmark/procs pairs; any difference is listed above

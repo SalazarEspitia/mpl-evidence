@@ -1,0 +1,18 @@
+Times are the median repetition time, then the median over rounds; ratio = build / main (above 1 is slower),
+over the rounds where both builds finished (marked * where that's fewer than all rounds).
+bench	procs	main_s	main_MB	r258_s	r258_ratio	r258_MB	r258f246_s	r258f246_ratio	r258f246_MB	r258ours_s	r258ours_ratio	r258ours_MB
+msort-strings	4	0.5557	665	0.5129	0.923	601	0.5140	0.925	642	0.5198	0.935	646
+msort-strings	8	0.3765	724	0.3477	0.924	746	0.2701	0.717	735	0.3685	0.979	1036
+msort-strings	16	0.2113	1530	0.2032	0.962	1849	0.1981	0.937	1640	0.2212	1.047	3370
+
+geomean time ratio r258/main, procs 4: 0.923 over 1 benchmarks
+geomean time ratio r258/main, procs 8: 0.924 over 1 benchmarks
+geomean time ratio r258/main, procs 16: 0.962 over 1 benchmarks
+geomean time ratio r258f246/main, procs 4: 0.925 over 1 benchmarks
+geomean time ratio r258f246/main, procs 8: 0.717 over 1 benchmarks
+geomean time ratio r258f246/main, procs 16: 0.937 over 1 benchmarks
+geomean time ratio r258ours/main, procs 4: 0.935 over 1 benchmarks
+geomean time ratio r258ours/main, procs 8: 0.979 over 1 benchmarks
+geomean time ratio r258ours/main, procs 16: 1.047 over 1 benchmarks
+
+outputs compared for 3 benchmark/procs pairs; any difference is listed above

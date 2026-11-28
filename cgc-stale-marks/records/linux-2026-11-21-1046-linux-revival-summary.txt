@@ -1,0 +1,33 @@
+date: 2026-11-21 10:46 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+5fc8b6d33 = 5fc8b6d33 default max-cc-depth to 1
+a70663f8d = a70663f8d scheduler: allocate the continuation task in the suspended thread's he
+refs/bundle/fix-revival-stale-marks = 0d85c4fca CGC: log marked values in unmarkList only, so marking still ends
+fork/fix-cgc-stale-marks = 9d1a9d950 CGC: say what keeps other collectors off the marks until the sweep
+cases: C2 C3 C4 C5 C6 ; runs per case: 8; right answer: 1099149
+== C2. a70663f8d (Sam's #258), default thresholds
+rev2, procs 4: 8 of 8 right
+== C3. a70663f8d, cc-seq-threshold-ratio 2
+rev2-t2, procs 4, cc-seq-threshold-ratio 2: 0 of 8 right; wrong: [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result]
+rev2-t2, procs 2, cc-seq-threshold-ratio 2: 0 of 8 right; wrong: [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result]
+      BAD step 26504194 slot 37230: length 40, expected 21; last visit 26729229; reset at ~1 dropping a list headed ~1; element 20 = 26504854, element 21 = 26565410
+      BAD step 26480785 slot 94455: length 35, expected 18; last visit 26535737; reset at ~1 dropping a list headed ~1; element 17 = 26545750, element 18 = 26621115
+      BAD step 25369542 slot 52869: length 37, expected 20; last visit 25607763; reset at ~1 dropping a list headed ~1; element 19 = 25371819, element 20 = 25429786
+      BAD step 25245091 slot 15212: length 19, expected 18; last visit 25596749; reset at 29105867 dropping a list headed 29143761; element 17 = 25703967, element 18 = 26083289
+      BAD step 25128521 slot 24090: length 40, expected 21; last visit 25612838; reset at ~1 dropping a list headed ~1; element 20 = 25237882, element 21 = 25441552
+      BAD step 23189682 slot 54429: length 20, expected 19; last visit 23444928; reset at 26760506 dropping a list headed 26914461; element 18 = 23286859, element 19 = 23444561
+rev2-t2-check, procs 4, cc-seq-threshold-ratio 2: 0 of 3 right; wrong: [exit139 no result] [exit139 no result] [exit139 no result]
+== C4. a70663f8d + the fix, cc-seq-threshold-ratio 2
+fix-t2, procs 4, cc-seq-threshold-ratio 2: 8 of 8 right
+fix-t2, procs 2, cc-seq-threshold-ratio 2: 8 of 8 right
+fix-t2-check, procs 4, cc-seq-threshold-ratio 2: 3 of 3 right
+== C5. a70663f8d + the fix, default thresholds
+fix, procs 4: 8 of 8 right
+fix, procs 1: 2 of 2 right
+== C6. a70663f8d + #246 (records the marked objects, clears exactly those)
+f246-t2, procs 4, cc-seq-threshold-ratio 2: 8 of 8 right
+f246-t2, procs 2, cc-seq-threshold-ratio 2: 8 of 8 right
+f246-t2-check, procs 4, cc-seq-threshold-ratio 2: 3 of 3 right
+f246, procs 4: 8 of 8 right
+f246, procs 1: 2 of 2 right
+done: ~/mpl-gc/repro/out/linux-revival/20261121-104524

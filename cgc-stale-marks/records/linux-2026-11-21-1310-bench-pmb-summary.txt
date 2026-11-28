@@ -1,0 +1,13 @@
+Times are the median repetition time, then the median over rounds; ratio = build / main (above 1 is slower),
+over the rounds where both builds finished (marked * where that's fewer than all rounds).
+bench	procs	main_s	main_MB	cnt258_s	cnt258_ratio	cnt258_MB	cnt246_s	cnt246_ratio	cnt246_MB	cntours_s	cntours_ratio	cntours_MB	cntsweep_s	cntsweep_ratio	cntsweep_MB
+msort-strings	1	1.2186	411	1.1664	0.957	412	1.1731	0.963	412	1.1772	0.966	412	1.1718	0.962	411
+ocaml-binarytrees5	1	0.8075	68	0.7632	0.945	78	0.7761	0.961	65	0.7892	0.977	74	0.8054	0.997	74
+range-tree	1	16.4167	3331	16.5555	1.008	3341	16.5273	1.007	3368	16.5087	1.006	3343	16.4606	1.003	3355
+
+geomean time ratio cnt246/main, procs 1: 0.977 over 3 benchmarks
+geomean time ratio cnt258/main, procs 1: 0.970 over 3 benchmarks
+geomean time ratio cntours/main, procs 1: 0.983 over 3 benchmarks
+geomean time ratio cntsweep/main, procs 1: 0.987 over 3 benchmarks
+
+outputs compared for 3 benchmark/procs pairs; any difference is listed above
