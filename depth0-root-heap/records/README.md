@@ -186,7 +186,7 @@ Copies of the small text results of real Linux runs (WSL2 x86-64, 16 cores / 32 
 
 - **Script:** repro/verify-prs.sh (build main and main + each fork branch, run each PR's cases from repro/cases)
 - **Command:** `./verify-prs.sh 4 upto4`
-- **Refs:** upstream main ca16e27ea vs main + fork/gc-top-level-depth1 (ff85b6c6a merge); #1-#4 stack 191f1ce15
+- **Refs:** upstream main ca16e27ea vs main + fork/gc-top-level-depth1 (ff85b6c6a merge); PRs 1-4 stack 191f1ce15
 - `history-linux-2026-11-18-0042-verify-prs-4-upto4-verify.log` (2,814 bytes)
   - source: `mpl-gc/notes/wsl2-2026-11-18b/verify.log`
   - machine: `no uname line; the file's paths are under the Linux machine's home folder` (from the file itself)

@@ -8,9 +8,9 @@ Copies of the small text results of real Linux runs (WSL2 x86-64, 16 cores / 32 
 
 ## 2026-11-22 21:10: `repro/linux-catchup-a.sh`
 
-- **Script:** repro/linux-catchup-a.sh parts M S Z (merge train; the #106 PRs each alone; #229's alternatives)
+- **Script:** repro/linux-catchup-a.sh parts M S Z (merge train; the issue 106 PRs each alone; issue 229's alternatives)
 - **Command:** second package (owner's run)
-- **Refs:** main ddb5b5c08; merge train of cases/merge-train/merge-order.txt (pass-gcstate groups, hh-retire-dependants 10b1a27dc, fix-lgc-stale-suspects 1375820da, fix-groups-empty a49e30d6e, the #106 branches ...); #229 alternatives hh-free-dependants-payload / -die
+- **Refs:** main ddb5b5c08; merge train of cases/merge-train/merge-order.txt (pass-gcstate groups, hh-retire-dependants 10b1a27dc, fix-lgc-stale-suspects 1375820da, fix-groups-empty a49e30d6e, the issue 106 branches ...); issue 229 alternatives hh-free-dependants-payload / -die
 - `linux-2026-11-22-2110-linux-catchup-a-summary.txt` (8,832 bytes)
   - source: `mpl-gc-linux-archive/transfer-out-2026-11-22-second-package-partial/linux-catchup-a/20261122-211059/summary.txt`
   - identical copies: `mpl-gc/notes/wsl2-2026-11-22b/linux-catchup-a/20261122-211059/summary.txt`
@@ -28,7 +28,7 @@ Copies of the small text results of real Linux runs (WSL2 x86-64, 16 cores / 32 
 
 ## 2026-11-22 23:38: `repro/linux-catchup-a.sh`
 
-- **Script:** repro/linux-catchup-a.sh part T (the #106 timing through bench-pmb.sh)
+- **Script:** repro/linux-catchup-a.sh part T (the issue 106 timing through bench-pmb.sh)
 - **Command:** the exact command line is not recorded (the archive NOTE: 'the transcripts hold no command for a Linux run')
 - **Refs:** main ddb5b5c08 vs fork/gc-summary-heap-size c44256985 (PRs 1-3) and fork/gc-cpu-time 2904c5b86 (PR 5)
 - `linux-2026-11-22-2338-linux-catchup-a-summary.txt` (1,283 bytes)
