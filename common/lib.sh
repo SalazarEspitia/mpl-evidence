@@ -234,6 +234,10 @@ ev_mpl() {
 #   TITLE, AREA, CLAIM   for the index (./ev index), with UPSTREAM ("issue 260, issue 261"), FORK_PR ("36"),
 #                        UPSTREAM_PR, EXPECTED_LINUX and EXPECTED_MACOS (one phrase each), MINUTES ("3-8")
 #   BUILDS               the names of common/refs.sh it uses; PLATFORMS (ev_plat names) it runs on in CI
+#   SMOKE=yes            in the smoke set: what CI runs when only common/ or ev changed (./ev plan --changed)
+#   WATCH=yes            its runs on the build "main" are its main side: ./ev watch runs it each week with
+#                        upstream main's head in place of main, with the settings WATCH_ENV ("NAME=value ...")
+#                        that leave out its other builds
 # and lists its expectations, each checked against the rows of its table:
 #   EXPECT [--soft] [--on PLATFORM_GLOB] "ROW_GLOB" COND [COND...]
 #     COND is KEY OP VALUE: KEY right, wrong, crashed, hung, bad (not right) or runs, with OP =, >= or <= and a

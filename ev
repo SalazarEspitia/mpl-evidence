@@ -24,6 +24,14 @@
 #                                      .verdict.txt, and .run.txt: this repo's commit, the date, the CI run)
 #   ./ev results [--from DIR] FOLDER...  commit those tables to the results branch (common/results.sh)
 #   ./ev results --stage DIR [MESSAGE] commit a folder already in the branch's shape (watch.md, suite pages)
+#   ./ev watch [--head COMMIT] [--previous WATCH.tsv] [--only "FOLDER..."] OUTDIR
+#                                      upstream main's head (or COMMIT) built and put in place of the build
+#                                      "main"; each folder with WATCH=yes whose PLATFORMS include this one run
+#                                      with its WATCH_ENV settings (output in OUTDIR/FOLDER); then OUTDIR/watch.md
+#                                      and watch.tsv, and against the previous watch.tsv, changes.md and changed
+#                                      ("yes" when a row's match with its expectations changed, or a new row
+#                                      doesn't match). Exit status 1 if a folder's run failed (a script error or
+#                                      a guard)
 #   ./ev combine DIR [OUT.md]          one table per folder, a column per platform (common/combine.sh)
 #   ./ev index [--check]               write the folder table of README.md from the manifests (between the
 #                                      "ev index" markers); --check: exit 1 if README.md isn't up to date
@@ -294,6 +302,103 @@ cmd_index() {
   cat "$new" > "$r"; rm -f "$new"; echo "README.md index written"
 }
 
+# watch_class MATCH: yes, no, not-run or none
+watch_class() { case $1 in yes) echo yes ;; no*) echo no ;; "not run") echo not-run ;; *) echo none ;; esac; }
+# watch_diff OLD NEW: the changes as a markdown list (nothing when none). A row whose match changed, or a new row
+# that doesn't match, is a change; a new row that matches, or a row no longer run (a folder added or removed),
+# is a "note:" line, listed but not a reason for an issue
+watch_diff() {
+  awk -F'\t' '
+    function cls(m) { return m == "yes" ? "yes" : (m ~ /^no/ ? "no" : (m == "not run" ? "not run" : "none")) }
+    /^#/ { next }
+    FNR == NR { o[$1 FS $3] = cls($4); or[$1 FS $3] = $5; next }
+    { k = $1 FS $3; c = cls($4)
+      if (!(k in o)) { if (c == "no") printf "- `%s` %s: new row that does not match its expectations: %s (%s)\n", $1, $3, $5, $4
+                       else if (c != "none") printf "- note: `%s` %s: new row, %s (matches expected: %s)\n", $1, $3, $5, $4 }
+      else if (o[k] != c) printf "- `%s` %s: matches expected was **%s**, now **%s** (%s; before: %s)\n", $1, $3, o[k], c, $5, or[k]
+      seen[k] = 1 }
+    END { for (k in o) if (!(k in seen) && o[k] != "none") { split(k, a, FS); printf "- note: `%s` %s: no longer run (it matched: %s)\n", a[1], a[2], o[k] } }
+  ' "$1" "$2" | sort
+}
+cmd_watch() {
+  local head="" prev="" only="" out f rc=0 r b tree plat wenv sel="" ptree phead
+  while [ $# -gt 1 ]; do
+    case $1 in
+      --head) head=$2; shift 2 ;;
+      --previous) prev=$2; shift 2 ;;
+      --only) only=$(echo "$2" | tr ',' ' '); shift 2 ;;
+      *) break ;;
+    esac
+  done
+  [ $# = 1 ] || { echo "usage: ./ev watch [--head COMMIT] [--previous WATCH.tsv] [--only \"FOLDER...\"] OUTDIR" >&2; return 2; }
+  out=$1; mkdir -p "$out"; out=$(cd "$out" && pwd)
+  plat=${EV_PLATFORM:-$(ev_plat)}
+  if [ -z "$head" ]; then
+    head=$(git ls-remote "$EV_SRC_UP" refs/heads/main | cut -f1)
+    [ -n "$head" ] || { echo "ev watch: can't read main's head from $EV_SRC_UP" >&2; return 1; }
+  fi
+  case $head in [0-9a-f]*) [ ${#head} = 40 ] || { echo "ev watch: --head needs a full 40-digit commit" >&2; return 2; } ;; *) echo "ev watch: bad commit $head" >&2; return 2 ;; esac
+  for f in $(folders); do
+    [ "$(man "$f" WATCH)" = yes ] || continue
+    if [ -n "$only" ]; then case " $only " in *" $f "*) ;; *) continue ;; esac; fi
+    r=$(man "$f" PLATFORMS)
+    if [ -n "$r" ]; then case " $r " in *" $plat "*) ;; *) continue ;; esac; fi
+    sel="$sel $f"
+  done
+  ev_say "== watch: upstream main at ${head:0:12} on $plat; folders:${sel:- none}"
+  b=$("$ROOT/common/build.sh" "up:$head") || { echo "ev watch: the build of ${head:0:12} failed" >&2; return 1; }
+  tree=$(cat "$b/.tree")
+  printf 'ev_def main %s "up:%s" "upstream main head %s (the watch)"\n' "$tree" "$head" "${head:0:9}" > "$out/refs-extra.sh"
+  : > "$out/watch.tsv.rows"
+  for f in $sel; do
+    wenv=$(man "$f" WATCH_ENV)
+    # shellcheck disable=SC2086
+    ( unset MPL MPL_MAIN; export EV_REFS_EXTRA="$out/refs-extra.sh" EV_OUT="$out/$f"; env $wenv "$ROOT/$f/run.sh" ) \
+      || { echo "ev watch: $f ended with an error or a failing guard" >&2; rc=1; }
+    if [ -r "$out/$f/results.tsv" ]; then
+      awk -F'\t' -v k="$(man "$f" KIND)" 'BEGIN { OFS = "\t" } { print $1, k, $2, ($7 == "" ? "-" : $7), $4 }' "$out/$f/results.tsv" >> "$out/watch.tsv.rows"
+    else printf '%s\t%s\t%s\t%s\t%s\n' "$f" "$(man "$f" KIND)" "(the run)" "no: it did not finish" "no table" >> "$out/watch.tsv.rows"; fi
+  done
+  { printf '# head\t%s\t%s\t%s\t%s\n' "$head" "$tree" "$plat" "$(date -u '+%Y-%m-%d %H:%M UTC')"; cat "$out/watch.tsv.rows"; } > "$out/watch.tsv"
+  rm -f "$out/watch.tsv.rows"
+  phead=""; ptree=""
+  if [ -n "$prev" ] && [ -s "$prev" ]; then
+    phead=$(awk -F'\t' '$1 == "# head" { print $2 }' "$prev"); ptree=$(awk -F'\t' '$1 == "# head" { print $3 }' "$prev")
+    watch_diff "$prev" "$out/watch.tsv" > "$out/changes.md"
+    if grep -q -v '^- note: ' "$out/changes.md"; then echo yes > "$out/changed"; else echo no > "$out/changed"; fi
+    [ -s "$out/changes.md" ] || echo "No change in what the rows show." > "$out/changes.md"
+  else
+    echo "The first watch: nothing to compare with." > "$out/changes.md"; echo no > "$out/changed"
+  fi
+  {
+    echo "# Watch: upstream main's head"
+    echo
+    echo "MPLLang/mpl \`main\` at [\`${head:0:9}\`]($EV_SRC_UP/commit/$head) (tree \`${tree:0:9}\`), on \`$plat\`, $(date -u '+%Y-%m-%d %H:%M UTC'), in place of the build \`main\`."
+    if [ -n "$phead" ]; then
+      echo "Previous watch: [\`${phead:0:9}\`]($EV_SRC_UP/commit/$phead)$( [ "$phead" = "$head" ] && echo ', the same commit')$( [ "$ptree" = "$tree" ] && [ "$phead" != "$head" ] && echo ', the same tree')."
+    fi
+    echo "Each folder with \`WATCH=yes\` in its manifest runs its \`main\` side here (\`./ev watch\`); a change in whether a row matches its expectations opens an issue."
+    echo
+    echo "## Changes since the previous watch"
+    echo
+    cat "$out/changes.md"
+    echo
+    echo "## Rows"
+    echo
+    echo "| Folder | Kind | Row | Result | Matches expected |"
+    echo "|---|---|---|---|---|"
+    awk -F'\t' '!/^#/ { printf "| `%s` | %s | %s | %s | %s |\n", $1, $2, $3, $5, $4 }' "$out/watch.tsv"
+    echo
+    for f in $sel; do
+      [ -r "$out/$f/results.md" ] || continue
+      echo "<details><summary>$f: the whole table</summary>"; echo; cat "$out/$f/results.md"; echo "</details>"; echo
+    done
+  } > "$out/watch.md"
+  cat "$out/changes.md"
+  ev_say "== watch: $out/watch.md (changed: $(cat "$out/changed"))"
+  return $rc
+}
+
 cmd=${1:-help}; shift || true
 case $cmd in
   list) cmd_list ;;
@@ -306,6 +411,7 @@ case $cmd in
   collect) [ $# = 2 ] || { echo "usage: ./ev collect FOLDER DEST" >&2; exit 2; }; cmd_collect "$@" ;;
   combine) exec "$ROOT/common/combine.sh" "$@" ;;
   index) cmd_index "$@" ;;
+  watch) cmd_watch "$@" ;;
   check) cmd_check "$@" ;;
   results) cmd_results "$@" ;;
   help|-h|--help) sed -n '2,/^# A folder is/p' "$0" | sed 's/^# \{0,1\}//' ;;

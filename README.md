@@ -141,8 +141,10 @@ machine; the driver `./ev` calls these, and so can people.
 
 **A folder's `manifest.sh`** gives `KIND` (`guard`: its job fails when a hard expectation doesn't hold;
 `finding`: never fails on its results, only says whether they match), the index fields (`TITLE`, `AREA`, `CLAIM`,
-`UPSTREAM`, `FORK_PR`, `UPSTREAM_PR`, `EXPECTED_LINUX`, `EXPECTED_MACOS`, `MINUTES`), `BUILDS` and `PLATFORMS`, and
-its expectations, one per line:
+`UPSTREAM`, `FORK_PR`, `UPSTREAM_PR`, `EXPECTED_LINUX`, `EXPECTED_MACOS`, `MINUTES`), `BUILDS` and `PLATFORMS`,
+`SMOKE=yes` (in the set CI runs when only `common/` or `ev` changed), `WATCH=yes` and `WATCH_ENV` (its runs on
+`main` are its main side, which `./ev watch` runs each week on upstream main's head, with `WATCH_ENV`'s settings
+leaving out its other builds), and its expectations, one per line:
 
 ```
 EXPECT [--soft] [--on PLATFORM_GLOB] "ROW_GLOB" COND...

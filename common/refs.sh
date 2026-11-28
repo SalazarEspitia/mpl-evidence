@@ -81,3 +81,7 @@ ev_def up-dc5d fc31b98461886fb65188c70618f067ff483be162 \
 ev_def f5-dc5d c50b1aa854853278ab6a5a5ba12b31f5a7e1ea5f \
   "up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42 + fork:28c4bef9bf01ff55d50054d8544ef54634722ab5" \
   "upstream main dc5ddf163 + fix-boot-depth0-chunk (fork PR 5)"
+
+# --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
+#     head this way, for the folders' run.sh)
+if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
