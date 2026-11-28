@@ -2,19 +2,26 @@
 # The driver: what CI and people both call, so that a workflow only says "./ev ...". Bash 3.2 or later.
 #
 #   ./ev list                          the folders: kind, builds, platforms, title
-#   ./ev plan [--json] [--platform P] [--changed GITREF]
-#                                      what a CI run on platform P has to do: the folders (all, or those changed
-#                                      since GITREF; every folder when common/ or ev changed) whose PLATFORMS
-#                                      include P, and the builds they need. --json for a workflow's matrix:
-#                                      {"platform":..,"folders":[{"folder":..,"kind":..,"builds":[..]}],"builds":[..]}
+#   ./ev plan [--json] [--platform P] [--changed GITREF | --only "FOLDER..."] [--suite]
+#                                      what a CI run on platform P has to do: the folders whose PLATFORMS include
+#                                      P (all; those changed since GITREF, and when common/ or ev changed the
+#                                      smoke set, the folders with SMOKE=yes, or all when none has it; or the
+#                                      folders named), the builds they need, and whether the regression suite
+#                                      runs (--suite, or a change of common/regsuite.sh or common/build.sh; it
+#                                      needs main). --json for platform.yml:
+#                                      {"platform":..,"folders":[{"folder":..,"kind":..,"builds":[..]}],
+#                                       "builds":[..],"trees":{"NAME":"TREE",..},"suite":true|false}
 #   ./ev refs                          the builds of common/refs.sh: name, tree, recipe, label
 #   ./ev build NAME|RECIPE...          build each (common/build.sh), printing the build folders
 #   ./ev run FOLDER...                 run each folder's run.sh (it builds what it needs); exit status 1 if any
 #                                      run failed: a script error, or a guard whose hard expectation didn't hold
 #   ./ev regsuite ARGS...              common/regsuite.sh (run BUILD OUT | compare A B | pair A B OUT)
 #   ./ev examples ARGS...              common/examples.sh (run BUILD OUT | compare A B)
-#   ./ev collect FOLDER DEST           copy FOLDER/out's tables to DEST/FOLDER/PLATFORM.* (the shape of the
-#                                      results branch: PLATFORM.md, .results.tsv, .runs.tsv, .verdict.txt)
+#   ./ev check [--from DIR] FOLDER...  each folder's verdict (FOLDER/out/verdict.txt, or DIR/FOLDER[/out]); exit
+#                                      status 1 if one is missing or a guard failed
+#   ./ev collect FOLDER DEST           copy FOLDER/out's tables (EV_OUT, if set) to DEST/FOLDER/PLATFORM.*: the
+#                                      shape of the results branch (PLATFORM.md, .results.tsv, .runs.tsv,
+#                                      .verdict.txt, and .run.txt: this repo's commit, the date, the CI run)
 #   ./ev combine DIR [OUT.md]          one table per folder, a column per platform (common/combine.sh)
 #   ./ev index [--check]               write the folder table of README.md from the manifests (between the
 #                                      "ev index" markers); --check: exit 1 if README.md isn't up to date
@@ -39,30 +46,53 @@ cmd_list() {
 }
 
 cmd_plan() {
-  local json=0 plat="" since="" f sel="" all=1 changed p builds="" b first
+  local json=0 plat="" since="" only="" suite=0 f sel="" mode=all changed="" p builds="" b first smoke=""
   while [ $# -gt 0 ]; do
     case $1 in
       --json) json=1; shift ;;
-      --platform) plat=$2; shift 2 ;;
-      --changed) since=$2; shift 2 ;;
+      --platform) plat=${2:?ev plan: --platform needs a name}; shift 2 ;;
+      --changed) since=${2:?ev plan: --changed needs a git ref}; shift 2 ;;
+      --only) only=$(echo "${2:-}" | tr ',' ' '); shift 2 ;;
+      --suite) suite=1; shift ;;
       *) echo "ev plan: unknown argument $1" >&2; return 2 ;;
     esac
   done
-  if [ -n "$since" ]; then
-    changed=$( { git -C "$ROOT" diff --name-only "$since"...HEAD; git -C "$ROOT" diff --name-only HEAD; } 2>/dev/null | sort -u)
-    if ! echo "$changed" | grep -q -E '^(common/|ev$)'; then all=0; fi
+  if [ -n "$only" ]; then
+    for f in $only; do
+      f=${f%/}
+      folders | grep -qx -- "$f" || { echo "ev plan: no folder $f (./ev list)" >&2; return 2; }
+    done
+    mode=only
+  elif [ -n "$since" ]; then
+    git -C "$ROOT" rev-parse -q --verify "$since^{commit}" >/dev/null \
+      || { echo "ev plan: $since is not a commit here" >&2; return 2; }
+    changed=$( { git -C "$ROOT" diff --name-only "$since" HEAD; git -C "$ROOT" diff --name-only HEAD; } 2>/dev/null | sort -u)
+    mode=changed
+    if echo "$changed" | grep -q -E '^(common/|ev$)'; then
+      for f in $(folders); do [ "$(man "$f" SMOKE)" = yes ] && smoke="$smoke $f"; done
+      [ -n "$smoke" ] || mode=all
+    fi
+    echo "$changed" | grep -q -E '^common/(regsuite|build)\.sh$' && suite=1
   fi
   for f in $(folders); do
-    if [ "$all" = 0 ] && ! echo "$changed" | grep -q "^$f/"; then continue; fi
+    case $mode in
+      only) case " $only " in *" $f "*|*" $f/ "*) ;; *) continue ;; esac ;;
+      changed) echo "$changed" | grep -q "^$f/" || case " $smoke " in *" $f "*) ;; *) continue ;; esac ;;
+    esac
     p=$(man "$f" PLATFORMS)
     if [ -n "$plat" ] && [ -n "$p" ]; then case " $p " in *" $plat "*) ;; *) continue ;; esac; fi
     sel="$sel $f"
     for b in $(man "$f" BUILDS); do case " $builds " in *" $b "*) ;; *) builds="$builds $b" ;; esac; done
   done
+  if [ "$suite" = 1 ]; then case " $builds " in *" main "*) ;; *) builds="$builds main" ;; esac; fi
+  for b in $builds; do
+    [ -n "$(ref_recipe "$b")" ] || { echo "ev plan: build $b (in a manifest) is not in common/refs.sh" >&2; return 2; }
+  done
   if [ "$json" = 0 ]; then
     echo "platform: ${plat:-any}"
     echo "folders:${sel:- none}"
     echo "builds:${builds:- none}"
+    echo "suite: $( [ "$suite" = 1 ] && echo yes || echo no)"
     return 0
   fi
   printf '{"platform":%s,"folders":[' "$(json_str "$plat")"
@@ -71,7 +101,13 @@ cmd_plan() {
     [ $first = 1 ] || printf ','; first=0
     printf '{"folder":%s,"kind":%s,"builds":%s}' "$(json_str "$f")" "$(json_str "$(man "$f" KIND)")" "$(json_list "$(man "$f" BUILDS)")"
   done
-  printf '],"builds":%s}\n' "$(json_list "$builds")"
+  printf '],"builds":%s,"trees":{' "$(json_list "$builds")"
+  first=1
+  for b in $builds; do
+    [ $first = 1 ] || printf ','; first=0
+    printf '%s:%s' "$(json_str "$b")" "$(json_str "$(ref_tree "$b")")"
+  done
+  printf '},"suite":%s}\n' "$( [ "$suite" = 1 ] && echo true || echo false)"
 }
 
 cmd_refs() {
@@ -98,17 +134,46 @@ cmd_run() {
   return $rc
 }
 
+# verdict FOLDER [DIR]: the folder's verdict.txt (FOLDER/out, EV_OUT, or DIR/FOLDER/out or DIR/FOLDER)
+verdict_file() {
+  local f=$1 d=${2:-}
+  if [ -n "$d" ]; then
+    if [ -r "$d/$f/out/verdict.txt" ]; then echo "$d/$f/out/verdict.txt"; else echo "$d/$f/verdict.txt"; fi
+  else echo "${EV_OUT:-$ROOT/$f/out}/verdict.txt"; fi
+}
+vfield() { sed -n "s/^$2: //p" "$1" | head -1; }
+cmd_check() {
+  local from="" f v rc=0 st
+  [ "${1:-}" = --from ] && { from=${2:?ev check: --from needs a folder}; shift 2; }
+  [ $# -gt 0 ] || { echo "ev check: name a folder" >&2; return 2; }
+  for f in "$@"; do
+    f=${f%/}; v=$(verdict_file "$f" "$from")
+    if [ ! -r "$v" ]; then echo "$f: no verdict ($v): the run didn't finish"; rc=1; continue; fi
+    st=$(vfield "$v" status)
+    echo "$f: $(vfield "$v" kind) on $(vfield "$v" platform), $(vfield "$v" match) of $(vfield "$v" "rows with expectations") rows as expected, $(vfield "$v" "hard mismatches") hard mismatches: $st"
+    [ "$st" = pass ] || rc=1
+  done
+  return $rc
+}
+
 cmd_collect() {
-  local f=${1%/} dest=$2 o plat
+  local f=${1%/} dest=$2 o plat commit run
   o=${EV_OUT:-$ROOT/$f/out}
   [ -r "$o/results.tsv" ] || { echo "ev collect: no $o/results.tsv (run ./ev run $f first)" >&2; return 1; }
   plat=$(cut -f3 "$o/results.tsv" | head -1)
+  [ -n "$plat" ] || plat=$(vfield "$o/verdict.txt" platform 2>/dev/null)
+  [ -n "$plat" ] || { echo "ev collect: $o names no platform" >&2; return 1; }
   mkdir -p "$dest/$f"
   cp "$o/results.md" "$dest/$f/$plat.md"
   cp "$o/results.tsv" "$dest/$f/$plat.results.tsv"
   [ -r "$o/runs.tsv" ] && cp "$o/runs.tsv" "$dest/$f/$plat.runs.tsv"
   [ -r "$o/verdict.txt" ] && cp "$o/verdict.txt" "$dest/$f/$plat.verdict.txt"
-  echo "$dest/$f/$plat.{md,results.tsv,runs.tsv,verdict.txt}"
+  commit=${EV_COMMIT:-${GITHUB_SHA:-$(git -C "$ROOT" rev-parse HEAD 2>/dev/null)}}
+  if [ -n "${GITHUB_RUN_ID:-}" ]; then run="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/$GITHUB_RUN_ID/attempts/${GITHUB_RUN_ATTEMPT:-1}"
+  else run=local; fi
+  { echo "commit: ${commit:-unknown}"; echo "date: $(date -u -r "$o/results.md" '+%Y-%m-%d %H:%M UTC' 2>/dev/null || date -u '+%Y-%m-%d %H:%M UTC')"
+    echo "run: $run"; } > "$dest/$f/$plat.run.txt"
+  echo "$dest/$f/$plat.{md,results.tsv,runs.tsv,verdict.txt,run.txt}"
 }
 
 mf() { local v; v=$(man "$1" "$2"); echo "${v:--}"; }
@@ -152,6 +217,7 @@ case $cmd in
   collect) [ $# = 2 ] || { echo "usage: ./ev collect FOLDER DEST" >&2; exit 2; }; cmd_collect "$@" ;;
   combine) exec "$ROOT/common/combine.sh" "$@" ;;
   index) cmd_index "$@" ;;
-  help|-h|--help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//' ;;
+  check) cmd_check "$@" ;;
+  help|-h|--help) sed -n '2,/^# A folder is/p' "$0" | sed 's/^# \{0,1\}//' ;;
   *) echo "ev: unknown command $cmd (./ev help)" >&2; exit 2 ;;
 esac
