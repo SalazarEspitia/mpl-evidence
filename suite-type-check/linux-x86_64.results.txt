@@ -1,0 +1,253 @@
+1 PASS
+10 RAN(no .ok) exit0
+11 RAN(no .ok) exit0
+12 RAN(no .ok) exit0
+13 RAN(no .ok) exit0
+14 RAN(no .ok) exit0
+15 PASS
+16 PASS
+17 PASS
+18 PASS
+19 PASS
+2 PASS
+20 PASS
+21 PASS
+22 PASS
+23 BUILT(nonterm)
+3 RAN(no .ok) exit0
+4 RAN(no .ok) exit0
+5 RAN(no .ok) exit0
+6 RAN(no .ok) exit0
+7 RAN(no .ok) exit0
+8 RAN(no .ok) exit0
+9 RAN(no .ok) exit0
+FuhMishra PASS
+abcde BUILT(nonterm)
+abstype PASS
+all-overloads RAN(no .ok) exit0
+args-create PASS
+args-spawn PASS
+array PASS
+array2 PASS
+array3 PASS
+array4 PASS
+array5 PASS
+array6 PASS
+array7 PASS
+asterisk PASS
+basis-sharing RAN(no .ok) exit0
+big-array PASS
+binio PASS
+bool-triple PASS
+bytechar PASS
+callcc PASS
+callcc2 PASS
+callcc3 PASS
+cases PASS
+char.scan PASS
+char0 RAN(no .ok) exit0
+check_arrays PASS
+circular PASS
+cmdline PASS
+cobol RAN(no .ok) exit0
+command-line PASS
+comment-end RAN(no .ok) exit0
+common-subexp0 PASS
+constraint PASS
+conv PASS
+conv2 PASS
+conversion PASS
+cycle BUILT(nonterm)
+datatype-with-free-tyvars PASS
+date-localOffset PASS
+date PASS
+dead BUILT(nonterm)
+deep-flatten PASS
+default-overloads RAN(no .ok) exit0
+down PASS
+eq PASS
+eqtype RAN(no .ok) exit0
+ex BUILT(nonterm)
+exhaustive PASS
+exn-history PASS
+exn-history3 PASS
+exn PASS
+exn2 RAN(no .ok) exit0
+expansive-valbind RAN(no .ok) exit0
+exponential PASS
+fact PASS
+fast PASS
+fast2 PASS
+ffi-opaque RAN(no .ok) exit0
+ffi PASS
+fft PASS
+filesys DIFF exit0
+fixed-integer PASS
+flat-array.2 PASS
+flat-array.3 PASS
+flat-array.4 PASS
+flat-array PASS
+flat-vector PASS
+flexrecord.2 PASS
+flexrecord PASS
+format RAN(no .ok) exit0
+ftruncate PASS
+functor PASS
+gc-collect PASS
+gc-collect2 PASS
+general PASS
+grow-raise PASS
+harmonic PASS
+hello-world PASS
+id PASS
+ieee-real PASS
+int-inf.0 PASS
+int-inf.1 PASS
+int-inf.2 PASS
+int-inf.3 PASS
+int-inf.4 PASS
+int-inf.5 PASS
+int-inf.bitops PASS
+int-inf.compare PASS
+int-inf.log2 PASS
+int-inf.rep1 PASS
+int-inf.rep2 PASS
+int-inf.rep3 PASS
+int-inf.rep4 PASS
+int-inf.rep5 PASS
+int-mul-pow2 PASS
+int-overflow PASS
+int PASS
+jump PASS
+kitdangle PASS
+kitdangle3 PASS
+kitfib35 PASS
+kitkbjul9 PASS
+kitlife35u PASS
+kitloop2 PASS
+kitmandelbrot PASS
+kitqsort PASS
+kitreynolds2 PASS
+kitreynolds3 PASS
+kitsimple PASS
+kittmergesort PASS
+kkb36c PASS
+kkb_eq PASS
+klife_eq PASS
+known-case0 PASS
+known-case1 PASS
+lambda-list-ref PASS
+layout PASS
+lex PASS
+lib RAN(no .ok) exit0
+life PASS
+list PASS
+listpair PASS
+llv PASS
+local-ref PASS
+math PASS
+mlton.overload PASS
+mlton.word PASS
+modules RAN(no .ok) exit0
+msort RAN(no .ok) exit0
+nested-loop PASS
+nextAfter PASS
+nonexhaustive PASS
+once PASS
+only-one-exception BUILT(nonterm)
+opaque PASS
+opaque2 PASS
+open PASS
+os-exit PASS
+overloading PASS
+pack-real.2 PASS
+pack-real PASS
+pack-word PASS
+parse PASS
+pat PASS
+poly-equal.2 PASS
+poly-equal PASS
+polymorphic-recursion PASS
+posix-exit PASS
+posix-procenv RAN(no .ok) exit0
+print-self PASS
+pseudokit RAN(no .ok) exit0
+real-algsimp PASS
+real-basic PASS
+real-decimal.1 PASS
+real-int PASS
+real-sign PASS
+real-str PASS
+real DIFF exit0
+redundant.1 PASS
+ref-flatten.2 PASS
+ref-flatten.3 PASS
+ref-flatten.4 PASS
+ref-flatten.5 PASS
+ref-flatten.6 PASS
+ref-flatten PASS
+rem-unused.1 PASS
+ring PASS
+rlimit PASS
+same-fringe DIFF exit1
+scon PASS
+semicolon PASS
+serialize SKIP(upstream)
+sharing PASS
+sigs RAN(no .ok) exit0
+slow PASS
+slow2 PASS
+slower PASS
+smith-normal-form PASS
+socket PASS
+string.fromString PASS
+string PASS
+string2 PASS
+stringcvt PASS
+substring-overflow PASS
+substring PASS
+suspend PASS
+tak PASS
+taut RAN(no .ok) exit0
+testMatrix PASS
+testdyn1 PASS
+textio.2 PASS
+textio.3 PASS
+textio PASS
+thread-switch DIFF exit1
+thread0 DIFF exit1
+thread1 DIFF exit1
+time PASS
+time2 PASS
+time3 PASS
+time4 PASS
+tststrcmp PASS
+type-check RAN(no .ok) exit0
+typespec PASS
+unary.2 PASS
+unary PASS
+undetermined PASS
+unixpath PASS
+useless-string PASS
+valrec PASS
+vector-loop PASS
+vector PASS
+vector2 PASS
+vector3 PASS
+vector4 PASS
+weird-word1 PASS
+weird-word2 PASS
+where-and PASS
+where PASS
+widechar PASS
+withtype PASS
+withtype2 PASS
+withtype3 PASS
+withtype4 PASS
+withtype5 PASS
+word-all PASS
+word-scan PASS
+word PASS
+word8array PASS
+word8vector PASS
+wordn-array PASS
