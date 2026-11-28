@@ -253,12 +253,20 @@ if [ -z "${NO_REUSE:-}" ]; then
 fi
 LOG=$OUT.build.log
 t0=$(date +%s)
+# The runtime's dependency files (`cc -MM -MG`) are made while its gdtoa.tgz is unpacked and patched. In a
+# parallel make the two can overlap: a dependency file made between the unpacking and the patch that makes gdtoa
+# include its headers as "gdtoa/..." names a bare `arith.h`, and the make stops with "No rule to make target
+# 'arith.h'" (seen once on CI). So a serial make in runtime/ makes the dependency files (and gdtoa) first; it
+# builds nothing else. If that target is missing in some tree, the main make goes on as before.
+: > "$LOG"
+(cd "$SRC/runtime" && "$MAKE" ${MAKEVARS[@]+"${MAKEVARS[@]}"} gdtoa/README) >> "$LOG" 2>&1 \
+  || say "the serial make of runtime/'s dependency files failed; going on with the parallel make (log: $LOG)"
 if [ -n "$FROM" ]; then
   say "reusing the compiler of $FROM (the same mlton/ tree, ${MT:0:12}); rebuilding the runtime and the basis library (log: $LOG)"
   mkdir -p "$SRC/build"
   cp -R "$FROM/." "$SRC/build/"
   rm -rf "$SRC/build/src" "$SRC/build/.tree" "$SRC/build/.commit" "$SRC/build/.recipe" "$SRC/build/.complete" "$SRC/build/ev-build.txt"
-  if ! { (cd "$SRC" && "$MAKE" -j"${JOBS:-4}" ${MAKEVARS[@]+"${MAKEVARS[@]}"} runtime && "$MAKE" basis-no-check) > "$LOG" 2>&1; }; then
+  if ! { (cd "$SRC" && "$MAKE" -j"${JOBS:-4}" ${MAKEVARS[@]+"${MAKEVARS[@]}"} runtime && "$MAKE" basis-no-check) >> "$LOG" 2>&1; }; then
     tail -40 "$LOG" >&2; die "the runtime or basis build failed; the end of $LOG is above"
   fi
   MADE="reused $FROM"
@@ -266,7 +274,7 @@ else
   command -v mlton >/dev/null \
     || die "mlton not found, and no build with the same compiler to start from (Linux: apt-get install mlton libgmp-dev gcc make; macOS: brew install mlton make gmp)" 2
   say "full make (no build with compiler tree ${MT:0:12} to start from; log: $LOG)"
-  if ! { (cd "$SRC" && "$MAKE" --silent ${JOBS:+-j"$JOBS"} ${MAKEVARS[@]+"${MAKEVARS[@]}"}) > "$LOG" 2>&1; }; then
+  if ! { (cd "$SRC" && "$MAKE" --silent ${JOBS:+-j"$JOBS"} ${MAKEVARS[@]+"${MAKEVARS[@]}"}) >> "$LOG" 2>&1; }; then
     tail -40 "$LOG" >&2; die "the build failed; the end of $LOG is above"
   fi
   MADE=fresh
