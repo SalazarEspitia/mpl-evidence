@@ -1,0 +1,157 @@
+#!/usr/bin/env bash
+# The driver: what CI and people both call, so that a workflow only says "./ev ...". Bash 3.2 or later.
+#
+#   ./ev list                          the folders: kind, builds, platforms, title
+#   ./ev plan [--json] [--platform P] [--changed GITREF]
+#                                      what a CI run on platform P has to do: the folders (all, or those changed
+#                                      since GITREF; every folder when common/ or ev changed) whose PLATFORMS
+#                                      include P, and the builds they need. --json for a workflow's matrix:
+#                                      {"platform":..,"folders":[{"folder":..,"kind":..,"builds":[..]}],"builds":[..]}
+#   ./ev refs                          the builds of common/refs.sh: name, tree, recipe, label
+#   ./ev build NAME|RECIPE...          build each (common/build.sh), printing the build folders
+#   ./ev run FOLDER...                 run each folder's run.sh (it builds what it needs); exit status 1 if any
+#                                      run failed: a script error, or a guard whose hard expectation didn't hold
+#   ./ev regsuite ARGS...              common/regsuite.sh (run BUILD OUT | compare A B | pair A B OUT)
+#   ./ev examples ARGS...              common/examples.sh (run BUILD OUT | compare A B)
+#   ./ev collect FOLDER DEST           copy FOLDER/out's tables to DEST/FOLDER/PLATFORM.* (the shape of the
+#                                      results branch: PLATFORM.md, .results.tsv, .runs.tsv, .verdict.txt)
+#   ./ev combine DIR [OUT.md]          one table per folder, a column per platform (common/combine.sh)
+#   ./ev index [--check]               write the folder table of README.md from the manifests (between the
+#                                      "ev index" markers); --check: exit 1 if README.md isn't up to date
+#
+# A folder is a directory with a manifest.sh and a run.sh. The settings of common/lib.sh apply throughout.
+set -u
+ROOT=$(cd "$(dirname "$0")" && pwd)
+. "$ROOT/common/lib.sh"
+
+folders() { local d; for d in "$ROOT"/*/; do d=${d%/}; [ -r "$d/manifest.sh" ] && [ -x "$d/run.sh" ] && basename "$d"; done; }
+# man FOLDER VAR: a manifest's field
+man() { ( KIND=finding; EXPECT() { :; }; . "$ROOT/$1/manifest.sh" >/dev/null 2>&1; eval "echo \"\${$2:-}\"" ); }
+json_str() { printf '"%s"' "$(printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g')"; }
+json_list() { local first=1 x; printf '['; for x in $1; do [ $first = 1 ] || printf ','; first=0; json_str "$x"; done; printf ']'; }
+
+cmd_list() {
+  local f
+  printf '%-22s %-8s %-22s %-40s %s\n' FOLDER KIND BUILDS PLATFORMS TITLE
+  for f in $(folders); do
+    printf '%-22s %-8s %-22s %-40s %s\n' "$f" "$(man "$f" KIND)" "$(man "$f" BUILDS)" "$(man "$f" PLATFORMS)" "$(man "$f" TITLE)"
+  done
+}
+
+cmd_plan() {
+  local json=0 plat="" since="" f sel="" all=1 changed p builds="" b first
+  while [ $# -gt 0 ]; do
+    case $1 in
+      --json) json=1; shift ;;
+      --platform) plat=$2; shift 2 ;;
+      --changed) since=$2; shift 2 ;;
+      *) echo "ev plan: unknown argument $1" >&2; return 2 ;;
+    esac
+  done
+  if [ -n "$since" ]; then
+    changed=$( { git -C "$ROOT" diff --name-only "$since"...HEAD; git -C "$ROOT" diff --name-only HEAD; } 2>/dev/null | sort -u)
+    if ! echo "$changed" | grep -q -E '^(common/|ev$)'; then all=0; fi
+  fi
+  for f in $(folders); do
+    if [ "$all" = 0 ] && ! echo "$changed" | grep -q "^$f/"; then continue; fi
+    p=$(man "$f" PLATFORMS)
+    if [ -n "$plat" ] && [ -n "$p" ]; then case " $p " in *" $plat "*) ;; *) continue ;; esac; fi
+    sel="$sel $f"
+    for b in $(man "$f" BUILDS); do case " $builds " in *" $b "*) ;; *) builds="$builds $b" ;; esac; done
+  done
+  if [ "$json" = 0 ]; then
+    echo "platform: ${plat:-any}"
+    echo "folders:${sel:- none}"
+    echo "builds:${builds:- none}"
+    return 0
+  fi
+  printf '{"platform":%s,"folders":[' "$(json_str "$plat")"
+  first=1
+  for f in $sel; do
+    [ $first = 1 ] || printf ','; first=0
+    printf '{"folder":%s,"kind":%s,"builds":%s}' "$(json_str "$f")" "$(json_str "$(man "$f" KIND)")" "$(json_list "$(man "$f" BUILDS)")"
+  done
+  printf '],"builds":%s}\n' "$(json_list "$builds")"
+}
+
+cmd_refs() {
+  local n
+  for n in $(ref_names); do printf '%-10s %s  %s  (%s)\n' "$n" "$(ref_tree "$n")" "$(ref_recipe "$n")" "$(ref_label "$n")"; done
+}
+
+cmd_build() {
+  local n rc=0
+  [ $# -gt 0 ] || { echo "ev build: name a build (./ev refs lists them)" >&2; return 2; }
+  for n in "$@"; do "$ROOT/common/build.sh" "$n" || rc=1; done
+  return $rc
+}
+
+cmd_run() {
+  local f rc=0 r
+  [ $# -gt 0 ] || { echo "ev run: name a folder (./ev list)" >&2; return 2; }
+  for f in "$@"; do
+    f=${f%/}
+    [ -x "$ROOT/$f/run.sh" ] || { echo "ev run: no $f/run.sh" >&2; rc=1; continue; }
+    "$ROOT/$f/run.sh"; r=$?
+    if [ "$r" != 0 ]; then echo "ev run: $f ended with status $r" >&2; rc=1; fi
+  done
+  return $rc
+}
+
+cmd_collect() {
+  local f=${1%/} dest=$2 o plat
+  o=${EV_OUT:-$ROOT/$f/out}
+  [ -r "$o/results.tsv" ] || { echo "ev collect: no $o/results.tsv (run ./ev run $f first)" >&2; return 1; }
+  plat=$(cut -f3 "$o/results.tsv" | head -1)
+  mkdir -p "$dest/$f"
+  cp "$o/results.md" "$dest/$f/$plat.md"
+  cp "$o/results.tsv" "$dest/$f/$plat.results.tsv"
+  [ -r "$o/runs.tsv" ] && cp "$o/runs.tsv" "$dest/$f/$plat.runs.tsv"
+  [ -r "$o/verdict.txt" ] && cp "$o/verdict.txt" "$dest/$f/$plat.verdict.txt"
+  echo "$dest/$f/$plat.{md,results.tsv,runs.tsv,verdict.txt}"
+}
+
+mf() { local v; v=$(man "$1" "$2"); echo "${v:--}"; }
+index_table() {
+  local f t
+  echo "| Folder | Area | Upstream | Fork PR | Upstream PR | Kind | Claim | Expected on Linux | Expected on macOS | Time |"
+  echo "|---|---|---|---|---|---|---|---|---|---|"
+  for f in $(folders); do
+    t=$(man "$f" MINUTES); [ -n "$t" ] && t="$t min"
+    printf '| [`%s/`](%s/) | %s | %s | %s | %s | %s | %s | %s | %s | %s |\n' "$f" "$f" "$(mf "$f" AREA)" \
+      "$(mf "$f" UPSTREAM)" "$(mf "$f" FORK_PR)" "$(mf "$f" UPSTREAM_PR)" "$(mf "$f" KIND)" "$(mf "$f" CLAIM)" \
+      "$(mf "$f" EXPECTED_LINUX)" "$(mf "$f" EXPECTED_MACOS)" "${t:--}"
+  done
+}
+cmd_index() {
+  local r=$ROOT/README.md new
+  grep -q '^<!-- ev index: start' "$r" && grep -q '^<!-- ev index: end' "$r" || { echo "ev index: no index markers in README.md" >&2; return 2; }
+  new=$(mktemp)
+  index_table > "$new.t"
+  awk -v t="$new.t" '
+    /^<!-- ev index: start/ { print; print ""; while ((getline l < t) > 0) print l; print ""; skip = 1; next }
+    /^<!-- ev index: end/ { skip = 0 }
+    !skip { print }' "$r" > "$new"
+  rm -f "$new.t"
+  if [ "${1:-}" = --check ]; then
+    if cmp -s "$new" "$r"; then rm -f "$new"; echo "README.md index is up to date"; return 0; fi
+    diff "$r" "$new" >&2; rm -f "$new"; echo "ev index: README.md is not up to date; run ./ev index" >&2; return 1
+  fi
+  cat "$new" > "$r"; rm -f "$new"; echo "README.md index written"
+}
+
+cmd=${1:-help}; shift || true
+case $cmd in
+  list) cmd_list ;;
+  plan) cmd_plan "$@" ;;
+  refs) cmd_refs ;;
+  build) cmd_build "$@" ;;
+  run) cmd_run "$@" ;;
+  regsuite) exec "$ROOT/common/regsuite.sh" "$@" ;;
+  examples) exec "$ROOT/common/examples.sh" "$@" ;;
+  collect) [ $# = 2 ] || { echo "usage: ./ev collect FOLDER DEST" >&2; exit 2; }; cmd_collect "$@" ;;
+  combine) exec "$ROOT/common/combine.sh" "$@" ;;
+  index) cmd_index "$@" ;;
+  help|-h|--help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) echo "ev: unknown command $cmd (./ev help)" >&2; exit 2 ;;
+esac

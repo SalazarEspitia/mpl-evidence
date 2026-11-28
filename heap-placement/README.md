@@ -1,5 +1,7 @@
 # Heap placement: why Linux shows the stale entries and macOS mostly doesn't
 
+**Upstream (MPLLang/mpl):** [issue 261](https://github.com/MPLLang/mpl/issues/261); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** [PR 36](https://github.com/SalazarEspitia/mpl/pull/36).
+
 **Claim.** Whether the stale-entry bug of `../stale-suspects/` crashes a program depends on bit 30 of the
 heap's addresses. With the heap where bit 30 is clear, the same build runs right every time; where it is set,
 it crashes in almost every run. This is also the way to reproduce the bug on a Mac.

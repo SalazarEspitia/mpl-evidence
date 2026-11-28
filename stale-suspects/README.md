@@ -1,5 +1,7 @@
 # Stale suspect entries (issues #260 and #261)
 
+**Upstream (MPLLang/mpl):** [issue 260](https://github.com/MPLLang/mpl/issues/260), [issue 261](https://github.com/MPLLang/mpl/issues/261); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** [PR 36](https://github.com/SalazarEspitia/mpl/pull/36).
+
 **Claim.** MPL's entanglement code keeps a list of "suspect" objects per heap, apart from the chunks the
 objects live in. Collections can free a suspect's chunk and leave its entry in the list. A later clear then
 writes into memory that is free or already reused, and the program crashes somewhere else, or, rarely, prints

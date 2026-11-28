@@ -1,37 +1,39 @@
 #!/usr/bin/env bash
-# Put the platforms side by side: one table per finding, one column per platform.
+# Put the platforms side by side: one table per folder, one column per platform.
 # Usage: common/combine.sh DIR [OUT.md]
-#   DIR  holds each platform's results.tsv files, anywhere below it (the CI's downloaded artifacts, or
-#        the pack itself after local runs). Prints the tables, writes OUT.md (default DIR/combined.md),
-#        and appends to $GITHUB_STEP_SUMMARY on CI.
+#   DIR  holds results tables anywhere below it: each platform's FOLDER/out/results.tsv (a run.sh's own), the
+#        CI's downloaded artifacts, or a results branch's FOLDER/PLATFORM.results.tsv (./ev collect). Prints the
+#        tables, writes OUT.md (default DIR/combined.md), and appends to $GITHUB_STEP_SUMMARY on CI.
+# The folders come from the tables themselves (their first column), each titled from its manifest.sh. A cell is
+# the result, the median time when there is one, and, where the manifest has expectations for that row,
+# "matches" or "does not match".
 set -u
+HERE=$(cd "$(dirname "$0")" && pwd)
+ROOT=$(dirname "$HERE")
 DIR=${1:?usage: common/combine.sh DIR [OUT.md]}
 OUT=${2:-$DIR/combined.md}
-FINDINGS="stale-suspects parallel-clear heap-placement ebr-false-sharing write-barrier-depth"
 title() {
-  case $1 in
-    stale-suspects) echo "Stale suspect entries (issues #260, #261): the base against weak cells" ;;
-    parallel-clear) echo "The parallel suspect clear against a local collection" ;;
-    heap-placement) echo "Heap placement: bit 30 of the heap's addresses clear or set" ;;
-    ebr-false-sharing) echo "EBR false sharing: EBR's blocks from malloc against 128-byte aligned (wall time; indicative on CI)" ;;
-    write-barrier-depth) echo "Write barrier: an unpin depth deeper than the writing thread (upstream main)" ;;
-  esac
+  local t=""
+  [ -r "$ROOT/$1/manifest.sh" ] && t=$( (EXPECT() { :; }; . "$ROOT/$1/manifest.sh"; echo "${TITLE:-}") 2>/dev/null )
+  echo "${t:-$1}"
 }
 ALL=$(mktemp)
-find "$DIR" -name results.tsv -print0 | xargs -0 cat > "$ALL" 2>/dev/null
+find "$DIR" \( -name results.tsv -o -name '*.results.tsv' \) -print0 | xargs -0 cat > "$ALL" 2>/dev/null
+FOLDERS=$(awk -F'\t' 'NF >= 6 && !($1 in s) { s[$1] = 1; print $1 }' "$ALL" | sort)
 {
   echo "## Results by platform"
   echo
   if [ ! -s "$ALL" ]; then echo "No results found under $DIR."; fi
-  for f in $FINDINGS; do
-    awk -F'\t' -v f="$f" '$1 == f' "$ALL" | grep -q . || continue
+  for f in $FOLDERS; do
     echo "### $(title "$f")"
     echo
     awk -F'\t' -v f="$f" '
       $1 == f {
         if (!($2 in seenr)) { seenr[$2] = 1; rows[++nr] = $2 }
         if (!($3 in seenp)) { seenp[$3] = 1; plats[++np] = $3 }
-        cell[$2, $3] = $4 ($5 != "-" && $5 != "" ? "; median " $5 : "")
+        m = ""
+        if (NF >= 7 && $7 != "-" && $7 != "") m = ($7 == "yes" ? "; matches" : ($7 == "not run" ? "" : "; does not match"))
+        cell[$2, $3] = $4 ($5 != "-" && $5 != "" ? "; median " $5 : "") m
         if ($6 != "") expct[$2] = $6
       }
       END {

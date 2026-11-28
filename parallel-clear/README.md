@@ -1,5 +1,7 @@
 # The parallel suspect clear against a local collection
 
+**Upstream (MPLLang/mpl):** [issue 260](https://github.com/MPLLang/mpl/issues/260), [issue 261](https://github.com/MPLLang/mpl/issues/261); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** [PR 36](https://github.com/SalazarEspitia/mpl/pull/36).
+
 **Claim.** There is a third way for a suspect entry to outlive its object, besides #260 and #261, and neither
 #260's fix nor keeping suspects' chunks alive during a concurrent collection covers it. When a join has more
 than 10,000 suspects to clear, the scheduler clears them in parallel, and a local collection can run between

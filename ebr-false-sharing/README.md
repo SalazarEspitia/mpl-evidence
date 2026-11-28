@@ -1,5 +1,7 @@
 # EBR: false sharing in its allocations
 
+**Upstream (MPLLang/mpl):** [issue 271](https://github.com/MPLLang/mpl/issues/271); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** [PR 36](https://github.com/SalazarEspitia/mpl/pull/36).
+
 **Claim.** The runtime's epoch-based reclamation (EBR) allocates its three blocks with `malloc`, so data that
 every processor reads can share a cache line with data one processor writes all the time. Allocating the
 blocks 128-byte aligned made an entanglement-heavy program 22 to 40% faster on Linux, and removed swings of

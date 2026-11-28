@@ -1,5 +1,7 @@
 # Write barrier: an unpin depth deeper than the writing thread
 
+**Upstream (MPLLang/mpl):** [issue 270](https://github.com/MPLLang/mpl/issues/270); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** none.
+
 **Claim.** On upstream `main`, when a task stores a pointer to an older object into a mutable object that a
 concurrent task allocated, the write barrier can pin the older object with an unpin depth deeper than the
 writing thread itself, and adds a suspect entry at that depth of the writer's heap chain. The debug runtime
