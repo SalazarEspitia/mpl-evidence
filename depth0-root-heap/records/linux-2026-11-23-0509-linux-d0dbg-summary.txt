@@ -1,0 +1,41 @@
+date: 2026-11-23 05:09 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+a3c3237c8 = a3c3237c8 Merge pull request #258 from MPLLang/spannable-revival
+fork/gc-depth0-before-scheduler = 6623ca4c9 HH: end root-heap collections when the boot moves the original thread
+refs/bundle/probe-d0-dbg-walks = bdfa22518 MEASUREMENT ONLY: count the debug runtime's chunk-list walks
+parts: S C M ; limits: 240 s, long runs 900 s; D0PROBE_EVERY=16384
+gdb: yes; ptrace_scope: 1
+/usr/bin/time: yes
+== S. stuck or slow: the branch's debug boot, procs 1, default settings, limit 240 s
+S.d0dbg: TIMEOUT after 250 s, peak 111 MB | pre: 55 |
+  /proc over 8 s at the limit (100 ticks = 1 s of CPU): task 3243669: R +803 ticks; 
+  voluntary_ctxt_switches: 0 ... voluntary_ctxt_switches: 0 nonvoluntary_ctxt_switches: 374 
+  gdb could not attach (process, check the setting of /proc/sys/kernel/yama/ptrace_scope, or try); again under gdb
+  under gdb: TIMEOUT after 285 s; stacks (/home/jlse/mpl-gc/repro/out/linux-d0dbg/20261123-050940/out/S.d0dbg.undergdb):  HM_assertChunkListInvariants x1;
+== C. the cause, procs 1
+C.d0dbg.hb100ms: exit0 after 386 s (wall 6:26.12), peak 111 MB | pre: 55 880003 20000000 55 | local collections 20;
+C.d0dbg.b16k: exit0 after 12 s (wall 0:12.37), peak 111 MB | pre: 55 880003 20000000 55 | local collections 18;
+C.prdbg: TIMEOUT after 240 s, peak 111 MB | pre: 55 | probe t=236.075s entries=638976 walkCalls=2040229 walkChunks=13722151481 walkTime=227.316s d0Len=3 d0Max=24339 blockSize=4096;
+    d0probe progress: t=224.147s entries=589824 walkCalls=1775606 walkChunks=13106536126 walkTime=215.500s d0Len=18371 d0Max=24339 blockSize=4096
+    d0probe progress: t=228.109s entries=606208 walkCalls=1863804 walkChunks=13311751177 walkTime=219.425s d0Len=3 d0Max=24339 blockSize=4096
+    d0probe progress: t=232.069s entries=622592 walkCalls=1952031 walkChunks=13516987924 walkTime=223.347s d0Len=3 d0Max=24339 blockSize=4096
+    d0probe progress: t=236.075s entries=638976 walkCalls=2040229 walkChunks=13722151481 walkTime=227.316s d0Len=3 d0Max=24339 blockSize=4096
+C.prdbg.b16k: exit0 after 15 s (wall 0:15.76), peak 111 MB | pre: 55 880003 20000000 55 | local collections 18; probe t=15.757s entries=234300 walkCalls=704101 walkChunks=1409275702 walkTime=12.817s d0Len=3897 d0Max=6076 blockSize=16384;
+    d0probe progress: t=13.497s entries=196608 walkCalls=566343 walkChunks=1194697744 walkTime=10.745s d0Len=3897 d0Max=6076 blockSize=16384
+    d0probe progress: t=14.486s entries=212992 walkCalls=626148 walkChunks=1287334202 walkTime=11.655s d0Len=3897 d0Max=6076 blockSize=16384
+    d0probe progress: t=15.469s entries=229376 walkCalls=686027 walkChunks=1380645798 walkTime=12.555s d0Len=3897 d0Max=6076 blockSize=16384
+    d0probe exit: t=15.757s entries=234300 walkCalls=704101 walkChunks=1409275702 walkTime=12.817s d0Len=3897 d0Max=6076 blockSize=16384
+C.prdbg.hb100ms: exit0 after 401 s (wall 6:40.77), peak 111 MB | pre: 55 880003 20000000 55 | local collections 20; probe t=400.768s entries=713097 walkCalls=2032404 walkChunks=21677589468 walkTime=381.832s d0Len=18371 d0Max=24339 blockSize=4096;
+    d0probe progress: t=369.786s entries=671744 walkCalls=1865993 walkChunks=20188981006 walkTime=352.910s d0Len=18371 d0Max=24339 blockSize=4096
+    d0probe progress: t=382.084s entries=688128 walkCalls=1931922 walkChunks=20778635376 walkTime=364.385s d0Len=18371 d0Max=24339 blockSize=4096
+    d0probe progress: t=394.342s entries=704512 walkCalls=1997851 walkChunks=21368328857 walkTime=375.829s d0Len=18371 d0Max=24339 blockSize=4096
+    d0probe exit: t=400.768s entries=713097 walkCalls=2032404 walkChunks=21677589468 walkTime=381.832s d0Len=18371 d0Max=24339 blockSize=4096
+C.prdbg.nowalk: exit0 after 10 s (wall 0:09.73), peak 111 MB | pre: 55 880003 20000000 55 | local collections 20; probe t=9.721s entries=725974 walkCalls=0 walkChunks=0 walkTime=0.032s d0Len=0 d0Max=0 blockSize=4096;
+    d0probe progress: t=9.238s entries=688128 walkCalls=0 walkChunks=0 walkTime=0.030s d0Len=0 d0Max=0 blockSize=4096
+    d0probe progress: t=9.449s entries=704512 walkCalls=0 walkChunks=0 walkTime=0.031s d0Len=0 d0Max=0 blockSize=4096
+    d0probe progress: t=9.656s entries=720896 walkCalls=0 walkChunks=0 walkTime=0.032s d0Len=0 d0Max=0 blockSize=4096
+    d0probe exit: t=9.721s entries=725974 walkCalls=0 walkChunks=0 walkTime=0.032s d0Len=0 d0Max=0 blockSize=4096
+== M. main's debug boot, procs 1, limit 240 s
+M.maindbg: TIMEOUT after 240 s, peak 438 MB | |
+M.maindbg.b16k.hb100ms: TIMEOUT after 240 s, peak 1443 MB | pre: 55 |
+done: /home/jlse/mpl-gc/repro/out/linux-d0dbg/20261123-050940

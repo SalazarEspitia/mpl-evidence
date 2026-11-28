@@ -1,0 +1,65 @@
+Medians; ratio = fixes / main (below 1 is faster or smaller with the fixes).
+
+== examples
+bench	procs	main_s	fixes_s	time_ratio	main_MB	fixes_MB	mem_ratio	spread(main,fixes)
+fib	1	0.15	0.15	1.000	4	4	1.00	7%,7%
+fib	4	0.04	0.04	1.000	6	7	1.17	0%,25%
+fib	8	0.02	0.02	1.000	7	7	1.00	0%,0%
+msort	1	1.31	1.33	1.015	243	243	1.00	2%,2%
+msort	4	0.35	0.36	1.029	250	253	1.01	6%,6%
+msort	8	0.19	0.19	1.000	260	260	1.00	5%,0%
+primes	1	0.77	0.78	1.013	154	153	1.00	13%,9%
+primes	4	0.23	0.23	0.979	164	165	1.01	9%,4%
+primes	8	0.14	0.14	1.000	168	170	1.01	7%,0%
+dmm	1	0.77	0.92	1.195	31	31	1.00	1%,9%
+dmm	4	0.20	0.23	1.175	35	35	1.00	0%,9%
+dmm	8	0.10	0.12	1.200	36	36	1.00	0%,8%
+nn	1	2.27	2.19	0.965	279	268	0.96	4%,8%
+nn	4	0.60	0.60	0.992	430	452	1.05	3%,3%
+nn	8	0.34	0.34	1.000	526	543	1.03	9%,9%
+nqueens	1	0.67	0.67	0.993	6	8	1.25	1%,3%
+nqueens	4	0.17	0.17	1.000	32	34	1.05	6%,6%
+nqueens	8	0.09	0.09	1.000	56	53	0.94	0%,0%
+random	1	0.51	0.47	0.922	768	767	1.00	31%,21%
+random	4	0.15	0.15	1.000	774	775	1.00	7%,20%
+random	8	0.05	0.05	1.000	776	776	1.00	20%,20%
+ray	1	0.42	0.41	0.964	209	186	0.89	10%,7%
+ray	4	0.21	0.20	0.929	278	224	0.81	19%,5%
+ray	8	0.18	0.17	0.919	284	234	0.82	27%,12%
+
+== large
+bench	procs	main_s	fixes_s	time_ratio	main_MB	fixes_MB	mem_ratio	spread(main,fixes)
+fib	1	1.06	1.06	1.000	8	8	1.00	3%,2%
+fib	4	0.27	0.27	1.000	17	16	0.94	7%,0%
+fib	8	0.14	0.14	1.000	21	22	1.02	7%,0%
+msort	1	4.16	4.22	1.016	704	705	1.00	2%,1%
+msort	4	1.12	1.13	1.013	729	736	1.01	2%,2%
+msort	8	0.61	0.61	1.000	737	740	1.00	3%,3%
+primes	1	2.43	2.48	1.019	438	442	1.01	2%,3%
+primes	4	0.75	0.75	1.000	458	459	1.00	4%,1%
+primes	8	0.46	0.46	1.000	470	463	0.99	11%,2%
+nqueens	1	4.09	4.05	0.991	8	5	0.67	1%,1%
+nqueens	4	1.10	1.10	0.995	39	48	1.24	3%,2%
+nqueens	8	0.57	0.56	0.991	62	64	1.02	2%,2%
+ray	1	2.49	2.29	0.920	1216	864	0.71	8%,1%
+ray	4	1.32	1.10	0.830	1345	974	0.72	14%,4%
+ray	8	1.14	0.95	0.838	1344	996	0.74	21%,5%
+
+== live
+bench	procs	main_s	fixes_s	time_ratio	main_MB	fixes_MB	mem_ratio	spread(main,fixes)
+live-top-10	1	2.20	1.96	0.891	399	337	0.84	4%,4%
+live-top-10	4	0.43	0.52	1.198	510	544	1.07	21%,10%
+live-top-10	8	0.50	0.55	1.100	660	614	0.93	16%,7%
+live-top-30	1	6.95	5.74	0.826	399	337	0.84	6%,2%
+live-top-30	4	0.89	0.95	1.073	622	694	1.12	8%,12%
+live-top-30	8	1.04	1.06	1.010	880	880	1.00	16%,9%
+
+geomean time ratio, examples, procs 1: 1.006
+geomean time ratio, examples, procs 4: 1.011
+geomean time ratio, examples, procs 8: 1.012
+geomean time ratio, large, procs 1: 0.988
+geomean time ratio, large, procs 4: 0.965
+geomean time ratio, large, procs 8: 0.964
+geomean time ratio, live, procs 1: 0.858
+geomean time ratio, live, procs 4: 1.134
+geomean time ratio, live, procs 8: 1.054

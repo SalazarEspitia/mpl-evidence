@@ -1,0 +1,130 @@
+date: 2026-11-25 02:16 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+ddb5b5c08 = ddb5b5c08 Merge pull request #259 from SalazarEspitia/fix-intinf-pinned-header
+refs/bundle/d0-opt1-pr = cd88f82a1 PROTOTYPE: keep the write barrier as on main; keep depth-0 entries
+parts: W D T R E P ; limit 600 s and 4000 MB per run
+mlton: MLton 20210117+dfsg-3
+main: /home/jlse/mpl-gc/variants/verify-2039993445/build/bin/mpl
+option 1: /home/jlse/mpl-gc/variants/verify-534206035/build/bin/mpl
+== W. build warnings (file and message, no line numbers), option 1 against main
+  the same set as main's (0 distinct)
+== D. depth-0 cases: main, option 1 (o1, o1dbg) and MLton; outputs against MLton's
+loop, mlton: exit0, 0.2 s, peak 1 MB: 100000000 
+loop, main, procs 1: exit0, 3.1 s, peak 3596 MB, local collections 0, heaps in use 1: 100000000  (same as MLton)
+loop, o1, procs 1: exit0, 0.3 s, peak 3 MB, local collections 3,667, heaps in use 2: 100000000  (same as MLton)
+loop, o1dbg, procs 1: exit0, 4.5 s, peak 3 MB, local collections 3,667, heaps in use 2: 100000000  (same as MLton)
+live, mlton: exit0, 0.8 s, peak 374 MB: 100000000 6 49985 
+live, main, procs 1: KILLED-RSS, 2.6 s, peak 4026 MB, local collections , heaps in use :  (DIFFERS from MLton)
+live, o1, procs 1: exit0, 1.4 s, peak 236 MB, local collections 32, heaps in use 2: 100000000 6 49985  (same as MLton)
+live, o1dbg, procs 1: TIMEOUT, 599.2 s, peak 238 MB, local collections , heaps in use :  (DIFFERS from MLton)
+export, mlton: exit0, 0.6 s, peak 1 MB: 100000000 100035 
+export, main, procs 1: KILLED-RSS, 4.5 s, peak 4002 MB, local collections , heaps in use :  (DIFFERS from MLton)
+export, o1, procs 1: exit0, 2.7 s, peak 3 MB, local collections 5,799, heaps in use 4: 100000000 100035  (same as MLton)
+export, o1dbg, procs 1: exit0, 56.1 s, peak 3 MB, local collections 5,799, heaps in use 4: 100000000 100035  (same as MLton)
+xheapa, mlton: exit0, 0.4 s, peak 27 MB: 2000 801997 
+xheapa, main, procs 1: exit0, 1.8 s, peak 2179 MB, local collections 0, heaps in use 3: 2000 801997  (same as MLton)
+xheapa, o1, procs 1: exit0, 0.4 s, peak 26 MB, local collections 416, heaps in use 4: 2000 801997  (same as MLton)
+xheapa, o1dbg, procs 1: exit0, 29.9 s, peak 26 MB, local collections 416, heaps in use 4: 2000 801997  (same as MLton)
+xheapb, mlton: exit0, 0.2 s, peak 15 MB: 10 
+xheapb, main, procs 1: exit0, 1.9 s, peak 2234 MB, local collections 0, heaps in use 3: 10  (same as MLton)
+xheapb, o1, procs 1: exit0, 0.3 s, peak 21 MB, local collections 991, heaps in use 4: 10  (same as MLton)
+xheapb, o1dbg, procs 1: exit0, 13.8 s, peak 21 MB, local collections 991, heaps in use 4: 10  (same as MLton)
+nest, mlton: exit1, 1.1 s, peak 36 MB: 10000 1180000000 1000 218247 
+nest, main, procs 1: KILLED-RSS, 3.5 s, peak 4054 MB, local collections , heaps in use :  (DIFFERS from MLton)
+nest, o1, procs 1: exit1, 2.1 s, peak 34 MB, local collections 3,751, heaps in use 5: 10000 1180000000 1000 218247  (same as MLton)
+nest, o1dbg, procs 1: exit1, 104.4 s, peak 35 MB, local collections 3,751, heaps in use 5: 10000 1180000000 1000 218247  (same as MLton)
+boot, main, procs 1: exit0, 1.3 s, peak 1634 MB, local collections 0, heaps in use 8: pre: 55 880003 20000000 55 
+boot, main, procs 4: exit0, 0.9 s, peak 1638 MB, local collections 700, heaps in use 18: pre: 55 880003 20000000 55 
+boot, main, procs 8: exit0, 0.9 s, peak 1644 MB, local collections 1,028, heaps in use 21: pre: 55 880003 20000000 55 
+boot, o1, procs 1: exit0, 0.5 s, peak 109 MB, local collections 20, heaps in use 9: pre: 55 880003 20000000 55 
+boot, o1, procs 4: exit0, 0.5 s, peak 114 MB, local collections 918, heaps in use 18: pre: 55 880003 20000000 55 
+boot, o1, procs 8: exit0, 0.5 s, peak 120 MB, local collections 1,118, heaps in use 20: pre: 55 880003 20000000 55 
+boot, o1dbg, procs 1: TIMEOUT, 599.2 s, peak 111 MB, local collections , heaps in use : pre: 55 
+boot, o1dbg, procs 4: TIMEOUT, 600.0 s, peak 120 MB, local collections , heaps in use : pre: 55 
+boot, o1dbg, procs 8: TIMEOUT, 600.0 s, peak 130 MB, local collections , heaps in use : pre: 55 
+postboot, main, procs 1: exit0, 0.1 s, peak 66 MB, local collections 0, heaps in use 6: 1000000 10035 
+postboot, main, procs 4: exit0, 0.1 s, peak 65 MB, local collections 0, heaps in use 12: 1000000 10035 
+postboot, main, procs 8: exit0, 0.1 s, peak 67 MB, local collections 1, heaps in use 21: 1000000 10035 
+postboot, o1, procs 1: exit0, 0.1 s, peak 62 MB, local collections 0, heaps in use 6: 1000000 10035 
+postboot, o1, procs 4: exit0, 0.1 s, peak 61 MB, local collections 0, heaps in use 12: 1000000 10035 
+postboot, o1, procs 8: exit0, 0.1 s, peak 62 MB, local collections 0, heaps in use 20: 1000000 10035 
+postboot, o1dbg, procs 1: TIMEOUT, 599.4 s, peak 110 MB, local collections , heaps in use : 
+postboot, o1dbg, procs 4: TIMEOUT, 600.0 s, peak 135 MB, local collections , heaps in use : 
+postboot, o1dbg, procs 8: TIMEOUT, 600.0 s, peak 137 MB, local collections , heaps in use : 
+-- sigcb: a signal during a callback (interval timer every 100 us), 3 runs each; line 1 must equal MLton's
+sigcb flat 1, mlton: exit0, 0.1 s, peak 3 MB, local collections : flat 10 1000000 100035 0 0 handler-lists-ok | signals 247 during-callback 200 kept 4
+sigcb flat 1, main: exit0, 0.3 s, peak 397 MB, local collections 0: flat 10 1000000 100035 0 0 handler-lists-ok | signals 1979 during-callback 1684 kept 31 (same as MLton)
+sigcb flat 1, o1: exit0, 0.1 s, peak 4 MB, local collections 357: flat 10 1000000 100035 0 0 handler-lists-ok | signals 526 during-callback 232 kept 9 (same as MLton)
+sigcb flat 1, o1dbg: exit0, 2.6 s, peak 5 MB, local collections 742: flat 10 1000000 100035 0 0 handler-lists-ok | signals 15413 during-callback 4706 kept 241 (same as MLton)
+sigcb flat 2, mlton: exit0, 0.1 s, peak 3 MB, local collections : flat 10 1000000 100035 0 0 handler-lists-ok | signals 239 during-callback 190 kept 4
+sigcb flat 2, main: exit0, 0.3 s, peak 395 MB, local collections 0: flat 10 1000000 100035 0 0 handler-lists-ok | signals 1892 during-callback 1582 kept 30 (same as MLton)
+sigcb flat 2, o1: exit0, 0.1 s, peak 4 MB, local collections 358: flat 10 1000000 100035 0 0 handler-lists-ok | signals 531 during-callback 206 kept 9 (same as MLton)
+sigcb flat 2, o1dbg: exit0, 2.6 s, peak 5 MB, local collections 734: flat 10 1000000 100035 0 0 handler-lists-ok | signals 15023 during-callback 4607 kept 235 (same as MLton)
+sigcb flat 3, mlton: exit0, 0.1 s, peak 3 MB, local collections : flat 10 1000000 100035 0 0 handler-lists-ok | signals 232 during-callback 190 kept 4
+sigcb flat 3, main: exit0, 0.4 s, peak 441 MB, local collections 0: flat 10 1000000 100035 0 0 handler-lists-ok | signals 3486 during-callback 3038 kept 55 (same as MLton)
+sigcb flat 3, o1: exit0, 0.1 s, peak 4 MB, local collections 358: flat 10 1000000 100035 0 0 handler-lists-ok | signals 527 during-callback 199 kept 9 (same as MLton)
+sigcb flat 3, o1dbg: exit0, 2.3 s, peak 6 MB, local collections 709: flat 10 1000000 100035 0 0 handler-lists-ok | signals 13385 during-callback 4051 kept 210 (same as MLton)
+sigcb nest 1, mlton: exit0, 0.1 s, peak 3 MB, local collections : nest 10 0 0 1000 118000000 handler-lists-ok | signals 818 during-callback 798 kept 13
+sigcb nest 1, main: exit0, 1.5 s, peak 1584 MB, local collections 0: nest 10 0 0 1000 118000000 handler-lists-ok | signals 12935 during-callback 12861 kept 203 (same as MLton)
+sigcb nest 1, o1: exit0, 0.1 s, peak 4 MB, local collections 1,282: nest 10 0 0 1000 118000000 handler-lists-ok | signals 1361 during-callback 1349 kept 22 (same as MLton)
+sigcb nest 1, o1dbg: exit0, 11.2 s, peak 9 MB, local collections 1,671: nest 10 0 0 1000 118000000 handler-lists-ok | signals 60756 during-callback 60321 kept 950 (same as MLton)
+sigcb nest 2, mlton: exit0, 0.1 s, peak 3 MB, local collections : nest 10 0 0 1000 118000000 handler-lists-ok | signals 815 during-callback 797 kept 13
+sigcb nest 2, main: exit0, 1.5 s, peak 1595 MB, local collections 0: nest 10 0 0 1000 118000000 handler-lists-ok | signals 13333 during-callback 13268 kept 209 (same as MLton)
+sigcb nest 2, o1: exit0, 0.1 s, peak 4 MB, local collections 1,284: nest 10 0 0 1000 118000000 handler-lists-ok | signals 1369 during-callback 1355 kept 22 (same as MLton)
+sigcb nest 2, o1dbg: TIMEOUT, 599.1 s, peak 70 MB, local collections :  |  (DIFFERS from MLton)
+sigcb nest 3, mlton: exit0, 0.1 s, peak 3 MB, local collections : nest 10 0 0 1000 118000000 handler-lists-ok | signals 849 during-callback 833 kept 14
+sigcb nest 3, main: exit0, 1.3 s, peak 1544 MB, local collections 0: nest 10 0 0 1000 118000000 handler-lists-ok | signals 11547 during-callback 11487 kept 181 (same as MLton)
+sigcb nest 3, o1: exit0, 0.1 s, peak 4 MB, local collections 1,279: nest 10 0 0 1000 118000000 handler-lists-ok | signals 1238 during-callback 1226 kept 20 (same as MLton)
+sigcb nest 3, o1dbg: TIMEOUT, 599.4 s, peak 70 MB, local collections :  |  (DIFFERS from MLton)
+-- nestleak: nested callbacks, heaps in use at the end (main leaks one per outer call)
+nestleak, main, 100 outer calls: exit0, peak 128 MB, heaps in use 103: 100 11800000 10 512184 
+nestleak, o1, 100 outer calls: exit0, peak 7 MB, heaps in use 5: 100 11800000 10 512184 
+nestleak, main, 200 outer calls: exit0, peak 254 MB, heaps in use 203: 200 23600000 20 24365 
+nestleak, o1, 200 outer calls: exit0, peak 12 MB, heaps in use 5: 200 23600000 20 24365 
+nestleak, main, 500 outer calls: exit0, peak 632 MB, heaps in use 503: 500 59000000 50 560914 
+nestleak, o1, 500 outer calls: exit0, peak 23 MB, heaps in use 5: 500 59000000 50 560914 
+nestleak, main, 1000 outer calls: exit0, peak 1263 MB, heaps in use 1003: 1000 118000000 100 121825 
+nestleak, o1, 1000 outer calls: exit0, peak 24 MB, heaps in use 5: 1000 118000000 100 121825 
+== T. timing, procs 1, 5 rounds interleaved: export (10M callbacks) and nest; wall s, peak MB, local-collection time
+round 1 export o1: exit0, 2.7 s, peak 3 MB, local collections 62 ms, plus 0 ms on remembered sets
+round 1 export mlton: exit0, 0.6 s, peak 1 MB
+round 1 nest o1: exit1, 2.2 s, peak 34 MB, local collections 1,058 ms, plus 0 ms on remembered sets
+round 1 nest mlton: exit1, 1.1 s, peak 36 MB
+round 2 export o1: exit0, 2.7 s, peak 3 MB, local collections 65 ms, plus 1 ms on remembered sets
+round 2 export mlton: exit0, 0.6 s, peak 1 MB
+round 2 nest o1: exit1, 2.0 s, peak 34 MB, local collections 1,019 ms, plus 0 ms on remembered sets
+round 2 nest mlton: exit1, 1.1 s, peak 36 MB
+round 3 export o1: exit0, 2.7 s, peak 3 MB, local collections 64 ms, plus 1 ms on remembered sets
+round 3 export mlton: exit0, 0.6 s, peak 1 MB
+round 3 nest o1: exit1, 2.1 s, peak 34 MB, local collections 1,008 ms, plus 0 ms on remembered sets
+round 3 nest mlton: exit1, 1.1 s, peak 36 MB
+round 4 export o1: exit0, 2.7 s, peak 3 MB, local collections 61 ms, plus 0 ms on remembered sets
+round 4 export mlton: exit0, 0.6 s, peak 1 MB
+round 4 nest o1: exit1, 2.2 s, peak 34 MB, local collections 1,054 ms, plus 0 ms on remembered sets
+round 4 nest mlton: exit1, 1.1 s, peak 36 MB
+round 5 export o1: exit0, 2.7 s, peak 3 MB, local collections 63 ms, plus 0 ms on remembered sets
+round 5 export mlton: exit0, 0.6 s, peak 1 MB
+round 5 nest o1: exit1, 2.2 s, peak 34 MB, local collections 1,058 ms, plus 0 ms on remembered sets
+round 5 nest mlton: exit1, 1.1 s, peak 36 MB
+  export o1: median 2.7 s
+  export mlton: median 0.6 s
+  nest o1: median 2.2 s
+  nest mlton: median 1.1 s
+== R. MPL's regression suite, main and option 1, test by test
+  main: 253 tests: 205 pass, 10 diff, 1 compile-fail, 31 ran without .ok, 6 nonterm built
+  o1: 253 tests: 205 pass, 10 diff, 1 compile-fail, 31 ran without .ok, 6 nonterm built
+  option 1 identical to main, test by test
+  main's DIFF and COMPILE-FAIL tests: 1 2 filesys real same-fringe serialize smith-normal-form textio thread-switch thread0 thread1 
+== E. MPL's 13 examples, option 1, release and debug, procs 1 and 4
+  examples, option 1, rel runtime, procs 1: 13 of 13 pass
+  examples, option 1, rel runtime, procs 4: 13 of 13 pass
+  examples, option 1, dbg runtime, procs 1: 13 of 13 pass
+  examples, option 1, dbg runtime, procs 4: 13 of 13 pass
+== P. parallel-ml-bench (bench-pmb.sh): main ddb5b5c08 against option 1 refs/bundle/d0-opt1-pr; procs 1 4 8 16, repeat 10, rounds 2
+  run folder: out/pmb/20261125-041547 (summary copied to pmb-summary.txt)
+  geomean time ratio o1/main, procs 1: 0.989 over 23 benchmarks
+  geomean time ratio o1/main, procs 4: 0.989 over 23 benchmarks
+  geomean time ratio o1/main, procs 8: 1.002 over 23 benchmarks
+  geomean time ratio o1/main, procs 16: 1.013 over 23 benchmarks
+  outputs compared for 92 benchmark/procs pairs; any difference is listed above
+done: /home/jlse/mpl-gc/repro/out/linux-d0opt1/20261125-021605

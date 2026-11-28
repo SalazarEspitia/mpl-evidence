@@ -1,0 +1,101 @@
+== main: exit 0, peak 13231 MB, average 0.9231s
+local collections including depth 1: 73417; of them over 100 MB before: 18920
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+  LC depth 1: 1628 MB --> 1628 MB
+concurrent collections of depth 1: 11
+  CC depth 1: 22 MB --> 0 MB, live 0 MB
+  CC depth 1: 1527 MB --> 1527 MB, live 1526 MB
+  CC depth 1: 268 MB --> 78 MB, live 0 MB
+  CC depth 1: 3296 MB --> 1527 MB, live 1527 MB
+  CC depth 1: 1540 MB --> 1526 MB, live 1526 MB
+  CC depth 1: 28 MB --> 18 MB, live 0 MB
+  CC depth 1: 40 MB --> 0 MB, live 0 MB
+  CC depth 1: 1527 MB --> 1527 MB, live 1526 MB
+  CC depth 1: 245 MB --> 78 MB, live 0 MB
+  CC depth 1: 9707 MB --> 3053 MB, live 3052 MB
+  CC depth 1: 3345 MB --> 1527 MB, live 1527 MB
+== pr4: exit 0, peak 16568 MB, average 0.9853s
+local collections including depth 1: 71678; of them over 100 MB before: 21553
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1532 MB --> 1532 MB
+  LC depth 1: 1532 MB --> 1532 MB
+  LC depth 1: 1532 MB --> 1532 MB
+  LC depth 1: 1532 MB --> 1532 MB
+  LC depth 1: 1532 MB --> 1532 MB
+concurrent collections of depth 1: 11
+  CC depth 1: 29 MB --> 0 MB, live 0 MB
+  CC depth 1: 1527 MB --> 1527 MB, live 1526 MB
+  CC depth 1: 229 MB --> 78 MB, live 0 MB
+  CC depth 1: 3317 MB --> 1527 MB, live 1527 MB
+  CC depth 1: 3157 MB --> 3053 MB, live 3052 MB
+  CC depth 1: 25 MB --> 20 MB, live 0 MB
+  CC depth 1: 36 MB --> 0 MB, live 0 MB
+  CC depth 1: 1527 MB --> 1527 MB, live 1526 MB
+  CC depth 1: 293 MB --> 78 MB, live 0 MB
+  CC depth 1: 3345 MB --> 1527 MB, live 1527 MB
+  CC depth 1: 13156 MB --> 3053 MB, live 3052 MB
+== exp-notop: exit 0, peak 13484 MB, average 0.8750s
+local collections including depth 1: 68358; of them over 100 MB before: 22581
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1526 MB --> 1526 MB
+  LC depth 1: 1634 MB --> 1634 MB
+  LC depth 1: 1634 MB --> 1634 MB
+  LC depth 1: 1634 MB --> 1634 MB
+  LC depth 1: 1634 MB --> 1634 MB
+  LC depth 1: 1634 MB --> 1634 MB
+  LC depth 1: 1634 MB --> 1634 MB
+  LC depth 1: 1634 MB --> 1634 MB
+  LC depth 1: 1634 MB --> 1634 MB
+  LC depth 1: 1634 MB --> 1634 MB
+  LC depth 1: 1634 MB --> 1634 MB
+  LC depth 1: 1634 MB --> 1634 MB
+  LC depth 1: 1634 MB --> 1634 MB
+concurrent collections of depth 1: 10
+  CC depth 1: 12 MB --> 0 MB, live 0 MB
+  CC depth 1: 1527 MB --> 1527 MB, live 1526 MB
+  CC depth 1: 259 MB --> 78 MB, live 0 MB
+  CC depth 1: 3326 MB --> 1527 MB, live 1527 MB
+  CC depth 1: 1541 MB --> 1526 MB, live 1526 MB
+  CC depth 1: 41 MB --> 0 MB, live 0 MB
+  CC depth 1: 1527 MB --> 1527 MB, live 1526 MB
+  CC depth 1: 327 MB --> 78 MB, live 0 MB
+  CC depth 1: 3362 MB --> 1527 MB, live 1527 MB
+  CC depth 1: 10024 MB --> 3053 MB, live 3052 MB

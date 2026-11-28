@@ -1,0 +1,55 @@
+date: 2026-11-25 16:25 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+b15d33857 = b15d33857 Merge pull request #266 from SalazarEspitia/pass-gcstate-group4-parall
+refs/bundle/d0-optE = 14baabf54 PROTOTYPE: assert the one-heap invariant before the boot
+parts: M B G D P 
+== M. dense-matmul: main, e, main-align, e-align; procs 1 4 8 16, 6 rounds
+  run folder: out/pmb/20261125-162515
+  dense-matmul	1	0.7228	40	0.7714	1.067	40	0.7619	1.054	40	0.7724	1.014	40
+  dense-matmul	4	0.3825	48	0.4195	1.097	52	0.4181	1.093	51	0.4156	0.994	51
+  dense-matmul	8	0.1996	51	0.2172	1.088	50	0.2153	1.079	51	0.2139	0.993	46
+  dense-matmul	16	0.1088	58	0.1213	1.115	57	0.1218	1.120	59	0.1176	0.966	59
+  geomean time ratio e/main, procs 1: 1.067 over 1 benchmarks
+  geomean time ratio e/main, procs 4: 1.097 over 1 benchmarks
+  geomean time ratio e/main, procs 8: 1.088 over 1 benchmarks
+  geomean time ratio e/main, procs 16: 1.115 over 1 benchmarks
+  geomean time ratio e-align/main-align, procs 1: 1.014 over 1 benchmarks
+  geomean time ratio e-align/main-align, procs 4: 0.994 over 1 benchmarks
+  geomean time ratio e-align/main-align, procs 8: 0.993 over 1 benchmarks
+  geomean time ratio e-align/main-align, procs 16: 0.966 over 1 benchmarks
+  geomean time ratio main-align/main, procs 1: 1.054 over 1 benchmarks
+  geomean time ratio main-align/main, procs 4: 1.093 over 1 benchmarks
+  geomean time ratio main-align/main, procs 8: 1.079 over 1 benchmarks
+  geomean time ratio main-align/main, procs 16: 1.120 over 1 benchmarks
+  outputs compared for 4 benchmark/procs pairs; any difference is listed above
+  procs 1: e/main 1.067, main-align/main 1.054, e-align/main-align 1.014
+  procs 4: e/main 1.097, main-align/main 1.093, e-align/main-align 0.994
+  procs 8: e/main 1.088, main-align/main 1.079, e-align/main-align 0.993
+  procs 16: e/main 1.115, main-align/main 1.120, e-align/main-align 0.966
+== B. skipped: e-align/main-align at procs 4 is 0.994 (below 1.03; B_FORCE=1 runs it anyway)
+== G. dense-matmul with gc-summary, main and E, -repeat 10
+  main procs 1: exit0; average 0.7186s | local collections: 59;local collections: wall time: 0 ms, plus 0 ms on remembered sets;local collections: bytes in scope: 1,142,509,672 bytes;local collections: bytes reclaimed: 5,917,872 bytes;num hh allocated: 10561;num hh freed: 10305;
+  e procs 1: exit0; average 0.7925s | local collections: 43;local collections: wall time: 0 ms, plus 0 ms on remembered sets;local collections: bytes in scope: 846,855,392 bytes;local collections: bytes reclaimed: 2,551,176 bytes;num hh allocated: 10566;num hh freed: 10302;
+  main procs 4: exit0; average 0.1893s | local collections: 170;local collections: wall time: 0 ms, plus 0 ms on remembered sets;local collections: bytes in scope: 33,088,296 bytes;local collections: bytes reclaimed: 2,458,376 bytes;num hh allocated: 4858;num hh freed: 4697;
+  e procs 4: exit0; average 0.2014s | local collections: 138;local collections: wall time: 0 ms, plus 0 ms on remembered sets;local collections: bytes in scope: 31,911,480 bytes;local collections: bytes reclaimed: 3,496,888 bytes;num hh allocated: 4374;num hh freed: 4315;
+== D. E's debug build with 16 KiB blocks (limit 600 s)
+  live: exit0 after 79 s, local collections 29: 100000000 6 49985 
+  boot.p1: exit0 after 17 s, local collections 18: pre: 55 880003 20000000 55 
+  postboot.p1: exit0 after 2 s, local collections 0: 1000000 10035 
+  boot.p4: exit0 after 11 s, local collections 37,942: pre: 55 880003 20000000 55 
+  postboot.p4: exit0 after 3 s, local collections 2: 1000000 10035 
+  sigcb.nest.1: exit0 after 1 s, local collections 1,552: nest 10 0 0 1000 118000000 handler-lists-ok signals 7134 during-callback 7087 kept 112 
+  sigcb.nest.2: exit0 after 2 s, local collections 1,551: nest 10 0 0 1000 118000000 handler-lists-ok signals 7316 during-callback 7261 kept 115 
+  sigcb.nest.3: exit0 after 2 s, local collections 1,553: nest 10 0 0 1000 118000000 handler-lists-ok signals 7489 during-callback 7435 kept 118 
+== P. perf, dense-matmul at procs 4
+  perf: perf version 6.8.12; perf_event_paranoid: 2
+  hardware counters: 6 of 6 counted
+  stat main (exit0): task-clock:u 15943.50; context-switches:u 0; cpu-migrations:u 0; page-faults:u 13005; cycles:u 74426691701; instructions:u 594220646703; branches:u 164451411986; branch-misses:u 4142193; L1-icache-load-misses 7576148; iTLB-load-misses 22422; 
+  stat e (exit0): task-clock:u 16408.16; context-switches:u 0; cpu-migrations:u 0; page-faults:u 13250; cycles:u 76656570007; instructions:u 565958872650; branches:u 156627834271; branch-misses:u 4458902; L1-icache-load-misses 7611289; iTLB-load-misses 21341; 
+  stat main-align (exit0): task-clock:u 16108.82; context-switches:u 0; cpu-migrations:u 0; page-faults:u 12927; cycles:u 74398963059; instructions:u 565963043887; branches:u 156629920969; branch-misses:u 4683479; L1-icache-load-misses 7021492; iTLB-load-misses 26688; 
+  stat e-align (exit0): task-clock:u 16369.90; context-switches:u 0; cpu-migrations:u 0; page-faults:u 12880; cycles:u 76038172561; instructions:u 565949905128; branches:u 156625537900; branch-misses:u 4124267; L1-icache-load-misses 6522865; iTLB-load-misses 27885; 
+  profile main (exit0), symbols over 0.5%:
+        98.81%  [.] Chunk_7                              -      -            
+  profile e (exit0), symbols over 0.5%:
+        98.84%  [.] Chunk_7                                                 -      -            
+done: /home/jlse/mpl-gc/repro/out/linux-d0optEchk/20261125-162514

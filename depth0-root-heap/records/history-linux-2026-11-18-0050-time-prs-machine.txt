@@ -1,0 +1,17 @@
+date: 2026-11-18 00:50 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+processors: 32
+memory: 62.4 GB
+environment: WSL
+page size: 4096
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+mlton: MLton 20210117+dfsg-3
+main: ca16e27ea Merge pull request #244 from konstde00/fix/227-uf-path-compr -> variants/verify-2609468275/build/bin/mpl
+fixes: origin/main fork/fix-debug-decheck-memset fork/fix-cgc-stale-marks fork/fix-large-intinf-results fork/gc-top-level-depth1 -> variants/verify-2035088172/build/bin/mpl
+  origin/main ca16e27ea
+  fork/fix-debug-decheck-memset 598149703
+  fork/fix-cgc-stale-marks 9d1a9d950
+  fork/fix-large-intinf-results b25400e8a
+  fork/gc-top-level-depth1 6865ab2a1
+reps: 6; procs: 1 4 8; sets: examples large live

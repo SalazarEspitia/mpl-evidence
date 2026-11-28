@@ -1,0 +1,42 @@
+date: 2026-11-22 22:02 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+a3c3237c8 = a3c3237c8 Merge pull request #258 from MPLLang/spannable-revival
+refs/bundle/gc-depth0-before-scheduler = 6623ca4c9 HH: end root-heap collections when the boot moves the original thread
+fork/fix-groups-empty = a49e30d6e int-inf.const-shift: keep one call site, so the test fails without the
+fork/cc-mark-sense-main = 4b8899e21 Check that objects kept in place by a local collection are PIN_ANY
+ddb5b5c08 = ddb5b5c08 Merge pull request #259 from SalazarEspitia/fix-intinf-pinned-header
+fork/fix-lgc-stale-suspects = 1375820da LGC: drop the suspect entry of a pinned object whose chunk it frees
+refs/bundle/es-race-probe = b8b371f6b MEASUREMENT ONLY: ESPROBE_NOCHECK=1 turns the bad-suspect check off
+fork/pass-gcstate-group1 = 619f37ee6 Pass the GC_state to HM_HHC_collectLocal
+fork/pass-gcstate-group2 = cd8ab8393 Pass the GC_state to HM_storeInChunkListWithPurpose
+fork/pass-gcstate-group4 = 2a5bf3da5 Pass the GC_state to the GC_registerQueue* functions
+fork/pass-gcstate-group4-parallel = 7c864c118 Pass the GC_state to the Parallel_* functions that have no callers
+parts: D0 
+== D0. depth-0 collection before the scheduler: main vs the branch (release, debug), MLton for reference
+loop, MLton: exit0, peak 1 MB: 100000000 
+loop, main, procs 1: exit0, peak 3563 MB: 100000000  (same as MLton)
+loop, d0, procs 1: exit0, peak 3 MB: 100000000  (same as MLton)
+loop, d0dbg, procs 1: exit0, peak 3 MB: 100000000  (same as MLton)
+live, MLton: exit0, peak 374 MB: 100000000 6 49985 
+live, main, procs 1: exit0, peak 5345 MB: 100000000 6 49985  (same as MLton)
+live, d0, procs 1: exit0, peak 236 MB: 100000000 6 49985  (same as MLton)
+live, d0dbg, procs 1: exit0, peak 236 MB: 100000000 6 49985  (same as MLton)
+boot, main, procs 1: exit0, peak 1633 MB: pre: 55 880003 20000000 55 
+boot, main, procs 4: exit0, peak 1589 MB: pre: 55 880003 20000000 55 
+boot, d0, procs 1: exit0, peak 109 MB: pre: 55 880003 20000000 55 
+boot, d0, procs 4: exit0, peak 109 MB: pre: 55 880003 20000000 55 
+boot, d0dbg, procs 1: TIMEOUT, peak 109 MB: pre: 55 
+boot, d0dbg, procs 4: TIMEOUT, peak 123 MB: pre: 55 
+export, MLton: exit0, peak 1 MB: 100000000 100035 
+export, main, procs 1: KILLED-RSS, peak 6002 MB:  (DIFFERS from MLton)
+export, d0, procs 1: exit0, peak 4 MB: 100000000 100035  (same as MLton)
+export, d0dbg, procs 1: exit0, peak 4 MB: 100000000 100035  (same as MLton)
+xheapa, MLton: exit0, peak 27 MB: 2000 801997 
+xheapa, main, procs 1: exit0, peak 2150 MB: 2000 801997  (same as MLton)
+xheapa, d0, procs 1: exit0, peak 26 MB: 2000 801997  (same as MLton)
+xheapa, d0dbg, procs 1: exit0, peak 27 MB: 2000 801997  (same as MLton)
+xheapb, MLton: exit0, peak 15 MB: 10 
+xheapb, main, procs 1: exit0, peak 2193 MB: 10  (same as MLton)
+xheapb, d0, procs 1: exit0, peak 26 MB: 10  (same as MLton)
+xheapb, d0dbg, procs 1: exit0, peak 26 MB: 10  (same as MLton)
+done: /home/jlse/mpl-gc/repro/out/linux-next/20261122-220236

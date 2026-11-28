@@ -110,6 +110,17 @@ ev_def f5 a2b33dbd9b1f668e2c99fe74a29f41c794c2f928 \
   "fork:a0d46dd851aadc753be2c3f4f5156582930eec5c" \
   "fix-boot-depth0-chunk (fork PR 5)"
 
+# --- depth0-root-heap/ (issue 115): the three designs' heads, each on upstream main 5677a3830
+ev_def d0-a 499e0ee2dbdd8e677095060a763cbb7f9ab3a7b5 \
+  "fork:a5113860bfb3de1cf3783a97f9d6fd3daf4222fa" \
+  "gc-depth0-before-scheduler (fork PR 23, design A)"
+ev_def d0-e 9988fe3017caedcf3f3878282b7e1c76675e83b5 \
+  "fork:561d10e6955bdc1f0bf18056e604681f4ead419c" \
+  "gc-depth0-one-heap (fork PR 34, design E)"
+ev_def d0-o1 ef18397ce3c118711f55938770d5d44ed65b430c \
+  "fork:3e1420b2adaad7cf0bc6b6334f1012cd0bc0b427" \
+  "gc-depth0-callbacks-in-caller (fork PR 35, option 1)"
+
 # --- groups-empty/: fork PR 21's head, on upstream main 5677a3830 (a compiler change)
 ev_def ge f92f18121c99f93363bef179773645f6789054a1 \
   "fork:f2a77a3ebc5e0b28a7476b1d65d0deb7c3604f59" \
