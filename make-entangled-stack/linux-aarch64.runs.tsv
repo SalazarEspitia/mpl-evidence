@@ -1,0 +1,32 @@
+t269, main, procs 4, n 20000	right	7		6	0
+t269, fix, procs 4, n 20000	right	8		6	0
+t269, main, procs 4, n 20000	right	7		6	0
+t269, fix, procs 4, n 20000	right	9		6	0
+t269, main, procs 4, n 20000	right	7		6	0
+t269, fix, procs 4, n 20000	right	7		5	0
+t269, main, procs 4, n 100000	right	18		14	0
+t269, fix, procs 4, n 100000	right	21		16	0
+t269, main, procs 4, n 100000	right	23		26	0
+t269, fix, procs 4, n 100000	right	19		17	0
+t269, main, procs 4, n 100000	right	14		15	0
+t269, fix, procs 4, n 100000	right	18		16	0
+t269, main, procs 4, n 500000	right	65		64	0
+t269, fix, procs 4, n 500000	right	75		72	0
+t269, main, procs 4, n 500000	crashed	328	SIGSEGV	45	139
+t269, fix, procs 4, n 500000	right	118		75	0
+t269, main, procs 4, n 500000	crashed	360	SIGSEGV	62	139
+t269, fix, procs 4, n 500000	right	66		70	0
+t269 debug runtime, fix, procs 4, n 20000	right	8584		9	0
+t269 debug runtime, fix, procs 4, n 20000	right	8598		10	0
+wide vlist, main, procs 4	right	99		114	0
+wide vlist, fix, procs 4	right	89		105	0
+wide vlist, main, procs 4	right	89		107	0
+wide vlist, fix, procs 4	right	93		101	0
+wide vtup2, main, procs 4	right	154		128	0
+wide vtup2, fix, procs 4	right	164		129	0
+wide vtup2, main, procs 4	right	145		132	0
+wide vtup2, fix, procs 4	right	140		115	0
+wide vvec1, main, procs 4	right	295		363	0
+wide vvec1, fix, procs 4	crashed	784	SIGSEGV in makeInitialElem < CC_workList_push < forwardPinned < HM_foreachPrivate	115	139
+wide vvec1, main, procs 4	right	284		371	0
+wide vvec1, fix, procs 4	right	318		352	0
