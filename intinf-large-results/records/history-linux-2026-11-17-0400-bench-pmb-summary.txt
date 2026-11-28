@@ -1,0 +1,63 @@
+Times are the median repetition time, then the median over rounds; ratio = build / main (above 1 is slower),
+over the rounds where both builds finished (marked * where that's fewer than all rounds).
+Builds named NAME-align are NAME compiled with fixed code alignment; each is compared with main-align if that's run, main-align itself with main.
+bench	procs	main_s	main_MB	main-align_s	main-align_ratio	main-align_MB	pr3_s	pr3_ratio	pr3_MB	pr3-align_s	pr3-align_ratio	pr3-align_MB
+bignum-add-opt	1	1.4945	2895	1.4950	1.000	2894	1.4827	0.992	2896	1.5087	1.009	2894
+bignum-add-opt	8	0.3797	3044	0.3789	0.998	3068	0.3823	1.007	3056	0.3769	0.995	3037
+dense-matmul	1	0.7161	32	0.7302	1.020	32	0.7265	1.015	32	0.7301	1.000	32
+dense-matmul	8	0.2019	48	0.2024	1.003	50	0.2051	1.016	50	0.2023	0.999	45
+integrate-opt	1	1.2452	14	1.2209	0.981	13	1.2214	0.981	10	1.2313	1.009	11
+integrate-opt	8	0.3138	115	0.3113	0.992	119	0.3116	0.993	108	0.3114	1.001	104
+linearrec	1	2.9882	5588	2.9370	0.983	5582	3.0488	1.020	5584	3.0121	1.026	5582
+linearrec	8	0.4718	18422	0.4491	0.952	19062	0.4534	0.961	19915	0.4818	1.073	18314
+linefit-opt	1	0.7286	7721	0.7313	1.004	7722	0.7331	1.006	7721	0.7310	1.000	7720
+linefit-opt	8	0.2903	8076	0.2896	0.998	8026	0.2903	1.000	8098	0.2903	1.002	8064
+mcss-opt	1	1.5028	3880	1.5013	0.999	3880	1.4998	0.998	3876	1.4962	0.997	3877
+mcss-opt	8	0.2904	4438	0.3015	1.038	4488	0.2900	0.999	4390	0.2962	0.983	4421
+msort	1	2.5560	632	2.5495	0.997	634	2.5465	0.996	633	2.5373	0.995	632
+msort	8	0.4266	792	0.4216	0.988	788	0.4336	1.017	868	0.4210	0.998	804
+msort-strings	1	1.1597	540	1.2264	1.058	540	1.1406	0.984	540	1.1622	0.948	540
+msort-strings	8	0.3444	793	0.3318	0.963	809	0.3336	0.969	800	0.3450	1.040	786
+nqueens	1	0.6373	12	0.6438	1.010	10	0.6439	1.010	11	0.6436	1.000	11
+nqueens	8	0.1270	120	0.1254	0.987	122	0.1257	0.990	116	0.1266	1.010	125
+ocaml-binarytrees5	1	0.7530	82	0.7562	1.004	82	0.7472	0.992	84	0.7539	0.997	81
+ocaml-binarytrees5	8	0.2882	718	0.2937	1.019	697	0.2875	0.998	698	0.2919	0.994	688
+ocaml-game-of-life	1	0.4429	36	0.4480	1.012	36	0.4426	0.999	36	0.4443	0.992	36
+ocaml-game-of-life	8	0.1170	40	0.1193	1.020	39	0.1200	1.025	40	0.1184	0.992	40
+ocaml-lu-decomp	1	0.4525	28	0.4600	1.017	28	0.4591	1.015	28	0.4464	0.970	27
+ocaml-lu-decomp	8	0.1940	6	0.1933	0.996	6	0.1976	1.018	6	0.1992	1.031	6
+ocaml-nbody-imm	1	1.3595	8	1.3358	0.983	8	1.3384	0.985	8	1.3544	1.014	9
+ocaml-nbody-imm	8	0.3804	6	0.3775	0.992	6	0.3822	1.005	6	0.3780	1.001	7
+palindrome	1	0.4721	54	0.4709	0.998	54	0.4647	0.984	54	0.4711	1.000	54
+palindrome	8	0.0821	47	0.0827	1.008	46	0.0825	1.005	47	0.0835	1.010	47
+primes	1	0.7262	253	0.7331	1.009	253	0.7324	1.009	253	0.7319	0.998	254
+primes	8	0.1950	298	0.1933	0.991	300	0.1932	0.991	300	0.1944	1.005	302
+range-tree	1	16.5620	3531	16.5136	0.997	3491	16.4132	0.991	3522	16.5849	1.004	3485
+range-tree	8	2.4224	6182	2.4131	0.996	6104	2.3968	0.989	5446	2.4135	1.000	6089
+raytracer	1	1.9769	90	1.8645	0.943	102	1.9566	0.990	90	1.8616	0.998	91
+raytracer	8	0.3312	251	0.3182	0.961	226	0.3301	0.997	237	0.3234	1.016	238
+reverb	1	0.4736	1449	0.4750	1.003	1284	0.4782	1.010	1282	0.4762	1.003	1408
+reverb	8	0.1133	1802	0.1140	1.006	1802	0.1114	0.983	1804	0.1144	1.004	1803
+seam-carve	1	5.1674	72	5.1861	1.004	72	5.1906	1.004	72	5.1462	0.992	72
+seam-carve	8	1.6604	131	1.6723	1.007	132	1.6715	1.007	132	1.6765	1.003	132
+sparse-mxv-opt	1	0.7842	4229	0.7718	0.984	4230	0.7754	0.989	4228	0.7754	1.005	4231
+sparse-mxv-opt	8	0.1556	4652	0.1416	0.910	4726	0.1443	0.928	4704	0.1552	1.096	4674
+suffix-array	1	1.9967	1144	1.9765	0.990	1145	2.0467	1.025	1145	1.9765	1.000	1144
+suffix-array	8	0.3811	1172	0.3770	0.989	1172	0.3808	0.999	1174	0.3763	0.998	1172
+tinykaboom	1	1.2524	9	1.2517	0.999	9	1.2523	1.000	10	1.2522	1.000	10
+tinykaboom	8	0.2317	47	0.2312	0.998	48	0.2309	0.997	50	0.2324	1.005	46
+tokens	1	0.6634	1046	0.6561	0.989	1044	0.6860	1.034	1045	0.6886	1.049	1045
+tokens	8	0.1544	1716	0.1502	0.973	2352	0.1550	1.004	1720	0.1578	1.051	1723
+
+geomean time ratio main-align/main, procs 1: 0.999 over 23 benchmarks
+geomean time ratio main-align/main, procs 8: 0.990 over 23 benchmarks
+geomean time ratio pr3/main, procs 1: 1.001 over 23 benchmarks
+geomean time ratio pr3/main, procs 8: 0.995 over 23 benchmarks
+geomean time ratio pr3-align/main-align, procs 1: 1.000 over 23 benchmarks
+geomean time ratio pr3-align/main-align, procs 8: 1.013 over 23 benchmarks
+
+output of suffix-array at procs 1: varies between rounds of the same build (nondeterministic; not compared)
+output of suffix-array at procs 8: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 1: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 8: varies between rounds of the same build (nondeterministic; not compared)
+outputs compared for 46 benchmark/procs pairs; any difference is listed above

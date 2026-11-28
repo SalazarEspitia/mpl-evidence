@@ -1,0 +1,44 @@
+date: 2026-11-21 04:21 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096
+main: 695aa7360
+#247: fork/fix-large-intinf-results-rt = e121f6954 IntInf: keep the limit's store before the read of signalIsPending
+#257: refs/bundle/fix-intinf-pinned-header = 6ad236eaf IntInf: compare only the type index and valid bit in toBignum's assert
+== A1. #247, release: the three IntInf cases
+intinf-store procs 1: exit0 | intinf-store: ok
+intinf-store procs 4: exit0 | intinf-store: ok
+intinf-par procs 1: exit0 | intinf-par: ok 16326
+intinf-par procs 4: exit0 | intinf-par: ok 16326
+intinf-bitops procs 1: exit0 | intinf-bitops: ok
+intinf-bitops procs 4: exit0 | intinf-bitops: ok
+== A2. #247, debug: intinf-store and intinf-par
+intinf-store debug procs 1: exit0 | intinf-store: ok
+intinf-store debug procs 4: exit0 | intinf-store: ok
+intinf-par debug procs 1: TIMEOUT | 
+intinf-par debug procs 4: exit0 | intinf-par: ok 16326
+== A3. #247, debug: MPL's 13 examples (CI's commands and expected outputs)
+examples debug procs 1: 13 of 13 pass
+examples debug procs 4: 13 of 13 pass
+== A4. bigvec-seq (a static request larger than a block, no par)
+bigvec-seq debug, main: exit134 | bigvec-seq.main.dbg: gc/garbage-collection.c:144: GC_collect: Assertion `bytesRequested + sizeof(struct HM_chunk) <= s->controls->blockSize'
+bigvec-seq release, main: exit0 | bigvec-seq: ok
+bigvec-seq debug, fix247: exit134 | bigvec-seq.fix247.dbg: gc/enter_leave.c:49: enter: Assertion `(size_t)(HM_getChunkLimit(getThreadCurrent(s)->currentChunk) - (pointer)(getTh
+bigvec-seq release, fix247: exit0 | bigvec-seq: ok
+== A5. top-shift (a 25 KB IntInf result as the first allocation), #247
+top-shift.fix247 procs 1: exit0 | top-shift: ok 60206 digits
+top-shift.fix247 procs 4: exit0 | top-shift: ok 60206 digits
+top-shift.fix247.dbg procs 1: TIMEOUT | 
+top-shift.fix247.dbg procs 4: TIMEOUT | 
+== B6/B7. #257 on the debug runtime: pin (the issue's example) and markpr (the mark bit)
+pin debug, main, procs 1: exit134 | pin.main.dbg: gc/int-inf.c:35: toBignum: Assertion `bp->header == GC_INTINF_HEADER' failed.
+pin debug, main, procs 4: exit0 | 1267650600228229401496703205378
+markpr debug, main, procs 4, run 1: exit134 | markpr.main.dbg: gc/int-inf.c:35: toBignum: Assertion `bp->header == GC_INTINF_HEADER' failed.
+markpr debug, main, procs 4, run 2: exit134 | markpr.main.dbg: gc/int-inf.c:35: toBignum: Assertion `bp->header == GC_INTINF_HEADER' failed.
+markpr debug, main, procs 4, run 3: exit134 | markpr.main.dbg: gc/int-inf.c:35: toBignum: Assertion `bp->header == GC_INTINF_HEADER' failed.
+markpr debug, main, procs 1: exit0 | 0
+pin debug, fix257, procs 1: exit0 | 1267650600228229401496703205378
+pin debug, fix257, procs 4: exit0 | 1267650600228229401496703205378
+markpr debug, fix257, procs 4, run 1: exit0 | 0
+markpr debug, fix257, procs 4, run 2: exit0 | 0
+markpr debug, fix257, procs 4, run 3: exit0 | 0
+markpr debug, fix257, procs 1: exit0 | 0
+done: ~/mpl-gc/repro/out/linux-review/20261121-041756
