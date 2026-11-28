@@ -1,0 +1,84 @@
+Times are the median repetition time, then the median over rounds; ratio = build / main (above 1 is slower),
+over the rounds where both builds finished (marked * where that's fewer than all rounds).
+bench	procs	main_s	main_MB	pr8_s	pr8_ratio	pr8_MB
+bignum-add-opt	1	1.5008	2894	1.5109	1.007	2892
+bignum-add-opt	4	0.7480	2999	0.7475	0.999	3014
+bignum-add-opt	8	0.3834	3041	0.3826	0.998	3042
+dense-matmul	1	0.7205	34	0.7193	0.998	32
+dense-matmul	4	0.3837	47	0.3826	0.997	45
+dense-matmul	8	0.1972	52	0.2004	1.016	44
+integrate-opt	1	1.2465	10	1.2394	0.994	14
+integrate-opt	4	0.6131	92	0.6200	1.011	77
+integrate-opt	8	0.3105	106	0.3115	1.003	93
+linearrec	1	3.0804	5582	3.0425	0.988	5582
+linearrec	4	1.0097	13208	0.9142	0.905	13300
+linearrec	8	0.5011	18579	0.4846	0.967	19113
+linefit-opt	1	0.7288	7718	0.7289	1.000	7720
+linefit-opt	4	0.3607	7894	0.3597	0.997	7896
+linefit-opt	8	0.2894	8049	0.2896	1.001	8050
+mcss-opt	1	1.4996	3878	1.4971	0.998	3878
+mcss-opt	4	0.5552	4187	0.5519	0.994	4144
+mcss-opt	8	0.2842	4360	0.2833	0.997	4376
+msort	1	2.5560	632	2.5524	0.999	631
+msort	4	0.8267	688	0.8275	1.001	694
+msort	8	0.4245	790	0.4258	1.003	877
+msort-strings	1	1.1708	540	1.1749	1.004	584
+msort-strings	4	0.5395	692	0.5473	1.014	724
+msort-strings	8	0.3478	795	0.3375	0.970	782
+nqueens	1	0.6491	12	0.6502	1.002	12
+nqueens	4	0.2249	86	0.2240	0.996	80
+nqueens	8	0.1150	128	0.1152	1.002	120
+ocaml-binarytrees5	1	0.7586	89	0.7746	1.021	86
+ocaml-binarytrees5	4	0.4158	310	0.4158	1.000	350
+ocaml-binarytrees5	8	0.2905	716	0.2917	1.004	697
+ocaml-game-of-life	1	0.4476	36	0.4489	1.003	36
+ocaml-game-of-life	4	0.2174	38	0.2175	1.000	38
+ocaml-game-of-life	8	0.1192	40	0.1182	0.992	40
+ocaml-lu-decomp	1	0.2693	4	0.2709	1.006	4
+ocaml-lu-decomp	4	0.2260	6	0.2281	1.009	6
+ocaml-lu-decomp	8	0.1953	6	0.1942	0.995	6
+ocaml-nbody-imm	1	1.3457	4	1.3416	0.997	4
+ocaml-nbody-imm	4	0.6986	6	0.6948	0.995	6
+ocaml-nbody-imm	8	0.3759	6	0.3745	0.996	6
+palindrome	1	0.4826	54	0.4816	0.998	54
+palindrome	4	0.1661	51	0.1662	1.001	60
+palindrome	8	0.0844	47	0.0839	0.994	47
+primes	1	0.7316	252	0.7303	0.998	253
+primes	4	0.3511	287	0.3511	1.000	287
+primes	8	0.1932	301	0.1940	1.004	301
+range-tree	1	16.3344	3497	16.4088	1.005	3490
+range-tree	4	4.7427	5112	4.7321	0.998	5097
+range-tree	8	2.4221	5980	2.4606	1.016	6116
+raytracer	1	1.9763	101	1.9781	1.001	96
+raytracer	4	0.6460	196	0.6441	0.997	187
+raytracer	8	0.3271	248	0.3298	1.008	232
+reverb	1	0.4716	1242	0.4742	1.006	1365
+reverb	4	0.2091	1790	0.2112	1.010	1790
+reverb	8	0.1106	1803	0.1103	0.998	1802
+seam-carve	1	5.1531	68	5.1399	0.997	67
+seam-carve	4	2.6638	122	2.6575	0.998	122
+seam-carve	8	1.6540	132	1.6490	0.997	131
+sparse-mxv-opt	1	0.9846	4202	0.9956	1.011	4207
+sparse-mxv-opt	4	0.3511	4412	0.4670	1.330	4548
+sparse-mxv-opt	8	0.1681	4676	0.2201	1.310	4814
+suffix-array	1	2.0137	1146	2.0050	0.996	1145
+suffix-array	4	0.7278	1162	0.7292	1.002	1162
+suffix-array	8	0.3801	1172	0.3808	1.002	1172
+tinykaboom	1	1.2466	9	1.2520	1.004	11
+tinykaboom	4	0.4517	46	0.4503	0.997	45
+tinykaboom	8	0.2286	46	0.2291	1.002	48
+tokens	1	0.6586	1046	0.6592	1.001	1045
+tokens	4	0.2797	1706	0.2811	1.005	1706
+tokens	8	0.1497	2354	0.1494	0.998	1716
+
+geomean time ratio pr8/main, procs 1: 1.001 over 23 benchmarks
+geomean time ratio pr8/main, procs 4: 1.009 over 23 benchmarks
+geomean time ratio pr8/main, procs 8: 1.010 over 23 benchmarks
+
+output of suffix-array at procs 1: varies between rounds of the same build (nondeterministic; not compared)
+output of suffix-array at procs 4: varies between rounds of the same build (nondeterministic; not compared)
+output of suffix-array at procs 8: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 1: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 4: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 8: varies between rounds of the same build (nondeterministic; not compared)
+outputs compared for 69 benchmark/procs pairs; any difference is listed above
