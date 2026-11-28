@@ -1,13 +1,13 @@
 # EBR: false sharing in its allocations
 
-**Upstream (MPLLang/mpl):** [issue 271](https://github.com/MPLLang/mpl/issues/271); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** [PR 36](https://github.com/SalazarEspitia/mpl/pull/36).
+**Upstream (MPLLang/mpl):** [issue 271](https://github.com/MPLLang/mpl/issues/271); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** [PR 39](https://github.com/SalazarEspitia/mpl/pull/39) (branch `gc-ebr-align`).
 
 **Claim.** The runtime's epoch-based reclamation (EBR) allocates its three blocks with `malloc`, so data that
 every processor reads can share a cache line with data one processor writes all the time. Allocating the
 blocks 128-byte aligned made an entanglement-heavy program 22 to 40% faster on Linux, and removed swings of
 +39% and -15% between builds whose code differs elsewhere.
 
-**How it happens** (lines on upstream `main`, 73b576a61).
+**How it happens** (lines on upstream `main`, 5677a3830; the same on 73b576a61).
 
 - `EBR_new` (`runtime/gc/ebr.c:80`) `malloc`s the shared struct (`:82`; its first field is the epoch, read by
   every processor each time it leaves a quiescent state), then the announcement array (`:85-86`; processor 0's
@@ -17,8 +17,10 @@ blocks 128-byte aligned made an entanglement-heavy program 22 to 40% faster on L
 - Which blocks end up on one line depends on the allocations made before, so on the build and the number of
   processors. The same code ran 39% slower at 4 processors and 15% faster at 5.
 
-**The change.** One commit (`gc-ebr-align`, fb5828e01): the three blocks come from `posix_memalign` at 128
-bytes, sizes rounded up. Nothing else changes.
+**The change.** One commit (fork PR 39, `gc-ebr-align` 0ef5648c1 on upstream main 5677a3830): the three blocks
+come from `posix_memalign` at 128 bytes, sizes rounded up. Nothing else changes. It was first written as fb5828e01
+on 73b576a61 (kept on the fork as `refs/history/gc-ebr-align-v1`); the weak-cells branch below has the same
+change as its last commit (its code the same; a comment differs).
 
 **Run.** `./run.sh` times `msvspots safe 2 3 0 20000 ewt` (the program of `../stale-suspects/`, which collects
 very often and so enters and leaves EBR's quiescent state constantly) at 2, 3 and 4 processors, 5 runs per
@@ -27,8 +29,9 @@ commit:
 
 - **weak cells**: the weak-cells branch one commit before the change (f57e866d8) against its tip (c08f29257).
   The program runs right on both, so every run is timed. This is the pair behind the numbers below.
-- **main**: upstream `main` against `gc-ebr-align`. On `main` this program crashes in many runs for other
-  reasons (#260), and only right runs are timed, so this pair may have little or nothing to compare.
+- **main**: upstream `main` 5677a3830 against fork PR 39's head (one commit on it). On `main` this program
+  crashes in many runs for other reasons (issue 260), and only right runs are timed, so this pair may have little
+  or nothing to compare.
 
 **Expected.** On a quiet 16-core (32-thread) x86-64 Linux machine, weak-cells pair, medians of 5 runs:
 
@@ -43,3 +46,8 @@ On macOS arm64, about 14% at 4 and 6 processors.
 **On CI this is an indication only.** The runners are shared, have 3 or 4 cores, and their timing is noisy. A
 measurement needs a quiet machine with more cores than processors used. The claim is also about one program;
 how much ordinary programs gain is not measured here.
+
+**Records.** [`records/`](records/): the Linux runs behind the numbers above (WSL2 x86-64, 16 cores / 32 threads,
+2026-11-26): `repro/linux-weakcells-perf.sh` (the weak-cells pair, three sessions) and parallel-ml-bench on main
+against the change (geomean ebr/main 0.994-1.002 over 23 benchmarks at procs 1-16), with the placement check
+(builds with and without the alignment). These are timed tables, kept as records only: CI doesn't check timing.

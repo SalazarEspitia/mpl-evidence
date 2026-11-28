@@ -1,0 +1,119 @@
+date: 2026-11-26 04:05 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+parts: S R; cells: p2.ewt p4.ewt p8.ewt; runs: S 5 per cell and build, R 2; limit 120 s
+perf: perf version 6.8.12; perf_event_paranoid: 2
+load before the runs: 0.00 0.00 0.10 1/574 924540
+ref cc-suspects-keep: refs/bundle/cc-suspects-keep = 510d69f83 (expected 510d69f83)
+ref cc-suspects-weakcells: fork/cc-suspects-weakcells = 7f0b0f289 (expected 7f0b0f289)
+build keep: verify-714864671 from refs/bundle/cc-suspects-keep
+build weak: verify-1579152289 from fork/cc-suspects-weakcells
+perf stat events: task-clock,page-faults,minor-faults,instructions:u,cycles:u,branch-misses:u,L1-dcache-load-misses:u,dTLB-load-misses:u (hardware counters counted in the trial: 5 of 5)
+== S. counts, keep and weak alternating
+keep p2.ewt: 5 right; median by wall (that run): wall 5.65 s (range 5.60-5.70), user 11.11 s, sys 0.06 s, GC 1166 ms, LGCs 4098, CCs 207, entanglements 3820, suspects -, instructions 110121180140, cycles 53607118000, page faults 15937
+weak p2.ewt: 5 right; median by wall (that run): wall 6.02 s (range 5.98-6.08), user 11.82 s, sys 0.04 s, GC 1002 ms, LGCs 5370, CCs 203, entanglements 2555, suspects 7735, instructions 109688804624, cycles 56924247408, page faults 13700
+keep p4.ewt: 5 right; median by wall (that run): wall 2.03 s (range 2.02-2.08), user 7.40 s, sys 0.21 s, GC 1031 ms, LGCs 11032, CCs 154, entanglements 13555, suspects -, instructions 107882047457, cycles 34823300875, page faults 28210
+weak p4.ewt: 5 right; median by wall (that run): wall 2.87 s (range 2.80-2.94), user 5.00 s, sys 5.77 s, GC 1207 ms, LGCs 14826, CCs 155, entanglements 14805, suspects 12590, instructions 108827224896, cycles 50491437381, page faults 28174
+keep p8.ewt: 5 right; median by wall (that run): wall 1.91 s (range 1.85-1.99), user 10.24 s, sys 1.55 s, GC 1350 ms, LGCs 63338, CCs 108, entanglements 40870, suspects -, instructions 111089482554, cycles 49578343718, page faults 49845
+weak p8.ewt: 5 right; median by wall (that run): wall 1.65 s (range 1.62-1.68), user 8.77 s, sys 1.32 s, GC 1282 ms, LGCs 56278, CCs 108, entanglements 41700, suspects 26176, instructions 111180901749, cycles 42466430754, page faults 47365
+  (user CPU and instructions up = more work; wall up with CPU flat = waiting; sys and page faults up = the kernel)
+== R. profile, p4.ewt, keep and weak
+  sampling cpu-clock at 999 Hz (kernel and user)
+  record keep run 1: exit0, procs 4 mode safe ewt sum 44897719 bad 0, wall 2.129 s
+  record weak run 1: exit0, procs 4 mode safe ewt sum 44897719 bad 0, wall 2.822 s
+  record keep run 2: exit0, procs 4 mode safe ewt sum 44897719 bad 0, wall 2.088 s
+  record weak run 2: exit0, procs 4 mode safe ewt sum 44897719 bad 0, wall 2.862 s
+  profile keep (run 1), symbols over 0.5%:
+        19.86%  msvspots.keep  [.] EBR_leaveQuiescentState              -      -            
+        12.68%  msvspots.keep  [.] Chunk_3                              -      -            
+        11.96%  msvspots.keep  [.] GC_sequenceAllocate                  -      -            
+         5.47%  msvspots.keep  [.] Assignable_writeBarrier              -      -            
+         4.64%  msvspots.keep  [.] forwardHHObjptr                      -      -            
+         3.79%  msvspots.keep  [.] HM_HHC_collectLocal                  -      -            
+         2.95%  msvspots.keep  [.] relocateObject                       -      -            
+         2.80%  msvspots.keep  [.] advanceOneField                      -      -            
+         2.28%  msvspots.keep  [.] HM_ensureHierarchicalHeapAssurances  -      -            
+         2.24%  msvspots.keep  [.] CC_workList_push                     -      -            
+         2.12%  msvspots.keep  [.] HM_HH_updateValues                   -      -            
+         2.06%  msvspots.keep  [.] markAndAdd                           -      -            
+         2.02%  msvspots.keep  [.] makeInitialElem                      -      -            
+         1.77%  msvspots.keep  [.] copyNonStackObject                   -      -            
+         1.70%  msvspots.keep  [.] CC_workList_pop                      -      -            
+         1.62%  msvspots.keep  [.] computeObjectCopyParameters          -      -            
+         1.60%  msvspots.keep  [.] tryUnpinOrKeepPinned                 -      -            
+         1.21%  msvspots.keep  [.] GC_updateObjectHeader                -      -            
+         1.14%  msvspots.keep  [.] L_levelEnabled                       -      -            
+         1.09%  msvspots.keep  [.] allocateSmallSequence                -      -            
+         1.06%  msvspots.keep  [.] LGC_markAndScan                      -      -            
+         1.05%  msvspots.keep  [.] allocateBlocksWithPurpose            -      -            
+         1.03%  msvspots.keep  [.] GC_collect                           -      -            
+         1.02%  msvspots.keep  [.] isObjptrInToSpace                    -      -            
+         0.97%  [vdso]         [.] __vdso_clock_gettime                 -      -            
+  profile weak (run 1), symbols over 0.5%:
+        37.41%  msvspots.weak  [.] EBR_leaveQuiescentState                   -      -            
+        11.57%  msvspots.weak  [.] GC_sequenceAllocate                       -      -            
+        10.39%  msvspots.weak  [.] Chunk_3                                   -      -            
+         3.58%  msvspots.weak  [.] Assignable_writeBarrier                   -      -            
+         3.15%  msvspots.weak  [.] forwardHHObjptr                           -      -            
+         2.49%  msvspots.weak  [.] HM_HHC_collectLocal                       -      -            
+         2.27%  msvspots.weak  [.] relocateObject                            -      -            
+         2.18%  msvspots.weak  [.] advanceOneField                           -      -            
+         1.83%  msvspots.weak  [.] HM_ensureHierarchicalHeapAssurances       -      -            
+         1.70%  msvspots.weak  [.] CC_workList_push                          -      -            
+         1.58%  msvspots.weak  [.] markAndAdd                                -      -            
+         1.41%  msvspots.weak  [.] GC_updateObjectHeader                     -      -            
+         1.36%  msvspots.weak  [.] HM_HH_updateValues                        -      -            
+         1.33%  msvspots.weak  [.] makeInitialElem                           -      -            
+         1.05%  msvspots.weak  [.] tryUnpinOrKeepPinned                      -      -            
+         1.03%  msvspots.weak  [.] computeObjectCopyParameters               -      -            
+         1.03%  msvspots.weak  [.] copyNonStackObject                        -      -            
+         1.02%  msvspots.weak  [.] GC_collect                                -      -            
+         0.95%  msvspots.weak  [.] L_levelEnabled                            -      -            
+         0.94%  msvspots.weak  [.] allocateBlocksWithPurpose                 -      -            
+         0.93%  msvspots.weak  [.] isObjptrInToSpace                         -      -            
+         0.89%  msvspots.weak  [.] CC_workList_pop                           -      -            
+         0.86%  msvspots.weak  [.] LGC_markAndScan                           -      -            
+         0.86%  msvspots.weak  [.] allocateSmallSequence                     -      -            
+         0.78%  [vdso]         [.] __vdso_clock_gettime                      -      -            
+  perf diff, keep (baseline) -> weak, run 1:
+                  +37.41%  msvspots.weak  [.] EBR_leaveQuiescentState
+                  +11.57%  msvspots.weak  [.] GC_sequenceAllocate
+                  +10.39%  msvspots.weak  [.] Chunk_3
+                   +3.58%  msvspots.weak  [.] Assignable_writeBarrier
+                   +3.15%  msvspots.weak  [.] forwardHHObjptr
+                   +2.49%  msvspots.weak  [.] HM_HHC_collectLocal
+                   +2.27%  msvspots.weak  [.] relocateObject
+                   +2.18%  msvspots.weak  [.] advanceOneField
+                   +1.83%  msvspots.weak  [.] HM_ensureHierarchicalHeapAssurances
+                   +1.70%  msvspots.weak  [.] CC_workList_push
+                   +1.58%  msvspots.weak  [.] markAndAdd
+                   +1.41%  msvspots.weak  [.] GC_updateObjectHeader
+                   +1.36%  msvspots.weak  [.] HM_HH_updateValues
+                   +1.33%  msvspots.weak  [.] makeInitialElem
+                   +1.05%  msvspots.weak  [.] tryUnpinOrKeepPinned
+                   +1.03%  msvspots.weak  [.] computeObjectCopyParameters
+                   +1.03%  msvspots.weak  [.] copyNonStackObject
+                   +1.02%  msvspots.weak  [.] GC_collect
+                   +0.95%  msvspots.weak  [.] L_levelEnabled
+                   +0.94%  msvspots.weak  [.] allocateBlocksWithPurpose
+                   +0.93%  msvspots.weak  [.] isObjptrInToSpace
+                   +0.89%  msvspots.weak  [.] CC_workList_pop
+                   +0.86%  msvspots.weak  [.] LGC_markAndScan
+                   +0.86%  msvspots.weak  [.] allocateSmallSequence
+                   +0.65%  msvspots.weak  [.] tryAllocateAndAdjustSuperBlocks
+                   +0.62%  msvspots.weak  [.] localFreeBlocks
+                   +0.58%  msvspots.weak  [.] ensureSpaceInTargetHeap
+                   +0.58%  msvspots.weak  [.] tryMarkAndAddToWorkList
+                   +0.48%  msvspots.weak  [.] HM_HH_desiredCollectionScope
+                   +0.46%  msvspots.weak  [.] maybeSample
+         0.67%     -0.33%  libc.so.6      [.] pthread_getspecific@@GLIBC_2.34
+                   +0.31%  msvspots.weak  [.] Chunk_10
+         0.80%     -0.30%  libc.so.6      [.] __memmove_avx512_unaligned_erms
+                   +0.29%  msvspots.weak  [.] returnAddressToFrameIndex
+                   +0.26%  msvspots.weak  [.] HM_freeChunkWithInfo
+                   +0.25%  msvspots.weak  [.] CC_collectWithRoots
+                   +0.23%  msvspots.weak  [.] pinType
+                   +0.19%  msvspots.weak  [.] tryUnmarkAndAddToWorkList
+         0.97%     -0.18%  [vdso]         [.] __vdso_clock_gettime
+                   +0.14%  msvspots.weak  [.] ABP_deque_try_pop_top
+load after the runs: 3.57 1.14 0.50 1/571 927611
+done: /home/jlse/mpl-gc/repro/out/linux-weakcells-perf/20261126-040552

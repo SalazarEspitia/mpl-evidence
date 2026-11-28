@@ -12,7 +12,8 @@ crashes or hangs.
 up to the assertion is read from the code; what happens after it in the release runtime is inferred, without a
 backtrace. This pack's CI is its first run on Linux.
 
-**How it happens** (lines on upstream `main`, 73b576a61).
+**How it happens** (lines on upstream `main`, 5677a3830; the same on 73b576a61, the build of this folder's first
+runs).
 
 1. `assign.c:217`: in the barrier's entangled branch (`src` is ordered for the writer, `dst` is not), it calls
    `manage_entangled(s, src, HM_getChunkOf(dstp)->decheckState)`. The "reader" it passes is the label of

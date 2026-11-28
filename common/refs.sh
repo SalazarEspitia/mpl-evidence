@@ -65,14 +65,15 @@ ev_source_url() {
   esac
 }
 
-# --- the pack's six builds: the same commits; upstream's are now fetched from MPLLang/mpl
+# --- the pack's builds; main and ebr moved to upstream main 5677a3830 and fork PR 39's head (2026-11-28; they
+#     were 73b576a61 and fb5828e01, now refs/history/gc-ebr-align-v1 on the fork)
 #      name   tree of the result                         recipe                                              label
-ev_def main  1040ce6d6e26c6646b957ed646e7c5d8ecbb6d56 "up:73b576a619fb7ac725c56622e3b0cb3012a168d2"   "main"
+ev_def main  dcc9ff2ce87e65c6ec762a7a88ad5d5c8b4c1215 "up:5677a3830ffc7fd3ce7cf99750b6a89940fee150"   "upstream main 5677a3830"
 ev_def base  59cb3af8e2ad282f9c99325911b4b8bcd4fccd64 "fork:5336a5cc46110cb6523b87bb2c5856fd5165d7cc" "cc261-base"
 ev_def weak  e8ed213808db8682c93c56183bbfe762b1f54f6e "fork:c08f29257f96ddf372c922937de3727da9dfad7d" "cc-suspects-weakcells"
 ev_def weak0 9dd8bc485f39b7fe17adeac96c0ab21b39d9934e "fork:f57e866d8ae6ab2a5e02ea46c17a2ab25d4adc5e" "cc-suspects-weakcells~1"
 ev_def hint  7735f378e8c5d4c36091c7099e42dfb8fecd4343 "fork:757d675aa961e69ae45e163c7ab91a9ecdc3c926" "heapaddr-hint"
-ev_def ebr   8d8a715d4d6ba9fe3b9b9d2db14f3c4faf853044 "fork:fb5828e01964a14c8d05b967c7e074d761db9377" "gc-ebr-align"
+ev_def ebr   6f0fe36d120a0ecb57323539453680e7e9e3ab00 "fork:0ef5648c12f055a27adf7f0c2331268ee16b55fd" "gc-ebr-align (fork PR 39)"
 
 # --- upstream main after PR 267, and fork PR 5 (the boot chunk) merged onto it
 ev_def up-dc5d fc31b98461886fb65188c70618f067ff483be162 \

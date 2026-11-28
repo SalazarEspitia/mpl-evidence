@@ -1,0 +1,110 @@
+Times are the median repetition time, then the median over rounds; ratio = build / main (above 1 is slower),
+over the rounds where both builds finished (marked * where that's fewer than all rounds).
+bench	procs	main_s	main_MB	ebr_s	ebr_ratio	ebr_MB
+bignum-add-opt	1	1.5260	2884	1.5257	1.000	2884
+bignum-add-opt	4	0.7335	2980	0.7258	0.990	2995
+bignum-add-opt	8	0.3765	3043	0.3736	0.992	3042
+bignum-add-opt	16	0.2107	3027	0.2035	0.966	3018
+dense-matmul	1	0.7713	40	0.7287	0.945	40
+dense-matmul	4	0.4250	48	0.3810	0.896	52
+dense-matmul	8	0.2198	51	0.1971	0.897	52
+dense-matmul	16	0.1202	59	0.1076	0.895	59
+integrate-opt	1	1.2481	8	1.2355	0.990	7
+integrate-opt	4	0.6128	68	0.6146	1.003	70
+integrate-opt	8	0.3098	80	0.3098	1.000	78
+integrate-opt	16	0.1602	96	0.1608	1.004	94
+linearrec	1	2.6624	4818	2.6963	1.013	4815
+linearrec	4	0.8423	9475	0.9391	1.115	9871
+linearrec	8	0.4561	15860	0.4645	1.018	15882
+linearrec	16	0.3634	21019	0.3697	1.017	21975
+linefit-opt	1	0.7383	7722	0.7337	0.994	7722
+linefit-opt	4	0.3874	7966	0.3685	0.951	7966
+linefit-opt	8	0.2912	8166	0.2897	0.995	8140
+linefit-opt	16	0.2585	8136	0.2613	1.011	8127
+mcss-opt	1	1.5055	3876	1.5055	1.000	3876
+mcss-opt	4	0.5618	4034	0.5513	0.981	4121
+mcss-opt	8	0.2881	4460	0.2864	0.994	4472
+mcss-opt	16	0.1639	4388	0.1604	0.979	4306
+msort	1	2.5694	630	2.5518	0.993	631
+msort	4	0.8228	668	0.8269	1.005	674
+msort	8	0.4222	705	0.4247	1.006	708
+msort	16	0.2344	724	0.2361	1.007	800
+msort-strings	1	1.1726	560	1.1499	0.981	560
+msort-strings	4	0.5436	634	0.5342	0.983	653
+msort-strings	8	0.3439	873	0.2825	0.822	785
+msort-strings	16	0.2054	1574	0.2040	0.993	1560
+nqueens	1	0.6358	8	0.6475	1.018	8
+nqueens	4	0.2373	74	0.2377	1.002	77
+nqueens	8	0.1220	112	0.1219	0.999	123
+nqueens	16	0.0661	159	0.0665	1.005	164
+ocaml-binarytrees5	1	0.7567	80	0.8584	1.134	80
+ocaml-binarytrees5	4	0.3845	277	0.4280	1.113	264
+ocaml-binarytrees5	8	0.2704	566	0.3312	1.225	481
+ocaml-binarytrees5	16	0.1783	658	0.2049	1.149	617
+ocaml-game-of-life	1	0.4427	36	0.4477	1.011	36
+ocaml-game-of-life	4	0.2173	37	0.2178	1.003	37
+ocaml-game-of-life	8	0.1161	40	0.1172	1.010	39
+ocaml-game-of-life	16	0.0707	44	0.0688	0.972	44
+ocaml-lu-decomp	1	0.2778	4	0.2685	0.966	4
+ocaml-lu-decomp	4	0.2318	5	0.2266	0.977	6
+ocaml-lu-decomp	8	0.2019	6	0.1981	0.981	6
+ocaml-lu-decomp	16	0.1615	8	0.1614	0.999	8
+ocaml-nbody-imm	1	1.3511	4	1.3483	0.998	4
+ocaml-nbody-imm	4	0.6964	5	0.6984	1.003	5
+ocaml-nbody-imm	8	0.3749	5	0.3748	1.000	6
+ocaml-nbody-imm	16	0.2384	8	0.2394	1.004	8
+palindrome	1	0.4807	54	0.4759	0.990	54
+palindrome	4	0.1608	58	0.1599	0.995	58
+palindrome	8	0.0840	47	0.0813	0.968	47
+palindrome	16	0.0447	50	0.0451	1.008	66
+primes	1	0.7310	252	0.7320	1.001	252
+primes	4	0.3463	282	0.3530	1.019	286
+primes	8	0.1927	298	0.1944	1.009	298
+primes	16	0.1234	318	0.1230	0.997	316
+range-tree	1	16.4857	3462	16.2689	0.987	3415
+range-tree	4	4.7109	5050	4.6246	0.982	4472
+range-tree	8	2.3859	5608	2.3963	1.004	5512
+range-tree	16	1.2384	5849	1.2157	0.982	5899
+raytracer	1	1.9459	76	1.9759	1.015	71
+raytracer	4	0.6394	144	0.6358	0.994	160
+raytracer	8	0.3247	222	0.3250	1.001	206
+raytracer	16	0.1828	278	0.1845	1.009	272
+reverb	1	0.4798	1238	0.4820	1.005	1278
+reverb	4	0.2097	1752	0.2115	1.008	1710
+reverb	8	0.1109	1802	0.1129	1.018	1802
+reverb	16	0.0707	1824	0.0707	1.000	1822
+seam-carve	1	5.1586	67	5.2003	1.008	67
+seam-carve	4	2.6779	122	2.6757	0.999	122
+seam-carve	8	1.6610	132	1.6720	1.007	131
+seam-carve	16	1.0283	149	1.0190	0.991	155
+sparse-mxv-opt	1	0.8253	4220	0.7989	0.968	4230
+sparse-mxv-opt	4	0.3119	4396	0.3082	0.988	4452
+sparse-mxv-opt	8	0.1531	4692	0.1565	1.022	4730
+sparse-mxv-opt	16	0.0838	4870	0.0975	1.163	4757
+suffix-array	1	2.0245	1144	1.9898	0.983	1144
+suffix-array	4	0.7562	1162	0.7202	0.952	1160
+suffix-array	8	0.3939	1172	0.3763	0.955	1174
+suffix-array	16	0.2288	1342	0.2195	0.959	1338
+tinykaboom	1	1.2709	6	1.2609	0.992	6
+tinykaboom	4	0.4566	38	0.4519	0.990	38
+tinykaboom	8	0.2313	44	0.2288	0.989	42
+tinykaboom	16	0.1254	52	0.1225	0.977	52
+tokens	1	0.6817	1042	0.6872	1.008	1041
+tokens	4	0.2957	1703	0.2940	0.994	1706
+tokens	8	0.1571	1723	0.1554	0.989	1726
+tokens	16	0.0918	1724	0.0913	0.995	1724
+
+geomean time ratio ebr/main, procs 1: 1.000 over 23 benchmarks
+geomean time ratio ebr/main, procs 4: 0.997 over 23 benchmarks
+geomean time ratio ebr/main, procs 8: 0.994 over 23 benchmarks
+geomean time ratio ebr/main, procs 16: 1.002 over 23 benchmarks
+
+output of suffix-array at procs 1: varies between rounds of the same build (nondeterministic; not compared)
+output of suffix-array at procs 4: varies between rounds of the same build (nondeterministic; not compared)
+output of suffix-array at procs 8: varies between rounds of the same build (nondeterministic; not compared)
+output of suffix-array at procs 16: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 1: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 4: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 8: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 16: varies between rounds of the same build (nondeterministic; not compared)
+outputs compared for 92 benchmark/procs pairs; any difference is listed above
