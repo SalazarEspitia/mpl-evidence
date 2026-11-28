@@ -24,3 +24,5 @@ Copies of the small text results of real Linux runs (WSL2 x86-64, 16 cores / 32 
   - source: `mpl-gc/repro/out/linux-f5-268/20261127-105357/reg/diff.txt`
   - machine: `uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32` (from the run's summary.txt one level up)
 
+Paths: the Linux machine's home directory is written `~` in these files (it was spelled out in the originals, which
+are otherwise unchanged and kept in the owner's local archive).

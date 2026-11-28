@@ -4,9 +4,9 @@ gdb: GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1
 parts: L C G N P; procs 4; runs L 5+3, C 3+3, G 3, N 2+1, P 1; limit 60 s, 3072 MB
 main:  dc5ddf163 = dc5ddf163 Merge pull request #267 from MPLLang/decheck-objptr-gcstate
 probe: refs/bundle/wb270-probe = 12c12cca9 Probe for issue 270: log, instead of asserting, when HM_HH_getHeapAtDe
-build main:  /home/jlse/mpl-gc/variants/verify-3972307802/build/bin/mpl
-build probe: /home/jlse/mpl-gc/variants/verify-3598179814/build/bin/mpl
-types for gdb: /home/jlse/mpl-gc/repro/out/linux-wb270b/20261127-183904/bin/wb270types.o
+build main:  ~/mpl-gc/variants/verify-3972307802/build/bin/mpl
+build probe: ~/mpl-gc/variants/verify-3598179814/build/bin/mpl
+types for gdb: ~/mpl-gc/repro/out/linux-wb270b/20261127-183904/bin/wb270types.o
 
 == L. the left/right split, release, procs 4, under gdb (expected on macOS: forkleftgc fails, forkrightgc right)
   L.forkleftgc.write.1: HUNG (61 s) | last: left: done (proc 3, 442 local GCs during the branch) | left GCs 442, right GCs 0, pc at clock_nanosleep + 191 | __GI___clock_nanosleep at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78;__GI___nanosleep at ../sysdeps/unix/sysv/linux/nanosleep.c:25;Posix_Process_nanosleep;Chunk_182;MLton_threadFunc;MLton_main
@@ -108,7 +108,7 @@ types for gdb: /home/jlse/mpl-gc/repro/out/linux-wb270b/20261127-183904/bin/wb27
           heap chain (depth:heap):
       proc 1: amInGC 0, atomicState 1, local GCs 1470, currentThread 0x7ffff777c060: currentProcNum 1, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
           heap chain (depth:heap):
-      proc 2: amInGC 0, atomicState 0, local GCs 1213, currentThread 0x7ffff7387060: currentProcNum 2, currentDepth 3, minLocalCollectionDepth 2, bytesNeeded 512, head heap depth /home/jlse/mpl-gc/repro/out/linux-wb270b/20261127-183904/gdb.procs.cmds:36: Error in sourced command file:
+      proc 2: amInGC 0, atomicState 0, local GCs 1213, currentThread 0x7ffff7387060: currentProcNum 2, currentDepth 3, minLocalCollectionDepth 2, bytesNeeded 512, head heap depth ~/mpl-gc/repro/out/linux-wb270b/20261127-183904/gdb.procs.cmds:36: Error in sourced command file:
 
 == G, table: gcbefore: MLton.GC.collect () on E right after phase 2
   variant      build mode     procs n   outcomes                                 stopped after
@@ -144,5 +144,5 @@ types for gdb: /home/jlse/mpl-gc/repro/out/linux-wb270b/20261127-183904/bin/wb27
   variant      build mode     procs n   outcomes                                 stopped after
   base         pdbg  write    4     1   1 assert:GC_switchToThread@gc/switch-thread.c:63 1x base write
 
-each run's full log (gdb: every thread's stack, the fault, the processors): /home/jlse/mpl-gc/repro/out/linux-wb270b/20261127-183904/out/
-done: /home/jlse/mpl-gc/repro/out/linux-wb270b/20261127-183904
+each run's full log (gdb: every thread's stack, the fault, the processors): ~/mpl-gc/repro/out/linux-wb270b/20261127-183904/out/
+done: ~/mpl-gc/repro/out/linux-wb270b/20261127-183904

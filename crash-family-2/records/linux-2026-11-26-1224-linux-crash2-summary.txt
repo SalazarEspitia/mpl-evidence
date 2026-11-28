@@ -184,4 +184,4 @@ procs 32, main: 0 right of 20; crashes A 17, B 0, C 3, barrier 0, other 0; timeo
 procs 32, a: 4 right of 20; crashes A 0, B 0, C 15, barrier 1, other 0; timeouts 0; wrong output or other exit 0
 procs 32, b: 0 right of 20; crashes A 17, B 0, C 2, barrier 0, other 1; timeouts 0; wrong output or other exit 0
 procs 32, ab: 6 right of 20; crashes A 0, B 0, C 14, barrier 0, other 0; timeouts 0; wrong output or other exit 0
-done: /home/jlse/mpl-gc/repro/out/linux-crash2/20261126-122359
+done: ~/mpl-gc/repro/out/linux-crash2/20261126-122359

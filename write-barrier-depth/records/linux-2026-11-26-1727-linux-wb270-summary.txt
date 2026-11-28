@@ -3,7 +3,7 @@ uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; cores: 32
 gdb: GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1
 parts: R C D; procs 4; runs R 8, C 3, D 2; limit 60 s
 main: dc5ddf163 = dc5ddf163 Merge pull request #267 from MPLLang/decheck-objptr-gcstate
-build: /home/jlse/mpl-gc/variants/verify-3972307802/build/bin/mpl
+build: ~/mpl-gc/variants/verify-3972307802/build/bin/mpl
 == R. wb217b write, release, procs 4
   R.1: hung | __GI___clock_nanosleep at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78;__GI___nanosleep at ../sysdeps/unix/sysv/linux/nanosleep.c:25;Posix_Process_nanosleep;Chunk_125;MLton_threadFunc;MLton_main
   R.2: hung | __GI___clock_nanosleep at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78;__GI___nanosleep at ../sysdeps/unix/sysv/linux/nanosleep.c:25;Posix_Process_nanosleep;Chunk_125;MLton_threadFunc;MLton_main
@@ -22,5 +22,5 @@ build: /home/jlse/mpl-gc/variants/verify-3972307802/build/bin/mpl
       wb217.dbg: gc/hierarchical-heap.c:572: HM_HH_getHeapAtDepth: Assertion `depth <= thread->currentDepth' failed.
   D.2: crashed: SIGABRT | __pthread_kill_implementation at ./nptl/pthread_kill.c:44;__pthread_kill_internal at ./nptl/pthread_kill.c:78;__GI___pthread_kill at ./nptl/pthread_kill.c:89;__GI_raise at ../sysdeps/posix/raise.c:26;__GI_abort at ./stdlib/abort.c:79;__assert_fail_base at ./assert/assert.c:96
       wb217.dbg: gc/hierarchical-heap.c:572: HM_HH_getHeapAtDepth: Assertion `depth <= thread->currentDepth' failed.
-each run's full stacks: /home/jlse/mpl-gc/repro/out/linux-wb270/20261126-172745/out/*.gdb
-done: /home/jlse/mpl-gc/repro/out/linux-wb270/20261126-172745
+each run's full stacks: ~/mpl-gc/repro/out/linux-wb270/20261126-172745/out/*.gdb
+done: ~/mpl-gc/repro/out/linux-wb270/20261126-172745

@@ -24,3 +24,6 @@ Copies of the small text results of real Linux runs (WSL2 x86-64, 16 cores / 32 
 - `linux-2026-11-27-1839-linux-wb270b-summary.txt` (16,261 bytes)
   - source: `mpl-gc/repro/out/linux-wb270b/20261127-183904/summary.txt`
   - machine: `uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; cores: 32` (from the file itself)
+
+Paths: the Linux machine's home directory is written `~` in these files (it was spelled out in the originals, which
+are otherwise unchanged and kept in the owner's local archive).

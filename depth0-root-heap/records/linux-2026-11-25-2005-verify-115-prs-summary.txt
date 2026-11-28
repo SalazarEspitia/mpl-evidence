@@ -6,7 +6,7 @@ PR 35 (option 1): fork/gc-depth0-callbacks-in-caller = 03fd1f0fb PROTOTYPE: HHC:
 PR 34 (E): fork/gc-depth0-one-heap = b45eddb4c PROTOTYPE: switchToThread: assert a heapless thread was made
 parts: D W L ; limit 600 s and 4000 MB per run
 mlton: MLton 20210117+dfsg-3
-compilers: main /home/jlse/mpl-gc/variants/verify-2192268879/build/bin/mpl; 23 /home/jlse/mpl-gc/variants/verify-400698046/build/bin/mpl; 35 /home/jlse/mpl-gc/variants/verify-2588057759/build/bin/mpl; 34 /home/jlse/mpl-gc/variants/verify-836017484/build/bin/mpl; 
+compilers: main ~/mpl-gc/variants/verify-2192268879/build/bin/mpl; 23 ~/mpl-gc/variants/verify-400698046/build/bin/mpl; 35 ~/mpl-gc/variants/verify-2588057759/build/bin/mpl; 34 ~/mpl-gc/variants/verify-836017484/build/bin/mpl; 
 == D. depth-0 cases
 PASS  loop, PR 23 (A), release, procs 1: exit0, 3 MB, 2 heaps in use: as MLton
 PASS  loop, PR 23 (A), debug, procs 1: exit0, 3 MB, 2 heaps in use: as MLton
@@ -181,4 +181,4 @@ NOTE  nestleakpb (after the boot), PR 35 (option 1), procs 1: 9 heaps in use, 12
 NOTE  nestleakpb (after the boot), PR 35 (option 1), procs 4: 31 heaps in use, 1224 MB (output as main's)
 NOTE  nestleakpb (after the boot), PR 34 (E), procs 1: 1008 heaps in use, 1219 MB (output as main's)
 NOTE  nestleakpb (after the boot), PR 34 (E), procs 4: 1026 heaps in use, 1240 MB (output as main's)
-== summary: 134 PASS, 0 FAIL (output: /home/jlse/mpl-gc/repro/out/verify-115/20261125-200508)
+== summary: 134 PASS, 0 FAIL (output: ~/mpl-gc/repro/out/verify-115/20261125-200508)

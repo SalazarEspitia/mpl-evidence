@@ -74,3 +74,5 @@ Copies of the small text results of real Linux runs (WSL2 x86-64, 16 cores / 32 
   - identical copies: `mpl-gc/notes/wsl2-2026-11-18g/pmb/20261118-140215/raw.tsv`
   - machine: `uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64` (from machine.txt beside it)
 
+Paths: the Linux machine's home directory is written `~` in these files (it was spelled out in the originals, which
+are otherwise unchanged and kept in the owner's local archive).

@@ -45,3 +45,5 @@ Copies of the small text results of real Linux runs (WSL2 x86-64, 16 cores / 32 
   - identical copies: `mpl-gc-linux-archive/transfer-out-2026-11-22/verify.log`
   - machine: `no uname line; the file's paths are under the Linux machine's home folder` (from the file itself)
 
+Paths: the Linux machine's home directory is written `~` in these files (it was spelled out in the originals, which
+are otherwise unchanged and kept in the owner's local archive).

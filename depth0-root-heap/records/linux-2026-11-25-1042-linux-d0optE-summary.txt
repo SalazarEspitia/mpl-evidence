@@ -5,9 +5,9 @@ refs/bundle/d0-opt1-pr = cd88f82a1 PROTOTYPE: keep the write barrier as on main;
 refs/bundle/d0-optE = 14baabf54 PROTOTYPE: assert the one-heap invariant before the boot
 parts: W D T R E P ; limit 600 s (debug runtime 600 s) and 4000 MB per run
 mlton: MLton 20210117+dfsg-3
-main: /home/jlse/mpl-gc/variants/verify-2192268879/build/bin/mpl
-option 1: /home/jlse/mpl-gc/variants/verify-534206035/build/bin/mpl
-E: /home/jlse/mpl-gc/variants/verify-2947183141/build/bin/mpl
+main: ~/mpl-gc/variants/verify-2192268879/build/bin/mpl
+option 1: ~/mpl-gc/variants/verify-534206035/build/bin/mpl
+E: ~/mpl-gc/variants/verify-2947183141/build/bin/mpl
 == W. build warnings (file and message, no line numbers), E against main
   the same set as main's (0 distinct)
 == D. depth-0 cases: main, option 1 (o1), E (e, edbg) and MLton; outputs against MLton's
@@ -179,4 +179,4 @@ round 5 nest mlton: exit1, 1.1 s, peak 36 MB
   geomean time ratio e/main, procs 8: 1.010 over 23 benchmarks
   geomean time ratio e/main, procs 16: 1.015 over 23 benchmarks
   outputs compared for 92 benchmark/procs pairs; any difference is listed above
-done: /home/jlse/mpl-gc/repro/out/linux-d0optE/20261125-104221
+done: ~/mpl-gc/repro/out/linux-d0optE/20261125-104221

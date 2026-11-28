@@ -171,4 +171,4 @@ probe procs 32, delay 2000: 8 of 8 printed a summary (0 did not); torn entries 0
   debug run 1: exit0 after 199 s, right
   debug run 2: exit0 after 97 s, Program terminated with signal SIGSEGV, Segmentation fault., class A, fault 0x18: HM_foreachPublic HM_foreachRemembered HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc 
   debug run 3: exit0 after 115 s, Program terminated with signal SIGSEGV, Segmentation fault., class A, fault 0x18: HM_foreachPublic HM_foreachRemembered HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc 
-done: /home/jlse/mpl-gc/repro/out/linux-crash2/20261123-011936
+done: ~/mpl-gc/repro/out/linux-crash2/20261123-011936

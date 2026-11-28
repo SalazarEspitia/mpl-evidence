@@ -162,4 +162,4 @@ probe procs 32, delay 2000: 8 of 8 printed a summary (0 did not); torn entries 0
     threads at the limit (top frames):  GC_handler x7; assertSuperBlockOkay x1; 0x000055555559a7e6 in assertSuperBlockOkay x1;
   debug run 2: exit0 after 162 s, right
   debug run 3: exit0 after 30 s
-done: /home/jlse/mpl-gc/repro/out/linux-crash2/20261122-205255
+done: ~/mpl-gc/repro/out/linux-crash2/20261122-205255

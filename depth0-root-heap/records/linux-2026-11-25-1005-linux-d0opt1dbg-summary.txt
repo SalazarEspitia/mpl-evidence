@@ -11,7 +11,7 @@ S.sigcb.1: TIMEOUT after 250 s, local collections :
   signals (first sample): SigQ: 34/255427 SigPnd: 0000000000000000 ShdPnd: 0000000000000000 SigBlk: 0000000000000000 
   gdb could not attach (process, check the setting of /proc/sys/kernel/yama/ptrace_scope, or try); runs under gdb until one reaches the limit (at most 3)
   under gdb, try 1: TIMEOUT after 285 s
-  stacks (/home/jlse/mpl-gc/repro/out/linux-d0opt1dbg/20261125-100515/out/S.sigcb.undergdb.1.out):  assertSuperBlockOkay x1;
+  stacks (~/mpl-gc/repro/out/linux-d0opt1dbg/20261125-100515/out/S.sigcb.undergdb.1.out):  assertSuperBlockOkay x1;
     Thread 1 (Thread 0x7ffff7f25740 (LWP 1311840) "sigcb.o1dbg"): < assertSuperBlockOkay < assertSuperBlockListOkay < assertBlockAllocatorOkay < freeBlocks < HM_freeChunkWithInfo < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect < Chunk_1
 S.sigcb.2: TIMEOUT after 250 s, local collections : 
   /proc over 8 s at the limit (100 ticks = 1 s of CPU): task 1359120: R +805 ticks; 
@@ -48,4 +48,4 @@ M.postboot.p1: TIMEOUT after 240 s, local collections :
 M.postboot.b16k.p1: exit0 after 4 s, local collections 0: 1000000 10035 
 M.postboot.p4: TIMEOUT after 240 s, local collections : 
 M.postboot.b16k.p4: exit0 after 5 s, local collections 2: 1000000 10035 
-done: /home/jlse/mpl-gc/repro/out/linux-d0opt1dbg/20261125-100515
+done: ~/mpl-gc/repro/out/linux-d0opt1dbg/20261125-100515

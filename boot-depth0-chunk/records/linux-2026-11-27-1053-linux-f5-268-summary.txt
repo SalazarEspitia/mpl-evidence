@@ -4,9 +4,9 @@ dc5ddf163 = dc5ddf163 Merge pull request #267 from MPLLang/decheck-objptr-gcstat
 fork/fix-boot-depth0-chunk = 28c4bef9b switch-thread: move a thread at depth >= 1 off a depth-0 chunk when it
 fork/fix-refflatten-cas-unify = 3d5f7bdd2 regression: refFlatten and compareAndSwap
 parts: F S R U ; limit 300 s and 4000 MB per run; peaks from: linux
-main: /home/jlse/mpl-gc/variants/verify-3972307802/build/bin/mpl
-f5:   /home/jlse/mpl-gc/variants/verify-870480572/build/bin/mpl
-rf:   /home/jlse/mpl-gc/variants/verify-3054954624/build/bin/mpl
+main: ~/mpl-gc/variants/verify-3972307802/build/bin/mpl
+f5:   ~/mpl-gc/variants/verify-870480572/build/bin/mpl
+rf:   ~/mpl-gc/variants/verify-3054954624/build/bin/mpl
 == F. fork 5: top-ref, n 100000, peak memory (expected output 5050)
   main procs 1: peaks (MiB): 542.9 542.9 542.9
   f5 procs 1: peaks (MiB): 3.4 3.4 3.4
@@ -65,4 +65,4 @@ rf:   /home/jlse/mpl-gc/variants/verify-3054954624/build/bin/mpl
   rf: 254 tests: 207 pass, 9 diff, 1 compile-fail, 31 ran without .ok, 6 nonterm built
   rf differs from main (2 lines in reg/diff.txt; expected: ref-flatten-cas, which main lacks): < ref-flatten-cas COMPILE-FAIL|> ref-flatten-cas PASS|
   main's DIFF and COMPILE-FAIL tests: 1 2 filesys real ref-flatten-cas same-fringe serialize textio thread-switch thread0 thread1 
-done: /home/jlse/mpl-gc/repro/out/linux-f5-268/20261127-105357
+done: ~/mpl-gc/repro/out/linux-f5-268/20261127-105357

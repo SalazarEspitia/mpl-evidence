@@ -11,7 +11,7 @@ S.d0dbg: TIMEOUT after 250 s, peak 111 MB | pre: 55 |
   /proc over 8 s at the limit (100 ticks = 1 s of CPU): task 3243669: R +803 ticks; 
   voluntary_ctxt_switches: 0 ... voluntary_ctxt_switches: 0 nonvoluntary_ctxt_switches: 374 
   gdb could not attach (process, check the setting of /proc/sys/kernel/yama/ptrace_scope, or try); again under gdb
-  under gdb: TIMEOUT after 285 s; stacks (/home/jlse/mpl-gc/repro/out/linux-d0dbg/20261123-050940/out/S.d0dbg.undergdb):  HM_assertChunkListInvariants x1;
+  under gdb: TIMEOUT after 285 s; stacks (~/mpl-gc/repro/out/linux-d0dbg/20261123-050940/out/S.d0dbg.undergdb):  HM_assertChunkListInvariants x1;
 == C. the cause, procs 1
 C.d0dbg.hb100ms: exit0 after 386 s (wall 6:26.12), peak 111 MB | pre: 55 880003 20000000 55 | local collections 20;
 C.d0dbg.b16k: exit0 after 12 s (wall 0:12.37), peak 111 MB | pre: 55 880003 20000000 55 | local collections 18;
@@ -38,4 +38,4 @@ C.prdbg.nowalk: exit0 after 10 s (wall 0:09.73), peak 111 MB | pre: 55 880003 20
 == M. main's debug boot, procs 1, limit 240 s
 M.maindbg: TIMEOUT after 240 s, peak 438 MB | |
 M.maindbg.b16k.hb100ms: TIMEOUT after 240 s, peak 1443 MB | pre: 55 |
-done: /home/jlse/mpl-gc/repro/out/linux-d0dbg/20261123-050940
+done: ~/mpl-gc/repro/out/linux-d0dbg/20261123-050940

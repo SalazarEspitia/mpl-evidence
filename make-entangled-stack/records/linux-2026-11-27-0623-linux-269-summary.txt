@@ -4,8 +4,8 @@ thread stack (ulimit -s, KiB): 8192
 parts: S D P; n: 20000 50000 100000 500000; procs: 4 16; runs S 5, P 2; limit 120 s, 3 GB
 main: dc5ddf163 = dc5ddf163 Merge pull request #267 from MPLLang/decheck-objptr-gcstate
 fix:  refs/bundle/up-make-entangled-worklist = 430be9162 decheck: visit an entangled object's fields one at a time
-builds: main /home/jlse/mpl-gc/variants/verify-3972307802/build/bin/mpl
-        fix  /home/jlse/mpl-gc/variants/verify-619327748/build/bin/mpl
+builds: main ~/mpl-gc/variants/verify-3972307802/build/bin/mpl
+        fix  ~/mpl-gc/variants/verify-619327748/build/bin/mpl
 == S. release runtime: right runs of 5 (other results listed)
   procs 4 n 20000 main: 5/5
   procs 4 n 20000 fix: 5/5
@@ -31,4 +31,4 @@ builds: main /home/jlse/mpl-gc/variants/verify-3972307802/build/bin/mpl
   main 2: rc=0, numbers 4999087, sorted md5 5af56a7335d4
   fix 1: rc=0, numbers 4999087, sorted md5 5af56a7335d4
   fix 2: rc=0, numbers 4999087, sorted md5 5af56a7335d4
-done: /home/jlse/mpl-gc/repro/out/linux-269/20261127-062345
+done: ~/mpl-gc/repro/out/linux-269/20261127-062345
