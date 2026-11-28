@@ -172,4 +172,4 @@ or fail.
 `refs`, `build`, `run`, `regsuite`, `examples`, `collect FOLDER DEST` (a folder's tables in the results-branch
 shape, `DEST/FOLDER/PLATFORM.*`), `combine`, `index [--check]`.
 
-I used AI coding assistants (large language models) to investigate this, write the scripts, and draft this description.
+I used AI coding assistants (large language models) to investigate this, help write the change, and draft this description. I've verified the change myself and reviewed it.
