@@ -3,7 +3,9 @@
 **Upstream (MPLLang/mpl):** [issue 274](https://github.com/MPLLang/mpl/issues/274); upstream PRs [272](https://github.com/MPLLang/mpl/pull/272) (A) and [273](https://github.com/MPLLang/mpl/pull/273) (B), open. **Fork PR (SalazarEspitia/mpl):** [PR 30](https://github.com/SalazarEspitia/mpl/pull/30) and [PR 31](https://github.com/SalazarEspitia/mpl/pull/31), the review copies of the two upstream PRs.
 
 **Run:** `./ev run crash-family-2` (or `./run.sh` here). It builds upstream `main` dc5ddf163, each fix on it, and
-both, then prints the table and writes it to `out/results.md`.
+both, then prints the table and writes it to `out/results.md`. Two parts (`PARTS="ccscope wcspace"`, the default,
+or either): `ccscope`, below, and [`wcspace`](#wcspace-a-second-reproducer-of-a-mpllangmpl272), a second program
+run on main and with one fix each.
 
 **Claim.** One stress program, `ccscope`, ends in three different crashes in the public remembered sets, the
 lists of entangled pointers that other processors read while they grow:
@@ -78,3 +80,56 @@ CI's (`PROCS="16 32"` on one; GAPS row 5 defers those runs).
 **Records.** [`records/`](records/): three Linux runs of `repro/linux-crash2.sh` part A (WSL2 x86-64, 16 cores /
 32 threads): 2026-11-22 and 11-23 on the earlier main ddb5b5c08 with the fixes' first versions, and 2026-11-26 on
 dc5ddf163 with the PRs as opened (the table above).
+
+## wcspace: a second reproducer of A (MPLLang/mpl#272)
+
+**Claim.** A program written for another purpose, `wcspace`, crashes on Linux with the same SIGSEGV at 0x18 in
+`HM_foreachPublic` from `HM_HHC_collectLocal`, and of three fixes tried one at a time on main only
+[MPLLang/mpl#272](https://github.com/MPLLang/mpl/pull/272) removes it: it is class A, and wcspace reproduces the
+bug independently of `ccscope`.
+
+**The program.** `wcspace.sml` (from the owner's notes, `repro/cases/entangle-wrong/`; the same file as
+`stale-suspects/wcspace.sml`): in each level a producer overwrites the messages of a mailbox its parent owns while a
+concurrent consumer reads them, an entangled read each, with allocation between rounds so that collections run
+inside the loop. It prints `bad 0` when every message is intact.
+
+**Run.** The part `wcspace` runs `wcspace small 20 200 2000 4 20000` with `@mpl max-cc-depth 6` (the cell `deep`
+of `repro/linux-entangle-wrong.sh`) and the records' runtime options (`gc-summary`, `log-level
+"block-allocator:info cc-collection:info"`, `block-usage-sample-interval 200m`; `WC_LOG=0` for `gc-summary` alone)
+on four builds, one run of each in turn, 5 runs per build (`WC_RUNS`) at procs 4 (`WC_PROCS`; 3 on a machine with
+fewer than 4 cores). Its crashes are classed as `ccscope`'s (rows `wcspace classes: ...`). Each run's output is
+kept compressed (the log is about 12 MB a run).
+
+| Name | What | Commit |
+|---|---|---|
+| `up-dc5d` (main) | upstream main dc5ddf163 | dc5ddf163 |
+| `cf2-a` (a) | + MPLLang/mpl#272 (`fix-foreach-public-appended`, SalazarEspitia/mpl#30): `remembered-set.c` | 36ce2e291 |
+| `cf2-b` (b) | + MPLLang/mpl#273 (`fix-public-remset-publish`, SalazarEspitia/mpl#31, three commits) | ecef7ab9c |
+| `lgc260` (lgc) | 5677a3830 + the fix for MPLLang/mpl#260 (`fix-lgc-stale-suspects`, SalazarEspitia/mpl#19): `hierarchical-heap-collection.c` | b3a633108 |
+
+Each is a fork PR head checked by its full commit; outside `docs/` each changes main by one fix.
+
+**Expected.** Linux x86-64 (WSL2, 16 cores, 32 threads), part D of `repro/linux-entangle-wrong.sh`
+(2026-11-28), 10 runs per build at each of procs 4, 8 and 16, the four builds alternating:
+
+| Build | right | crashes in `HM_foreachPublic` (procs 4, 8, 16) | of them at 0x18 | other crashes |
+|---|---|---|---|---|
+| main | 10 of 30 | 7 (2, 3, 2) | 7 | 13 |
+| + MPLLang/mpl#272 | 16 of 30 | 0 | 0 | 14 |
+| + MPLLang/mpl#273 | 12 of 30 | 4 (2, 1, 1) | 4 | 14 |
+| + the fix for MPLLang/mpl#260 | 11 of 30 | 10 (2, 3, 5) | 8 | 9 |
+
+With parts A and C (main, the base and weak cells, in `stale-suspects/`): main 18 such crashes in 60 runs, the base,
+which has MPLLang/mpl#272's fix, 0 in 30, weak cells 0 in 60. The other crashes, in the local collector
+(`forwardHHObjptr`, `tryUnpinOrKeepPinned`, the stale-suspect class of `stale-suspects/`) and in the block allocator
+(`localFreeBlocks`), stay on every one-fix build; the fix for MPLLang/mpl#260 alone doesn't remove the
+local-collector ones. On macOS arm64 class A shows too: in two runs of each build (2026-11-28), A once with
+MPLLang/mpl#273 and once with the fix for MPLLang/mpl#260, none on main or with MPLLang/mpl#272 (the other runs
+right). The program also gives wrong results on every build there at times (a separate finding).
+
+**What EXPECT means here.** One hard expectation, MPLLang/mpl#272's claim: no class-A crash with it. Main's class A
+is a soft expectation on Linux only: at procs 4 it shows in 2 of 10 runs, so 5 runs can miss it. At procs 4 on CI's
+runners the comparison is thin; the counts above need procs 4-16 and 10 runs each, a local run with
+`PARTS=wcspace WC_PROCS="4 8 16" WC_RUNS=10` (high-core, not CI; GAPS row 5 of the notes defers those runs).
+
+**Records.** [`records/`](records/): part D's `summary.txt` and `runs.tsv`.

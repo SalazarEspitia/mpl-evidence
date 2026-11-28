@@ -2,7 +2,7 @@
 
 **Finding:** HM_foreachPublic and the appended chunk (A); release/acquire publication (B); entangled store into a freed public remset chunk (C). **Numbers:** upstream PRs 272, 273, issue 274 / fork PRs 30, 31. **Topic name (review suggestion):** `crash-family-2/`.
 
-**What the Linux runs show:** class A ends 50/80 runs of main dc5ddf163 and 43/80 with B alone, 0/160 with A; class B never seen on Linux (0 in 800 runs over three sessions); class C remains with A and B (ab: 7 of 20 runs at procs 16, 14 of 20 at procs 32).
+**What the Linux runs show:** class A ends 50/80 runs of main dc5ddf163 and 43/80 with B alone, 0/160 with A; class B never seen on Linux (0 in 800 runs over three sessions); class C remains with A and B (ab: 7 of 20 runs at procs 16, 14 of 20 at procs 32). A second program, wcspace (the part `wcspace`, 2026-11-28): A in 7 of 30 runs of main, none with PR 272.
 
 Copies of the small text results of real Linux runs (WSL2 x86-64, 16 cores / 32 threads, 4 KiB pages) only; binaries, per-run outputs and core files stay in the sources. Each copy is byte-identical to its source (checked with a byte comparison when copied, 2026-11-27). Times are the Linux machine's local time (PST), as the files give them. Files named `history-*` back a superseded version of the change. Machine line: where the file itself has no `uname` line, it comes from the file named.
 
@@ -34,6 +34,21 @@ Copies of the small text results of real Linux runs (WSL2 x86-64, 16 cores / 32 
 - `linux-2026-11-26-1224-linux-crash2-summary.txt` (35,475 bytes)
   - source: `mpl-gc-linux-archive/transfer-out-2026-11-26-crash2-up/20261126-122359/summary.txt`
   - machine: `uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32` (from the file itself)
+
+## 2026-11-28 01:07: `repro/linux-entangle-wrong.sh`, part D (the part `wcspace`)
+
+- **Script:** repro/linux-entangle-wrong.sh part D: wcspace, cell deep (`small 20 200 2000 4 20000`, `max-cc-depth 6`), on main and on three fork PR heads, each main plus one fix; 10 runs at procs 4, 8 and 16, the four builds alternating; after the table, a line per build counting the crashes in `HM_foreachPublic`
+- **Command:** `PARTS=D ./linux-entangle-wrong.sh`
+- **Refs:** main dc5ddf163; cf2a 36ce2e291 (SalazarEspitia/mpl#30, MPLLang/mpl#272); cf2b ecef7ab9c (SalazarEspitia/mpl#31, MPLLang/mpl#273); lgc260 b3a633108 (SalazarEspitia/mpl#19, the fix for MPLLang/mpl#260), on 5677a3830
+- **What it shows:** crashes in `HM_foreachPublic` in 7 of 30 runs of main, 0 with MPLLang/mpl#272, 4 with MPLLang/mpl#273, 10 with the fix for MPLLang/mpl#260 (8 at 0x18)
+- `linux-2026-11-28-0107-linux-entangle-wrong-summary.txt` (23,162 bytes)
+  - source: `mpl-gc/repro/out/linux-entangle-wrong/20261128-010736/summary.txt`
+  - identical copies: `TRANSFER/out/linux-entangle-wrong/20261128-010736/` (the transfer drive; `summary.txt` and `runs.tsv`)
+  - machine: `uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; processors: 32` (from the file itself)
+- `linux-2026-11-28-0107-linux-entangle-wrong-runs.tsv` (13,010 bytes): one line per run
+  - source: `mpl-gc/repro/out/linux-entangle-wrong/20261128-010736/runs.tsv`
+
+Parts A and C of the same script (main, the base and weak cells) are in `stale-suspects/records/`.
 
 Paths: the Linux machine's home directory is written `~` in these files (it was spelled out in the originals, which
 are otherwise unchanged and kept in the owner's local archive).

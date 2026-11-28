@@ -100,6 +100,12 @@ ev_def cf2-ab 88d554578659387bb03c202ebf24ee2aaf625409 \
   "up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42 + fork:36ce2e291ad9bc91d63c6d9ea165353612377a03 + fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2" \
   "upstream main dc5ddf163 + fork PRs 30 and 31"
 
+# --- crash-family-2/'s part wcspace: fork PR 19's head (issue 260's fix), on upstream main 5677a3830 (dc5ddf163's
+#     code outside docs/), as part D of repro/linux-entangle-wrong.sh ran it
+ev_def lgc260 5423440ae212449f3bf8ee401ad104a674a76fa8 \
+  "fork:b3a633108b578192fcd696ebb8ea84f8caa7c111" \
+  "fix-lgc-stale-suspects (fork PR 19, issue 260's fix)"
+
 # --- refflatten-cas/ (issue 268): fork PR 37's head, on upstream main 5677a3830 (a compiler change)
 ev_def rf c9eee3a2267b794c742ea8b91f2a580edd458f3f \
   "fork:4a0c750189d6bf8301ec705dc246c98c8b9de76a" \
