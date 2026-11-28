@@ -1,0 +1,5 @@
+fun fib n = if n < 2 then n else fib (n-1) + fib (n-2)
+val a = Array.array (1, 0 : IntInf.int)
+fun left () = (fib 30; Array.update (a, 0, IntInf.pow (2, 100) + 1))
+val _ = ForkJoin.par (left, fn () => ())
+val () = print (IntInf.toString (Array.sub (a, 0) + 1) ^ "\n")
