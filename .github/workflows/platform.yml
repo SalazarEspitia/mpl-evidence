@@ -223,8 +223,6 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.folders) }}
-    env:
-      EV_KEEP: failed   # keep the output of the runs that weren't right only
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
