@@ -1,0 +1,97 @@
+726000000
+Thread [0]::
+GC type		time ms	 number		  bytes	      bytes/sec
+-------------	-------	-------	---------------	---------------
+HHLocal		     87	 10,262	     63,195,120	    726,380,689	
+total time: 581 ms
+total GC time: 87 ms (15.0%)
+total bytes allocated: 2,112,681,792 bytes
+local collections: 10,262
+local collections: wall time: 89 ms, plus 0 ms on remembered sets
+local collections: bytes in scope: 70,004,080,832 bytes
+local collections: bytes reclaimed: 1,339,759,480 bytes
+concurrent collections: 10
+concurrent collections: wall time: 21 ms
+concurrent collections: bytes in scope: 778,764,368 bytes
+concurrent collections: bytes reclaimed: 778,746,176 bytes
+max stack size: 1,792 bytes
+num hh allocated: 1533
+num hh freed: 1510
+num hh shared freed: 25
+num hh currently in use: 23
+current hh alloc capacity: 42
+current hh space util: 54.8%
+current max num hh dependants: 0
+current max dependant tree height: 0
+Thread [1]::
+GC type		time ms	 number		  bytes	      bytes/sec
+-------------	-------	-------	---------------	---------------
+HHLocal		     11	  9,197	         61,056	      5,550,545	
+total time: 581 ms
+total GC time: 11 ms (1.9%)
+total bytes allocated: 2,304,579,232 bytes
+local collections: 9,197
+local collections: wall time: 9 ms, plus 0 ms on remembered sets
+local collections: bytes in scope: 18,842,254,800 bytes
+local collections: bytes reclaimed: 1,719,781,376 bytes
+concurrent collections: 3
+concurrent collections: wall time: 150 ms
+concurrent collections: bytes in scope: 420,904,504 bytes
+concurrent collections: bytes reclaimed: 324,891,376 bytes
+max stack size: 1,792 bytes
+num hh allocated: 1955
+num hh freed: 1942
+num hh shared freed: 38
+num hh currently in use: 13
+current hh alloc capacity: 28
+current hh space util: 46.4%
+current max num hh dependants: 11
+current max dependant tree height: 6
+Thread [2]::
+GC type		time ms	 number		  bytes	      bytes/sec
+-------------	-------	-------	---------------	---------------
+HHLocal		      4	  9,997	         50,944	     12,736,000	
+total time: 581 ms
+total GC time: 4 ms (0.7%)
+total bytes allocated: 1,760,651,288 bytes
+local collections: 9,997
+local collections: wall time: 7 ms, plus 0 ms on remembered sets
+local collections: bytes in scope: 15,387,311,144 bytes
+local collections: bytes reclaimed: 1,433,327,520 bytes
+concurrent collections: 4
+concurrent collections: wall time: 141 ms
+concurrent collections: bytes in scope: 485,883,912 bytes
+concurrent collections: bytes reclaimed: 389,867,560 bytes
+max stack size: 1,792 bytes
+num hh allocated: 1627
+num hh freed: 1624
+num hh shared freed: 36
+num hh currently in use: 3
+current hh alloc capacity: 28
+current hh space util: 10.7%
+current max num hh dependants: 0
+current max dependant tree height: 0
+Thread [3]::
+GC type		time ms	 number		  bytes	      bytes/sec
+-------------	-------	-------	---------------	---------------
+HHLocal		      4	  8,218	         44,096	     11,024,000	
+total time: 581 ms
+total GC time: 4 ms (0.7%)
+total bytes allocated: 1,696,530,912 bytes
+local collections: 8,218
+local collections: wall time: 6 ms, plus 0 ms on remembered sets
+local collections: bytes in scope: 25,406,651,144 bytes
+local collections: bytes reclaimed: 1,242,173,624 bytes
+concurrent collections: 2
+concurrent collections: wall time: 300 ms
+concurrent collections: bytes in scope: 481,978,968 bytes
+concurrent collections: bytes reclaimed: 289,962,472 bytes
+max stack size: 1,792 bytes
+num hh allocated: 1410
+num hh freed: 1398
+num hh shared freed: 30
+num hh currently in use: 12
+current hh alloc capacity: 28
+current hh space util: 42.9%
+current max num hh dependants: 0
+current max dependant tree height: 0
