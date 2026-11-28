@@ -1,0 +1,162 @@
+### 2026-11-16 23:25 verify-prs: 1 2 3 4 5 6 7 8 9 10 11 all upto3
+--- cloning https://github.com/MPLLang/mpl.git into /home/jlse/mpl-gc/mpl
+--- adding remote fork = https://github.com/SalazarEspitia/mpl.git
+#11: fork/fix-gctask-handoff (f9aa18f70)
+upstream main: ca16e27ea Merge pull request #244 from konstde00/fix/227-uf-path-compr
+
+=== PR #1: cases [debug-rt ]
+--- building verify-2609468275 from: origin/main
+### verify-2609468275 = ca16e27ea Merge pull request #244 from konstde00/fix/227-uf-path-compr
+### no build to start from: full make (slow; needs MLton to bootstrap)
+### built: /home/jlse/mpl-gc/variants/verify-2609468275/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-2609468275/build-variant.log)
+--- building verify-3477974168 from: origin/main fork/fix-debug-decheck-memset
+### verify-3477974168 = f26765451 variant verify-3477974168: merge fork/fix-debug-decheck-mems
+### starting from /home/jlse/mpl-gc/variants/verify-2609468275/build
+### built: /home/jlse/mpl-gc/variants/verify-3477974168/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-3477974168/build-variant.log)
+before: FAIL  debug-rt    peak 2025 MB (KILLED-RSS)           main: clears an 8 GB table (killed past 2000 MB); fixed: ~3 MB
+after:  PASS  debug-rt    peak 3 MB (exit0)                   main: clears an 8 GB table (killed past 2000 MB); fixed: ~3 MB
+
+=== PR #2: cases [cgc ]
+--- reusing verify-2609468275 (origin/main)
+--- building verify-2914842676 from: origin/main fork/fix-cgc-stale-marks
+### verify-2914842676 = ff121a81b variant verify-2914842676: merge fork/fix-cgc-stale-marks
+### starting from /home/jlse/mpl-gc/variants/verify-2609468275/build
+### built: /home/jlse/mpl-gc/variants/verify-2914842676/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-2914842676/build-variant.log)
+before: FAIL  cgc         1/5 correct at procs 4              main: crashes (segfault/bus error/FAIL); fixed: 5/5 ok
+after:  PASS  cgc         5/5 correct at procs 4              main: crashes (segfault/bus error/FAIL); fixed: 5/5 ok
+
+=== PR #3: cases [intinf ]
+--- reusing verify-2609468275 (origin/main)
+--- building verify-1477998487 from: origin/main fork/fix-large-intinf-results
+### verify-1477998487 = 107ac0a11 variant verify-1477998487: merge fork/fix-large-intinf-resul
+### no build to start from: full make (slow; needs MLton to bootstrap)
+### built: /home/jlse/mpl-gc/variants/verify-1477998487/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-1477998487/build-variant.log)
+before: FAIL  intinf      1/3 correct (intinf-store:exit139 intinf-par:exit139 intinf-bitops:ok)  main: store and par segfault, bitops ok; fixed: all 3 ok
+after:  PASS  intinf      3/3 correct (intinf-store:ok intinf-par:ok intinf-bitops:ok)  main: store and par segfault, bitops ok; fixed: all 3 ok
+
+=== PR #4: cases [top-loop par-loop ]
+--- reusing verify-2609468275 (origin/main)
+--- building verify-1469600097 from: origin/main fork/gc-top-level-depth1
+### verify-1469600097 = 78a1e68f0 variant verify-1469600097: merge fork/gc-top-level-depth1
+### starting from /home/jlse/mpl-gc/variants/verify-2609468275/build
+### built: /home/jlse/mpl-gc/variants/verify-1469600097/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-1469600097/build-variant.log)
+before: FAIL  top-loop    peak 718 MB (exit0)                 main: ~640 MB; fixed (#4): ~4 MB
+        FAIL  par-loop    peak 799 MB (exit0)                 main: ~712 MB; #4 without the merge: grows with the loop; fixed: ~81 MB
+after:  PASS  top-loop    peak 3 MB (exit0)                   main: ~640 MB; fixed (#4): ~4 MB
+        PASS  par-loop    peak 81 MB (exit0)                  main: ~712 MB; #4 without the merge: grows with the loop; fixed: ~81 MB
+
+=== PR #5: cases [top-ref ]
+--- building verify-800603571 from: origin/main fork/fix-cgc-stale-marks fork/gc-top-level-depth1
+### verify-800603571 = 8fc9a0e20 variant verify-800603571: merge fork/gc-top-level-depth1
+### starting from /home/jlse/mpl-gc/variants/verify-1469600097/build
+### built: /home/jlse/mpl-gc/variants/verify-800603571/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-800603571/build-variant.log)
+--- building verify-611817531 from: origin/main fork/fix-boot-depth0-chunk fork/gc-top-level-depth1
+### verify-611817531 = 3c934e3c8 variant verify-611817531: merge fork/gc-top-level-depth1
+### starting from /home/jlse/mpl-gc/variants/verify-1469600097/build
+### built: /home/jlse/mpl-gc/variants/verify-611817531/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-611817531/build-variant.log)
+before: FAIL  top-ref     peak 558 MB (exit0)                 main: ~483 MB; #2+#5: ~481 MB; #2+#4+#5: ~4 MB
+after:  PASS  top-ref     peak 3 MB (exit0)                   main: ~483 MB; #2+#5: ~481 MB; #2+#4+#5: ~4 MB
+
+=== PR #6: cases [bytes-needed ]
+--- reusing verify-3477974168 (origin/main fork/fix-debug-decheck-memset)
+--- building verify-1341752217 from: origin/main fork/fix-debug-decheck-memset fork/fix-stale-bytes-needed
+### verify-1341752217 = ee5c67482 variant verify-1341752217: merge fork/fix-stale-bytes-needed
+### starting from /home/jlse/mpl-gc/variants/verify-1469600097/build
+### built: /home/jlse/mpl-gc/variants/verify-1341752217/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-1341752217/build-variant.log)
+before: FAIL  bytes-needed  0/3 pass on the debug runtime, procs 4  main+#1: frontier-invariant assertion 3/3; fixed: 3/3 ok (main alone: killed, see debug-rt)
+after:  PASS  bytes-needed  3/3 pass on the debug runtime, procs 4  main+#1: frontier-invariant assertion 3/3; fixed: 3/3 ok (main alone: killed, see debug-rt)
+
+=== PR #7: cases [block-size ]
+--- reusing verify-2609468275 (origin/main)
+--- building verify-2701258347 from: origin/main fork/fix-block-size-alignment
+### verify-2701258347 = f002420b4 variant verify-2701258347: merge fork/fix-block-size-alignme
+### starting from /home/jlse/mpl-gc/variants/verify-1341752217/build
+### built: /home/jlse/mpl-gc/variants/verify-2701258347/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-2701258347/build-variant.log)
+before: FAIL  block-size  8/18 ran (32K/64K/128K, procs 1/4); 48K refused: 0  main: macOS: most runs segfault; Linux x86-64: every procs-4 run segfaults; 48K refused only by an unrelated check; fixed: 18/18, 48K refused as not a power of two
+after:  PASS  block-size  18/18 ran (32K/64K/128K, procs 1/4); 48K refused: 1  main: macOS: most runs segfault; Linux x86-64: every procs-4 run segfaults; 48K refused only by an unrelated check; fixed: 18/18, 48K refused as not a power of two
+
+=== PR #8: cases [alloc-count ]
+--- reusing verify-2609468275 (origin/main)
+--- building verify-2404696792 from: origin/main fork/fix-bytes-allocated-stat
+Auto-merging runtime/gc/chunk.c
+### verify-2404696792 = 3cdf282ea variant verify-2404696792: merge fork/fix-bytes-allocated-st
+### starting from /home/jlse/mpl-gc/variants/verify-1341752217/build
+### built: /home/jlse/mpl-gc/variants/verify-2404696792/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-2404696792/build-variant.log)
+before: FAIL  alloc-count  count with GC / without: 1.13 (973 / 858 MB, 15 LGCs)  main: above 1 (collector chunks counted); fixed: 1.00
+after:  PASS  alloc-count  count with GC / without: 1.00 (734 / 734 MB, 15 LGCs)  main: above 1 (collector chunks counted); fixed: 1.00
+
+=== PR #9: cases [gc-summary ]
+--- reusing verify-2609468275 (origin/main)
+--- building verify-3094816027 from: origin/main fork/gc-summary-live-stats
+### verify-3094816027 = 5a68a6944 variant verify-3094816027: merge fork/gc-summary-live-stats
+### starting from /home/jlse/mpl-gc/variants/verify-1341752217/build
+### built: /home/jlse/mpl-gc/variants/verify-3094816027/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-3094816027/build-variant.log)
+before: FAIL  gc-summary  0 live-counter / 6 dead-counter lines; json.decoder.JSONDecodeError  main: 0 live, dead lines print 0, JSON rejected (trailing ', }'); fixed: live lines, no dead, JSON parses
+after:  PASS  gc-summary  4 live-counter / 0 dead-counter lines; JSON parses  main: 0 live, dead lines print 0, JSON rejected (trailing ', }'); fixed: live lines, no dead, JSON parses
+
+=== PR #10: cases [splittypes ]
+--- reusing verify-2609468275 (origin/main)
+--- building verify-732693899 from: origin/main fork/fix-splittypes-cas
+### verify-732693899 = fd06a2bca variant verify-732693899: merge fork/fix-splittypes-cas
+### no build to start from: full make (slow; needs MLton to bootstrap)
+### built: /home/jlse/mpl-gc/variants/verify-732693899/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-732693899/build-variant.log)
+before: FAIL  splittypes  2/5 same with passes on             main: t1-t3 fail to compile, t4-t5 pass; fixed: 5/5 (t1:Fail:_TypeError_(SSA):_Ssa t2:Fail:_SplitTypes t3:Fail:_SplitTypes t4:ok t5:ok)
+after:  PASS  splittypes  5/5 same with passes on             main: t1-t3 fail to compile, t4-t5 pass; fixed: 5/5 (t1:ok t2:ok t3:ok t4:ok t5:ok)
+
+=== PR #11: cases [gc-task-pins paregex ]
+--- reusing verify-2609468275 (origin/main)
+--- building verify-1355746410 from: origin/main fork/fix-gctask-handoff
+### verify-1355746410 = ce49eff15 variant verify-1355746410: merge fork/fix-gctask-handoff
+### starting from /home/jlse/mpl-gc/variants/verify-1341752217/build
+### built: /home/jlse/mpl-gc/variants/verify-1355746410/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-1355746410/build-variant.log)
+before: FAIL  gc-task-pins  1811 CGCs, 1810 pinned after the last; peak 15 MB (exit0)  main: +1 pinned per CGC (7,150-8,350 pinned, 117-137 MB on macOS arm64; all fixes but #11: 5,435, 90 MB); fixed: 0 pinned, about 10 MB
+        FAIL  paregex     p1: 6102 CGCs, 6101 pinned, 30 MB, 0.83 s; p4: 2021 CGCs, 0 pinned, 15 MB, 0.12 s; p8: 2259 CGCs, 1 pinned, 59 MB, 0.11 s  main: p1 +1 pinned per CGC (7,465 pinned, 123 MB, 3.1 s on macOS arm64); fixed: 0 pinned, about 6 MB, 0.15 s
+after:  PASS  gc-task-pins  1258 CGCs, 0 pinned after the last; peak 8 MB (exit0)  main: +1 pinned per CGC (7,150-8,350 pinned, 117-137 MB on macOS arm64; all fixes but #11: 5,435, 90 MB); fixed: 0 pinned, about 10 MB
+        PASS  paregex     p1: 4239 CGCs, 0 pinned, 9 MB, 0.13 s; p4: 2007 CGCs, 0 pinned, 16 MB, 0.12 s; p8: 2241 CGCs, 0 pinned, 20 MB, 0.12 s  main: p1 +1 pinned per CGC (7,465 pinned, 123 MB, 3.1 s on macOS arm64); fixed: 0 pinned, about 6 MB, 0.15 s
+
+=== all fixes combined (expect PASS everywhere)
+--- building verify-2379285570 from: origin/main fork/fix-boot-depth0-chunk fork/gc-top-level-depth1 fork/fix-debug-decheck-memset fork/gc-summary-live-stats fork/fix-splittypes-cas fork/fix-large-intinf-results fork/fix-block-size-alignment fork/fix-stale-bytes-needed fork/fix-bytes-allocated-stat fork/fix-gctask-handoff
+Auto-merging runtime/gc/local-heap.c
+Auto-merging runtime/gc/chunk.c
+Auto-merging runtime/gc/new-object.c
+Auto-merging basis-library/schedulers/spork/Scheduler.sml
+### verify-2379285570 = ed989811a variant verify-2379285570: merge fork/fix-gctask-handoff
+### no build to start from: full make (slow; needs MLton to bootstrap)
+### built: /home/jlse/mpl-gc/variants/verify-2379285570/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-2379285570/build-variant.log)
+PASS  cgc         5/5 correct at procs 4              main: crashes (segfault/bus error/FAIL); fixed: 5/5 ok
+PASS  top-loop    peak 3 MB (exit0)                   main: ~640 MB; fixed (#4): ~4 MB
+PASS  par-loop    peak 81 MB (exit0)                  main: ~712 MB; #4 without the merge: grows with the loop; fixed: ~81 MB
+PASS  top-ref     peak 3 MB (exit0)                   main: ~483 MB; #2+#5: ~481 MB; #2+#4+#5: ~4 MB
+PASS  debug-rt    peak 3 MB (exit0)                   main: clears an 8 GB table (killed past 2000 MB); fixed: ~3 MB
+PASS  gc-summary  4 live-counter / 0 dead-counter lines; JSON parses  main: 0 live, dead lines print 0, JSON rejected (trailing ', }'); fixed: live lines, no dead, JSON parses
+PASS  splittypes  5/5 same with passes on             main: t1-t3 fail to compile, t4-t5 pass; fixed: 5/5 (t1:ok t2:ok t3:ok t4:ok t5:ok)
+PASS  intinf      3/3 correct (intinf-store:ok intinf-par:ok intinf-bitops:ok)  main: store and par segfault, bitops ok; fixed: all 3 ok
+PASS  block-size  18/18 ran (32K/64K/128K, procs 1/4); 48K refused: 1  main: macOS: most runs segfault; Linux x86-64: every procs-4 run segfaults; 48K refused only by an unrelated check; fixed: 18/18, 48K refused as not a power of two
+PASS  bytes-needed  3/3 pass on the debug runtime, procs 4  main+#1: frontier-invariant assertion 3/3; fixed: 3/3 ok (main alone: killed, see debug-rt)
+PASS  alloc-count  count with GC / without: 1.00 (734 / 734 MB, 15 LGCs)  main: above 1 (collector chunks counted); fixed: 1.00
+PASS  gc-task-pins  258 CGCs, 0 pinned after the last; peak 5 MB (exit0)  main: +1 pinned per CGC (7,150-8,350 pinned, 117-137 MB on macOS arm64; all fixes but #11: 5,435, 90 MB); fixed: 0 pinned, about 10 MB
+
+=== #1-#3 combined: cases debug-rt  cgc  intinf  (expect PASS everywhere)
+--- building verify-4288039101 from: origin/main fork/fix-debug-decheck-memset fork/fix-cgc-stale-marks fork/fix-large-intinf-results
+### verify-4288039101 = 64122b91e variant verify-4288039101: merge fork/fix-large-intinf-resul
+### starting from /home/jlse/mpl-gc/variants/verify-1477998487/build
+### built: /home/jlse/mpl-gc/variants/verify-4288039101/build/bin/mpl (fresh; log: /home/jlse/mpl-gc/variants/verify-4288039101/build-variant.log)
+PASS  debug-rt    peak 3 MB (exit0)                   main: clears an 8 GB table (killed past 2000 MB); fixed: ~3 MB
+PASS  cgc         5/5 correct at procs 4              main: crashes (segfault/bus error/FAIL); fixed: 5/5 ok
+PASS  intinf      3/3 correct (intinf-store:ok intinf-par:ok intinf-bitops:ok)  main: store and par segfault, bitops ok; fixed: all 3 ok
+
+=== summary
+#1 [debug-rt ]: reproduced, and fixed
+#2 [cgc ]: reproduced, and fixed
+#3 [intinf ]: reproduced, and fixed
+#4 [top-loop par-loop ]: reproduced, and fixed
+#5 [top-ref ]: reproduced, and fixed
+#6 [bytes-needed ]: reproduced, and fixed
+#7 [block-size ]: reproduced, and fixed
+#8 [alloc-count ]: reproduced, and fixed
+#9 [gc-summary ]: reproduced, and fixed
+#10 [splittypes ]: reproduced, and fixed
+#11 [gc-task-pins paregex ]: reproduced, and fixed
+all fixes: 12 PASS, 0 FAIL (as expected)
+#1-#3 combined: 3 PASS, 0 FAIL of 3 (as expected)
+### done 23:46

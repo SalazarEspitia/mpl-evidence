@@ -115,6 +115,11 @@ ev_def ge f92f18121c99f93363bef179773645f6789054a1 \
   "fork:f2a77a3ebc5e0b28a7476b1d65d0deb7c3604f59" \
   "fix-groups-empty (fork PR 21)"
 
+# --- splittypes-cas/: fork PR 10's head, on upstream main 5677a3830 (a compiler change)
+ev_def st 1a7d5951d58ed169a97c5d4a0e5ac6b775196bcd \
+  "fork:0c0c65234e285edff6cca4f059b3c5644338e56e" \
+  "fix-splittypes-cas (fork PR 10)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
