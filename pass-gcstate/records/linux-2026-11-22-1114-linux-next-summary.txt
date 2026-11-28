@@ -1,0 +1,82 @@
+date: 2026-11-22 11:14 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+a3c3237c8 = a3c3237c8 Merge pull request #258 from MPLLang/spannable-revival
+refs/bundle/gc-depth0-before-scheduler = b7a28bbcc assign: no depth-0 pin between two depth-0 heaps before the boot
+refs/bundle/fix-groups-empty = 08ae32d0e int-inf.const-shift: keep one call site, so the test fails without the
+refs/bundle/cc-mark-sense-main = bb6c582d2 Check that objects kept in place by a local collection are PIN_ANY
+ddb5b5c08 = ddb5b5c08 Merge pull request #259 from SalazarEspitia/fix-intinf-pinned-header
+refs/bundle/fix-lgc-stale-suspects = 1877d883e LGC: drop the suspect entry of a pinned object whose chunk it frees
+refs/bundle/es-race-probe = b8b371f6b MEASUREMENT ONLY: ESPROBE_NOCHECK=1 turns the bad-suspect check off
+fork/pass-gcstate-group1 = 619f37ee6 Pass the GC_state to HM_HHC_collectLocal
+fork/pass-gcstate-group2 = cd8ab8393 Pass the GC_state to HM_storeInChunkListWithPurpose
+fork/pass-gcstate-group4 = 2a5bf3da5 Pass the GC_state to the GC_registerQueue* functions
+fork/pass-gcstate-group4-parallel = 5dbfaa2f8 Pass the GC_state to the Parallel_* functions that have no callers
+parts: D0 GE PR SS G256 
+== D0. depth-0 collection before the scheduler: main vs the branch (release, debug), MLton for reference
+loop, MLton: exit0, peak 1 MB: 100000000 
+loop, main, procs 1: exit0, peak 3596 MB: 100000000  (same as MLton)
+loop, d0, procs 1: exit0, peak 3 MB: 100000000  (same as MLton)
+loop, d0dbg, procs 1: exit0, peak 3 MB: 100000000  (same as MLton)
+live, MLton: exit0, peak 374 MB: 100000000 6 49985 
+live, main, procs 1: exit0, peak 5329 MB: 100000000 6 49985  (same as MLton)
+live, d0, procs 1: exit0, peak 236 MB: 100000000 6 49985  (same as MLton)
+live, d0dbg, procs 1: TIMEOUT, peak 236 MB:  (DIFFERS from MLton)
+boot, main, procs 1: exit0, peak 1633 MB: pre: 55 880003 20000000 55 
+boot, main, procs 4: exit0, peak 1635 MB: pre: 55 880003 20000000 55 
+boot, d0, procs 1: exit0, peak 109 MB: pre: 55 880003 20000000 55 
+boot, d0, procs 4: exit0, peak 114 MB: pre: 55 880003 20000000 55 
+boot, d0dbg, procs 1: TIMEOUT, peak 109 MB: pre: 55 
+boot, d0dbg, procs 4: TIMEOUT, peak 115 MB: pre: 55 
+export, MLton: exit0, peak 1 MB: 100000000 100035 
+export, main, procs 1: KILLED-RSS, peak 6063 MB:  (DIFFERS from MLton)
+export, d0, procs 1: exit0, peak 4 MB: 100000000 100035  (same as MLton)
+export, d0dbg, procs 1: exit0, peak 4 MB: 100000000 100035  (same as MLton)
+xheapa, MLton: exit0, peak 27 MB: 2000 801997 
+xheapa, main, procs 1: exit0, peak 2144 MB: 2000 801997  (same as MLton)
+xheapa, d0, procs 1: exit0, peak 26 MB: 2000 801997  (same as MLton)
+xheapa, d0dbg, procs 1: exit0, peak 27 MB: 2000 801997  (same as MLton)
+xheapb, MLton: exit0, peak 15 MB: 10 
+xheapb, main, procs 1: exit0, peak 2177 MB: 10  (same as MLton)
+xheapb, d0, procs 1: exit0, peak 26 MB: 10  (same as MLton)
+xheapb, d0dbg, procs 1: exit0, peak 26 MB: 10  (same as MLton)
+== GE. the IntInf groups-empty fix: constant shifts compiled with main and with the fix
+const-shift, main: COMPILE FAILS: Fail: LimitCheck.restrictAllocInBlock: groups empty
+shift-24191, main: compiles; prints 24191, right
+shift-24192, main: COMPILE FAILS: Fail: LimitCheck.restrictAllocInBlock: groups empty
+shift-24223, main: COMPILE FAILS: Fail: LimitCheck.restrictAllocInBlock: groups empty
+shift-25600, main: COMPILE FAILS: Fail: LimitCheck.restrictAllocInBlock: groups empty
+const-shift, fix: compiles; prints 24223, right
+shift-24191, fix: compiles; prints 24191, right
+shift-24192, fix: compiles; prints 24192, right
+shift-24223, fix: compiles; prints 24223, right
+shift-25600, fix: compiles; prints 25600, right
+== PR. examples' primes at procs 4 with design 4, 500 runs (each killed after 30 s if still running)
+primes, design 4, procs 4: 500 right, 0 wrong, 0 hung, of 500
+== SS. the suspect-set crash: main ddb5b5c08 vs the fix, then the probe (expected output: procs P mode safe F sum S bad 0)
+msvspots main procs 2 ewt: 2 right, 8 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots fix procs 2 ewt: 4 right, 6 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots main procs 3 ewt: 1 right, 9 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots fix procs 3 ewt: 4 right, 6 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots main procs 4 ewt: 0 right, 10 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots fix procs 4 ewt: 6 right, 4 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots main procs 8 ewt: 0 right, 10 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots fix procs 8 ewt: 6 right, 4 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots main procs 4 ewt (frequent CCs): 0 right, 5 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots fix procs 4 ewt (frequent CCs): 1 right, 4 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots main procs 4 ew: 3 right, 2 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots fix procs 4 ew: 2 right, 3 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots probe procs 4 ewt [ESPROBE_NOFIX=1]: 0 right, 0 crashed, 0 wrong output, 0 hung, 5 stopped at a bad suspect; first: esprobe: BAD SUSPECT at copySuspect (LGC) (list depth 2): 0x0000727afde35910 in a chunk freed by LGC, purpose 0 (block magic 0xfa000001)
+msvspots probe procs 4 ewt [ESPROBE_NOFIX=0]: 0 right, 0 crashed, 0 wrong output, 0 hung, 5 stopped at a bad suspect; first: esprobe: BAD SUSPECT at clear_suspect (join) (list depth 1): 0x00007a824c086070 in a chunk freed by LGC, purpose 0 (block magic 0xfa000001)
+msvspots probe procs 4 ewt [ESPROBE_NOCHECK=1 ESPROBE_NOFIX=1]: 0 right, 5 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+msvspots probe procs 4 ewt [ESPROBE_NOCHECK=1 ESPROBE_NOFIX=0]: 2 right, 3 crashed, 0 wrong output, 0 hung, 0 stopped at a bad suspect
+== G256. the four #256 PRs: each built alone, then all four merged onto ddb5b5c08 and the examples run
+build fork/pass-gcstate-group1: OK; warnings outside block-allocator.c: 0
+build fork/pass-gcstate-group2: OK; warnings outside block-allocator.c: 0
+build fork/pass-gcstate-group4: OK; warnings outside block-allocator.c: 0
+build fork/pass-gcstate-group4-parallel: OK; warnings outside block-allocator.c: 0
+build all four merged: OK; warnings outside block-allocator.c: 0
+examples, all four #256 merged, rel runtime, procs 1: 13 of 13 pass
+examples, all four #256 merged, rel runtime, procs 4: 13 of 13 pass
+examples, all four #256 merged, dbg runtime, procs 1: 13 of 13 pass
+examples, all four #256 merged, dbg runtime, procs 4: 13 of 13 pass
+done: ~/mpl-gc/repro/out/linux-next/20261122-111437

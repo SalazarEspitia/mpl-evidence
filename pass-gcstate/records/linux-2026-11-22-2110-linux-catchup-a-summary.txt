@@ -1,0 +1,78 @@
+date: 2026-11-22 21:10 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+main: ddb5b5c08 = ddb5b5c08 Merge pull request #259 from SalazarEspitia/fix-intinf-pinne
+parts: M S Z 
+== M. the merge train (cases/merge-train/merge-order.txt) onto ddb5b5c08: merges, build, examples
+merged: pass-gcstate-group1: fork/pass-gcstate-group1 = 619f37ee6 Pass the GC_state to HM_HHC_collectLocal
+merged: pass-gcstate-group2: fork/pass-gcstate-group2 = cd8ab8393 Pass the GC_state to HM_storeInChunkListWithPurpose
+merged: pass-gcstate-group4: fork/pass-gcstate-group4 = 2a5bf3da5 Pass the GC_state to the GC_registerQueue* functions
+merged: pass-gcstate-group4-parallel: fork/pass-gcstate-group4-parallel = 7c864c118 Pass the GC_state to the Parallel_* functions that have no c
+merged: hh-retire-dependants: fork/hh-retire-dependants = 10b1a27dc hh: HM_HH_freeAllDependants always retires the dependants
+merged: fix-lgc-stale-suspects: fork/fix-lgc-stale-suspects = 1375820da LGC: drop the suspect entry of a pinned object whose chunk i
+merged: fix-groups-empty: fork/fix-groups-empty = a49e30d6e int-inf.const-shift: keep one call site, so the test fails w
+merged: gc-current-heap-size: refs/catchup-a/gc-current-heap-size = 3db936dea MPL.GC.currentHeapSize: the blocks the runtime holds
+merged: gc-max-heap-size: refs/catchup-a/gc-max-heap-size = e4d425831 MPL.GC.maxHeapSize: the peak of the blocks in use
+merged: gc-summary-heap-size: refs/catchup-a/gc-summary-heap-size = c44256985 gc-summary: the heap's size at exit and at its peak
+merged: gc-cpu-time: refs/catchup-a/gc-cpu-time = 2904c5b86 gc-summary: each processor's own total time
+merged: gc-stat-counter-fixes: refs/catchup-a/gc-stat-counter-fixes = e14981723 Tracing: the live-block counter adds the blocks granted
+merged: gc-retire-dead-stats: refs/catchup-a/gc-retire-dead-stats = 03e30e3fa statistics: remove the fields nothing updates
+merged: gc-depth0-before-scheduler: refs/catchup-a/gc-depth0-before-scheduler = 6623ca4c9 HH: end root-heap collections when the boot moves the origin
+all merged: 14 branches
+build merge-train: OK; warnings: the same set as main's; outside block-allocator.c: 0
+examples, the merge train, rel runtime, procs 1: 13 of 13 pass
+examples, the merge train, rel runtime, procs 4: 13 of 13 pass
+examples, the merge train, dbg runtime, procs 1: 13 of 13 pass
+examples, the merge train, dbg runtime, procs 4: 13 of 13 pass
+== S. the #106 PRs, each on its own (n 4000000, rounds 20, procs 1 4)
+  gc-current-heap-size: refs/catchup-a/gc-current-heap-size = 3db936dea MPL.GC.currentHeapSize: the blocks the runtime holds
+  gc-max-heap-size: refs/catchup-a/gc-max-heap-size = e4d425831 MPL.GC.maxHeapSize: the peak of the blocks in use
+  gc-summary-heap-size: refs/catchup-a/gc-summary-heap-size = c44256985 gc-summary: the heap's size at exit and at its peak
+  gc-cpu-time: refs/catchup-a/gc-cpu-time = 2904c5b86 gc-summary: each processor's own total time
+  gc-stat-counter-fixes: refs/catchup-a/gc-stat-counter-fixes = e14981723 Tracing: the live-block counter adds the blocks granted
+  gc-retire-dead-stats: refs/catchup-a/gc-retire-dead-stats = 03e30e3fa statistics: remove the fields nothing updates
+build PR1-gc-current-heap-size: OK; warnings: the same set as main's; outside block-allocator.c: 0
+PR 1 check1 procs 1: exit0; after the build current 454.8 MiB, after the drop 686.6 MiB; peak RSS 693.9 MiB: plausible (between the tree's 305.2 MiB and peak RSS)
+PR 1 check1 procs 4: exit0; after the build current 452.9 MiB, after the drop 31.2 MiB; peak RSS 495.8 MiB: plausible (between the tree's 305.2 MiB and peak RSS)
+build PR2-gc-max-heap-size: OK; warnings: the same set as main's; outside block-allocator.c: 0
+PR 2 heapsize procs 1: exit0; built 455.9 MiB, final peak 696.7 MiB, reader min 455.9 MiB, peak RSS 705.0 MiB: peak 1.2% below peak RSS; reader's min not below the tree
+PR 2 heapsize procs 4: exit0; built 453.5 MiB, final peak 869.2 MiB, reader min 453.5 MiB, peak RSS 881.5 MiB: peak 1.4% below peak RSS; reader's min not below the tree
+build PR3-gc-summary-heap-size: OK; warnings: the same set as main's; outside block-allocator.c: 0
+PR 3 heapsize procs 1: exit0; built 455.6 MiB, final peak 696.6 MiB, reader min 455.6 MiB, peak RSS 704.4 MiB: peak 1.1% below peak RSS; reader's min not below the tree
+  Heap section: heap in use at exit: 1,503,232 bytes heap in use, peak: 730,464,256 bytes (within 126,976 bytes) heap mapped at exit: 734,003,200 bytes -> peak 1.1% below peak RSS
+PR 3 heapsize procs 4: exit0; built 453.3 MiB, final peak 894.9 MiB, reader min 453.3 MiB, peak RSS 911.6 MiB: peak 1.8% below peak RSS; reader's min not below the tree
+  Heap section: heap in use at exit: 930,807,808 bytes heap in use, peak: 938,356,736 bytes (within 507,904 bytes) heap mapped at exit: 956,301,312 bytes -> peak 1.8% below peak RSS
+build PR5-gc-cpu-time: OK; warnings: the same set as main's; outside block-allocator.c: 0
+PR 5 check5 pr5 procs 1: exit0, tree sums agree; 1 'total time' lines (0 not recorded), 1/1 local/concurrent CPU-time lines, largest GC share 80.4%: CPU-time lines for each processor, GC share at most 100%
+    first processor: total time: 5,138 ms (user 4,871 ms, system 267 ms)|total GC time: 4,131 ms (80.4%)|local collections: cpu time: user 303 ms, system 16 ms|concurrent collections: cpu time: user 3,811 ms, system 0 ms|
+PR 5 check5 main procs 1: exit0, tree sums agree; 1 'total time' lines (0 not recorded), 0/0 local/concurrent CPU-time lines, largest GC share 6.3%
+    first processor: total time: 5,208 ms|total GC time: 326 ms (6.3%)|
+PR 5 check5 pr5 procs 4: exit0, tree sums agree; 4 'total time' lines (1 not recorded), 4/4 local/concurrent CPU-time lines, largest GC share 42.9%: CPU-time lines for each processor, GC share at most 100%
+    first processor: total time: 1,122 ms (user 948 ms, system 174 ms)|total GC time: 432 ms (38.5%)|local collections: cpu time: user 94 ms, system 14 ms|concurrent collections: cpu time: user 324 ms, system 0 ms|
+PR 5 check5 main procs 4: exit0, tree sums agree; 4 'total time' lines (0 not recorded), 0/0 local/concurrent CPU-time lines, largest GC share 12.9%
+    first processor: total time: 699 ms|total GC time: 74 ms (10.6%)|
+build PR6-gc-stat-counter-fixes: OK; warnings: the same set as main's; outside block-allocator.c: 0
+PR 6 check5 procs 1: local collections' bytes in scope, summed: main 321.12 GB, PR 6 0.94 GB (smaller; 2.88 GB allocated)
+PR 6 check5 procs 4: local collections' bytes in scope, summed: main 1.72 GB, PR 6 1.34 GB (smaller; 2.88 GB allocated)
+PR 6 trace6 main procs 2: exit0, sum 10120000; 192625 LIVE_BLOCKS events; first 9 last -476746 min -478322 max 2400
+PR 6 trace6 pr6 procs 2: exit0, sum 10120000; 192855 LIVE_BLOCKS events; first 9 last 3254 min 9 max 6549: never negative
+build PR4-gc-retire-dead-stats: OK; warnings: the same set as main's; outside block-allocator.c: 0
+PR 4 check4-removed: does not compile, as expected: Error: check4-removed.sml 3.34-3.66.
+  check4-removed with main: compiles
+PR 4 check4 pr4: exit0, 8 of 8 statistics printed: bytesAllocated 72076200 maxBytesLive 0 
+  JSON (pr4): parses; 2 perThread entries; 4 fields per thread: gcStats, gcTime, bytesAllocated, maxStackSize
+PR 4 check4 main: exit0, 8 of 8 statistics printed: bytesAllocated 72074056 maxBytesLive 0 
+  JSON (main): parses; 2 perThread entries; 17 fields per thread: gcStats, gcTime, syncTime, syncStats, critTime, bspTime, maxPauseTime, bytesAllocated, bytesPromoted, maxGlobalHeapBytesLive, maxGlobalHeapSize, maxHHLCS, maxHHLCHS, maxStackSize, numCardsMarked, bytesScannedMinor, bytesHashConsed
+== Z. #229's two alternatives, each on ddb5b5c08: build, examples
+  hh-free-dependants-payload: refs/catchup-a/hh-free-dependants-payload = a0f995190 hh: free the heap record too when HM_HH_freeAllDependants fr
+build hh-free-dependants-payload: OK; warnings: the same set as main's; outside block-allocator.c: 0
+examples, hh-free-dependants-payload, rel runtime, procs 1: 13 of 13 pass
+examples, hh-free-dependants-payload, rel runtime, procs 4: 13 of 13 pass
+examples, hh-free-dependants-payload, dbg runtime, procs 1: 13 of 13 pass
+examples, hh-free-dependants-payload, dbg runtime, procs 4: 13 of 13 pass
+  hh-free-dependants-die: refs/catchup-a/hh-free-dependants-die = 706470ef6 hh: HM_HH_freeAllDependants dies instead of freeing at once
+build hh-free-dependants-die: OK; warnings: the same set as main's; outside block-allocator.c: 0
+examples, hh-free-dependants-die, rel runtime, procs 1: 13 of 13 pass
+examples, hh-free-dependants-die, rel runtime, procs 4: 13 of 13 pass
+examples, hh-free-dependants-die, dbg runtime, procs 1: 13 of 13 pass
+examples, hh-free-dependants-die, dbg runtime, procs 4: 13 of 13 pass
+done: ~/mpl-gc/repro/out/linux-catchup-a/20261122-211059

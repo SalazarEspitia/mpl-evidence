@@ -165,6 +165,8 @@ ev_def up-a3c3 049f3e4aa89b956a3d09a8ce534a0acd0bb4cbb4 "up:a3c3237c87125e8536f7
 ev_def up-ddb5 8653a8057a20aab975943fadb02f13cb7757ee58 "up:ddb5b5c08ec0115eddc66a3bfe202469d19f9a5c" "upstream main ddb5b5c08 (PR 259's merge; before PR 246)"
 ev_def up-6384 228ec6b9c441b3a335a64a2fc35934ab8bb12f4f "up:6384f3815806725f8a2683db253dc8264e9a0661" "upstream main 6384f3815 (PR 246's merge; before PR 247)"
 ev_def up-9418 1c5f5d54f83b1d05cdfb51ef01c8bacc9a7d4e29 "up:9418c55cef7de2c49b7564070497b65cfc14cf08" "upstream main 9418c55ce (PR 247's merge)"
+ev_def up-bd82 81b9bc4d7b02eda6940fd838cc9c9390654d92f1 "up:bd820dc405babd8949b911c43472ab4446ea90ab" "upstream main bd820dc40 (before PRs 263-266)"
+ev_def up-73b5 1040ce6d6e26c6646b957ed646e7c5d8ecbb6d56 "up:73b576a619fb7ac725c56622e3b0cb3012a168d2" "upstream main 73b576a61 (PR 264's merge, the last of 263-266)"
 
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
