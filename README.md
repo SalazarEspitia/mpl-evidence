@@ -46,6 +46,7 @@ has its own mark: a macOS job that never gets a runner reddens the macOS mark on
 | `linux-x86_64.yml` | `ubuntu-latest` | the reference platform (MPL's README lists it; upstream's CI runs there). One job per build and one per folder, in parallel |
 | `linux-aarch64.yml` | `ubuntu-24.04-arm` | not in MPL's README, so its jobs may fail without failing the run (`continue-on-error`). Ubuntu has no arm64 MLton, so it comes from MLton's own release |
 | `darwin-arm64.yml` | `macos-latest` | serial: one job builds every compiler, one after the other, and a second runs every folder, because GitHub runs few macOS jobs at a time and cancels the ones left waiting |
+| `watch.yml` | `ubuntu-latest` | weekly (Mondays 06:17 UTC) and on dispatch: upstream main's head in place of `main`, each folder with `WATCH=yes` (`./ev watch`); `watch.md` to the `results` branch, and an issue here only when something changed |
 
 The platform workflows run on a push to `main` that changes anything but documentation (`*.md`, `docs/`) or
 another platform's caller, and on dispatch, with three inputs: `folder` (folders to run; empty: all), `runs` (runs
