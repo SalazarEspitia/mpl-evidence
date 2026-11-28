@@ -105,6 +105,11 @@ ev_def rf c9eee3a2267b794c742ea8b91f2a580edd458f3f \
   "fork:4a0c750189d6bf8301ec705dc246c98c8b9de76a" \
   "fix-refflatten-cas-unify (fork PR 37)"
 
+# --- boot-depth0-chunk/: fork PR 5's head, on upstream main 5677a3830
+ev_def f5 a2b33dbd9b1f668e2c99fe74a29f41c794c2f928 \
+  "fork:a0d46dd851aadc753be2c3f4f5156582930eec5c" \
+  "fix-boot-depth0-chunk (fork PR 5)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi

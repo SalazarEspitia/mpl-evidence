@@ -1,0 +1,66 @@
+# The boot thread's depth-0 chunk (fork PR 5)
+
+**Upstream (MPLLang/mpl):** related to [issue 115](https://github.com/MPLLang/mpl/issues/115) (the root heap is never collected); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** [PR 5](https://github.com/SalazarEspitia/mpl/pull/5) (branch `fix-boot-depth0-chunk`).
+
+**Run:** `./ev run boot-depth0-chunk` (or `./run.sh` here). It builds upstream `main` and the fork PR's head if
+they aren't built yet, then prints the table and writes it to `out/results.md`.
+
+**Claim.** At boot, the spork scheduler moves the original thread from depth 0 to depth 1 (`HH.setDepth
+(originalThread, 1)`), but `GC_HH_setDepth` changes only the thread's depth: the thread keeps bump-allocating in
+the current chunk of the depth-0 root heap until something moves it to a depth-1 chunk (that chunk filling up, a
+large array, the first promoted `par`). So a program's first top-level objects are allocated at depth 0. The root
+heap is never collected (issue 115), and a pointer stored into a depth-0 object pins its target, so every value
+ever stored into such a ref or array stays until exit. The fork PR moves a thread at depth 1 or deeper off a
+depth-0 chunk when it resumes, and the same program runs in a few megabytes.
+
+**The change** (four commits on upstream main 5677a3830, head a0d46dd85; runtime only, `switch-thread.c` and
+`hierarchical-heap-collection.c`): when a thread at depth 1 or more resumes on a depth-0 chunk, it gets a fresh
+chunk at its depth, and a local collection never resumes allocating in a depth-0 chunk at depth 1 or deeper. (An
+earlier version changed the scheduler instead; its commits are in the branch.)
+
+**The programs** (the owner's `repro/cases/fork5/`, unchanged).
+
+- `top-ref.sml`: a top-level ref given a fresh 100-element list n times (`top-ref N`, default 100000); prints the
+  last list's sum, 5050. The same program as `repro/cases/top-level-ref.sml`.
+- `stress.sml`: a correctness stress for the top level: a growing live structure kept in a top-level ref,
+  top-level refs and arrays updated with fresh data, and `par` phases that read and build on it. It prints
+  `OK SUM N`; `ref-200.txt`, `ref-300.txt`, `ref-2000.txt` are the outputs to expect (MLton's, as recorded in the
+  notes).
+
+**Run.** Two parts (`PARTS`):
+
+- `peak`: `top-ref 100000` at procs 1 and 4 (3 on machines with fewer than 4 cores), main and the fix alternating,
+  3 runs each (`RUNS`); a row per procs gives the largest peak of each build against 64 MB. Then `top-ref 2000` with
+  `@mpl log-level hh-promotion:info` at procs 1, counting the `remembered downptr 0->1` lines: one per update on
+  main, none with the fix.
+- `stress`: `stress 300` at procs 1 and 4, main and the fix, 2 runs each (`SRUNS`), against `ref-300.txt`; the
+  fix's debug runtime at `stress 200`, procs 1 and 2.
+
+All compiled with `-default-type int64`.
+
+**Expected.**
+
+| Row | Linux x86-64 (16 cores, 32 threads), 2026-11-27 | macOS arm64, 2026-11-27 |
+|---|---|---|
+| top-ref peak, procs 1 | main 543 MB, the fix 3.4 MB | main 546 MB, the fix 3-4 MB |
+| top-ref peak, procs 4 | main 566-572 MB, the fix 7.4-8.2 MB (10 of 10) | main 484-494 MB, the fix 8 MB (36 of 36) |
+| `remembered downptr 0->1` lines, n 2000 | main 2000, the fix 0 | the same |
+| stress, 300 rounds | the fix as MLton at procs 1, 4, 8, 16 (3 runs each) | as MLton, release and debug |
+| stress, debug runtime, 200 rounds | the fix as MLton at procs 1, 2, 4, no assertion | as MLton |
+
+**What EXPECT means here** (`manifest.sh`). Every program is expected right on both builds. The memory rows are not
+a race: main keeps every value stored, so main above 64 MB and the fix at or below it are hard expectations, as is
+the count of log lines.
+
+**Longer stress runs.** With 2000 rounds, main's peak grows with the processors and the fix's doesn't (macOS, 5
+runs each, alternating: procs 4 main 1287-1504 MB, the fix 44-49; procs 8 main 1346-1808, the fix 69-137). On
+Linux at procs 8 neither grew with the default 4 KiB blocks (main 251-356 MB, the fix 173-301); with
+`@mpl block-size 16K` (macOS's block size) main grew there too (1814-2175 MB) and the fix stayed at 132-194. So the
+procs-8 difference came from the block size, not the platform. These runs need 8 processors, and the 2000-round
+main runs need about 2 GB; they are records, not CI rows (GAPS row 5 of the notes defers the high-core runs).
+
+**Records.** [`records/`](records/): the Linux run of `repro/linux-f5-268.sh` parts F and S (2026-11-27 10:53,
+main dc5ddf163 against dc5ddf163 + the PR as it was then, 28c4bef9b; the head a0d46dd85 is the same change rebased
+onto 5677a3830), and, as `history-*`, the earlier Linux runs of 2026-11-16 to 11-18 on the old pairing that needed
+fork PRs 2 and 4 under it. The repeated 2000-round runs above are in the notes (`repro/out/linux-f5-268/`
+20261127-141139 and 20261127-184731, `tests/fork5-dc5d/`).
