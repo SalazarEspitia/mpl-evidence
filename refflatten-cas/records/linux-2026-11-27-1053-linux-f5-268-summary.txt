@@ -1,0 +1,68 @@
+date: 2026-11-27 10:53 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+dc5ddf163 = dc5ddf163 Merge pull request #267 from MPLLang/decheck-objptr-gcstate
+fork/fix-boot-depth0-chunk = 28c4bef9b switch-thread: move a thread at depth >= 1 off a depth-0 chunk when it
+fork/fix-refflatten-cas-unify = 3d5f7bdd2 regression: refFlatten and compareAndSwap
+parts: F S R U ; limit 300 s and 4000 MB per run; peaks from: linux
+main: /home/jlse/mpl-gc/variants/verify-3972307802/build/bin/mpl
+f5:   /home/jlse/mpl-gc/variants/verify-870480572/build/bin/mpl
+rf:   /home/jlse/mpl-gc/variants/verify-3054954624/build/bin/mpl
+== F. fork 5: top-ref, n 100000, peak memory (expected output 5050)
+  main procs 1: peaks (MiB): 542.9 542.9 542.9
+  f5 procs 1: peaks (MiB): 3.4 3.4 3.4
+  main procs 4: peaks (MiB): 570.1 571.9 565.6
+  f5 procs 4: peaks (MiB): 8.1 8.2 7.9 7.6 7.9 7.4 8.2 7.4 8.2 7.6
+  remembered downptr 0->1 lines, n 2000, procs 1:
+    main: 2000
+    f5: 0
+== S. fork 5's stress test against MLton's outputs
+  f5-300-p1-1: exit0, same as MLton, peak 9.0 MiB, assertions 0
+  f5-300-p1-2: exit0, same as MLton, peak 9.0 MiB, assertions 0
+  f5-300-p1-3: exit0, same as MLton, peak 9.0 MiB, assertions 0
+  f5-300-p4-1: exit0, same as MLton, peak 74.0 MiB, assertions 0
+  f5-300-p4-2: exit0, same as MLton, peak 75.2 MiB, assertions 0
+  f5-300-p4-3: exit0, same as MLton, peak 74.4 MiB, assertions 0
+  f5-300-p8-1: exit0, same as MLton, peak 101.5 MiB, assertions 0
+  f5-300-p8-2: exit0, same as MLton, peak 93.6 MiB, assertions 0
+  f5-300-p8-3: exit0, same as MLton, peak 98.0 MiB, assertions 0
+  f5-300-p16-1: exit0, same as MLton, peak 129.5 MiB, assertions 0
+  f5-300-p16-2: exit0, same as MLton, peak 149.7 MiB, assertions 0
+  f5-300-p16-3: exit0, same as MLton, peak 131.1 MiB, assertions 0
+  main-2000-p1: exit0, same as MLton, peak 785.2 MiB, assertions 0
+  f5-2000-p1: exit0, same as MLton, peak 9.5 MiB, assertions 0
+  main-2000-p4: exit0, same as MLton, peak 1581.0 MiB, assertions 0
+  f5-2000-p4: exit0, same as MLton, peak 198.0 MiB, assertions 0
+  main-2000-p8: exit0, same as MLton, peak 196.2 MiB, assertions 0
+  f5-2000-p8: exit0, same as MLton, peak 222.2 MiB, assertions 0
+  f5dbg-200-p1: exit0, same as MLton, peak 9.2 MiB, assertions 0
+  f5dbg-200-p2: exit0, same as MLton, peak 13.0 MiB, assertions 0
+  f5dbg-200-p4: exit0, same as MLton, peak 19.7 MiB, assertions 0
+== R. issue 268 (rf = fork PR 37)
+  1. issue 268's program (expected: main fails to compile; main with refFlatten off and rf print 0)
+     main:                 COMPILE FAILS: TypeError (SSA2)
+     main, refFlatten off: 0
+     rf:                   0
+  2. the fix's regression test, regression/ref-flatten-cas.sml (expected: main fails to compile; rf prints its .ok)
+     main: COMPILE FAILS: TypeError (SSA2)
+     rf:   output matches .ok (10 lines)
+  3. the variants: does rf print what main prints with refFlatten off?
+     t268b    main: COMPILE FAILS: TypeError (SSA2)    rf same as refFlatten off (0 1 )
+     t268c    main: COMPILE FAILS: TypeError (SSA2)    rf same as refFlatten off (0 0 )
+     t268d    main: 0 1                                rf same as refFlatten off (0 1 )
+     t268e    main: COMPILE FAILS: TypeError (SSA2)    rf same as refFlatten off (0 1 0 )
+     t268f    main: COMPILE FAILS: TypeError (SSA2)    rf same as refFlatten off (0 1 1 )
+     t268g    main: COMPILE FAILS: TypeError (SSA2)    rf same as refFlatten off (0 7 1 )
+     t268h    main: 0 7                                rf same as refFlatten off (0 7 )
+     t268i    main: COMPILE FAILS: TypeError (SSA2)    rf same as refFlatten off (0 1 0 )
+     t268j    main: COMPILE FAILS: TypeError (SSA2)    rf same as refFlatten off (10 )
+     t268k    main: COMPILE FAILS: TypeError (SSA2)    rf same as refFlatten off (0 1 )
+     t268l    main: COMPILE FAILS: TypeError (SSA2)    rf same as refFlatten off (3 4 )
+     t268all  main: COMPILE FAILS: TypeError (SSA2)    rf same as refFlatten off (0 1 0 0 0 1 0 0 1 1 0 7 1 0 1 0 10 3 4 )
+     rf the same as main with refFlatten off: 12 of 12
+     t268all, rf: output matches t268all.ok
+== U. MPL's regression suite, main and rf, test by test
+  main: 254 tests: 206 pass, 9 diff, 2 compile-fail, 31 ran without .ok, 6 nonterm built
+  rf: 254 tests: 207 pass, 9 diff, 1 compile-fail, 31 ran without .ok, 6 nonterm built
+  rf differs from main (2 lines in reg/diff.txt; expected: ref-flatten-cas, which main lacks): < ref-flatten-cas COMPILE-FAIL|> ref-flatten-cas PASS|
+  main's DIFF and COMPILE-FAIL tests: 1 2 filesys real ref-flatten-cas same-fringe serialize textio thread-switch thread0 thread1 
+done: /home/jlse/mpl-gc/repro/out/linux-f5-268/20261127-105357

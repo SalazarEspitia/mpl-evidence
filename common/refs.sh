@@ -100,6 +100,11 @@ ev_def cf2-ab 88d554578659387bb03c202ebf24ee2aaf625409 \
   "up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42 + fork:36ce2e291ad9bc91d63c6d9ea165353612377a03 + fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2" \
   "upstream main dc5ddf163 + fork PRs 30 and 31"
 
+# --- refflatten-cas/ (issue 268): fork PR 37's head, on upstream main 5677a3830 (a compiler change)
+ev_def rf c9eee3a2267b794c742ea8b91f2a580edd458f3f \
+  "fork:4a0c750189d6bf8301ec705dc246c98c8b9de76a" \
+  "fix-refflatten-cas-unify (fork PR 37)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
