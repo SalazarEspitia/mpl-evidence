@@ -1,0 +1,101 @@
+date: 2026-11-26 05:40 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+parts: S A L; cells: p3.ewt p4.ewt p5.ewt p6.ewt p8.ewt; runs: S 5 per cell and build, R 2; limit 120 s
+perf: perf version 6.8.12; perf_event_paranoid: 2
+load before the runs: 0.07 0.02 0.00 1/572 933152
+ref cc-suspects-keep: refs/bundle/cc-suspects-keep = 510d69f83 (expected 510d69f83)
+ref cc-suspects-weakcells: fork/cc-suspects-weakcells = 7f0b0f289 (expected 7f0b0f289)
+build keep: verify-714864671 from refs/bundle/cc-suspects-keep
+build weak: verify-1579152289 from fork/cc-suspects-weakcells
+perf stat events: task-clock,page-faults,minor-faults,instructions:u,cycles:u,branch-misses:u,L1-dcache-load-misses:u,dTLB-load-misses:u (hardware counters counted in the trial: 5 of 5)
+== S. counts, keep and weak alternating
+keep p3.ewt: 5 right; medians, each column on its own: wall 3.977 s (3.824-3.994), user 11.324 s (10.978-11.400), sys 0.139 s (0.091-0.296), GC 1203 ms, LGCs 9317, CCs 151, entanglements 14345, suspects -, instructions 108358858339, cycles 54404999045, page faults 24932
+weak p3.ewt: 5 right; medians, each column on its own: wall 3.990 s (3.852-4.134), user 11.465 s (10.940-11.885), sys 0.166 s (0.107-0.365), GC 1122 ms, LGCs 9561, CCs 160, entanglements 13045, suspects 10394, instructions 108657678490, cycles 55664679710, page faults 24518
+keep p4.ewt: 5 right; medians, each column on its own: wall 2.075 s (1.998-2.141), user 7.454 s (3.708-7.865), sys 0.239 s (0.190-4.161), GC 1230 ms, LGCs 10833, CCs 152, entanglements 12770, suspects -, instructions 107861982951, cycles 36354626509, page faults 28291
+weak p4.ewt: 5 right; medians, each column on its own: wall 2.881 s (2.852-2.897), user 10.644 s (8.278-10.869), sys 0.158 s (0.062-2.527), GC 1157 ms, LGCs 14492, CCs 150, entanglements 14335, suspects 13989, instructions 108709465332, cycles 50711756983, page faults 28288
+keep p5.ewt: 5 right; medians, each column on its own: wall 2.497 s (2.429-2.635), user 10.840 s (10.664-11.400), sys 0.482 s (0.401-0.585), GC 1212 ms, LGCs 23065, CCs 115, entanglements 28695, suspects -, instructions 107749004561, cycles 51743949541, page faults 37204
+weak p5.ewt: 5 right; medians, each column on its own: wall 2.128 s (2.066-2.166), user 8.941 s (8.856-9.395), sys 0.417 s (0.247-0.614), GC 1189 ms, LGCs 20877, CCs 117, entanglements 28730, suspects 20941, instructions 107945678497, cycles 43141014254, page faults 35967
+keep p6.ewt: 5 right; medians, each column on its own: wall 1.913 s (1.895-1.944), user 9.133 s (8.728-9.286), sys 0.638 s (0.462-1.152), GC 1210 ms, LGCs 32107, CCs 98, entanglements 37270, suspects -, instructions 107944041694, cycles 44035976757, page faults 43605
+weak p6.ewt: 5 right; medians, each column on its own: wall 2.267 s (2.217-2.374), user 11.208 s (10.795-11.562), sys 0.587 s (0.306-0.712), GC 1178 ms, LGCs 36248, CCs 106, entanglements 36760, suspects 21429, instructions 109010838967, cycles 53137131020, page faults 40881
+keep p8.ewt: 5 right; medians, each column on its own: wall 1.890 s (1.871-1.927), user 10.943 s (9.224-11.264), sys 0.924 s (0.554-2.549), GC 1370 ms, LGCs 61740, CCs 103, entanglements 41130, suspects -, instructions 110949366022, cycles 49647112133, page faults 50233
+weak p8.ewt: 5 right; medians, each column on its own: wall 1.632 s (1.602-1.679), user 8.957 s (5.625-9.264), sys 1.010 s (0.602-4.334), GC 1278 ms, LGCs 56313, CCs 106, entanglements 40640, suspects 25890, instructions 110963597296, cycles 41334249820, page faults 49009
+  (user CPU and instructions up = more work; wall up with CPU flat = waiting; sys and page faults up = the kernel)
+== A. EBR_leaveQuiescentState, p4.ewt: hot lines and instructions
+  sampling cycles:u
+  record keep: exit0, wall 2.089 s
+        20.17%  [.] GC_sequenceAllocate                       -      -            
+        13.14%  [.] Chunk_3                                   -      -            
+         7.46%  [.] EBR_leaveQuiescentState                   -      -            
+         7.00%  [.] CC_workList_push                          -      -            
+         6.32%  [.] Assignable_writeBarrier                   -      -            
+         4.47%  [.] forwardHHObjptr                           -      -            
+         3.94%  [.] HM_HHC_collectLocal                       -      -            
+         3.01%  [.] relocateObject                            -      -            
+  keep, EBR_leaveQuiescentState by source line:
+         2.34%  EBR_leaveQuiescentState+105
+         1.11%  EBR_leaveQuiescentState+65
+         0.75%  EBR_leaveQuiescentState+169
+         0.66%  EBR_leaveQuiescentState+33
+         0.40%  EBR_leaveQuiescentState+173
+         0.33%  EBR_leaveQuiescentState+87
+         0.33%  EBR_leaveQuiescentState+246
+         0.23%  EBR_leaveQuiescentState+98
+         0.22%  EBR_leaveQuiescentState+92
+         0.13%  EBR_leaveQuiescentState+183
+         0.11%  EBR_leaveQuiescentState+37
+         0.08%  EBR_leaveQuiescentState+338
+         0.07%  EBR_leaveQuiescentState+108
+         0.06%  EBR_leaveQuiescentState+124
+         0.06%  EBR_leaveQuiescentState+147
+  keep, its hottest instructions (full listing in out/A.keep.annotate):
+       31.42 :   546c9:  mov    %rax,%rdx
+       14.88 :   546a1:  mov    %rdi,0x10(%rsp)
+       10.03 :   54709:  mov    0x8(%rbp),%rsi
+        8.89 :   54681:  mov    0x8(%rsi),%rsi
+        5.38 :   5470d:  jmp    546e6 <EBR_leaveQuiescentState+0x86>
+        4.43 :   546b7:  xor    %edx,%edx
+        4.37 :   54756:  mov    %rax,0x18(%rsp)
+        3.07 :   546c2:  shl    $0x4,%edx
+        2.91 :   546bc:  mov    %ecx,%eax
+  record weak: exit0, wall 2.823 s
+        21.58%  [.] GC_sequenceAllocate                       -      -            
+        15.64%  [.] EBR_leaveQuiescentState                   -      -            
+        13.97%  [.] Chunk_3                                   -      -            
+         7.26%  [.] Assignable_writeBarrier                   -      -            
+         4.43%  [.] CC_workList_push                          -      -            
+         3.11%  [.] forwardHHObjptr                           -      -            
+         2.50%  [.] HM_HHC_collectLocal                       -      -            
+         2.48%  [.] relocateObject                            -      -            
+  weak, EBR_leaveQuiescentState by source line:
+         3.55%  EBR_leaveQuiescentState+35
+         2.83%  EBR_leaveQuiescentState+117
+         2.06%  EBR_leaveQuiescentState+30
+         1.36%  EBR_leaveQuiescentState+39
+         1.31%  EBR_leaveQuiescentState+75
+         1.23%  EBR_leaveQuiescentState+187
+         0.78%  EBR_leaveQuiescentState+267
+         0.71%  EBR_leaveQuiescentState+192
+         0.49%  EBR_leaveQuiescentState+97
+         0.35%  EBR_leaveQuiescentState+204
+         0.14%  EBR_leaveQuiescentState+105
+         0.11%  EBR_leaveQuiescentState+120
+         0.09%  EBR_leaveQuiescentState+108
+         0.08%  EBR_leaveQuiescentState+152
+         0.07%  EBR_leaveQuiescentState+130
+  weak, its hottest instructions (full listing in out/A.weak.annotate):
+       22.67 :   542c3:  mov    0x8(%rsi),%rsi
+       18.08 :   54315:  mov    %rax,%rdx
+       13.18 :   542be:  mov    0x10(%r12),%r14
+        8.72 :   542c7:  mov    %eax,%r15d
+        8.38 :   542eb:  mov    %rcx,0x10(%rsp)
+        7.86 :   5435b:  mov    0x8(%r12),%rsi
+        4.96 :   543ab:  mov    %rax,0x28(%rsp)
+        4.51 :   54360:  jmp    54333 <EBR_leaveQuiescentState+0x93>
+        3.15 :   54301:  mov    %edx,%edi
+        2.21 :   5436c:  movl   $0x0,0x64(%r14)
+  perf c2c: not supported here (skipped)
+== L. layout, p4.ewt with GLIBC_TUNABLES=glibc.malloc.tcache_count=0, keep and weak alternating
+  keep: wall, user, sys per run: 2.057/7.484/0.081 2.022/7.394/0.106 2.036/7.477/0.045 
+  weak: wall, user, sys per run: 2.926/10.714/0.100 2.783/10.192/0.085 2.793/10.277/0.120 
+load after the runs: 3.91 1.66 0.62 1/570 938266
+done: ~/mpl-gc/repro/out/linux-weakcells-perf/20261126-054018

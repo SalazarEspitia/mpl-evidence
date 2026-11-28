@@ -1,0 +1,37 @@
+date: 2026-11-26 06:42 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+parts: P; cells: p3.ewt p4.ewt p5.ewt p6.ewt p8.ewt; runs: S 5 per cell and build, R 2; limit 120 s
+perf: not available (part S counts time only; part R skipped)
+load before the runs: 0.07 0.04 0.01 1/579 944888
+ref cc-suspects-keep: refs/bundle/cc-suspects-keep = 510d69f83 (expected 510d69f83)
+ref cc-suspects-weakcells: fork/cc-suspects-weakcells = 7f0b0f289 (expected 7f0b0f289)
+ref ebr-align-keep: refs/bundle/ebr-align-keep = 6a2387b44 (expected 6a2387b44)
+ref ebr-align-weak: refs/bundle/ebr-align-weak = 8197c7f20 (expected 8197c7f20)
+build keep: verify-714864671 from refs/bundle/cc-suspects-keep
+build weak: verify-1579152289 from fork/cc-suspects-weakcells
+build keepA: verify-4086129722 from refs/bundle/ebr-align-keep
+build weakA: verify-194243990 from refs/bundle/ebr-align-weak
+== P. EBR blocks on cache lines of their own (keepA, weakA: keep and weak + PROBE 6a2387b44 / 8197c7f20), the four alternating
+keep p3.ewt: 5 right; medians, each column on its own: wall 3.973 s (3.924-4.032), user 11.427 s (11.146-11.596), sys 0.088 s (0.076-0.129), GC 1277 ms, LGCs 10114, CCs 149, entanglements 14005, suspects -, instructions -, cycles -, page faults -
+weak p3.ewt: 5 right; medians, each column on its own: wall 4.024 s (4.002-4.038), user 11.469 s (11.453-11.583), sys 0.076 s (0.060-0.085), GC 1160 ms, LGCs 10522, CCs 154, entanglements 12770, suspects 10859, instructions -, cycles -, page faults -
+keepA p3.ewt: 5 right; medians, each column on its own: wall 3.095 s (3.080-3.190), user 8.781 s (8.697-9.046), sys 0.080 s (0.060-0.084), GC 1172 ms, LGCs 10342, CCs 153, entanglements 14970, suspects -, instructions -, cycles -, page faults -
+weakA p3.ewt: 5 right; medians, each column on its own: wall 3.095 s (3.042-3.188), user 8.800 s (8.640-9.077), sys 0.080 s (0.056-0.100), GC 1197 ms, LGCs 9842, CCs 147, entanglements 15490, suspects 10087, instructions -, cycles -, page faults -
+keep p4.ewt: 5 right; medians, each column on its own: wall 2.134 s (2.079-2.178), user 7.741 s (7.556-7.921), sys 0.089 s (0.060-0.233), GC 1245 ms, LGCs 13604, CCs 163, entanglements 12400, suspects -, instructions -, cycles -, page faults -
+weak p4.ewt: 5 right; medians, each column on its own: wall 2.880 s (2.820-2.935), user 10.607 s (10.299-10.865), sys 0.088 s (0.080-0.175), GC 1187 ms, LGCs 16275, CCs 152, entanglements 15975, suspects 14739, instructions -, cycles -, page faults -
+keepA p4.ewt: 5 right; medians, each column on its own: wall 2.093 s (2.064-2.139), user 7.562 s (7.396-7.822), sys 0.104 s (0.076-0.216), GC 1265 ms, LGCs 14916, CCs 158, entanglements 13400, suspects -, instructions -, cycles -, page faults -
+weakA p4.ewt: 5 right; medians, each column on its own: wall 2.090 s (2.079-2.122), user 7.599 s (7.524-7.764), sys 0.096 s (0.061-0.157), GC 1292 ms, LGCs 13675, CCs 163, entanglements 11170, suspects 15808, instructions -, cycles -, page faults -
+keep p5.ewt: 5 right; medians, each column on its own: wall 2.513 s (2.476-2.541), user 11.049 s (10.981-11.210), sys 0.158 s (0.109-0.167), GC 1298 ms, LGCs 25288, CCs 120, entanglements 27765, suspects -, instructions -, cycles -, page faults -
+weak p5.ewt: 5 right; medians, each column on its own: wall 2.138 s (2.112-2.185), user 9.334 s (9.128-9.448), sys 0.126 s (0.069-0.211), GC 1247 ms, LGCs 24611, CCs 121, entanglements 29025, suspects 22240, instructions -, cycles -, page faults -
+keepA p5.ewt: 5 right; medians, each column on its own: wall 1.632 s (1.626-1.701), user 6.877 s (6.187-7.043), sys 0.108 s (0.099-0.712), GC 1323 ms, LGCs 24071, CCs 114, entanglements 31140, suspects -, instructions -, cycles -, page faults -
+weakA p5.ewt: 5 right; medians, each column on its own: wall 1.668 s (1.612-1.678), user 6.857 s (6.738-7.030), sys 0.124 s (0.086-0.140), GC 1244 ms, LGCs 24025, CCs 119, entanglements 29800, suspects 22012, instructions -, cycles -, page faults -
+keep p6.ewt: 5 right; medians, each column on its own: wall 1.889 s (1.874-1.905), user 9.194 s (9.139-9.562), sys 0.138 s (0.092-0.204), GC 1260 ms, LGCs 35950, CCs 105, entanglements 36555, suspects -, instructions -, cycles -, page faults -
+weak p6.ewt: 5 right; medians, each column on its own: wall 2.295 s (2.253-2.360), user 11.422 s (11.178-11.539), sys 0.205 s (0.091-0.306), GC 1171 ms, LGCs 40199, CCs 104, entanglements 37275, suspects 21264, instructions -, cycles -, page faults -
+keepA p6.ewt: 5 right; medians, each column on its own: wall 1.430 s (1.374-1.457), user 6.852 s (5.086-6.887), sys 0.145 s (0.117-1.901), GC 1292 ms, LGCs 28418, CCs 105, entanglements 37285, suspects -, instructions -, cycles -, page faults -
+weakA p6.ewt: 5 right; medians, each column on its own: wall 1.378 s (1.369-1.406), user 6.717 s (6.648-6.844), sys 0.126 s (0.082-0.169), GC 1274 ms, LGCs 27027, CCs 109, entanglements 37960, suspects 20152, instructions -, cycles -, page faults -
+keep p8.ewt: 5 right; medians, each column on its own: wall 1.882 s (1.845-1.982), user 11.005 s (10.502-11.070), sys 0.261 s (0.245-0.337), GC 1387 ms, LGCs 74191, CCs 105, entanglements 41225, suspects -, instructions -, cycles -, page faults -
+weak p8.ewt: 5 right; medians, each column on its own: wall 1.641 s (1.610-1.690), user 9.440 s (9.217-9.625), sys 0.258 s (0.243-0.359), GC 1386 ms, LGCs 61321, CCs 106, entanglements 41130, suspects 25604, instructions -, cycles -, page faults -
+keepA p8.ewt: 5 right; medians, each column on its own: wall 1.276 s (1.258-1.306), user 7.444 s (7.375-7.476), sys 0.184 s (0.143-0.224), GC 1446 ms, LGCs 45842, CCs 107, entanglements 41070, suspects -, instructions -, cycles -, page faults -
+weakA p8.ewt: 5 right; medians, each column on its own: wall 1.257 s (1.239-1.281), user 7.310 s (6.692-7.405), sys 0.233 s (0.204-0.844), GC 1409 ms, LGCs 43860, CCs 107, entanglements 41520, suspects 26769, instructions -, cycles -, page faults -
+  (user CPU and instructions up = more work; wall up with CPU flat = waiting; sys and page faults up = the kernel)
+load after the runs: 4.81 2.42 1.00 1/582 961810
+done: ~/mpl-gc/repro/out/linux-weakcells-perf/20261126-064235

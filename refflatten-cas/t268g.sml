@@ -1,0 +1,5 @@
+(* v268/t268g.sml: Ref_cas on a ref that is an array element ('a ref ref array). Expected "0 7 1". *)
+val a = Array.tabulate (2, fn i => ref (ref i))
+val e = Array.sub (a, 0)
+val old = MLton.Parallel.compareAndSwap e (!e, ref 7)
+val () = print (Int.toString (!old) ^ " " ^ Int.toString (! (!e)) ^ " " ^ Int.toString (! (! (Array.sub (a, 1)))) ^ "\n")

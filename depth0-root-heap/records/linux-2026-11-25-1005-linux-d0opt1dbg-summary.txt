@@ -1,0 +1,51 @@
+date: 2026-11-25 10:05 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+ddb5b5c08 = ddb5b5c08 Merge pull request #259 from SalazarEspitia/fix-intinf-pinned-header
+refs/bundle/d0-opt1-pr = cd88f82a1 PROTOTYPE: keep the write barrier as on main; keep depth-0 entries
+parts: S R B M ; S: 5 runs, limit 240 s; R: 30 runs; B: limit 600 s
+gdb: yes; ptrace_scope: 1
+== S. stuck or slow: sigcb nest 10, o1dbg, defaults, 5 runs, limit 240 s
+S.sigcb.1: TIMEOUT after 250 s, local collections : 
+  /proc over 8 s at the limit (100 ticks = 1 s of CPU): task 1256048: R +803 ticks; 
+  voluntary_ctxt_switches: 0 ... voluntary_ctxt_switches: 0 nonvoluntary_ctxt_switches: 2108 
+  signals (first sample): SigQ: 34/255427 SigPnd: 0000000000000000 ShdPnd: 0000000000000000 SigBlk: 0000000000000000 
+  gdb could not attach (process, check the setting of /proc/sys/kernel/yama/ptrace_scope, or try); runs under gdb until one reaches the limit (at most 3)
+  under gdb, try 1: TIMEOUT after 285 s
+  stacks (~/mpl-gc/repro/out/linux-d0opt1dbg/20261125-100515/out/S.sigcb.undergdb.1.out):  assertSuperBlockOkay x1;
+    Thread 1 (Thread 0x7ffff7f25740 (LWP 1311840) "sigcb.o1dbg"): < assertSuperBlockOkay < assertSuperBlockListOkay < assertBlockAllocatorOkay < freeBlocks < HM_freeChunkWithInfo < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect < Chunk_1
+S.sigcb.2: TIMEOUT after 250 s, local collections : 
+  /proc over 8 s at the limit (100 ticks = 1 s of CPU): task 1359120: R +805 ticks; 
+  voluntary_ctxt_switches: 0 ... voluntary_ctxt_switches: 0 nonvoluntary_ctxt_switches: 650 
+  signals (first sample): SigQ: 33/255427 SigPnd: 0000000000000000 ShdPnd: 0000000000000000 SigBlk: 0000000000000000 
+S.sigcb.3: TIMEOUT after 250 s, local collections : 
+  /proc over 8 s at the limit (100 ticks = 1 s of CPU): task 1400096: R +804 ticks; 
+  voluntary_ctxt_switches: 0 ... voluntary_ctxt_switches: 0 nonvoluntary_ctxt_switches: 1612 
+  signals (first sample): SigQ: 33/255427 SigPnd: 0000000000000000 ShdPnd: 0000000000000000 SigBlk: 0000000000000000 
+S.sigcb.4: TIMEOUT after 250 s, local collections : 
+  /proc over 8 s at the limit (100 ticks = 1 s of CPU): task 1435352: R +805 ticks; 
+  voluntary_ctxt_switches: 0 ... voluntary_ctxt_switches: 0 nonvoluntary_ctxt_switches: 599 
+  signals (first sample): SigQ: 34/255427 SigPnd: 0000000000000000 ShdPnd: 0000000000002000 SigBlk: 0000000000000000 
+S.sigcb.5: TIMEOUT after 250 s, local collections : 
+  /proc over 8 s at the limit (100 ticks = 1 s of CPU): task 1476218: R +805 ticks; 
+  voluntary_ctxt_switches: 0 ... voluntary_ctxt_switches: 0 nonvoluntary_ctxt_switches: 368 
+  signals (first sample): SigQ: 33/255427 SigPnd: 0000000000000000 ShdPnd: 0000000000000000 SigBlk: 0000000000000000 
+  S: 5 of 5 runs reached the limit
+== R. release: sigcb nest 10, o1, 30 runs, limit 60 s
+  R: 30 of 30 right, 0 not
+== B. o1dbg with 16 KiB blocks
+B.sigcb.1: exit0 after 3 s, local collections 1,414: nest 10 0 0 1000 118000000 handler-lists-ok signals 9595 during-callback 9518 kept 150 
+B.sigcb.2: exit0 after 3 s, local collections 1,425: nest 10 0 0 1000 118000000 handler-lists-ok signals 12252 during-callback 12132 kept 192 
+B.sigcb.3: exit0 after 4 s, local collections 1,416: nest 10 0 0 1000 118000000 handler-lists-ok signals 12880 during-callback 12782 kept 202 
+B.sigcb.4: exit0 after 3 s, local collections 1,419: nest 10 0 0 1000 118000000 handler-lists-ok signals 9392 during-callback 9327 kept 147 
+B.sigcb.5: exit0 after 2 s, local collections 1,418: nest 10 0 0 1000 118000000 handler-lists-ok signals 9744 during-callback 9663 kept 153 
+B.live: exit0 after 107 s, local collections 29: 100000000 6 49985 
+B.boot.p1: exit0 after 18 s, local collections 18: pre: 55 880003 20000000 55 
+B.postboot.p1: exit0 after 3 s, local collections 0: 1000000 10035 
+B.boot.p4: exit0 after 19 s, local collections 85,593: pre: 55 880003 20000000 55 
+B.postboot.p4: exit0 after 4 s, local collections 0: 1000000 10035 
+== M. main's debug postboot
+M.postboot.p1: TIMEOUT after 240 s, local collections : 
+M.postboot.b16k.p1: exit0 after 4 s, local collections 0: 1000000 10035 
+M.postboot.p4: TIMEOUT after 240 s, local collections : 
+M.postboot.b16k.p4: exit0 after 5 s, local collections 2: 1000000 10035 
+done: ~/mpl-gc/repro/out/linux-d0opt1dbg/20261125-100515

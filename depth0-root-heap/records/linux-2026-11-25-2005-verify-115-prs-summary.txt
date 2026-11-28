@@ -1,0 +1,184 @@
+date: 2026-11-25 20:05 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+main: b15d33857 = b15d33857 Merge pull request #266 from SalazarEspitia/pass-gcstate-gro
+PR 23 (A): fork/gc-depth0-before-scheduler = 2d010ca15 HHC: keep weak pointers as strong in a root-heap collection
+PR 35 (option 1): fork/gc-depth0-callbacks-in-caller = 03fd1f0fb PROTOTYPE: HHC: keep weak pointers as strong in a root-heap 
+PR 34 (E): fork/gc-depth0-one-heap = b45eddb4c PROTOTYPE: switchToThread: assert a heapless thread was made
+parts: D W L ; limit 600 s and 4000 MB per run
+mlton: MLton 20210117+dfsg-3
+compilers: main ~/mpl-gc/variants/verify-2192268879/build/bin/mpl; 23 ~/mpl-gc/variants/verify-400698046/build/bin/mpl; 35 ~/mpl-gc/variants/verify-2588057759/build/bin/mpl; 34 ~/mpl-gc/variants/verify-836017484/build/bin/mpl; 
+== D. depth-0 cases
+PASS  loop, PR 23 (A), release, procs 1: exit0, 3 MB, 2 heaps in use: as MLton
+PASS  loop, PR 23 (A), debug, procs 1: exit0, 3 MB, 2 heaps in use: as MLton
+PASS  loop, PR 35 (option 1), release, procs 1: exit0, 3 MB, 2 heaps in use: as MLton
+PASS  loop, PR 35 (option 1), debug, procs 1: exit0, 2 MB, 2 heaps in use: as MLton
+PASS  loop, PR 34 (E), release, procs 1: exit0, 3 MB, 2 heaps in use: as MLton
+PASS  loop, PR 34 (E), debug, procs 1: exit0, 2 MB, 2 heaps in use: as MLton
+NOTE  loop procs 1, main: exit0, 3596 MB
+PASS  live, PR 23 (A), release, procs 1: exit0, 236 MB, 2 heaps in use: as MLton
+PASS  live, PR 23 (A), debug, procs 1: exit0, 234 MB, 2 heaps in use: as MLton
+PASS  live, PR 35 (option 1), release, procs 1: exit0, 236 MB, 2 heaps in use: as MLton
+PASS  live, PR 35 (option 1), debug, procs 1: exit0, 234 MB, 2 heaps in use: as MLton
+PASS  live, PR 34 (E), release, procs 1: exit0, 236 MB, 2 heaps in use: as MLton
+PASS  live, PR 34 (E), debug, procs 1: exit0, 234 MB, 2 heaps in use: as MLton
+NOTE  live procs 1, main: KILLED-RSS, 4013 MB
+PASS  export, PR 23 (A), release, procs 1: exit0, 4 MB, 6 heaps in use: as MLton
+PASS  export, PR 23 (A), debug, procs 1: exit0, 5 MB, 6 heaps in use: as MLton
+PASS  export, PR 35 (option 1), release, procs 1: exit0, 3 MB, 4 heaps in use: as MLton
+PASS  export, PR 35 (option 1), debug, procs 1: exit0, 2 MB, 4 heaps in use: as MLton
+PASS  export, PR 34 (E), release, procs 1: exit0, 3 MB, 2 heaps in use: as MLton
+PASS  export, PR 34 (E), debug, procs 1: exit0, 3 MB, 2 heaps in use: as MLton
+NOTE  export procs 1, main: KILLED-RSS, 4050 MB
+PASS  xheapa, PR 23 (A), release, procs 1: exit0, 26 MB, 6 heaps in use: as MLton
+PASS  xheapa, PR 23 (A), debug, procs 1: exit0, 27 MB, 6 heaps in use: as MLton
+PASS  xheapa, PR 35 (option 1), release, procs 1: exit0, 26 MB, 4 heaps in use: as MLton
+PASS  xheapa, PR 35 (option 1), debug, procs 1: exit0, 28 MB, 4 heaps in use: as MLton
+PASS  xheapa, PR 34 (E), release, procs 1: exit0, 26 MB, 2 heaps in use: as MLton
+PASS  xheapa, PR 34 (E), debug, procs 1: exit0, 27 MB, 2 heaps in use: as MLton
+NOTE  xheapa procs 1, main: exit0, 2179 MB
+PASS  xheapb, PR 23 (A), release, procs 1: exit0, 26 MB, 6 heaps in use: as MLton
+PASS  xheapb, PR 23 (A), debug, procs 1: exit0, 27 MB, 6 heaps in use: as MLton
+PASS  xheapb, PR 35 (option 1), release, procs 1: exit0, 21 MB, 4 heaps in use: as MLton
+PASS  xheapb, PR 35 (option 1), debug, procs 1: exit0, 26 MB, 4 heaps in use: as MLton
+PASS  xheapb, PR 34 (E), release, procs 1: exit0, 24 MB, 2 heaps in use: as MLton
+PASS  xheapb, PR 34 (E), debug, procs 1: exit0, 26 MB, 2 heaps in use: as MLton
+NOTE  xheapb procs 1, main: exit0, 2234 MB
+PASS  nest, PR 23 (A), release, procs 1: exit1, 2028 MB, 20007 heaps in use: as MLton
+NOTE  nest, PR 23 (A), debug: skipped (hours: it scans the other heaps whole)
+PASS  nest, PR 35 (option 1), release, procs 1: exit1, 34 MB, 5 heaps in use: as MLton
+PASS  nest, PR 35 (option 1), debug, procs 1: exit1, 36 MB, 5 heaps in use: as MLton
+PASS  nest, PR 34 (E), release, procs 1: exit1, 34 MB, 2 heaps in use: as MLton
+PASS  nest, PR 34 (E), debug, procs 1: exit1, 36 MB, 2 heaps in use: as MLton
+NOTE  nest procs 1, main: KILLED-RSS, 4066 MB
+NOTE  ffimove, PR 23 (A), release, procs 1: exit0, 94 MB, 4 heaps in use: small array stayed, large array stayed 4950 4999950000  (behaviour only; MLton moves both, main neither)
+NOTE  ffimove, PR 23 (A), debug, procs 1: exit0, 65 MB, 4 heaps in use: small array stayed, large array stayed 4950 4999950000  (behaviour only; MLton moves both, main neither)
+NOTE  ffimove, PR 35 (option 1), release, procs 1: exit0, 98 MB, 4 heaps in use: small array moved, large array stayed 4950 4999950000  (behaviour only; MLton moves both, main neither)
+NOTE  ffimove, PR 35 (option 1), debug, procs 1: exit0, 65 MB, 4 heaps in use: small array moved, large array stayed 4950 4999950000  (behaviour only; MLton moves both, main neither)
+NOTE  ffimove, PR 34 (E), release, procs 1: exit0, 97 MB, 2 heaps in use: small array moved, large array stayed 4950 4999950000  (behaviour only; MLton moves both, main neither)
+NOTE  ffimove, PR 34 (E), debug, procs 1: exit0, 65 MB, 2 heaps in use: small array moved, large array stayed 4950 4999950000  (behaviour only; MLton moves both, main neither)
+NOTE  ffimove procs 1, main: exit0, 73 MB
+PASS  boot, PR 23 (A), release, procs 1: exit0, 109 MB, 9 heaps in use: as main
+PASS  boot, PR 23 (A), debug, procs 1: exit0, 110 MB, 9 heaps in use: as main
+PASS  boot, PR 35 (option 1), release, procs 1: exit0, 109 MB, 9 heaps in use: as main
+PASS  boot, PR 35 (option 1), debug, procs 1: exit0, 110 MB, 9 heaps in use: as main
+PASS  boot, PR 34 (E), release, procs 1: exit0, 109 MB, 8 heaps in use: as main
+PASS  boot, PR 34 (E), debug, procs 1: exit0, 109 MB, 8 heaps in use: as main
+NOTE  boot procs 1, main: exit0, 1633 MB
+PASS  boot, PR 23 (A), release, procs 4: exit0, 115 MB, 28 heaps in use: as main
+PASS  boot, PR 23 (A), debug, procs 4: exit0, 112 MB, 24 heaps in use: as main
+PASS  boot, PR 35 (option 1), release, procs 4: exit0, 115 MB, 26 heaps in use: as main
+PASS  boot, PR 35 (option 1), debug, procs 4: exit0, 112 MB, 24 heaps in use: as main
+PASS  boot, PR 34 (E), release, procs 4: exit0, 113 MB, 25 heaps in use: as main
+PASS  boot, PR 34 (E), debug, procs 4: exit0, 112 MB, 23 heaps in use: as main
+NOTE  boot procs 4, main: exit0, 1639 MB
+PASS  boot, PR 23 (A), release, procs 8: exit0, 120 MB, 50 heaps in use: as main
+PASS  boot, PR 23 (A), debug, procs 8: exit0, 115 MB, 44 heaps in use: as main
+PASS  boot, PR 35 (option 1), release, procs 8: exit0, 120 MB, 50 heaps in use: as main
+PASS  boot, PR 35 (option 1), debug, procs 8: exit0, 115 MB, 46 heaps in use: as main
+PASS  boot, PR 34 (E), release, procs 8: exit0, 120 MB, 47 heaps in use: as main
+PASS  boot, PR 34 (E), debug, procs 8: exit0, 115 MB, 43 heaps in use: as main
+NOTE  boot procs 8, main: exit0, 1647 MB
+PASS  postboot, PR 23 (A), release, procs 1: exit0, 66 MB, 6 heaps in use: as main
+PASS  postboot, PR 23 (A), debug, procs 1: exit0, 59 MB, 6 heaps in use: as main
+PASS  postboot, PR 35 (option 1), release, procs 1: exit0, 62 MB, 6 heaps in use: as main
+PASS  postboot, PR 35 (option 1), debug, procs 1: exit0, 55 MB, 6 heaps in use: as main
+PASS  postboot, PR 34 (E), release, procs 1: exit0, 66 MB, 6 heaps in use: as main
+PASS  postboot, PR 34 (E), debug, procs 1: exit0, 60 MB, 6 heaps in use: as main
+NOTE  postboot procs 1, main: exit0, 66 MB
+PASS  postboot, PR 23 (A), release, procs 4: exit0, 65 MB, 21 heaps in use: as main
+PASS  postboot, PR 23 (A), debug, procs 4: exit0, 60 MB, 21 heaps in use: as main
+PASS  postboot, PR 35 (option 1), release, procs 4: exit0, 61 MB, 21 heaps in use: as main
+PASS  postboot, PR 35 (option 1), debug, procs 4: exit0, 55 MB, 24 heaps in use: as main
+PASS  postboot, PR 34 (E), release, procs 4: exit0, 66 MB, 21 heaps in use: as main
+PASS  postboot, PR 34 (E), debug, procs 4: exit0, 58 MB, 21 heaps in use: as main
+NOTE  postboot procs 4, main: exit0, 65 MB
+PASS  postboot, PR 23 (A), release, procs 8: exit0, 66 MB, 44 heaps in use: as main
+PASS  postboot, PR 23 (A), debug, procs 8: exit0, 60 MB, 44 heaps in use: as main
+PASS  postboot, PR 35 (option 1), release, procs 8: exit0, 63 MB, 41 heaps in use: as main
+PASS  postboot, PR 35 (option 1), debug, procs 8: exit0, 56 MB, 44 heaps in use: as main
+PASS  postboot, PR 34 (E), release, procs 8: exit0, 67 MB, 41 heaps in use: as main
+PASS  postboot, PR 34 (E), debug, procs 8: exit0, 60 MB, 44 heaps in use: as main
+NOTE  postboot procs 8, main: exit0, 66 MB
+PASS  tcopy, PR 23 (A), release, procs 1: exit0, 167 MB, 20002 heaps in use: as main
+PASS  tcopy, PR 23 (A), debug, procs 1: exit0, 181 MB, 20002 heaps in use: as main
+PASS  tcopy, PR 35 (option 1), release, procs 1: exit0, 167 MB, 20002 heaps in use: as main
+PASS  tcopy, PR 35 (option 1), debug, procs 1: exit0, 181 MB, 20002 heaps in use: as main
+PASS  tcopy, PR 34 (E), release, procs 1: exit0, 3 MB, 2 heaps in use: as main
+PASS  tcopy, PR 34 (E), debug, procs 1: exit0, 3 MB, 2 heaps in use: as main
+NOTE  tcopy procs 1, main: exit0, 188 MB
+-- sigcb: line 1 must equal MLton's
+PASS  sigcb flat run 1, PR 23 (A), release: exit0
+PASS  sigcb flat run 1, PR 23 (A), debug: exit0
+PASS  sigcb flat run 1, PR 35 (option 1), release: exit0
+PASS  sigcb flat run 1, PR 35 (option 1), debug: exit0
+PASS  sigcb flat run 1, PR 34 (E), release: exit0
+PASS  sigcb flat run 1, PR 34 (E), debug: exit0
+PASS  sigcb flat run 2, PR 23 (A), release: exit0
+PASS  sigcb flat run 2, PR 23 (A), debug: exit0
+PASS  sigcb flat run 2, PR 35 (option 1), release: exit0
+PASS  sigcb flat run 2, PR 35 (option 1), debug: exit0
+PASS  sigcb flat run 2, PR 34 (E), release: exit0
+PASS  sigcb flat run 2, PR 34 (E), debug: exit0
+PASS  sigcb flat run 3, PR 23 (A), release: exit0
+PASS  sigcb flat run 3, PR 23 (A), debug: exit0
+PASS  sigcb flat run 3, PR 35 (option 1), release: exit0
+PASS  sigcb flat run 3, PR 35 (option 1), debug: exit0
+PASS  sigcb flat run 3, PR 34 (E), release: exit0
+PASS  sigcb flat run 3, PR 34 (E), debug: exit0
+PASS  sigcb nest run 1, PR 23 (A), release: exit0
+NOTE  sigcb nest, PR 23 (A), debug: skipped (past 10 minutes: it scans the other heaps whole)
+PASS  sigcb nest run 1, PR 35 (option 1), release: exit0
+PASS  sigcb nest run 1, PR 35 (option 1), debug: exit0
+PASS  sigcb nest run 1, PR 34 (E), release: exit0
+PASS  sigcb nest run 1, PR 34 (E), debug: exit0
+PASS  sigcb nest run 2, PR 23 (A), release: exit0
+PASS  sigcb nest run 2, PR 35 (option 1), release: exit0
+PASS  sigcb nest run 2, PR 35 (option 1), debug: exit0
+PASS  sigcb nest run 2, PR 34 (E), release: exit0
+PASS  sigcb nest run 2, PR 34 (E), debug: exit0
+PASS  sigcb nest run 3, PR 23 (A), release: exit0
+PASS  sigcb nest run 3, PR 35 (option 1), release: exit0
+PASS  sigcb nest run 3, PR 35 (option 1), debug: exit0
+PASS  sigcb nest run 3, PR 34 (E), release: exit0
+PASS  sigcb nest run 3, PR 34 (E), debug: exit0
+== W. weak pointers before the boot (outputs must equal main's)
+PASS  weak, PR 23 (A), release: exit0, 741 local collections
+PASS  weak, PR 23 (A), debug: exit0, 667 local collections
+PASS  weak, PR 35 (option 1), release: exit0, 741 local collections
+PASS  weak, PR 35 (option 1), debug: exit0, 667 local collections
+PASS  weak, PR 34 (E), release: exit0, 741 local collections
+PASS  weak, PR 34 (E), debug: exit0, 667 local collections
+PASS  reg-weak, PR 23 (A), release: exit1, 2 local collections
+PASS  reg-weak, PR 23 (A), debug: exit1, 2 local collections
+PASS  reg-weak, PR 35 (option 1), release: exit1, 2 local collections
+PASS  reg-weak, PR 35 (option 1), debug: exit1, 2 local collections
+PASS  reg-weak, PR 34 (E), release: exit1, 2 local collections
+PASS  reg-weak, PR 34 (E), debug: exit1, 2 local collections
+PASS  reg-weak.2, PR 23 (A), release: exit0, 1 local collections
+PASS  reg-weak.2, PR 23 (A), debug: exit0, 1 local collections
+PASS  reg-weak.2, PR 35 (option 1), release: exit0, 1 local collections
+PASS  reg-weak.2, PR 35 (option 1), debug: exit0, 1 local collections
+PASS  reg-weak.2, PR 34 (E), release: exit0, 1 local collections
+PASS  reg-weak.2, PR 34 (E), debug: exit0, 1 local collections
+PASS  reg-weak.3, PR 23 (A), release: exit0, 0 local collections
+PASS  reg-weak.3, PR 23 (A), debug: exit0, 0 local collections
+PASS  reg-weak.3, PR 35 (option 1), release: exit0, 0 local collections
+PASS  reg-weak.3, PR 35 (option 1), debug: exit0, 0 local collections
+PASS  reg-weak.3, PR 34 (E), release: exit0, 0 local collections
+PASS  reg-weak.3, PR 34 (E), debug: exit0, 0 local collections
+== L. nested callbacks: heaps in use (summed over the processors) after 1,000 outer calls
+NOTE  nestleak (before the boot), main: 1003 heaps, 1263 MB: 1000 118000000 100 121825 
+NOTE  nestleak (before the boot), PR 23 (A), procs 1: 2006 heaps in use, 214 MB (output as main's)
+NOTE  nestleak (before the boot), PR 23 (A), procs 4: 2019 heaps in use, 213 MB (output as main's)
+NOTE  nestleak (before the boot), PR 35 (option 1), procs 1: 5 heaps in use, 23 MB (output as main's)
+NOTE  nestleak (before the boot), PR 35 (option 1), procs 4: 1252 heaps in use, 23 MB (output as main's)
+NOTE  nestleak (before the boot), PR 34 (E), procs 1: 2 heaps in use, 24 MB (output as main's)
+NOTE  nestleak (before the boot), PR 34 (E), procs 4: 1223 heaps in use, 24 MB (output as main's)
+NOTE  nestleakpb (after the boot), main: 1008 heaps, 1218 MB: 1000 118000000 100 121825 
+NOTE  nestleakpb (after the boot), PR 23 (A), procs 1: 1008 heaps in use, 1219 MB (output as main's)
+NOTE  nestleakpb (after the boot), PR 23 (A), procs 4: 1026 heaps in use, 1240 MB (output as main's)
+NOTE  nestleakpb (after the boot), PR 35 (option 1), procs 1: 9 heaps in use, 1204 MB (output as main's)
+NOTE  nestleakpb (after the boot), PR 35 (option 1), procs 4: 31 heaps in use, 1224 MB (output as main's)
+NOTE  nestleakpb (after the boot), PR 34 (E), procs 1: 1008 heaps in use, 1219 MB (output as main's)
+NOTE  nestleakpb (after the boot), PR 34 (E), procs 4: 1026 heaps in use, 1240 MB (output as main's)
+== summary: 134 PASS, 0 FAIL (output: ~/mpl-gc/repro/out/verify-115/20261125-200508)

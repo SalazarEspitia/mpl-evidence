@@ -15,7 +15,12 @@
 #   1. A finished build of the same tree already in OUTDIR: nothing (no fetch).
 #   2. Fetch the recipe's commits into a bare cache repository (EV_BUILDS/git) by hash: up from MPLLang/mpl,
 #      fork from SalazarEspitia/mpl. One commit alone is fetched at depth 1; a merge deeper, until the merge
-#      bases are there.
+#      bases are there. Each commit gets a ref (refs/ev/COMMIT), so nothing fetched is ever unreachable. The
+#      cache is shallow, and git's automatic maintenance (which `git fetch` starts in the background) rewrites
+#      a shallow repository's `shallow` file: a fetch running meanwhile then dies with "shallow file has changed
+#      since we read it". So build.sh turns automatic maintenance off in the cache, fetches and merges under a
+#      lock (EV_BUILDS/git.lock: one build.sh at a time in one cache), and tries a fetch that meets the error
+#      (from a maintenance an older build.sh started) again, up to three times.
 #   3. Merge the REFs onto BASE in order (git merge-tree, no commit made), and check the result's tree against
 #      the one recorded in refs.sh. A mismatch stops the build.
 #   4. If a finished build on this platform has a compiler made from the same `mlton/` tree (its .mlton-tree),
@@ -75,7 +80,24 @@ fi
 # ---- 2. the commits, in the cache repository
 G=$EV_BUILDS/git
 mkdir -p "$EV_BUILDS"
+# no automatic maintenance in the cache: on every command (-c wins over any configuration) and in its config
+gitc() { git -c maintenance.auto=false -c gc.auto=0 -C "$G" "$@"; }
+
+# one build.sh at a time fetches into and merges in the cache (released when the merge is done, or at exit)
+GLOCK=$G.lock
+glock_release() { [ "$(cat "$GLOCK/pid" 2>/dev/null)" = $$ ] && rm -rf "$GLOCK"; return 0; }
+trap glock_release EXIT
+until mkdir "$GLOCK" 2>/dev/null; do
+  p=$(cat "$GLOCK/pid" 2>/dev/null || true)
+  if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then say "waiting for process $p, which is fetching into $G"; sleep 5
+  elif [ -z "$p" ] && [ -n "$(find "$GLOCK" -maxdepth 0 -mmin -1 2>/dev/null)" ]; then sleep 1   # its pid comes next
+  else rm -rf "$GLOCK"; fi
+done
+echo $$ > "$GLOCK/pid"
+
 [ -d "$G/objects" ] || git init -q --bare "$G"
+gitc config maintenance.auto false
+gitc config gc.auto 0
 : > "$G/objects/info/alternates"
 if [ -n "${EV_GIT_ALTERNATES:-}" ]; then
   for a in $(echo "$EV_GIT_ALTERNATES" | tr ':' ' '); do
@@ -84,11 +106,10 @@ if [ -n "${EV_GIT_ALTERNATES:-}" ]; then
     else say "EV_GIT_ALTERNATES: no git objects in $a; ignored"; fi
   done
 fi
-gitc() { git -C "$G" "$@"; }
 have() { gitc cat-file -e "$1^{commit}" 2>/dev/null; }
 
 fetch() {  # fetch DEPTH [all]: every part not there yet (all of them when DEPTH deepens an earlier fetch)
-  local depth=$1 all=${2:-} s c u ok msg line
+  local depth=$1 all=${2:-} s c u ok msg line try
   line=0
   while :; do
     line=$((line + 1))
@@ -98,7 +119,14 @@ fetch() {  # fetch DEPTH [all]: every part not there yet (all of them when DEPTH
     ok=0
     for u in $( [ "$s" = any ] && echo up fork || echo "$s" ); do
       say "fetching ${c:0:12} from $(ev_source_url "$u") (depth $([ "$depth" = 2147483647 ] && echo all || echo "$depth"))"
-      if msg=$(gitc fetch -q --no-tags --depth="$depth" "$(ev_source_url "$u")" "$c" 2>&1) && have "$c"; then ok=1; break; fi
+      for try in 1 2 3 4; do
+        if msg=$(gitc fetch -q --no-tags --depth="$depth" "$(ev_source_url "$u")" "+$c:refs/ev/$c" 2>&1) && have "$c"; then ok=1; break; fi
+        case $msg in *"shallow file has changed"*) ;; *) break ;; esac
+        [ "$try" = 4 ] && break
+        say "  the cache's shallow file changed during the fetch (a maintenance started earlier?); again in 5 s"
+        sleep 5
+      done
+      [ "$ok" = 1 ] && break
       [ -z "$msg" ] || echo "$msg" | sed 's/^/  /' >&2
     done
     [ "$ok" = 1 ] || { say "could not fetch $c"; return 1; }
@@ -176,6 +204,7 @@ if [ "$WANT" = - ]; then
   if built "$OUT" "$TREE"; then say "already built in $OUT"; echo "$OUT"; exit 0; fi
 fi
 say "${NAME:-recipe} = $RECIPE: tree $TREE"
+glock_release   # the commits are in the cache and the tree is known; the worktree below takes git's own lock
 
 # one builder per folder
 mkdir -p "$(dirname "$OUT")"
@@ -190,6 +219,7 @@ cleanup() {
   if [ -z "${KEEP_SRC:-}" ] && [ -d "$SRC" ]; then gitc worktree remove --force "$SRC" 2>/dev/null || rm -rf "$SRC"; fi
   gitc worktree prune 2>/dev/null || true
   rm -rf "$OUT.building" "$OUT.tmp"
+  glock_release
 }
 trap cleanup EXIT
 if built "$OUT" "$TREE"; then say "built meanwhile in $OUT"; echo "$OUT"; exit 0; fi
@@ -223,12 +253,20 @@ if [ -z "${NO_REUSE:-}" ]; then
 fi
 LOG=$OUT.build.log
 t0=$(date +%s)
+# The runtime's dependency files (`cc -MM -MG`) are made while its gdtoa.tgz is unpacked and patched. In a
+# parallel make the two can overlap: a dependency file made between the unpacking and the patch that makes gdtoa
+# include its headers as "gdtoa/..." names a bare `arith.h`, and the make stops with "No rule to make target
+# 'arith.h'" (seen once on CI). So a serial make in runtime/ makes the dependency files (and gdtoa) first; it
+# builds nothing else. If that target is missing in some tree, the main make goes on as before.
+: > "$LOG"
+(cd "$SRC/runtime" && "$MAKE" ${MAKEVARS[@]+"${MAKEVARS[@]}"} gdtoa/README) >> "$LOG" 2>&1 \
+  || say "the serial make of runtime/'s dependency files failed; going on with the parallel make (log: $LOG)"
 if [ -n "$FROM" ]; then
   say "reusing the compiler of $FROM (the same mlton/ tree, ${MT:0:12}); rebuilding the runtime and the basis library (log: $LOG)"
   mkdir -p "$SRC/build"
   cp -R "$FROM/." "$SRC/build/"
   rm -rf "$SRC/build/src" "$SRC/build/.tree" "$SRC/build/.commit" "$SRC/build/.recipe" "$SRC/build/.complete" "$SRC/build/ev-build.txt"
-  if ! { (cd "$SRC" && "$MAKE" -j"${JOBS:-4}" ${MAKEVARS[@]+"${MAKEVARS[@]}"} runtime && "$MAKE" basis-no-check) > "$LOG" 2>&1; }; then
+  if ! { (cd "$SRC" && "$MAKE" -j"${JOBS:-4}" ${MAKEVARS[@]+"${MAKEVARS[@]}"} runtime && "$MAKE" basis-no-check) >> "$LOG" 2>&1; }; then
     tail -40 "$LOG" >&2; die "the runtime or basis build failed; the end of $LOG is above"
   fi
   MADE="reused $FROM"
@@ -236,7 +274,7 @@ else
   command -v mlton >/dev/null \
     || die "mlton not found, and no build with the same compiler to start from (Linux: apt-get install mlton libgmp-dev gcc make; macOS: brew install mlton make gmp)" 2
   say "full make (no build with compiler tree ${MT:0:12} to start from; log: $LOG)"
-  if ! { (cd "$SRC" && "$MAKE" --silent ${JOBS:+-j"$JOBS"} ${MAKEVARS[@]+"${MAKEVARS[@]}"}) > "$LOG" 2>&1; }; then
+  if ! { (cd "$SRC" && "$MAKE" --silent ${JOBS:+-j"$JOBS"} ${MAKEVARS[@]+"${MAKEVARS[@]}"}) >> "$LOG" 2>&1; }; then
     tail -40 "$LOG" >&2; die "the build failed; the end of $LOG is above"
   fi
   MADE=fresh

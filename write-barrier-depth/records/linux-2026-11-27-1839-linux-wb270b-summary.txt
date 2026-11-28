@@ -1,0 +1,148 @@
+date: 2026-11-27 18:39 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; cores: 32
+gdb: GNU gdb (Ubuntu 15.1-1ubuntu1~24.04.1) 15.1
+parts: L C G N P; procs 4; runs L 5+3, C 3+3, G 3, N 2+1, P 1; limit 60 s, 3072 MB
+main:  dc5ddf163 = dc5ddf163 Merge pull request #267 from MPLLang/decheck-objptr-gcstate
+probe: refs/bundle/wb270-probe = 12c12cca9 Probe for issue 270: log, instead of asserting, when HM_HH_getHeapAtDe
+build main:  ~/mpl-gc/variants/verify-3972307802/build/bin/mpl
+build probe: ~/mpl-gc/variants/verify-3598179814/build/bin/mpl
+types for gdb: ~/mpl-gc/repro/out/linux-wb270b/20261127-183904/bin/wb270types.o
+
+== L. the left/right split, release, procs 4, under gdb (expected on macOS: forkleftgc fails, forkrightgc right)
+  L.forkleftgc.write.1: HUNG (61 s) | last: left: done (proc 3, 442 local GCs during the branch) | left GCs 442, right GCs 0, pc at clock_nanosleep + 191 | __GI___clock_nanosleep at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78;__GI___nanosleep at ../sysdeps/unix/sysv/linux/nanosleep.c:25;Posix_Process_nanosleep;Chunk_182;MLton_threadFunc;MLton_main
+      GC state of thread 1: 0x5555555efbe0, numberOfProcs 4
+      proc 0: amInGC 0, atomicState 1, local GCs 988863, currentThread 0x7ffff7b9b060: currentProcNum 0, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 1: amInGC 0, atomicState 1, local GCs 885203, currentThread 0x7ffff777c060: currentProcNum 1, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 2: amInGC 0, atomicState 1, local GCs 885563, currentThread 0x7ffff7374060: currentProcNum 2, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 3: amInGC 0, atomicState 1, local GCs 889493, currentThread 0x7ffff6f6c060: currentProcNum 3, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+  L.forkleftgc.write.2: HUNG (61 s) | last: left: done (proc 2, 436 local GCs during the branch) | left GCs 436, right GCs 0, pc at clock_nanosleep + 191 | __GI___clock_nanosleep at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78;__GI___nanosleep at ../sysdeps/unix/sysv/linux/nanosleep.c:25;Posix_Process_nanosleep;Chunk_182;MLton_threadFunc;MLton_main
+      GC state of thread 1: 0x5555555efbe0, numberOfProcs 4
+      proc 0: amInGC 0, atomicState 1, local GCs 1033916, currentThread 0x7ffff7b9b060: currentProcNum 0, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 1: amInGC 0, atomicState 0, local GCs 889452, currentThread 0x7ffff777c060: currentProcNum 1, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 2: amInGC 0, atomicState 1, local GCs 880661, currentThread 0x7ffff7374060: currentProcNum 2, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 3: amInGC 0, atomicState 1, local GCs 923997, currentThread 0x7ffff6f6c060: currentProcNum 3, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+  L.forkleftgc.write.3: HUNG (61 s) | last: left: done (proc 1, 437 local GCs during the branch) | left GCs 437, right GCs 0, pc at clock_nanosleep + 191 | __GI___clock_nanosleep at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78;__GI___nanosleep at ../sysdeps/unix/sysv/linux/nanosleep.c:25;Posix_Process_nanosleep;Chunk_182;MLton_threadFunc;MLton_main
+      GC state of thread 1: 0x5555555efbe0, numberOfProcs 4
+      proc 0: amInGC 0, atomicState 1, local GCs 1030534, currentThread 0x7ffff7b9b060: currentProcNum 0, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 1: amInGC 0, atomicState 1, local GCs 867684, currentThread 0x7ffff777c060: currentProcNum 1, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 2: amInGC 0, atomicState 1, local GCs 895790, currentThread 0x7ffff7374060: currentProcNum 2, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 3: amInGC 0, atomicState 1, local GCs 922779, currentThread 0x7ffff6f6c060: currentProcNum 3, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+  L.forkleftgc.write.4: HUNG (61 s) | last: left: done (proc 3, 451 local GCs during the branch) | left GCs 451, right GCs 0, pc at clock_nanosleep + 191 | __GI___clock_nanosleep at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78;__GI___nanosleep at ../sysdeps/unix/sysv/linux/nanosleep.c:25;Posix_Process_nanosleep;Chunk_182;MLton_threadFunc;MLton_main
+      GC state of thread 1: 0x5555555efbe0, numberOfProcs 4
+      proc 0: amInGC 0, atomicState 1, local GCs 1004470, currentThread 0x7ffff7b9b060: currentProcNum 0, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 1: amInGC 0, atomicState 1, local GCs 890638, currentThread 0x7ffff777c060: currentProcNum 1, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 2: amInGC 0, atomicState 1, local GCs 900814, currentThread 0x7ffff7374060: currentProcNum 2, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 3: amInGC 0, atomicState 1, local GCs 891121, currentThread 0x7ffff6f6c060: currentProcNum 3, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+  L.forkleftgc.write.5: HUNG (61 s) | last: left: done (proc 2, 446 local GCs during the branch) | left GCs 446, right GCs 0, pc at clock_nanosleep + 191 | __GI___clock_nanosleep at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78;__GI___nanosleep at ../sysdeps/unix/sysv/linux/nanosleep.c:25;Posix_Process_nanosleep;Chunk_182;MLton_threadFunc;MLton_main
+      GC state of thread 1: 0x5555555efbe0, numberOfProcs 4
+      proc 0: amInGC 0, atomicState 1, local GCs 1009244, currentThread 0x7ffff7b9b060: currentProcNum 0, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 1: amInGC 0, atomicState 1, local GCs 903380, currentThread 0x7ffff777c060: currentProcNum 1, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 2: amInGC 0, atomicState 1, local GCs 884510, currentThread 0x7ffff7374060: currentProcNum 2, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 3: amInGC 0, atomicState 1, local GCs 913728, currentThread 0x7ffff6f6c060: currentProcNum 3, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+  L.forkrightgc.write.1: right (2 s) | last: phase 3 done | left GCs 0, right GCs 1583
+  L.forkrightgc.write.2: right (2 s) | last: phase 3 done | left GCs 0, right GCs 1578
+  L.forkrightgc.write.3: right (2 s) | last: phase 3 done | left GCs 0, right GCs 1490
+
+== L, table: forkleftgc: the left spins (allocates, collects), the right counts; forkrightgc: the reverse
+  variant      build mode     procs n   outcomes                                 stopped after
+  forkleftgc   rel   write    4     5   5 HUNG                                   1x left: done (proc 3, 442 local GCs during the branch); 1x left: done (proc 2, 436 local GCs during the branch); 1x left: done (proc 1, 437 local GCs during the branch); 1x left: done (proc 3, 451 local GCs during the branch); 1x left: done (proc 2, 446 local GCs during the branch)
+  forkrightgc  rel   write    4     3   3 right                                  
+
+== C. controls, release, procs 4, plain runs (expected right)
+  C.forkpure.write.1: right (0.4 s) | last: phase 3 done | left GCs 0, right GCs 0
+  C.forkpure.write.2: right (0.4 s) | last: phase 3 done | left GCs 0, right GCs 0
+  C.forkpure.write.3: right (0.4 s) | last: phase 3 done | left GCs 0, right GCs 0
+  C.healpure.write.1: right (2.0 s) | last: phase 3 done | left GCs 0, right GCs 0
+  C.healpure.write.2: right (2.0 s) | last: phase 3 done | left GCs 0, right GCs 0
+  C.healpure.write.3: right (2.0 s) | last: phase 3 done | left GCs 0, right GCs 0
+
+== C, table: forkpure: neither branch allocates; healpure: forkpure's fork, then base's phase 3
+  variant      build mode     procs n   outcomes                                 stopped after
+  forkpure     rel   write    4     3   3 right                                  
+  healpure     rel   write    4     3   3 right                                  
+
+== G. a forced collection on E, release, procs 4, under gdb (expected: a crash in HM_HHC_collectLocal)
+  G.gcbefore.write.1: HUNG (61 s) | last: list built | pc at clock_nanosleep + 191, no HM_HHC_collectLocal in the stopped thread's stack | __GI___clock_nanosleep at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78;__GI___nanosleep at ../sysdeps/unix/sysv/linux/nanosleep.c:25;Posix_Process_nanosleep;Chunk_23;Parallel_run;MLton_threadFunc
+      GC state of thread 1: 0x5555555efbe0, numberOfProcs 4
+      proc 0: amInGC 0, atomicState 1, local GCs 1000051, currentThread 0x7ffff7b9b060: currentProcNum 0, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 1: amInGC 0, atomicState 1, local GCs 882603, currentThread 0x7ffff777c060: currentProcNum 1, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 2: amInGC 0, atomicState 1, local GCs 912166, currentThread 0x7ffff7374060: currentProcNum 2, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 3: amInGC 0, atomicState 1, local GCs 900217, currentThread 0x7ffff6f6c060: currentProcNum 3, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+  G.gcbefore.write.2: HUNG (61 s) | last: list built | pc at clock_nanosleep + 191, no HM_HHC_collectLocal in the stopped thread's stack | __GI___clock_nanosleep at ../sysdeps/unix/sysv/linux/clock_nanosleep.c:78;__GI___nanosleep at ../sysdeps/unix/sysv/linux/nanosleep.c:25;Posix_Process_nanosleep;Chunk_23;MLton_threadFunc;MLton_main
+      GC state of thread 1: 0x5555555efbe0, numberOfProcs 4
+      proc 0: amInGC 0, atomicState 1, local GCs 1009200, currentThread 0x7ffff7b9b060: currentProcNum 0, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 1: amInGC 0, atomicState 1, local GCs 905523, currentThread 0x7ffff777c060: currentProcNum 1, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 2: amInGC 0, atomicState 1, local GCs 889916, currentThread 0x7ffff7374060: currentProcNum 2, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 3: amInGC 0, atomicState 1, local GCs 894617, currentThread 0x7ffff6f6c060: currentProcNum 3, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+  G.gcbefore.write.3: SIGSEGV (1 s) | last: list built | pc at Chunk_36 + 1847, no HM_HHC_collectLocal in the stopped thread's stack | Chunk_36;Parallel_run;MLton_threadFunc;start_thread at ./nptl/pthread_create.c:447;clone3 at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+      GC state of thread 1: 0x5555555efbe0, numberOfProcs 4
+      proc 0: amInGC 0, atomicState 1, local GCs 1099, currentThread 0x7ffff7b9b060: currentProcNum 0, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 1: amInGC 0, atomicState 1, local GCs 1470, currentThread 0x7ffff777c060: currentProcNum 1, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 99999
+          heap chain (depth:heap):
+      proc 2: amInGC 0, atomicState 0, local GCs 1213, currentThread 0x7ffff7387060: currentProcNum 2, currentDepth 3, minLocalCollectionDepth 2, bytesNeeded 512, head heap depth ~/mpl-gc/repro/out/linux-wb270b/20261127-183904/gdb.procs.cmds:36: Error in sourced command file:
+
+== G, table: gcbefore: MLton.GC.collect () on E right after phase 2
+  variant      build mode     procs n   outcomes                                 stopped after
+  gcbefore     rel   write    4     3   2 HUNG, 1 SIGSEGV                        3x list built
+
+== N. E's own collections, release, procs 4, plain runs, cap 3072 MB (macOS: 0 GCs with the write, about 740 without)
+  N.nofork.write.1: right (2.8 s) | last: phase 3 done | E's local GCs during the churn 0
+  N.nofork.write.2: right (2.8 s) | last: phase 3 done | E's local GCs during the churn 0
+  N.nofork.nowrite.1: right (2.6 s) | last: phase 3 done | E's local GCs during the churn 519
+
+== N, table: nofork: list, reader, churn, reader; no fork
+  variant      build mode     procs n   outcomes                                 stopped after
+  nofork       rel   write    4     2   2 right                                  
+  nofork       rel   nowrite  4     1   1 right                                  
+
+== P. the probe, debug runtime, procs 4, under gdb (expected: one probe line, then switch-thread.c:63)
+  P.base.write.1: assert:GC_switchToThread@gc/switch-thread.c:63 (1 s) | last: base write | pc at pthread_kill + 284, probe lines 1 | __pthread_kill_implementation at ./nptl/pthread_kill.c:44;__pthread_kill_internal at ./nptl/pthread_kill.c:78;__GI___pthread_kill at ./nptl/pthread_kill.c:89;__GI_raise at ../sysdeps/posix/raise.c:26;__GI_abort at ./stdlib/abort.c:79;__assert_fail_base at ./assert/assert.c:96
+      wb270-probe: HM_HH_getHeapAtDepth depth 4 > currentDepth 3 (count 1)
+      base.pdbg: gc/switch-thread.c:63: GC_switchToThread: Assertion `HM_HH_getDepth(oldCurrentThread->hierarchicalHeap) <= oldCurrentThread->currentDepth' failed.
+      old thread: proc 2, currentDepth 3, head heap depth 4
+      GC state of thread 1: 0x555555611be0, numberOfProcs 4
+      proc 0: amInGC 0, atomicState 2, local GCs 32, currentThread 0x7ffff7b82060: currentProcNum 0, currentDepth 3, minLocalCollectionDepth 2, bytesNeeded 512, head heap depth 3
+          heap chain (depth:heap): 3:0x7ffff7be73a8 2:0x7ffff7b81c68 1:0x7ffff7b81b50 0:0x7ffff7b81060
+      proc 1: amInGC 0, atomicState 1, local GCs 1708, currentThread 0x7ffff777c060: currentProcNum 1, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 1
+          heap chain (depth:heap): 1:0x7ffff7779290 0:0x7ffff7779178
+      proc 2: amInGC 0, atomicState 2, local GCs 1022, currentThread 0x7ffff7381060: currentProcNum 2, currentDepth 3, minLocalCollectionDepth 2, bytesNeeded 512, head heap depth 4
+          HEAD HEAP DEEPER THAN THE THREAD (head 4 > currentDepth 3)
+          heap chain (depth:heap): 4:0x7ffff73716f0 3:0x7ffff7371920 2:0x7ffff7371808
+      proc 3: amInGC 0, atomicState 1, local GCs 1784, currentThread 0x7ffff6f6c060: currentProcNum 3, currentDepth 1, minLocalCollectionDepth 1, bytesNeeded 512, head heap depth 1
+          heap chain (depth:heap): 1:0x7ffff6f69290 0:0x7ffff6f69178
+
+== P, table: base on the probe's debug runtime
+  variant      build mode     procs n   outcomes                                 stopped after
+  base         pdbg  write    4     1   1 assert:GC_switchToThread@gc/switch-thread.c:63 1x base write
+
+each run's full log (gdb: every thread's stack, the fault, the processors): ~/mpl-gc/repro/out/linux-wb270b/20261127-183904/out/
+done: ~/mpl-gc/repro/out/linux-wb270b/20261127-183904

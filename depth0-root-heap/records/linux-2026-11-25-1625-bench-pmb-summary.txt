@@ -1,0 +1,23 @@
+Times are the median repetition time, then the median over rounds; ratio = build / main (above 1 is slower),
+over the rounds where both builds finished (marked * where that's fewer than all rounds).
+Builds named NAME-align are NAME compiled with fixed code alignment; each is compared with main-align if that's run, main-align itself with main.
+bench	procs	main_s	main_MB	e_s	e_ratio	e_MB	main-align_s	main-align_ratio	main-align_MB	e-align_s	e-align_ratio	e-align_MB
+dense-matmul	1	0.7228	40	0.7714	1.067	40	0.7619	1.054	40	0.7724	1.014	40
+dense-matmul	4	0.3825	48	0.4195	1.097	52	0.4181	1.093	51	0.4156	0.994	51
+dense-matmul	8	0.1996	51	0.2172	1.088	50	0.2153	1.079	51	0.2139	0.993	46
+dense-matmul	16	0.1088	58	0.1213	1.115	57	0.1218	1.120	59	0.1176	0.966	59
+
+geomean time ratio e/main, procs 1: 1.067 over 1 benchmarks
+geomean time ratio e/main, procs 4: 1.097 over 1 benchmarks
+geomean time ratio e/main, procs 8: 1.088 over 1 benchmarks
+geomean time ratio e/main, procs 16: 1.115 over 1 benchmarks
+geomean time ratio e-align/main-align, procs 1: 1.014 over 1 benchmarks
+geomean time ratio e-align/main-align, procs 4: 0.994 over 1 benchmarks
+geomean time ratio e-align/main-align, procs 8: 0.993 over 1 benchmarks
+geomean time ratio e-align/main-align, procs 16: 0.966 over 1 benchmarks
+geomean time ratio main-align/main, procs 1: 1.054 over 1 benchmarks
+geomean time ratio main-align/main, procs 4: 1.093 over 1 benchmarks
+geomean time ratio main-align/main, procs 8: 1.079 over 1 benchmarks
+geomean time ratio main-align/main, procs 16: 1.120 over 1 benchmarks
+
+outputs compared for 4 benchmark/procs pairs; any difference is listed above

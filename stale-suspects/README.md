@@ -33,11 +33,12 @@ so the comparison with weak cells changes one thing.
 their parent's table, read what their sibling wrote, and check every cell. It prints `bad 0` when all its data
 is intact.
 
-**Run.** `./run.sh` runs three parts into one table (`PARTS="msvspots parallel placement"`, the default, or any
-of them). The first, `msvspots`, runs `msvspots safe 2 3 0 20000 ewt` on both builds, alternating, 10 runs per
-row, at 2 and 4 processors and once more with settings that make collections very frequent. The other two parts
-are below: [a third path](#a-third-path-the-parallel-suspect-clear) (`parallel`) and
-[heap placement](#heap-placement-why-linux-shows-the-stale-entries-and-macos-mostly-doesnt) (`placement`).
+**Run.** `./run.sh` runs four parts into one table (`PARTS="msvspots parallel placement wcspace"`, the default,
+or any of them). The first, `msvspots`, runs `msvspots safe 2 3 0 20000 ewt` on both builds, alternating, 10 runs
+per row, at 2 and 4 processors and once more with settings that make collections very frequent. The other three
+parts are below: [a third path](#a-third-path-the-parallel-suspect-clear) (`parallel`),
+[heap placement](#heap-placement-why-linux-shows-the-stale-entries-and-macos-mostly-doesnt) (`placement`) and
+[wcspace](#wcspace-a-second-program-main-against-the-base-and-weak-cells) (`wcspace`).
 
 **Expected.**
 
@@ -126,3 +127,57 @@ clear hides the bug, it doesn't remove it.
 
 These three parts were the folders `stale-suspects/`, `parallel-clear/` and `heap-placement/` of the fork's
 `linux-evidence` branch, where their earlier CI tables are; their rows now carry the part's name first.
+
+## wcspace: a second program, main against the base and weak cells
+
+**Claim.** A second program, written for another purpose, shows the same thing as `msvspots` on Linux: the base
+crashes in the local collector, where the stale suspect entries lead, and weak cells
+([SalazarEspitia/mpl#36](https://github.com/SalazarEspitia/mpl/pull/36)) remove those crashes. Upstream main
+crashes on it more often still, mostly in `HM_foreachPublic`, from a bug the base has the fix of (crash family 2's
+A, [MPLLang/mpl#272](https://github.com/MPLLang/mpl/pull/272); `crash-family-2/` runs this program on main with
+each fix alone).
+
+**The program.** `wcspace.sml` (from the owner's notes, `repro/cases/entangle-wrong/`, first written as a space
+test for weak cells): in each level a producer overwrites the messages of a mailbox its parent owns while a
+concurrent consumer reads them, so every message read is an entangled read that pins it and makes it a suspect,
+and the producer's next round makes it garbage while its entry waits for the level's join. Both sides allocate
+between rounds, so collections run inside the loop. It checks every message and prints `bad 0` when all are
+intact.
+
+**Run.** The part `wcspace` runs `wcspace small 20 200 2000 4 20000` with `@mpl max-cc-depth 6` (the cell
+`deep`; `WC_CELLS="deep steady"` adds `steady`, `wcspace small 200 40 4000 1 20000`) on three builds, one run of
+each in turn, 5 runs per row (`RUNS`) at procs 4 (`WC_PROCS`; 3 on a machine with fewer than 4 cores), with the
+runtime options of the Linux records (`gc-summary`, `log-level "block-allocator:info cc-collection:info"`,
+`block-usage-sample-interval 200m`; `WC_LOG=0` for `gc-summary` alone). Each run's output is kept compressed (the
+log is about 12 MB a run).
+
+| Name | What | Commit |
+|---|---|---|
+| `up-dc5d` (main) | upstream main dc5ddf163 (5677a3830's code outside `docs/`) | dc5ddf163 |
+| `base` | `cc261-base`: main ddb5b5c08 + the fix for issue 260, crash family 2's A and B, the write-barrier fix | 5336a5cc4 |
+| `weak` | `cc-suspects-weakcells`, weak cells on the base (SalazarEspitia/mpl#36) | c08f29257 |
+
+**Expected.** Right runs on Linux x86-64 (WSL2, 16 cores, 32 threads), the cell `deep`: parts A and C of
+`repro/linux-entangle-wrong.sh` (2026-11-27 and 11-28), and part D for main (in `crash-family-2/records/`):
+
+| Build | procs 4 | procs 8 | procs 16 |
+|---|---|---|---|
+| main | 18 of 30 (parts A and C: 18 crashes in `HM_foreachPublic`, 17 of them at 0x18, in 60 runs at procs 4-16) | 6 of 30 | 8 of 30 |
+| base | 9 of 10 | 3 of 10 (crashes in `forwardHHObjptr`, `tryUnpinOrKeepPinned`) | 5 of 10 (one hang) |
+| weak | 19 of 20 | 20 of 20 | 18 of 20 (crashes in `localFreeBlocks`) |
+
+The cell `steady` crashes less: main 18, 18 and 17 of 20 at procs 4, 8 and 16; base 10, 10, 8 of 10; weak 20, 19,
+19 of 20. At procs 1 every run is right (main and weak, 5 of 5 each cell). The crash that remains on weak cells,
+in the block allocator (`localFreeBlocks`), shows on main too (3 times over both runs), so it doesn't come from
+the weak cells. On macOS arm64 main shows the same crash at 0x18 in `HM_foreachPublic` (the one Mac run of the
+part, 2026-11-28), and the program also gives wrong results (`bad N`, `Subscript`, `Fail: Sequence.length`) on
+every build, weak cells included: a separate finding, not this one.
+
+**What EXPECT means here.** Every expectation of the part is soft and on Linux only: the crashes are races, a
+row of 5 runs can miss them, and on macOS wrong results mix with them on every build. Main is expected to fail in some runs of `deep`, the base at procs 8 and 16, and
+weak cells in at most one run of a row. On CI's 4-core runners the part runs at procs 4, where main's crashes show
+(12 of 30 runs not right) but the base is mostly right; the base against weak cells, the evidence for
+SalazarEspitia/mpl#36, needs procs 8 and more: a local run with `WC_PROCS="4 8 16" RUNS=10` (high-core, not CI;
+GAPS row 5 of the notes defers those runs).
+
+**Records.** [`records/`](records/): the two Linux runs above (`summary.txt` and `runs.tsv` of each).

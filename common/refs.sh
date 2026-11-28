@@ -65,14 +65,15 @@ ev_source_url() {
   esac
 }
 
-# --- the pack's six builds: the same commits; upstream's are now fetched from MPLLang/mpl
+# --- the pack's builds; main and ebr moved to upstream main 5677a3830 and fork PR 39's head (2026-11-28; they
+#     were 73b576a61 and fb5828e01, now refs/history/gc-ebr-align-v1 on the fork)
 #      name   tree of the result                         recipe                                              label
-ev_def main  1040ce6d6e26c6646b957ed646e7c5d8ecbb6d56 "up:73b576a619fb7ac725c56622e3b0cb3012a168d2"   "main"
+ev_def main  dcc9ff2ce87e65c6ec762a7a88ad5d5c8b4c1215 "up:5677a3830ffc7fd3ce7cf99750b6a89940fee150"   "upstream main 5677a3830"
 ev_def base  59cb3af8e2ad282f9c99325911b4b8bcd4fccd64 "fork:5336a5cc46110cb6523b87bb2c5856fd5165d7cc" "cc261-base"
 ev_def weak  e8ed213808db8682c93c56183bbfe762b1f54f6e "fork:c08f29257f96ddf372c922937de3727da9dfad7d" "cc-suspects-weakcells"
 ev_def weak0 9dd8bc485f39b7fe17adeac96c0ab21b39d9934e "fork:f57e866d8ae6ab2a5e02ea46c17a2ab25d4adc5e" "cc-suspects-weakcells~1"
 ev_def hint  7735f378e8c5d4c36091c7099e42dfb8fecd4343 "fork:757d675aa961e69ae45e163c7ab91a9ecdc3c926" "heapaddr-hint"
-ev_def ebr   8d8a715d4d6ba9fe3b9b9d2db14f3c4faf853044 "fork:fb5828e01964a14c8d05b967c7e074d761db9377" "gc-ebr-align"
+ev_def ebr   6f0fe36d120a0ecb57323539453680e7e9e3ab00 "fork:0ef5648c12f055a27adf7f0c2331268ee16b55fd" "gc-ebr-align (fork PR 39)"
 
 # --- upstream main after PR 267, and fork PR 5 (the boot chunk) merged onto it
 ev_def up-dc5d fc31b98461886fb65188c70618f067ff483be162 \
@@ -81,6 +82,74 @@ ev_def up-dc5d fc31b98461886fb65188c70618f067ff483be162 \
 ev_def f5-dc5d c50b1aa854853278ab6a5a5ba12b31f5a7e1ea5f \
   "up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42 + fork:28c4bef9bf01ff55d50054d8544ef54634722ab5" \
   "upstream main dc5ddf163 + fix-boot-depth0-chunk (fork PR 5)"
+
+# --- make-entangled-stack/ (issue 269): fork PR 38's head, on upstream main 5677a3830
+ev_def mes 25bb1648762e05107490fd98b4849dd6e00df1be \
+  "fork:9d284b36d68724d2a603dcc291cbc5d5e1487d14" \
+  "fix-make-entangled-worklist (fork PR 38)"
+
+# --- crash-family-2/ (upstream PRs 272, 273; issue 274): fork PRs 30 and 31, each on upstream main dc5ddf163
+#     (the pair they were measured on; dc5ddf163's code is 5677a3830's outside docs/), and both merged
+ev_def cf2-a a9d695e0920683bed98a01494e45f2325def65f5 \
+  "fork:36ce2e291ad9bc91d63c6d9ea165353612377a03" \
+  "fix-foreach-public-appended (fork PR 30, upstream PR 272)"
+ev_def cf2-b 7f66e4099bac76e33358530a974e4a988184d5ea \
+  "fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2" \
+  "fix-public-remset-publish (fork PR 31, upstream PR 273)"
+ev_def cf2-ab 88d554578659387bb03c202ebf24ee2aaf625409 \
+  "up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42 + fork:36ce2e291ad9bc91d63c6d9ea165353612377a03 + fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2" \
+  "upstream main dc5ddf163 + fork PRs 30 and 31"
+
+# --- crash-family-2/'s part wcspace: fork PR 19's head (issue 260's fix), on upstream main 5677a3830 (dc5ddf163's
+#     code outside docs/), as part D of repro/linux-entangle-wrong.sh ran it
+ev_def lgc260 5423440ae212449f3bf8ee401ad104a674a76fa8 \
+  "fork:b3a633108b578192fcd696ebb8ea84f8caa7c111" \
+  "fix-lgc-stale-suspects (fork PR 19, issue 260's fix)"
+
+# --- refflatten-cas/ (issue 268): fork PR 37's head, on upstream main 5677a3830 (a compiler change)
+ev_def rf c9eee3a2267b794c742ea8b91f2a580edd458f3f \
+  "fork:4a0c750189d6bf8301ec705dc246c98c8b9de76a" \
+  "fix-refflatten-cas-unify (fork PR 37)"
+
+# --- boot-depth0-chunk/: fork PR 5's head, on upstream main 5677a3830
+ev_def f5 a2b33dbd9b1f668e2c99fe74a29f41c794c2f928 \
+  "fork:a0d46dd851aadc753be2c3f4f5156582930eec5c" \
+  "fix-boot-depth0-chunk (fork PR 5)"
+
+# --- depth0-root-heap/ (issue 115): the three designs' heads, each on upstream main 5677a3830
+ev_def d0-a 499e0ee2dbdd8e677095060a763cbb7f9ab3a7b5 \
+  "fork:a5113860bfb3de1cf3783a97f9d6fd3daf4222fa" \
+  "gc-depth0-before-scheduler (fork PR 23, design A)"
+ev_def d0-e 9988fe3017caedcf3f3878282b7e1c76675e83b5 \
+  "fork:561d10e6955bdc1f0bf18056e604681f4ead419c" \
+  "gc-depth0-one-heap (fork PR 34, design E)"
+ev_def d0-o1 ef18397ce3c118711f55938770d5d44ed65b430c \
+  "fork:3e1420b2adaad7cf0bc6b6334f1012cd0bc0b427" \
+  "gc-depth0-callbacks-in-caller (fork PR 35, option 1)"
+
+# --- gc-statistics/ (issue 106): fork PRs 24-29, each as it stands on the fork (24 and 29 on upstream main
+#     5677a3830; 25 on 24, 26 on 25, 27 on 26, 28 on 27)
+ev_def gcs-24 2251693a6e2e64728a15f1b80992c2d41ec5e3ac "fork:c7c2fab2d5541b2a8944ce69452333ab4aad5d47" "gc-current-heap-size (fork PR 24)"
+ev_def gcs-25 f0a748a45bc9549dd45d34cd9b7388f79e8715d3 "fork:7e63fd3556ecc8f3a0b29d373b1b5b8c5d928a48" "gc-max-heap-size (fork PR 25)"
+ev_def gcs-26 8eb9cf9254059c6aca3896ae14641574201fc58d "fork:26f5e6b7420f7f9ff8eb94a83c3a88f2596926c0" "gc-summary-heap-size (fork PR 26)"
+ev_def gcs-27 dc7c2fecdf940fdd39c46e852421bceeef881696 "fork:1b10d0add357634b9018ec717b243464a57151c0" "gc-cpu-time (fork PR 27)"
+ev_def gcs-28 23ad974aa2a4501cd77841fd1d1f20f6e0010a07 "fork:b8aac140ff518ecc79f3a57ebeaea3df15dddddc" "gc-retire-dead-stats (fork PR 28)"
+ev_def gcs-29 e55d4ae3595a57e69ff6a12413abf99cad471ce7 "fork:7aafbf3b49759465b0048e9d8fc3780b3971ed4c" "gc-stat-counter-fixes (fork PR 29)"
+
+# --- groups-empty/: fork PR 21's head, on upstream main 5677a3830 (a compiler change)
+ev_def ge f92f18121c99f93363bef179773645f6789054a1 \
+  "fork:f2a77a3ebc5e0b28a7476b1d65d0deb7c3604f59" \
+  "fix-groups-empty (fork PR 21)"
+
+# --- splittypes-cas/: fork PR 10's head, on upstream main 5677a3830 (a compiler change)
+ev_def st 1a7d5951d58ed169a97c5d4a0e5ac6b775196bcd \
+  "fork:0c0c65234e285edff6cca4f059b3c5644338e56e" \
+  "fix-splittypes-cas (fork PR 10)"
+
+# --- retire-dependants/ (issue 229): fork PR 18's head, on upstream main 5677a3830
+ev_def rd 274381e1e65d293fef6331688c0143b92b146369 \
+  "fork:e93f529c8e1b0e461367a725d76c2c68799bdba7" \
+  "hh-retire-dependants (fork PR 18)"
 
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)

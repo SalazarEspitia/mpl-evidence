@@ -300,7 +300,7 @@ jobs:
           if-no-files-found: ignore
 
   suite:
-    name: suite, -type-check true (${{ inputs.platform }})
+    name: suite, -type-check true
     needs: [plan, build]
     if: ${{ !cancelled() && needs.plan.outputs.suite == 'true' }}
     runs-on: ${{ inputs.runner }}
@@ -369,7 +369,7 @@ jobs:
           if-no-files-found: ignore
 
   publish:
-    name: results branch (${{ inputs.platform }})
+    name: results branch
     needs: [plan, folder, suite]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.plan.outputs.nfolders != '0' || needs.plan.outputs.suite == 'true') }}
     runs-on: ubuntu-latest

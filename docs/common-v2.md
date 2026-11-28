@@ -15,6 +15,11 @@ published. The repository was started from the fork's `linux-evidence` branch (2
 - Fetching: depth 1 for a single commit (as the pack); a merge starts at depth 100 (`EV_FETCH_DEPTH`) and
   deepens to 1000, then to the whole history, until every step has a merge base. If a shallow fetch gives a
   tree other than the recorded one, the whole history is fetched and the merge redone before it fails.
+  (2026-11-28) Each fetched commit gets a ref, `refs/ev/COMMIT`; git's automatic maintenance is off in the
+  cache, and one `build.sh` at a time fetches and merges there (`EV_BUILDS/git.lock`). A `git fetch` starts that
+  maintenance in the background, and in a shallow repository it rewrites the `shallow` file, so the next fetch
+  died with "shallow file has changed since we read it" (CI run 46127675596, `cf2-ab`). A fetch that still meets
+  the error (a maintenance an older `build.sh` started) is tried again, up to three times.
 - Merging uses `git merge-tree --write-tree` (git 2.40 or later), so no commit is made and no git identity is
   needed. A step with several merge bases (a criss-cross) after the first is refused rather than guessed.
 - The cache is keyed on platform and tree: `.builds/PLATFORM/TREE`. Before fetching, a finished build of the

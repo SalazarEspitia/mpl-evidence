@@ -1,0 +1,17 @@
+date: 2026-11-22 23:38 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+main: ddb5b5c08 = ddb5b5c08 Merge pull request #259 from SalazarEspitia/fix-intinf-pinne
+parts: T 
+== T. the #106 timing: bench-pmb.sh, main ddb5b5c08 against gc-summary-heap-size (PRs 1-3) and gc-cpu-time (PR 5)
+  gc-summary-heap-size: fork/gc-summary-heap-size = c44256985 gc-summary: the heap's size at exit and at its peak
+  gc-cpu-time: fork/gc-cpu-time = 2904c5b86 gc-summary: each processor's own total time
+  benches: msort msort-strings nqueens ocaml-binarytrees5 ocaml-game-of-life range-tree suffix-array tokens; procs 1 4 8; repeat 10, warmup 2, rounds 2
+  run folder: out/pmb/20261122-233837 (summary copied to pmb-summary.txt)
+  geomean time ratio cpu/main, procs 1: 0.996 over 8 benchmarks
+  geomean time ratio cpu/main, procs 4: 0.982 over 8 benchmarks
+  geomean time ratio cpu/main, procs 8: 0.983 over 8 benchmarks
+  geomean time ratio heap/main, procs 1: 1.001 over 8 benchmarks
+  geomean time ratio heap/main, procs 4: 1.001 over 8 benchmarks
+  geomean time ratio heap/main, procs 8: 0.993 over 8 benchmarks
+  outputs compared for 24 benchmark/procs pairs; any difference is listed above
+done: ~/mpl-gc/repro/out/linux-catchup-a/20261122-233836

@@ -1,0 +1,42 @@
+Times are the median repetition time, then the median over rounds; ratio = build / main (above 1 is slower),
+over the rounds where both builds finished (marked * where that's fewer than all rounds).
+bench	procs	main_s	main_MB	heap_s	heap_ratio	heap_MB	cpu_s	cpu_ratio	cpu_MB
+msort	1	2.5822	630	2.5759	0.998	631	2.5860	1.001	630
+msort	4	0.8346	674	0.8311	0.996	675	0.8139	0.975	674
+msort	8	0.4290	710	0.4258	0.993	708	0.4186	0.976	718
+msort-strings	1	1.2229	540	1.2205	0.998	538	1.1969	0.979	540
+msort-strings	4	0.5663	600	0.5673	1.002	622	0.5493	0.970	648
+msort-strings	8	0.4028	819	0.3697	0.918	731	0.3619	0.899	724
+nqueens	1	0.6460	8	0.6406	0.992	6	0.6451	0.999	6
+nqueens	4	0.2331	58	0.2330	1.000	66	0.2369	1.016	80
+nqueens	8	0.1194	119	0.1207	1.010	122	0.1223	1.024	116
+ocaml-binarytrees5	1	0.8017	81	0.7979	0.995	84	0.8045	1.003	82
+ocaml-binarytrees5	4	0.4270	298	0.4258	0.997	307	0.4272	1.000	326
+ocaml-binarytrees5	8	0.2928	596	0.2944	1.006	592	0.2977	1.017	578
+ocaml-game-of-life	1	0.4767	36	0.4751	0.997	36	0.4782	1.003	36
+ocaml-game-of-life	4	0.2324	38	0.2306	0.992	38	0.2300	0.989	38
+ocaml-game-of-life	8	0.1230	40	0.1241	1.009	40	0.1268	1.031	40
+range-tree	1	18.8526	3472	18.8239	0.998	3461	18.8489	1.000	3489
+range-tree	4	5.1500	5080	5.1422	0.998	4686	5.1023	0.991	4574
+range-tree	8	2.5326	5746	2.5194	0.995	5699	2.5310	0.999	5687
+suffix-array	1	2.0434	1144	2.0948	1.025	1143	2.0715	1.014	1144
+suffix-array	4	0.7317	1162	0.7431	1.016	1162	0.7220	0.987	1161
+suffix-array	8	0.3848	1170	0.3894	1.012	1174	0.3794	0.986	1172
+tokens	1	0.6765	1040	0.6800	1.005	1042	0.6556	0.969	1042
+tokens	4	0.2921	1382	0.2938	1.006	1706	0.2726	0.933	1700
+tokens	8	0.1530	1726	0.1535	1.003	1721	0.1443	0.943	1718
+
+geomean time ratio cpu/main, procs 1: 0.996 over 8 benchmarks
+geomean time ratio cpu/main, procs 4: 0.982 over 8 benchmarks
+geomean time ratio cpu/main, procs 8: 0.983 over 8 benchmarks
+geomean time ratio heap/main, procs 1: 1.001 over 8 benchmarks
+geomean time ratio heap/main, procs 4: 1.001 over 8 benchmarks
+geomean time ratio heap/main, procs 8: 0.993 over 8 benchmarks
+
+output of suffix-array at procs 1: varies between rounds of the same build (nondeterministic; not compared)
+output of suffix-array at procs 4: varies between rounds of the same build (nondeterministic; not compared)
+output of suffix-array at procs 8: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 1: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 4: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 8: varies between rounds of the same build (nondeterministic; not compared)
+outputs compared for 24 benchmark/procs pairs; any difference is listed above

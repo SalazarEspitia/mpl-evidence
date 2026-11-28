@@ -5,20 +5,25 @@
 #                   a local collection
 #   heap placement  msvspots on the base plus a measurement-only MPL_HEAP_HINT: bit 30 of the heap's addresses
 #                   clear or set decides whether the stale writes crash
-# Usage: ./run.sh    Settings: PARTS ("msvspots parallel placement"; any of them), RUNS (runs per row for every
-# part; by default 10, 5 and 15), PROCS (msvspots: "2 4", "2 3" under 4 cores), HP_PROCS (heap placement: 4, 3
-# under 4 cores), MPL_BASE, MPL_WEAK, MPL_HINT (existing compilers; otherwise common/build.sh builds them), and
-# those of common/lib.sh.
+#   wcspace         wcspace (entangled message passing) on upstream main dc5ddf163, the base and weak cells,
+#                   alternating: main crashes in HM_foreachPublic, the base in the local collector (procs 8 and
+#                   more), weak cells rarely
+# Usage: ./run.sh    Settings: PARTS ("msvspots parallel placement wcspace"; any of them), RUNS (runs per row for
+# every part; by default 10, 5, 15 and 5), PROCS (msvspots: "2 4", "2 3" under 4 cores), HP_PROCS (heap
+# placement: 4, 3 under 4 cores), WC_PROCS (wcspace: 4, 3 under 4 cores; "4 8 16" on a big machine), WC_CELLS
+# (wcspace: "deep"; "deep steady" adds steady), WC_LOG (1: the log options the Linux records ran with; 0:
+# gc-summary only), WC_TLIMIT (240 s), MPL_UP_DC5D, MPL_BASE, MPL_WEAK, MPL_HINT (existing compilers; otherwise
+# common/build.sh builds them), and those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../common/lib.sh"
-PARTS=${PARTS:-msvspots parallel placement}
+PARTS=${PARTS:-msvspots parallel placement wcspace}
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
-for p in $PARTS; do case $p in msvspots|parallel|placement) ;; *) ev_say "unknown part $p (msvspots, parallel, placement)"; exit 2 ;; esac; done
+for p in $PARTS; do case $p in msvspots|parallel|placement|wcspace) ;; *) ev_say "unknown part $p (msvspots, parallel, placement, wcspace)"; exit 2 ;; esac; done
 MSV="safe 2 3 0 20000 ewt"
 
-ev_init stale-suspects "Stale suspect entries (issues 260, 261): the base against weak cells, the parallel clear, and heap placement"
-if part msvspots || part parallel; then
+ev_init stale-suspects "Stale suspect entries (issues 260, 261): the base against weak cells, the parallel clear, heap placement, and wcspace"
+if part msvspots || part parallel || part wcspace; then
   BASE=$(ev_mpl base) || exit 1
   WEAK=$(ev_mpl weak) || exit 1
 fi
@@ -108,5 +113,60 @@ if part placement; then
   ev_row "$R_SET" "crashes in most runs (Linux 4 of 50 right, macOS 2 of 5)"
   ignored=$(cat "$EV_O"/runs/heap_placement*.txt 2>/dev/null | grep -a -c 'heap-hint: \(HINT IGNORED\|WINDOW FULL\)' || true)
   ev_note "heap placement: \`msvspots $MSV\` on the build \`hint\`, procs $HPP, $N runs per row, alternating; only the environment variable differs. Runs in which the kernel did not honour the window (\"HINT IGNORED\" or \"WINDOW FULL\" on stderr): $ignored."
+fi
+
+# ---- wcspace: entangled message passing on upstream main, the base and weak cells
+if part wcspace; then
+  N=${RUNS:-5}
+  if [ "$(ev_cores)" -ge 4 ]; then WPROCS=${WC_PROCS:-4}; else WPROCS=${WC_PROCS:-3}; fi
+  WCELLS=${WC_CELLS:-deep}
+  WSTEADY="small 200 40 4000 1 20000"
+  WDEEP="small 20 200 2000 4 20000"
+  # the runtime options of the Linux records (repro/linux-entangle-wrong.sh with A_LOG=1, its default)
+  WLOG=(gc-summary)
+  [ "${WC_LOG:-1}" = 1 ] && WLOG=(gc-summary log-level "block-allocator:info cc-collection:info" block-usage-sample-interval 200m)
+  MAIN=$(ev_mpl up-dc5d) || exit 1
+  ev_compile "$MAIN" wcspace.main "$HERE/wcspace.mlb" || exit 1
+  ev_compile "$BASE" wcspace.base "$HERE/wcspace.mlb" || exit 1
+  ev_compile "$WEAK" wcspace.weak "$HERE/wcspace.mlb" || exit 1
+  TL0=$EV_TLIMIT; EV_TLIMIT=${WC_TLIMIT:-240}
+  # the Linux records (16 cores, 32 threads), right of runs: parts A and C of repro/linux-entangle-wrong.sh, and
+  # part D for main (crash-family-2/records/)
+  wc_linux() {
+    case "$1 $2 $3" in
+      "main deep 4") echo "18 of 30 (crashes mostly at 0x18 in HM_foreachPublic)" ;;
+      "main deep 8") echo "6 of 30" ;;      "main deep 16") echo "8 of 30" ;;
+      "main steady 4") echo "18 of 20" ;;   "main steady 8") echo "18 of 20" ;;   "main steady 16") echo "17 of 20" ;;
+      "base deep 4") echo "9 of 10" ;;      "base deep 8") echo "3 of 10 (crashes in the local collector)" ;;
+      "base deep 16") echo "5 of 10" ;;     "base steady 4") echo "10 of 10" ;;   "base steady 8") echo "10 of 10" ;;
+      "base steady 16") echo "8 of 10" ;;
+      "weak deep 4") echo "19 of 20" ;;     "weak deep 8") echo "20 of 20" ;;     "weak deep 16") echo "18 of 20" ;;
+      "weak steady 4") echo "20 of 20" ;;   "weak steady 8") echo "19 of 20" ;;   "weak steady 16") echo "19 of 20" ;;
+      *) echo "not measured" ;;
+    esac
+  }
+  for c in $WCELLS; do
+    case $c in
+      deep) WARGS=$WDEEP; WX=(max-cc-depth 6) ;;
+      steady) WARGS=$WSTEADY; WX=() ;;
+      *) ev_say "unknown wcspace cell $c (deep, steady)"; exit 2 ;;
+    esac
+    for p in $WPROCS; do
+      for i in $(seq 1 "$N"); do
+        if [ $((i % 2)) = 1 ]; then order="main base weak"; else order="weak base main"; fi
+        for b in $order; do
+          # shellcheck disable=SC2086
+          ev_run "wcspace: $b, $c, procs $p" ' bad 0$' "$EV_O/bin/wcspace.$b" @mpl procs "$p" "${WLOG[@]}" ${WX[@]+"${WX[@]}"} -- $WARGS
+        done
+        # the info log is about 12 MB a run; kept compressed
+        for f in "$EV_O"/runs/wcspace__*.txt; do [ -e "$f" ] && gzip -f "$f"; done
+      done
+      ev_row "wcspace: main, $c, procs $p" "crashes in some runs; Linux: $(wc_linux main "$c" "$p") right; macOS: wrong results too (bad N, Subscript), as on every build there"
+      ev_row "wcspace: base, $c, procs $p" "mostly right at procs 4, crashes in some runs at 8 and more; Linux: $(wc_linux base "$c" "$p") right"
+      ev_row "wcspace: weak, $c, procs $p" "right, but for a rare crash (localFreeBlocks); Linux: $(wc_linux weak "$c" "$p") right"
+    done
+  done
+  EV_TLIMIT=$TL0
+  ev_note "wcspace: \`wcspace $WDEEP\` with \`@mpl max-cc-depth 6\` (deep) or \`wcspace $WSTEADY\` (steady), runtime options \`${WLOG[*]}\`, $N runs per row, the three builds alternating; main is upstream main dc5ddf163 (5677a3830's code outside docs/). Right: exit 0 and \`bad 0\`. The crashes are races: a row of $N runs can miss them, so its expectations are soft. On Linux main's crashes are mostly SIGSEGV at 0x18 in \`HM_foreachPublic\` (crash family 2's A, which the base has the fix of), the base's in the local collector (\`forwardHHObjptr\`, \`tryUnpinOrKeepPinned\`), mostly at procs 8 and more; on macOS main shows the same crash in \`HM_foreachPublic\`, and the program also gives wrong results on every build, weak cells included (a separate finding)."
 fi
 ev_finish

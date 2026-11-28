@@ -1,0 +1,35 @@
+### 2026-11-18 00:42 verify-prs: 4 upto4
+--- cloning https://github.com/MPLLang/mpl.git into ~/mpl-gc/mpl
+--- adding remote fork = https://github.com/SalazarEspitia/mpl.git
+#11: fork/fix-gctask-handoff (f9aa18f70)
+upstream main: ca16e27ea Merge pull request #244 from konstde00/fix/227-uf-path-compr
+
+=== PR #4: cases [top-loop par-loop ]
+--- building verify-2609468275 from: origin/main
+### verify-2609468275 = ca16e27ea Merge pull request #244 from konstde00/fix/227-uf-path-compr
+### no build to start from: full make (slow; needs MLton to bootstrap)
+### built: ~/mpl-gc/variants/verify-2609468275/build/bin/mpl (fresh; log: ~/mpl-gc/variants/verify-2609468275/build-variant.log)
+--- building verify-1690850206 from: origin/main fork/gc-top-level-depth1
+### verify-1690850206 = ff85b6c6a variant verify-1690850206: merge fork/gc-top-level-depth1
+### starting from ~/mpl-gc/variants/verify-2609468275/build
+### built: ~/mpl-gc/variants/verify-1690850206/build/bin/mpl (fresh; log: ~/mpl-gc/variants/verify-1690850206/build-variant.log)
+before: FAIL  top-loop    peak 718 MB (exit0)                 main: ~640 MB; fixed (#4): ~4 MB
+        FAIL  par-loop    peak 799 MB (exit0)                 main: ~712 MB; #4 without the merge: grows with the loop; fixed: ~81 MB
+after:  PASS  top-loop    peak 3 MB (exit0)                   main: ~640 MB; fixed (#4): ~4 MB
+        PASS  par-loop    peak 81 MB (exit0)                  main: ~712 MB; #4 without the merge: grows with the loop; fixed: ~81 MB
+
+=== #1-#4 combined: cases debug-rt  cgc  intinf  top-loop par-loop  (expect PASS everywhere)
+--- building verify-2035088172 from: origin/main fork/fix-debug-decheck-memset fork/fix-cgc-stale-marks fork/fix-large-intinf-results fork/gc-top-level-depth1
+### verify-2035088172 = 191f1ce15 variant verify-2035088172: merge fork/gc-top-level-depth1
+### no build to start from: full make (slow; needs MLton to bootstrap)
+### built: ~/mpl-gc/variants/verify-2035088172/build/bin/mpl (fresh; log: ~/mpl-gc/variants/verify-2035088172/build-variant.log)
+PASS  debug-rt    peak 3 MB (exit0)                   main: clears an 8 GB table (killed past 2000 MB); fixed: ~3 MB
+PASS  cgc         5/5 correct at procs 4              main: crashes (segfault/bus error/FAIL); fixed: 5/5 ok
+PASS  intinf      3/3 correct (intinf-store:ok intinf-par:ok intinf-bitops:ok)  main: store and par segfault, bitops ok; fixed: all 3 ok
+PASS  top-loop    peak 3 MB (exit0)                   main: ~640 MB; fixed (#4): ~4 MB
+PASS  par-loop    peak 81 MB (exit0)                  main: ~712 MB; #4 without the merge: grows with the loop; fixed: ~81 MB
+
+=== summary
+#4 [top-loop par-loop ]: reproduced, and fixed
+#1-#4 combined: 5 PASS, 0 FAIL of 5 (as expected)
+### done 00:50
