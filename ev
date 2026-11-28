@@ -26,7 +26,8 @@
 #   ./ev results --stage DIR [MESSAGE] commit a folder already in the branch's shape (watch.md, suite pages)
 #   ./ev watch [--head COMMIT] [--previous WATCH.tsv] [--only "FOLDER..."] OUTDIR
 #                                      upstream main's head (or COMMIT) built and put in place of the build
-#                                      "main"; each folder with WATCH=yes whose PLATFORMS include this one run
+#                                      "main"; each guard (unless WATCH=no) and each finding with WATCH=yes
+#                                      whose PLATFORMS include this one run
 #                                      with its WATCH_ENV settings (output in OUTDIR/FOLDER); then OUTDIR/watch.md
 #                                      and watch.tsv, and against the previous watch.tsv, changes.md and changed
 #                                      ("yes" when a row's match with its expectations changed, or a new row
@@ -329,7 +330,7 @@ watch_diff() {
   ' "$1" "$2" | sort
 }
 cmd_watch() {
-  local head="" prev="" only="" out f rc=0 r b tree plat wenv sel="" ptree phead
+  local head="" prev="" only="" out f rc=0 r b tree plat wenv sel="" ptree phead w
   while [ $# -gt 1 ]; do
     case $1 in
       --head) head=$2; shift 2 ;;
@@ -347,7 +348,9 @@ cmd_watch() {
   fi
   case $head in [0-9a-f]*) [ ${#head} = 40 ] || { echo "ev watch: --head needs a full 40-digit commit" >&2; return 2; } ;; *) echo "ev watch: bad commit $head" >&2; return 2 ;; esac
   for f in $(folders); do
-    [ "$(man "$f" WATCH)" = yes ] || continue
+    w=$(man "$f" WATCH)
+    # a guard is watched unless its manifest says WATCH=no; a finding only with WATCH=yes
+    if [ "$(man "$f" KIND)" = guard ]; then [ "$w" != no ] || continue; else [ "$w" = yes ] || continue; fi
     if [ -n "$only" ]; then case " $only " in *" $f "*) ;; *) continue ;; esac; fi
     r=$(man "$f" PLATFORMS)
     if [ -n "$r" ]; then case " $r " in *" $plat "*) ;; *) continue ;; esac; fi
@@ -385,7 +388,7 @@ cmd_watch() {
     if [ -n "$phead" ]; then
       echo "Previous watch: [\`${phead:0:9}\`]($EV_SRC_UP/commit/$phead)$( [ "$phead" = "$head" ] && echo ', the same commit')$( [ "$ptree" = "$tree" ] && [ "$phead" != "$head" ] && echo ', the same tree')."
     fi
-    echo "Each folder with \`WATCH=yes\` in its manifest runs its \`main\` side here (\`./ev watch\`); a change in whether a row matches its expectations opens an issue."
+    echo "Each guard, and each finding with \`WATCH=yes\` in its manifest, runs its \`main\` side here (\`./ev watch\`); a change in whether a row matches its expectations opens an issue."
     echo
     echo "## Changes since the previous watch"
     echo
