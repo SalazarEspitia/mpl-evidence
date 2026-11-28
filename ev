@@ -22,9 +22,13 @@
 #   ./ev collect FOLDER DEST           copy FOLDER/out's tables (EV_OUT, if set) to DEST/FOLDER/PLATFORM.*: the
 #                                      shape of the results branch (PLATFORM.md, .results.tsv, .runs.tsv,
 #                                      .verdict.txt, and .run.txt: this repo's commit, the date, the CI run)
+#   ./ev results [--from DIR] FOLDER...  commit those tables to the results branch (common/results.sh)
+#   ./ev results --stage DIR [MESSAGE] commit a folder already in the branch's shape (watch.md, suite pages)
 #   ./ev combine DIR [OUT.md]          one table per folder, a column per platform (common/combine.sh)
 #   ./ev index [--check]               write the folder table of README.md from the manifests (between the
 #                                      "ev index" markers); --check: exit 1 if README.md isn't up to date
+#   ./ev index --results DIR           print the results branch's README.md: each folder's state per platform,
+#                                      read from DIR (a checkout of the branch, or a folder of its shape)
 #
 # A folder is a directory with a manifest.sh and a run.sh. The settings of common/lib.sh apply throughout.
 set -u
@@ -176,20 +180,105 @@ cmd_collect() {
   echo "$dest/$f/$plat.{md,results.tsv,runs.tsv,verdict.txt,run.txt}"
 }
 
+cmd_results() {
+  local from="" stage f rc=0 msg="" plats
+  case ${1:-} in
+    --stage) [ $# -ge 2 ] || { echo "usage: ./ev results --stage DIR [MESSAGE]" >&2; return 2; }
+             "$ROOT/common/results.sh" commit "$2" "${3:-}"; return $? ;;
+    --from) from=${2:?ev results: --from needs a folder}; shift 2 ;;
+  esac
+  [ $# -gt 0 ] || { echo "usage: ./ev results [--from DIR] FOLDER... | --stage DIR [MESSAGE]" >&2; return 2; }
+  stage=$(mktemp -d)
+  for f in "$@"; do
+    f=${f%/}
+    if [ -n "$from" ]; then
+      if [ -d "$from/$f/out" ]; then EV_OUT=$from/$f/out cmd_collect "$f" "$stage" >/dev/null || rc=1
+      else EV_OUT=$from/$f cmd_collect "$f" "$stage" >/dev/null || rc=1; fi
+    else cmd_collect "$f" "$stage" >/dev/null || rc=1; fi
+  done
+  plats=$(cd "$stage" && ls */*.run.txt 2>/dev/null | sed 's/\.run\.txt$//' | tr '\n' ' ' | sed 's/ $//; s/ /, /g')
+  [ -n "$plats" ] && msg="results: $plats"
+  if [ -n "$(ls -A "$stage")" ]; then "$ROOT/common/results.sh" commit "$stage" "$msg" || rc=1
+  else echo "ev results: nothing to commit" >&2; rc=1; fi
+  rm -rf "$stage"
+  return $rc
+}
+
 mf() { local v; v=$(man "$1" "$2"); echo "${v:--}"; }
+# results_links FOLDER: a link per platform of its manifest to its page on the results branch
+results_links() {
+  local p out=""
+  for p in $(man "$1" PLATFORMS); do out="$out${out:+ · }[$p](../../blob/results/$1/$p.md)"; done
+  echo "${out:--}"
+}
 index_table() {
   local f t
-  echo "| Folder | Area | Upstream | Fork PR | Upstream PR | Kind | Claim | Expected on Linux | Expected on macOS | Time |"
-  echo "|---|---|---|---|---|---|---|---|---|---|"
+  echo "| Folder | Area | Upstream | Fork PR | Upstream PR | Kind | Claim | Expected on Linux | Expected on macOS | Time | CI results |"
+  echo "|---|---|---|---|---|---|---|---|---|---|---|"
   for f in $(folders); do
     t=$(man "$f" MINUTES); [ -n "$t" ] && t="$t min"
-    printf '| [`%s/`](%s/) | %s | %s | %s | %s | %s | %s | %s | %s | %s |\n' "$f" "$f" "$(mf "$f" AREA)" \
+    printf '| [`%s/`](%s/) | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |\n' "$f" "$f" "$(mf "$f" AREA)" \
       "$(mf "$f" UPSTREAM)" "$(mf "$f" FORK_PR)" "$(mf "$f" UPSTREAM_PR)" "$(mf "$f" KIND)" "$(mf "$f" CLAIM)" \
-      "$(mf "$f" EXPECTED_LINUX)" "$(mf "$f" EXPECTED_MACOS)" "${t:--}"
+      "$(mf "$f" EXPECTED_LINUX)" "$(mf "$f" EXPECTED_MACOS)" "${t:--}" "$(results_links "$f")"
+  done
+}
+
+# the platforms present in a results tree, in a fixed order, then any other
+results_plats() {
+  local d=$1 all p
+  all=$(cd "$d" && ls */*.md 2>/dev/null | sed -n 's|^[^/]*/\([^/]*\)\.md$|\1|p' | sort -u)
+  for p in linux-x86_64 linux-aarch64 darwin-arm64 darwin-x86_64; do echo "$all" | grep -qx "$p" && echo "$p"; done
+  echo "$all" | grep -v -x -E 'linux-x86_64|linux-aarch64|darwin-arm64|darwin-x86_64' | grep . || true
+}
+# results_cell DIR TOPIC PLATFORM: one table cell of the results index
+results_cell() {
+  local d=$1 t=$2 p=$3 v r st kind rows m date commit run cell
+  [ -r "$d/$t/$p.md" ] || { echo "-"; return; }
+  v=$d/$t/$p.verdict.txt; r=$d/$t/$p.run.txt
+  if [ -r "$v" ]; then
+    st=$(vfield "$v" status); kind=$(vfield "$v" kind); rows=$(vfield "$v" "rows with expectations"); m=$(vfield "$v" match)
+    if [ "$kind" = guard ]; then cell="$( [ "$st" = pass ] && echo pass || echo '**fail**'), $m of $rows rows as expected"
+    elif [ "${rows:-0}" -gt 0 ] 2>/dev/null; then cell="$m of $rows rows as expected"
+    else cell="ran"; fi
+    [ "$st" = pass ] || [ "$kind" = guard ] || cell="$cell, script failed"
+  else cell="page"; fi
+  if [ -r "$r" ]; then
+    date=$(vfield "$r" date | cut -c1-10); commit=$(vfield "$r" commit | cut -c1-9); run=$(vfield "$r" run)
+    cell="[$cell]($t/$p.md) ($date, $commit$( [ -n "$run" ] && [ "$run" != local ] && echo ", [run]($run)"))"
+  else cell="[$cell]($t/$p.md)"; fi
+  echo "$cell"
+}
+results_index() {
+  local d=$1 plats t p kind title line
+  plats=$(results_plats "$d")
+  echo "# Results"
+  echo
+  echo "The results branch of this repository: what CI's last run of each folder gave on each platform. Each"
+  echo "commit here is made by \`common/results.sh\` (\`./ev results\`), which writes this page with \`./ev index --results\`;"
+  echo "nothing here is edited by hand. A folder's page on a platform is \`FOLDER/PLATFORM.md\`, with its tables beside it"
+  echo "(\`.results.tsv\`, \`.runs.tsv\`, \`.verdict.txt\`, and \`.run.txt\`: the commit and the CI run it came from)."
+  echo "A finding's cell counts the rows that matched its manifest's expectations; only a guard can fail."
+  echo
+  if [ -r "$d/watch.md" ]; then echo "The weekly watch of upstream main's head: [\`watch.md\`](watch.md)."; echo; fi
+  if [ -z "$plats" ]; then echo "No results yet."; return 0; fi
+  line="| Folder | Kind |"; for p in $plats; do line="$line \`$p\` |"; done; echo "$line"
+  line="|---|---|"; for p in $plats; do line="$line---|"; done; echo "$line"
+  for t in $(cd "$d" && ls -d */ 2>/dev/null | tr -d /); do
+    ls "$d/$t"/*.md >/dev/null 2>&1 || continue
+    kind=$(cat "$d/$t"/*.verdict.txt 2>/dev/null | sed -n 's/^kind: //p' | head -1)
+    [ -n "$kind" ] || kind=$( [ -r "$ROOT/$t/manifest.sh" ] && man "$t" KIND || echo page)
+    title=$( [ -r "$ROOT/$t/manifest.sh" ] && man "$t" TITLE || true)
+    line="| [\`$t\`]($t/)${title:+ $title} | $kind |"
+    for p in $plats; do line="$line $(results_cell "$d" "$t" "$p") |"; done
+    echo "$line"
   done
 }
 cmd_index() {
   local r=$ROOT/README.md new
+  if [ "${1:-}" = --results ]; then
+    [ -d "${2:-}" ] || { echo "usage: ./ev index --results DIR" >&2; return 2; }
+    results_index "$2"; return 0
+  fi
   grep -q '^<!-- ev index: start' "$r" && grep -q '^<!-- ev index: end' "$r" || { echo "ev index: no index markers in README.md" >&2; return 2; }
   new=$(mktemp)
   index_table > "$new.t"
@@ -218,6 +307,7 @@ case $cmd in
   combine) exec "$ROOT/common/combine.sh" "$@" ;;
   index) cmd_index "$@" ;;
   check) cmd_check "$@" ;;
+  results) cmd_results "$@" ;;
   help|-h|--help) sed -n '2,/^# A folder is/p' "$0" | sed 's/^# \{0,1\}//' ;;
   *) echo "ev: unknown command $cmd (./ev help)" >&2; exit 2 ;;
 esac
