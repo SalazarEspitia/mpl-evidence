@@ -110,6 +110,11 @@ ev_def f5 a2b33dbd9b1f668e2c99fe74a29f41c794c2f928 \
   "fork:a0d46dd851aadc753be2c3f4f5156582930eec5c" \
   "fix-boot-depth0-chunk (fork PR 5)"
 
+# --- groups-empty/: fork PR 21's head, on upstream main 5677a3830 (a compiler change)
+ev_def ge f92f18121c99f93363bef179773645f6789054a1 \
+  "fork:f2a77a3ebc5e0b28a7476b1d65d0deb7c3604f59" \
+  "fix-groups-empty (fork PR 21)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi

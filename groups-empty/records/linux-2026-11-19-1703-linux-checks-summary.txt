@@ -1,0 +1,14 @@
+date: 2026-11-19 17:03 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096
+main: 254325b59; fix: fork/fix-large-intinf-results-rt = 98f0ff1f9
+== 1. IntInf constants (compile only, main)
+mpl main intinf-const-377: exit 0 
+mpl main intinf-const-378: exit 1 Fail: LimitCheck.restrictAllocInBlock: groups empty
+mpl main intinf-const: exit 1 Fail: LimitCheck.restrictAllocInBlock: groups empty
+mlton 20210117+dfsg-3 intinf-const: exit 0 
+== 2. debug runtime, procs 1, default heartbeat vs every 100 ms (limit 300 s each)
+arrays.main.dbg heartbeat default: TIMEOUT in 299.8 s | 
+arrays.main.dbg heartbeat 100000: exit0 in 176.2 s | arrays: 8006001
+intinf-par.fix.dbg heartbeat default: TIMEOUT in 299.9 s | 
+intinf-par.fix.dbg heartbeat 100000: exit0 in 38.2 s | intinf-par: ok 16326
+done: /home/jlse/mpl-gc/repro/out/linux-checks/20261119-170351
