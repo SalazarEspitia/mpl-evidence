@@ -1,0 +1,601 @@
+part	program	cell	procs	build	run	outcome	status	secs	peak_mb	detail
+A	wcspace	steady	4	main	1	right	exit0	6.9	606	
+A	wcspace	steady	4	weak	1	right	exit0	6.4	355	
+A	wcspace	steady	4	weak	2	right	exit0	7.1	270	
+A	wcspace	steady	4	main	2	crash	exit139	1.6	218	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+A	wcspace	steady	4	main	3	right	exit0	6.9	291	
+A	wcspace	steady	4	weak	3	right	exit0	6.8	535	
+A	wcspace	steady	4	weak	4	right	exit0	6.9	415	
+A	wcspace	steady	4	main	4	right	exit0	6.9	300	
+A	wcspace	steady	4	main	5	right	exit0	6.8	433	
+A	wcspace	steady	4	weak	5	right	exit0	6.8	440	
+A	wcspace	steady	4	weak	6	right	exit0	7.0	273	
+A	wcspace	steady	4	main	6	right	exit0	6.9	368	
+A	wcspace	steady	4	main	7	right	exit0	6.3	483	
+A	wcspace	steady	4	weak	7	right	exit0	6.8	292	
+A	wcspace	steady	4	weak	8	right	exit0	6.7	385	
+A	wcspace	steady	4	main	8	right	exit0	6.5	260	
+A	wcspace	steady	4	main	9	right	exit0	6.9	227	
+A	wcspace	steady	4	weak	9	right	exit0	6.7	347	
+A	wcspace	steady	4	weak	10	right	exit0	7.1	364	
+A	wcspace	steady	4	main	10	crash	exit139	2.3	165	SIGSEGV at 0x6e8d200e3 in localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList.part.0
+A	wcspace	deep	4	main	1	right	exit0	7.2	785	
+A	wcspace	deep	4	weak	1	right	exit0	7.2	1310	
+A	wcspace	deep	4	weak	2	right	exit0	6.9	1015	
+A	wcspace	deep	4	main	2	right	exit0	6.9	507	
+A	wcspace	deep	4	main	3	right	exit0	7.2	957	
+A	wcspace	deep	4	weak	3	right	exit0	7.0	637	
+A	wcspace	deep	4	weak	4	right	exit0	7.3	1013	
+A	wcspace	deep	4	main	4	crash	exit139	6.0	756	SIGSEGV at 0x18 in par collecting pinned pinned
+A	wcspace	deep	4	main	5	right	exit0	7.4	436	
+A	wcspace	deep	4	weak	5	right	exit0	7.4	519	
+A	wcspace	deep	4	weak	6	right	exit0	7.4	865	
+A	wcspace	deep	4	main	6	right	exit0	6.8	890	
+A	wcspace	deep	4	main	7	right	exit0	7.0	544	
+A	wcspace	deep	4	weak	7	right	exit0	7.2	514	
+A	wcspace	deep	4	weak	8	right	exit0	7.0	551	
+A	wcspace	deep	4	main	8	right	exit0	7.0	637	
+A	wcspace	deep	4	main	9	crash	exit139	1.9	436	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+A	wcspace	deep	4	weak	9	right	exit0	7.3	670	
+A	wcspace	deep	4	weak	10	right	exit0	7.2	723	
+A	wcspace	deep	4	main	10	right	exit0	7.0	557	
+A	wcspace	steady	8	main	1	right	exit0	8.2	251	
+A	wcspace	steady	8	weak	1	right	exit0	8.1	225	
+A	wcspace	steady	8	weak	2	right	exit0	8.1	312	
+A	wcspace	steady	8	main	2	right	exit0	8.3	265	
+A	wcspace	steady	8	main	3	right	exit0	8.1	334	
+A	wcspace	steady	8	weak	3	right	exit0	8.1	225	
+A	wcspace	steady	8	weak	4	right	exit0	8.2	364	
+A	wcspace	steady	8	main	4	right	exit0	8.3	281	
+A	wcspace	steady	8	main	5	right	exit0	8.1	273	
+A	wcspace	steady	8	weak	5	right	exit0	8.0	253	
+A	wcspace	steady	8	weak	6	right	exit0	8.2	314	
+A	wcspace	steady	8	main	6	right	exit0	8.3	397	
+A	wcspace	steady	8	main	7	right	exit0	8.1	255	
+A	wcspace	steady	8	weak	7	right	exit0	8.2	258	
+A	wcspace	steady	8	weak	8	right	exit0	8.3	262	
+A	wcspace	steady	8	main	8	right	exit0	8.2	307	
+A	wcspace	steady	8	main	9	right	exit0	8.4	213	
+A	wcspace	steady	8	weak	9	right	exit0	7.8	226	
+A	wcspace	steady	8	weak	10	right	exit0	8.1	267	
+A	wcspace	steady	8	main	10	right	exit0	8.2	337	
+A	wcspace	deep	8	main	1	right	exit0	9.0	301	
+A	wcspace	deep	8	weak	1	right	exit0	9.2	308	
+A	wcspace	deep	8	weak	2	right	exit0	9.0	315	
+A	wcspace	deep	8	main	2	crash	exit139	3.2	297	SIGSEGV at 0x75411e3c9000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace	deep	8	main	3	crash	exit139	1.7	252	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+A	wcspace	deep	8	weak	3	right	exit0	8.9	313	
+A	wcspace	deep	8	weak	4	right	exit0	9.0	325	
+A	wcspace	deep	8	main	4	crash	exit139	7.0	319	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace	deep	8	main	5	crash	exit139	2.1	284	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+A	wcspace	deep	8	weak	5	right	exit0	9.0	316	
+A	wcspace	deep	8	weak	6	right	exit0	9.1	320	
+A	wcspace	deep	8	main	6	crash	exit139	2.2	279	SIGSEGV at 0x7ed039544000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace	deep	8	main	7	crash	exit139	1.7	226	SIGSEGV at 0x7eba0c6e3000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace	deep	8	weak	7	right	exit0	9.1	319	
+A	wcspace	deep	8	weak	8	right	exit0	8.9	312	
+A	wcspace	deep	8	main	8	crash	exit139	6.1	313	SIGSEGV at 0x7adf8c693000 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace	deep	8	main	9	right	exit0	8.9	326	
+A	wcspace	deep	8	weak	9	right	exit0	9.0	326	
+A	wcspace	deep	8	weak	10	right	exit0	9.1	343	
+A	wcspace	deep	8	main	10	right	exit0	8.8	329	
+A	wcspace	steady	16	main	1	crash	exit139	9.4	206	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace	steady	16	weak	1	right	exit0	12.4	231	
+A	wcspace	steady	16	weak	2	right	exit0	12.6	323	
+A	wcspace	steady	16	main	2	right	exit0	12.3	300	
+A	wcspace	steady	16	main	3	right	exit0	11.9	278	
+A	wcspace	steady	16	weak	3	right	exit0	12.6	326	
+A	wcspace	steady	16	weak	4	right	exit0	12.5	219	
+A	wcspace	steady	16	main	4	right	exit0	12.1	298	
+A	wcspace	steady	16	main	5	crash	exit139	8.2	184	SIGSEGV at 0x747120b202c8 in freeUnionFind EBR_leaveQuiescentState GC_collect Chunk_11
+A	wcspace	steady	16	weak	5	right	exit0	12.8	261	
+A	wcspace	steady	16	weak	6	right	exit0	12.7	270	
+A	wcspace	steady	16	main	6	right	exit0	12.3	275	
+A	wcspace	steady	16	main	7	right	exit0	12.5	270	
+A	wcspace	steady	16	weak	7	right	exit0	12.5	210	
+A	wcspace	steady	16	weak	8	right	exit0	12.7	237	
+A	wcspace	steady	16	main	8	right	exit0	12.2	254	
+A	wcspace	steady	16	main	9	right	exit0	12.3	297	
+A	wcspace	steady	16	weak	9	right	exit0	12.7	218	
+A	wcspace	steady	16	weak	10	right	exit0	12.6	223	
+A	wcspace	steady	16	main	10	right	exit0	12.2	282	
+A	wcspace	deep	16	main	1	right	exit0	10.4	409	
+A	wcspace	deep	16	weak	1	right	exit0	10.6	413	
+A	wcspace	deep	16	weak	2	right	exit0	10.7	377	
+A	wcspace	deep	16	main	2	crash	exit139	4.6	371	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace	deep	16	main	3	crash	exit139	1.6	224	SIGSEGV at 0x7a420860a098 in Parallel_fetchAndAdd32 Chunk_11 Parallel_run MLton_threadFunc
+A	wcspace	deep	16	weak	3	right	exit0	10.6	391	
+A	wcspace	deep	16	weak	4	right	exit0	10.5	388	
+A	wcspace	deep	16	main	4	right	exit0	10.4	416	
+A	wcspace	deep	16	main	5	crash	exit139	7.1	368	SIGSEGV at 0x7efca62fb030 in CC_tryUnpinOrKeepPinned HM_foreachPrivate CC_filterPinned CC_collectWithRoots
+A	wcspace	deep	16	weak	5	right	exit0	10.6	402	
+A	wcspace	deep	16	weak	6	right	exit0	10.6	405	
+A	wcspace	deep	16	main	6	crash	exit139	3.4	354	SIGSEGV at 0x774f1ec76030 in CC_tryUnpinOrKeepPinned HM_foreachPrivate CC_filterPinned CC_collectWithRoots
+A	wcspace	deep	16	main	7	crash	exit139	6.6	370	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace	deep	16	weak	7	right	exit0	10.6	387	
+A	wcspace	deep	16	weak	8	crash	exit139	9.3	392	SIGSEGV at 0xdbbc00e3 in localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList
+A	wcspace	deep	16	main	8	crash	exit139	1.4	289	SIGSEGV at 0x784c2c6cf000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace	deep	16	main	9	crash	exit139	8.6	390	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace	deep	16	weak	9	right	exit0	10.5	393	
+A	wcspace	deep	16	weak	10	right	exit0	10.6	401	
+A	wcspace	deep	16	main	10	crash	exit139	5.3	347	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace	steady	1	main	1	right	exit0	11.9	21	
+A	wcspace	steady	1	weak	1	right	exit0	12.0	20	
+A	wcspace	steady	1	weak	2	right	exit0	11.7	21	
+A	wcspace	steady	1	main	2	right	exit0	11.4	21	
+A	wcspace	steady	1	main	3	right	exit0	11.3	20	
+A	wcspace	steady	1	weak	3	right	exit0	11.7	21	
+A	wcspace	steady	1	weak	4	right	exit0	11.7	21	
+A	wcspace	steady	1	main	4	right	exit0	11.4	21	
+A	wcspace	steady	1	main	5	right	exit0	11.3	21	
+A	wcspace	steady	1	weak	5	right	exit0	11.5	21	
+A	wcspace	deep	1	main	1	right	exit0	22.7	46	
+A	wcspace	deep	1	weak	1	right	exit0	23.7	46	
+A	wcspace	deep	1	weak	2	right	exit0	22.8	46	
+A	wcspace	deep	1	main	2	right	exit0	22.1	47	
+A	wcspace	deep	1	main	3	right	exit0	23.0	46	
+A	wcspace	deep	1	weak	3	right	exit0	23.5	46	
+A	wcspace	deep	1	weak	4	right	exit0	22.7	46	
+A	wcspace	deep	1	main	4	right	exit0	22.1	46	
+A	wcspace	deep	1	main	5	right	exit0	22.2	46	
+A	wcspace	deep	1	weak	5	right	exit0	22.9	46	
+A	wcspace-p2	steady	4	main	1	right	exit0	7.0	627	
+A	wcspace-p2	steady	4	main	2	crash	exit139	3.1	391	SIGSEGV at 0x79a30eb860d4
+A	wcspace-p2	steady	4	main	3	right	exit0	7.2	443	
+A	wcspace-p2	steady	4	main	4	crash	exit139	2.8	201	SIGSEGV at 0x7a33b17d2088 in Chunk_11 MLton_threadFunc MLton_main __libc_start_call_main
+A	wcspace-p2	steady	4	main	5	crash	exit139	3.9	484	SIGSEGV at 0x5f0e400e3 in par collecting pinned localFreeBlocks
+A	wcspace-p2	steady	4	main	6	right	exit0	7.1	723	
+A	wcspace-p2	steady	4	main	7	crash	exit139	7.4	343	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace-p2	steady	4	main	8	crash	exit139	0.6	58	SIGSEGV at 0x7f0924dd7088 in Chunk_11 Parallel_run MLton_threadFunc start_thread
+A	wcspace-p2	steady	4	main	9	crash	exit139	6.2	344	SIGSEGV at 0x71c20b5680d4 in Chunk_2 Parallel_run MLton_threadFunc start_thread
+A	wcspace-p2	steady	4	main	10	right	exit0	7.1	522	
+A	wcspace-p2	deep	4	main	1	crash	exit139	7.9	1016	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+A	wcspace-p2	deep	4	main	2	crash	exit139	8.4	610	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances newThread
+A	wcspace-p2	deep	4	main	3	right	exit0	6.9	812	
+A	wcspace-p2	deep	4	main	4	right	exit0	7.3	623	
+A	wcspace-p2	deep	4	main	5	right	exit0	6.8	872	
+A	wcspace-p2	deep	4	main	6	right	exit0	7.3	818	
+A	wcspace-p2	deep	4	main	7	right	exit0	6.9	528	
+A	wcspace-p2	deep	4	main	8	right	exit0	6.9	977	
+A	wcspace-p2	deep	4	main	9	crash	exit139	0.2	17	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+A	wcspace-p2	deep	4	main	10	crash	exit139	8.5	1052	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+A	wcspace-p2	steady	8	main	1	crash	exit139	4.4	267	SIGSEGV at 0x781036bac770 in Chunk_2 Parallel_run MLton_threadFunc start_thread
+A	wcspace-p2	steady	8	main	2	crash	exit139	1.8	153	SIGSEGV at 0x707820e54098 in Parallel_fetchAndAdd32 Chunk_11 Parallel_run MLton_threadFunc
+A	wcspace-p2	steady	8	main	3	crash	exit139	2.1	244	SIGSEGV at 0x781f37ba2064
+A	wcspace-p2	steady	8	main	4	crash	exit139	1.1	112	SIGSEGV at 0x788e82220088 in Chunk_11 Parallel_run MLton_threadFunc start_thread
+A	wcspace-p2	steady	8	main	5	right	exit0	8.2	270	
+A	wcspace-p2	steady	8	main	6	crash	exit139	8.3	303	SIGSEGV at 0x7502bd58cfe8 in freeUnionFind EBR_leaveQuiescentState GC_collect Chunk_11
+A	wcspace-p2	steady	8	main	7	crash	exit139	1.8	206	SIGSEGV at 0x7d453bd42088 in Chunk_11 Parallel_run MLton_threadFunc start_thread
+A	wcspace-p2	steady	8	main	8	right	exit0	8.2	255	
+A	wcspace-p2	steady	8	main	9	crash	exit139	2.1	164	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace-p2	steady	8	main	10	crash	exit139	5.3	249	SIGSEGV at 0x7df79eec5088 in Chunk_11 MLton_threadFunc MLton_main __libc_start_call_main
+A	wcspace-p2	deep	8	main	1	right	exit0	8.8	315	
+A	wcspace-p2	deep	8	main	2	right	exit0	9.1	305	
+A	wcspace-p2	deep	8	main	3	right	exit0	8.9	313	
+A	wcspace-p2	deep	8	main	4	crash	exit139	3.7	276	SIGSEGV at 0x70f112d5c000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace-p2	deep	8	main	5	crash	exit139	1.9	282	SIGSEGV at 0x7fa417dbd680 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace-p2	deep	8	main	6	crash	exit139	5.4	307	SIGSEGV at 0x77871af67000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace-p2	deep	8	main	7	crash	exit139	1.7	252	SIGSEGV at 0x77d6887de540 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace-p2	deep	8	main	8	crash	exit139	8.1	334	SIGSEGV at 0x7f5603428090 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace-p2	deep	8	main	9	crash	exit139	8.9	316	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace-p2	deep	8	main	10	crash	exit139	4.5	307	SIGSEGV at 0x71b133872000 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace-p2	steady	16	main	1	right	exit0	12.3	266	
+A	wcspace-p2	steady	16	main	2	crash	exit139	2.7	147	SIGSEGV at 0x79ea31b80868 in freeUnionFind EBR_leaveQuiescentState GC_collect Chunk_11
+A	wcspace-p2	steady	16	main	3	crash	exit139	1.7	131	SIGSEGV at 0x20200049 in Chunk_2 MLton_threadFunc MLton_main __libc_start_call_main
+A	wcspace-p2	steady	16	main	4	right	exit0	11.9	196	
+A	wcspace-p2	steady	16	main	5	crash	exit139	7.5	226	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace-p2	steady	16	main	6	crash	exit139	2.7	171	SIGSEGV at 0x70de3d31a098 in Parallel_fetchAndAdd32 Chunk_11 Parallel_run MLton_threadFunc
+A	wcspace-p2	steady	16	main	7	crash	exit139	10.4	193	SIGSEGV at 0x75bc22d389e8 in freeUnionFind EBR_leaveQuiescentState GC_collect Chunk_11
+A	wcspace-p2	steady	16	main	8	right	exit0	12.0	354	
+A	wcspace-p2	steady	16	main	9	crash	exit139	2.9	175	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace-p2	steady	16	main	10	crash	exit139	9.7	216	SIGSEGV at 0x7f9ea0896088 in Chunk_11 Parallel_run MLton_threadFunc start_thread
+A	wcspace-p2	deep	16	main	1	crash	exit139	7.5	380	SIGSEGV at 0x77dc286eee88 in freeUnionFind EBR_leaveQuiescentState GC_collect Chunk_11
+A	wcspace-p2	deep	16	main	2	crash	exit139	4.5	361	SIGSEGV at 0x7eca1fe48030 in CC_tryUnpinOrKeepPinned HM_foreachPrivate CC_filterPinned CC_collectWithRoots
+A	wcspace-p2	deep	16	main	3	crash	exit139	7.6	326	SIGSEGV at 0x7d059a9940e8 in freeUnionFind EBR_leaveQuiescentState GC_collect Chunk_1
+A	wcspace-p2	deep	16	main	4	crash	exit139	6.9	372	SIGSEGV at 0x7bc9b9d32088 in Chunk_11 Parallel_run MLton_threadFunc start_thread
+A	wcspace-p2	deep	16	main	5	crash	exit139	4.5	373	SIGSEGV at 0x74c287d93088 in Chunk_11 Parallel_run MLton_threadFunc start_thread
+A	wcspace-p2	deep	16	main	6	crash	exit139	4.8	357	SIGSEGV at 0x7a62be933920 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace-p2	deep	16	main	7	crash	exit139	2.1	295	SIGSEGV at 0x78f817548248 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+A	wcspace-p2	deep	16	main	8	crash	exit139	3.3	337	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+A	wcspace-p2	deep	16	main	9	right	exit0	10.3	401	
+A	wcspace-p2	deep	16	main	10	right	exit0	10.4	394	
+B	t269s	vlist.l	8	main	1	crash	exit139	2.3	684	SIGSEGV at 0x30 in saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots
+B	t269s	vlist.l	8	fix	1	crash	exit134	1.9	683	SIGABRT
+B	t269s	vlist.l	8	fix	2	right	exit0	0.4	736	
+B	t269s	vlist.l	8	main	2	crash	exit139	3.6	570	SIGSEGV at 0x741fb0021118 in __memcpy_avx512_unaligned_erms copyNonStackObject relocateObject markAndAdd
+B	t269s	vlist.l	8	main	3	crash	exit139	2.1	754	SIGSEGV at 0x30200135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.l	8	fix	3	right	exit0	0.3	633	
+B	t269s	vlist.l	8	fix	4	wrong	exit0	0.4	632	bad 1
+B	t269s	vlist.l	8	main	4	crash	exit139	2.1	755	SIGSEGV at 0x135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.l	8	main	5	crash	exit139	2.0	735	SIGSEGV at 0x135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.l	8	fix	5	right	exit0	0.3	709	
+B	t269s	vlist.l	8	fix	6	right	exit0	0.4	652	
+B	t269s	vlist.l	8	main	6	right	exit0	0.3	697	
+B	t269s	vlist.l	8	main	7	crash	exit139	2.4	753	SIGSEGV at 0x30200135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.l	8	fix	7	wrong	exit0	0.3	725	bad 1
+B	t269s	vlist.l	8	fix	8	wrong	exit0	0.3	713	bad 1
+B	t269s	vlist.l	8	main	8	crash	exit139	2.4	752	SIGSEGV at 0x115 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.l	8	main	9	right	exit0	0.4	707	
+B	t269s	vlist.l	8	fix	9	right	exit0	0.4	704	
+B	t269s	vlist.l	8	fix	10	right	exit0	0.3	714	
+B	t269s	vlist.l	8	main	10	right	exit0	0.3	700	
+B	t269s	vtup2.l	8	main	1	crash	exit134	2.7	849	SIGABRT
+B	t269s	vtup2.l	8	fix	1	crash	exit139	2.8	791	SIGSEGV at 0x7e63391a920d in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	8	fix	2	crash	exit134	2.3	759	SIGABRT
+B	t269s	vtup2.l	8	main	2	crash	exit139	5.2	811	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	8	main	3	crash	exit139	3.2	339	SIGSEGV at 0x7f31fa128b15 in __memcpy_avx512_unaligned_erms copyStackObject relocateObject markAndAdd
+B	t269s	vtup2.l	8	fix	3	crash	exit139	39.0	216	SIGSEGV at (nil) in copyStackObject relocateObject markAndAdd LGC_markAndScan
+B	t269s	vtup2.l	8	fix	4	crash	exit139	9.2	798	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	8	main	4	crash	exit139	2.8	780	SIGSEGV at 0x5a4357dff0c8 in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	8	main	5	crash	exit139	2.4	790	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	8	fix	5	crash	exit139	0.8	202	SIGSEGV at (nil) in copyStackObject relocateObject markAndAdd LGC_markAndScan
+B	t269s	vtup2.l	8	fix	6	crash	exit134	3.1	773	SIGABRT
+B	t269s	vtup2.l	8	main	6	crash	exit139	2.7	804	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	8	main	7	crash	exit139	1.2	355	SIGSEGV at (nil) in __memcpy_avx512_unaligned_erms copyStackObject relocateObject markAndAdd
+B	t269s	vtup2.l	8	fix	7	crash	exit139	2.5	822	SIGSEGV at 0x76fa3118fa1d in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	8	fix	8	right	exit0	0.8	874	
+B	t269s	vtup2.l	8	main	8	crash	exit139	2.3	822	SIGSEGV at 0x30 in saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots
+B	t269s	vtup2.l	8	main	9	crash	exit139	2.6	865	SIGSEGV at 0x5cfe2802a0c8 in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	8	fix	9	crash	exit139	2.8	806	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	8	fix	10	crash	exit139	2.3	767	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	8	main	10	crash	exit139	6.9	875	SIGSEGV at 0x7079a2871865 in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vvec1.l	8	main	1	crash	exit134	1.1	237	SIGABRT
+B	t269s	vvec1.l	8	fix	1	right	exit0	0.3	636	
+B	t269s	vvec1.l	8	fix	2	crash	exit139	5.5	127	SIGSEGV at (nil) in __memcpy_avx512_unaligned_erms copyStackObject relocateObject markAndAdd
+B	t269s	vvec1.l	8	main	2	crash	exit134	38.6	714	SIGABRT
+B	t269s	vvec1.l	8	main	3	right	exit0	0.4	682	
+B	t269s	vvec1.l	8	fix	3	right	exit0	0.3	596	
+B	t269s	vvec1.l	8	fix	4	right	exit0	0.4	601	
+B	t269s	vvec1.l	8	main	4	crash	exit139	2.9	714	SIGSEGV at 0x765d741b73ad in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vvec1.l	8	main	5	right	exit0	0.4	667	
+B	t269s	vvec1.l	8	fix	5	crash	exit139	2.6	712	SIGSEGV at 0x135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vvec1.l	8	fix	6	crash	exit139	2.0	707	SIGSEGV at 0x30200135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vvec1.l	8	main	6	crash	exit139	2.1	696	SIGSEGV at 0x64562362b490 in tryMarkAndAddToWorkList forwardPinned HM_foreachPrivate CC_collectWithRoots
+B	t269s	vvec1.l	8	main	7	crash	exit139	2.0	726	SIGSEGV at 0x30 in saveNoForward tryMarkAndAddToWorkList forwardPinned HM_foreachPrivate
+B	t269s	vvec1.l	8	fix	7	exn	exit1	0.3	633	Fail: Sequence.length
+B	t269s	vvec1.l	8	fix	8	right	exit0	0.4	661	
+B	t269s	vvec1.l	8	main	8	exn	exit1	0.4	657	Fail: Sequence.length
+B	t269s	vvec1.l	8	main	9	crash	exit134	1.0	245	SIGABRT
+B	t269s	vvec1.l	8	fix	9	exn	exit1	0.3	608	Fail: Sequence.length
+B	t269s	vvec1.l	8	fix	10	right	exit0	0.6	694	
+B	t269s	vvec1.l	8	main	10	crash	exit139	2.2	699	SIGSEGV at 0x30200135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.d	8	main	1	right	exit0	0.6	882	
+B	t269s	vlist.d	8	fix	1	right	exit0	0.4	748	
+B	t269s	vlist.d	8	fix	2	right	exit0	0.4	752	
+B	t269s	vlist.d	8	main	2	right	exit0	0.6	845	
+B	t269s	vlist.d	8	main	3	right	exit0	0.6	894	
+B	t269s	vlist.d	8	fix	3	wrong	exit0	0.4	899	bad 2
+B	t269s	vlist.d	8	fix	4	wrong	exit0	0.6	840	bad 2
+B	t269s	vlist.d	8	main	4	right	exit0	0.4	933	
+B	t269s	vlist.d	8	main	5	right	exit0	0.4	799	
+B	t269s	vlist.d	8	fix	5	right	exit0	0.4	730	
+B	t269s	vlist.d	8	fix	6	right	exit0	0.4	778	
+B	t269s	vlist.d	8	main	6	right	exit0	0.4	745	
+B	t269s	vlist.d	8	main	7	right	exit0	0.4	732	
+B	t269s	vlist.d	8	fix	7	right	exit0	0.4	744	
+B	t269s	vlist.d	8	fix	8	right	exit0	0.4	761	
+B	t269s	vlist.d	8	main	8	right	exit0	0.4	802	
+B	t269s	vlist.d	8	main	9	right	exit0	0.6	920	
+B	t269s	vlist.d	8	fix	9	crash	exit139	2.3	868	SIGSEGV at 0x135 in Chunk_1 MLton_threadFunc MLton_main __libc_start_call_main
+B	t269s	vlist.d	8	fix	10	right	exit0	0.4	750	
+B	t269s	vlist.d	8	main	10	right	exit0	0.4	738	
+B	t269s	vtup2.d	8	main	1	right	exit0	0.9	1063	
+B	t269s	vtup2.d	8	fix	1	right	exit0	0.9	1094	
+B	t269s	vtup2.d	8	fix	2	right	exit0	0.9	1046	
+B	t269s	vtup2.d	8	main	2	right	exit0	0.9	1061	
+B	t269s	vtup2.d	8	main	3	right	exit0	0.8	1111	
+B	t269s	vtup2.d	8	fix	3	right	exit0	0.9	1097	
+B	t269s	vtup2.d	8	fix	4	right	exit0	0.9	1078	
+B	t269s	vtup2.d	8	main	4	right	exit0	0.9	1077	
+B	t269s	vtup2.d	8	main	5	right	exit0	0.9	1103	
+B	t269s	vtup2.d	8	fix	5	right	exit0	0.9	1054	
+B	t269s	vtup2.d	8	fix	6	right	exit0	0.9	1097	
+B	t269s	vtup2.d	8	main	6	right	exit0	0.9	1094	
+B	t269s	vtup2.d	8	main	7	right	exit0	0.9	1112	
+B	t269s	vtup2.d	8	fix	7	right	exit0	0.8	1108	
+B	t269s	vtup2.d	8	fix	8	crash	exit139	3.1	984	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.d	8	main	8	right	exit0	0.9	1086	
+B	t269s	vtup2.d	8	main	9	right	exit0	0.8	1122	
+B	t269s	vtup2.d	8	fix	9	right	exit0	0.9	1133	
+B	t269s	vtup2.d	8	fix	10	right	exit0	0.9	1136	
+B	t269s	vtup2.d	8	main	10	right	exit0	1.0	1093	
+B	t269s	vvec1.d	8	main	1	right	exit0	0.4	888	
+B	t269s	vvec1.d	8	fix	1	right	exit0	0.4	842	
+B	t269s	vvec1.d	8	fix	2	crash	exit139	2.5	813	SIGSEGV at 0x7f6a00000008 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vvec1.d	8	main	2	right	exit0	0.4	850	
+B	t269s	vvec1.d	8	main	3	right	exit0	0.6	856	
+B	t269s	vvec1.d	8	fix	3	right	exit0	0.4	850	
+B	t269s	vvec1.d	8	fix	4	right	exit0	0.6	918	
+B	t269s	vvec1.d	8	main	4	right	exit0	0.4	842	
+B	t269s	vvec1.d	8	main	5	right	exit0	0.4	879	
+B	t269s	vvec1.d	8	fix	5	right	exit0	0.4	840	
+B	t269s	vvec1.d	8	fix	6	right	exit0	0.5	827	
+B	t269s	vvec1.d	8	main	6	right	exit0	0.4	842	
+B	t269s	vvec1.d	8	main	7	right	exit0	0.6	849	
+B	t269s	vvec1.d	8	fix	7	right	exit0	0.6	895	
+B	t269s	vvec1.d	8	fix	8	right	exit0	0.6	863	
+B	t269s	vvec1.d	8	main	8	right	exit0	0.4	880	
+B	t269s	vvec1.d	8	main	9	right	exit0	0.4	831	
+B	t269s	vvec1.d	8	fix	9	right	exit0	0.4	870	
+B	t269s	vvec1.d	8	fix	10	right	exit0	0.6	833	
+B	t269s	vvec1.d	8	main	10	crash	exit139	2.7	703	SIGSEGV at 0x135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.l	16	main	1	crash	exit139	2.0	555	SIGSEGV at 0x135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.l	16	fix	1	right	exit0	0.2	459	
+B	t269s	vlist.l	16	fix	2	crash	exit139	1.9	475	SIGSEGV at 0x2100000009 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.l	16	main	2	crash	exit139	8.3	274	SIGSEGV at 0x771f132130d0 in __memcpy_avx512_unaligned_erms copyNonStackObject relocateObject markAndAdd
+B	t269s	vlist.l	16	main	3	right	exit0	0.2	515	
+B	t269s	vlist.l	16	fix	3	wrong	exit0	0.2	479	bad 1
+B	t269s	vlist.l	16	fix	4	right	exit0	0.2	509	
+B	t269s	vlist.l	16	main	4	crash	exit139	1.8	467	SIGSEGV at 0x135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.l	16	main	5	right	exit0	0.2	518	
+B	t269s	vlist.l	16	fix	5	right	exit0	0.2	504	
+B	t269s	vlist.l	16	fix	6	right	exit0	0.2	492	
+B	t269s	vlist.l	16	main	6	crash	exit139	9.4	518	SIGSEGV at 0x135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.l	16	main	7	right	exit0	0.2	515	
+B	t269s	vlist.l	16	fix	7	right	exit0	0.2	516	
+B	t269s	vlist.l	16	fix	8	right	exit0	0.2	472	
+B	t269s	vlist.l	16	main	8	right	exit0	0.2	526	
+B	t269s	vlist.l	16	main	9	wrong	exit0	0.2	511	bad 1
+B	t269s	vlist.l	16	fix	9	wrong	exit0	0.2	473	bad 1
+B	t269s	vlist.l	16	fix	10	right	exit0	0.2	518	
+B	t269s	vlist.l	16	main	10	crash	exit139	8.4	532	SIGSEGV at 0x11f in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.l	16	main	1	crash	exit139	2.1	651	SIGSEGV at 0x5c7d480e10c8 in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	16	fix	1	exn	exit1	0.2	491	Fail: Sequence.length
+B	t269s	vtup2.l	16	fix	2	crash	exit139	18.7	186	SIGSEGV at (nil) in markAndAdd LGC_markAndScan HM_foreachPrivate HM_HHC_collectLocal
+B	t269s	vtup2.l	16	main	2	crash	exit139	2.3	663	SIGSEGV at 0x8 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.l	16	main	3	crash	exit134	2.1	645	SIGABRT
+B	t269s	vtup2.l	16	fix	3	crash	exit139	2.7	632	SIGSEGV at 0x8 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.l	16	fix	4	crash	exit139	1.5	321	SIGSEGV at 0x5ff9b8590e80 in computeObjectCopyParameters relocateObject markAndAdd LGC_markAndScan
+B	t269s	vtup2.l	16	main	4	crash	exit139	2.4	671	SIGSEGV at 0x30100135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.l	16	main	5	crash	exit139	2.2	637	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	16	fix	5	crash	exit139	2.0	643	SIGSEGV at 0x7a6131363039 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.l	16	fix	6	crash	exit134	2.1	651	SIGABRT
+B	t269s	vtup2.l	16	main	6	crash	exit139	2.0	662	SIGSEGV at 0x8 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.l	16	main	7	crash	exit139	2.5	677	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	16	fix	7	crash	exit139	1.1	248	SIGSEGV at (nil) in copyStackObject relocateObject markAndAdd LGC_markAndScan
+B	t269s	vtup2.l	16	fix	8	crash	exit139	2.4	650	SIGSEGV at 0x7ddb000003d0 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.l	16	main	8	crash	exit139	2.1	694	SIGSEGV at 0x744a7dc4b385 in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vtup2.l	16	main	9	crash	exit139	2.9	658	SIGSEGV at 0xc in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.l	16	fix	9	crash	exit139	38.3	636	SIGSEGV at 0x30 in saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots
+B	t269s	vtup2.l	16	fix	10	crash	exit139	14.4	218	SIGSEGV at 0x631808486cb0 in computeObjectCopyParameters relocateObject markAndAdd LGC_markAndScan
+B	t269s	vtup2.l	16	main	10	crash	exit139	2.9	681	SIGSEGV at 0x4b1000030 in saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots
+B	t269s	vvec1.l	16	main	1	right	exit0	0.2	498	
+B	t269s	vvec1.l	16	fix	1	right	exit0	0.2	478	
+B	t269s	vvec1.l	16	fix	2	crash	exit139	1.4	341	SIGSEGV at 0x77d382ff7de8 in make_entangled manage_entangled Chunk_9 MLton_threadFunc
+B	t269s	vvec1.l	16	main	2	crash	exit139	1.8	529	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vvec1.l	16	main	3	crash	exit139	1.6	512	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vvec1.l	16	fix	3	right	exit0	0.3	491	
+B	t269s	vvec1.l	16	fix	4	right	exit0	0.3	487	
+B	t269s	vvec1.l	16	main	4	crash	exit139	1.5	491	SIGSEGV at 0x30 in saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots
+B	t269s	vvec1.l	16	main	5	exn	exit1	0.2	0	Fail: Sequence.length
+B	t269s	vvec1.l	16	fix	5	crash	exit139	2.1	518	SIGSEGV at 0x30 in saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots
+B	t269s	vvec1.l	16	fix	6	crash	exit139	1.6	448	SIGSEGV at (nil) in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vvec1.l	16	main	6	crash	exit139	1.6	464	SIGSEGV at 0x29900000030 in saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots
+B	t269s	vvec1.l	16	main	7	crash	exit134	1.3	421	SIGABRT
+B	t269s	vvec1.l	16	fix	7	right	exit0	0.2	470	
+B	t269s	vvec1.l	16	fix	8	right	exit0	0.2	463	
+B	t269s	vvec1.l	16	main	8	right	exit0	0.2	464	
+B	t269s	vvec1.l	16	main	9	crash	exit139	1.4	467	SIGSEGV at 0x7a9dcf79830d in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+B	t269s	vvec1.l	16	fix	9	exn	exit1	0.2	469	Fail: Sequence.length
+B	t269s	vvec1.l	16	fix	10	right	exit0	0.2	471	
+B	t269s	vvec1.l	16	main	10	right	exit0	0.6	538	
+B	t269s	vlist.d	16	main	1	wrong	exit0	0.7	965	bad 2
+B	t269s	vlist.d	16	fix	1	right	exit0	0.4	950	
+B	t269s	vlist.d	16	fix	2	right	exit0	0.4	959	
+B	t269s	vlist.d	16	main	2	wrong	exit0	0.4	789	bad 2
+B	t269s	vlist.d	16	main	3	right	exit0	0.4	777	
+B	t269s	vlist.d	16	fix	3	wrong	exit0	0.4	829	bad 2
+B	t269s	vlist.d	16	fix	4	right	exit0	0.4	846	
+B	t269s	vlist.d	16	main	4	wrong	exit0	0.4	845	bad 2
+B	t269s	vlist.d	16	main	5	crash	exit139	2.6	641	SIGSEGV at 0x135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.d	16	fix	5	right	exit0	0.6	969	
+B	t269s	vlist.d	16	fix	6	crash	exit134	1.1	178	SIGABRT
+B	t269s	vlist.d	16	main	6	crash	exit139	3.0	827	SIGSEGV at 0x8 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.d	16	main	7	right	exit0	0.4	957	
+B	t269s	vlist.d	16	fix	7	crash	exit139	1.9	535	SIGSEGV at 0x1f00000023 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.d	16	fix	8	right	exit0	0.6	869	
+B	t269s	vlist.d	16	main	8	crash	exit139	1.9	594	SIGSEGV at 0x135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vlist.d	16	main	9	wrong	exit0	0.5	952	bad 2
+B	t269s	vlist.d	16	fix	9	wrong	exit0	0.6	938	bad 2
+B	t269s	vlist.d	16	fix	10	right	exit0	0.4	802	
+B	t269s	vlist.d	16	main	10	right	exit0	0.4	986	
+B	t269s	vtup2.d	16	main	1	right	exit0	0.9	1113	
+B	t269s	vtup2.d	16	fix	1	right	exit0	0.9	1140	
+B	t269s	vtup2.d	16	fix	2	crash	exit139	3.0	765	SIGSEGV at 0xb in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.d	16	main	2	right	exit0	0.8	1059	
+B	t269s	vtup2.d	16	main	3	right	exit0	0.8	1106	
+B	t269s	vtup2.d	16	fix	3	crash	exit139	2.2	640	SIGSEGV at 0xa in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.d	16	fix	4	right	exit0	0.8	1140	
+B	t269s	vtup2.d	16	main	4	right	exit0	0.9	1033	
+B	t269s	vtup2.d	16	main	5	crash	exit139	20.8	830	SIGSEGV at 0x30 in saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots
+B	t269s	vtup2.d	16	fix	5	right	exit0	0.9	1097	
+B	t269s	vtup2.d	16	fix	6	crash	exit139	24.6	885	SIGSEGV at 0x8 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.d	16	main	6	right	exit0	0.9	1094	
+B	t269s	vtup2.d	16	main	7	right	exit0	0.8	1087	
+B	t269s	vtup2.d	16	fix	7	crash	exit139	4.5	788	SIGSEGV at 0x210000000030 in saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots
+B	t269s	vtup2.d	16	fix	8	right	exit0	0.9	1108	
+B	t269s	vtup2.d	16	main	8	right	exit0	0.8	1102	
+B	t269s	vtup2.d	16	main	9	right	exit0	0.8	1094	
+B	t269s	vtup2.d	16	fix	9	crash	exit139	2.9	941	SIGSEGV at 0xb in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vtup2.d	16	fix	10	right	exit0	0.8	1138	
+B	t269s	vtup2.d	16	main	10	right	exit0	0.8	1137	
+B	t269s	vvec1.d	16	main	1	exn	exit1	0.3	724	Fail: Sequence.length
+B	t269s	vvec1.d	16	fix	1	crash	exit139	1.9	433	SIGSEGV at 0x71d900000009 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vvec1.d	16	fix	2	crash	exit139	3.1	767	SIGSEGV at 0x135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vvec1.d	16	main	2	exn	exit1	0.1	0	Fail: Sequence.length
+B	t269s	vvec1.d	16	main	3	crash	exit134	0.9	143	SIGABRT
+B	t269s	vvec1.d	16	fix	3	right	exit0	0.6	856	
+B	t269s	vvec1.d	16	fix	4	right	exit0	0.6	939	
+B	t269s	vvec1.d	16	main	4	crash	exit139	2.5	791	SIGSEGV at 0xf0000000008 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+B	t269s	vvec1.d	16	main	5	exn	exit1	0.3	549	Fail: Sequence.length
+B	t269s	vvec1.d	16	fix	5	right	exit0	0.4	906	
+B	t269s	vvec1.d	16	fix	6	exn	exit1	0.3	593	Empty
+B	t269s	vvec1.d	16	main	6	right	exit0	0.6	876	
+B	t269s	vvec1.d	16	main	7	exn	exit1	0.2	589	Empty
+B	t269s	vvec1.d	16	fix	7	exn	exit1	0.2	535	Subscript
+B	t269s	vvec1.d	16	fix	8	exn	exit1	0.4	817	Subscript
+B	t269s	vvec1.d	16	main	8	right	exit0	0.5	945	
+B	t269s	vvec1.d	16	main	9	exn	exit1	0.3	724	Fail: Sequence.length
+B	t269s	vvec1.d	16	fix	9	exn	exit1	0.1	0	Fail: Sequence.length
+B	t269s	vvec1.d	16	fix	10	right	exit0	0.6	901	
+B	t269s	vvec1.d	16	main	10	right	exit0	0.6	901	
+B	t269s	vlist.l	2	main	1	right	exit0	1.3	896	
+B	t269s	vlist.l	2	fix	1	right	exit0	1.7	887	
+B	t269s	vlist.l	2	fix	2	right	exit0	1.7	858	
+B	t269s	vlist.l	2	main	2	right	exit0	1.3	904	
+B	t269s	vlist.l	2	main	3	right	exit0	1.3	734	
+B	t269s	vlist.l	2	fix	3	right	exit0	1.7	809	
+B	t269s	vlist.l	2	fix	4	right	exit0	1.3	838	
+B	t269s	vlist.l	2	main	4	right	exit0	1.3	881	
+B	t269s	vlist.l	2	main	5	right	exit0	1.3	870	
+B	t269s	vlist.l	2	fix	5	right	exit0	1.7	883	
+B	t269s	vlist.l	2	fix	6	right	exit0	1.8	817	
+B	t269s	vlist.l	2	main	6	right	exit0	1.3	762	
+B	t269s	vlist.l	2	main	7	right	exit0	1.2	864	
+B	t269s	vlist.l	2	fix	7	right	exit0	1.6	831	
+B	t269s	vlist.l	2	fix	8	right	exit0	1.6	836	
+B	t269s	vlist.l	2	main	8	right	exit0	1.3	699	
+B	t269s	vlist.l	2	main	9	right	exit0	1.3	887	
+B	t269s	vlist.l	2	fix	9	right	exit0	1.7	789	
+B	t269s	vlist.l	2	fix	10	right	exit0	1.7	772	
+B	t269s	vlist.l	2	main	10	right	exit0	1.2	770	
+B	t269s	vtup2.l	2	main	1	right	exit0	1.9	1041	
+B	t269s	vtup2.l	2	fix	1	right	exit0	2.1	1001	
+B	t269s	vtup2.l	2	fix	2	right	exit0	2.2	1032	
+B	t269s	vtup2.l	2	main	2	right	exit0	2.0	1018	
+B	t269s	vtup2.l	2	main	3	right	exit0	2.0	1008	
+B	t269s	vtup2.l	2	fix	3	right	exit0	2.3	1019	
+B	t269s	vtup2.l	2	fix	4	right	exit0	2.1	1020	
+B	t269s	vtup2.l	2	main	4	right	exit0	1.9	1046	
+B	t269s	vtup2.l	2	main	5	right	exit0	1.6	982	
+B	t269s	vtup2.l	2	fix	5	right	exit0	2.1	986	
+B	t269s	vtup2.l	2	fix	6	right	exit0	2.1	1012	
+B	t269s	vtup2.l	2	main	6	right	exit0	1.8	1002	
+B	t269s	vtup2.l	2	main	7	right	exit0	2.0	1067	
+B	t269s	vtup2.l	2	fix	7	right	exit0	2.1	1036	
+B	t269s	vtup2.l	2	fix	8	right	exit0	2.1	1020	
+B	t269s	vtup2.l	2	main	8	right	exit0	2.0	1065	
+B	t269s	vtup2.l	2	main	9	right	exit0	1.7	963	
+B	t269s	vtup2.l	2	fix	9	right	exit0	1.9	1027	
+B	t269s	vtup2.l	2	fix	10	right	exit0	2.2	1019	
+B	t269s	vtup2.l	2	main	10	right	exit0	1.8	1005	
+B	t269s	vvec1.l	2	main	1	right	exit0	1.3	811	
+B	t269s	vvec1.l	2	fix	1	right	exit0	1.7	793	
+B	t269s	vvec1.l	2	fix	2	right	exit0	1.7	758	
+B	t269s	vvec1.l	2	main	2	right	exit0	1.3	805	
+B	t269s	vvec1.l	2	main	3	right	exit0	1.3	849	
+B	t269s	vvec1.l	2	fix	3	right	exit0	1.7	804	
+B	t269s	vvec1.l	2	fix	4	right	exit0	1.7	891	
+B	t269s	vvec1.l	2	main	4	right	exit0	1.4	798	
+B	t269s	vvec1.l	2	main	5	right	exit0	1.4	791	
+B	t269s	vvec1.l	2	fix	5	right	exit0	1.7	757	
+B	t269s	vvec1.l	2	fix	6	right	exit0	1.6	854	
+B	t269s	vvec1.l	2	main	6	right	exit0	1.3	841	
+B	t269s	vvec1.l	2	main	7	right	exit0	1.4	750	
+B	t269s	vvec1.l	2	fix	7	right	exit0	1.5	864	
+B	t269s	vvec1.l	2	fix	8	right	exit0	1.7	792	
+B	t269s	vvec1.l	2	main	8	right	exit0	1.4	891	
+B	t269s	vvec1.l	2	main	9	right	exit0	1.3	839	
+B	t269s	vvec1.l	2	fix	9	right	exit0	1.7	771	
+B	t269s	vvec1.l	2	fix	10	right	exit0	1.5	813	
+B	t269s	vvec1.l	2	main	10	right	exit0	1.4	732	
+B	t269s	vlist.d	2	main	1	right	exit0	1.0	857	
+B	t269s	vlist.d	2	fix	1	right	exit0	1.0	869	
+B	t269s	vlist.d	2	fix	2	right	exit0	1.0	888	
+B	t269s	vlist.d	2	main	2	right	exit0	1.0	860	
+B	t269s	vlist.d	2	main	3	right	exit0	1.0	825	
+B	t269s	vlist.d	2	fix	3	right	exit0	1.0	843	
+B	t269s	vlist.d	2	fix	4	right	exit0	1.1	838	
+B	t269s	vlist.d	2	main	4	right	exit0	1.0	852	
+B	t269s	vlist.d	2	main	5	right	exit0	1.0	720	
+B	t269s	vlist.d	2	fix	5	right	exit0	1.1	903	
+B	t269s	vlist.d	2	fix	6	right	exit0	1.0	851	
+B	t269s	vlist.d	2	main	6	right	exit0	1.0	834	
+B	t269s	vlist.d	2	main	7	right	exit0	1.0	865	
+B	t269s	vlist.d	2	fix	7	right	exit0	1.0	868	
+B	t269s	vlist.d	2	fix	8	right	exit0	1.0	854	
+B	t269s	vlist.d	2	main	8	right	exit0	1.0	865	
+B	t269s	vlist.d	2	main	9	right	exit0	1.0	712	
+B	t269s	vlist.d	2	fix	9	right	exit0	1.1	846	
+B	t269s	vlist.d	2	fix	10	right	exit0	1.0	723	
+B	t269s	vlist.d	2	main	10	right	exit0	1.0	835	
+B	t269s	vtup2.d	2	main	1	right	exit0	1.6	1008	
+B	t269s	vtup2.d	2	fix	1	right	exit0	1.4	1045	
+B	t269s	vtup2.d	2	fix	2	right	exit0	1.6	1060	
+B	t269s	vtup2.d	2	main	2	right	exit0	1.7	1069	
+B	t269s	vtup2.d	2	main	3	right	exit0	1.3	980	
+B	t269s	vtup2.d	2	fix	3	right	exit0	1.7	1016	
+B	t269s	vtup2.d	2	fix	4	right	exit0	1.4	954	
+B	t269s	vtup2.d	2	main	4	right	exit0	1.7	1042	
+B	t269s	vtup2.d	2	main	5	right	exit0	1.4	958	
+B	t269s	vtup2.d	2	fix	5	right	exit0	1.3	985	
+B	t269s	vtup2.d	2	fix	6	right	exit0	1.6	960	
+B	t269s	vtup2.d	2	main	6	right	exit0	1.6	1032	
+B	t269s	vtup2.d	2	main	7	right	exit0	1.4	965	
+B	t269s	vtup2.d	2	fix	7	right	exit0	1.4	973	
+B	t269s	vtup2.d	2	fix	8	right	exit0	1.4	937	
+B	t269s	vtup2.d	2	main	8	right	exit0	1.6	1014	
+B	t269s	vtup2.d	2	main	9	right	exit0	1.6	1016	
+B	t269s	vtup2.d	2	fix	9	right	exit0	1.7	1034	
+B	t269s	vtup2.d	2	fix	10	right	exit0	1.7	1023	
+B	t269s	vtup2.d	2	main	10	right	exit0	1.4	972	
+B	t269s	vvec1.d	2	main	1	right	exit0	1.0	786	
+B	t269s	vvec1.d	2	fix	1	right	exit0	1.1	794	
+B	t269s	vvec1.d	2	fix	2	right	exit0	1.0	712	
+B	t269s	vvec1.d	2	main	2	right	exit0	1.1	775	
+B	t269s	vvec1.d	2	main	3	right	exit0	1.3	945	
+B	t269s	vvec1.d	2	fix	3	right	exit0	1.2	810	
+B	t269s	vvec1.d	2	fix	4	right	exit0	1.0	751	
+B	t269s	vvec1.d	2	main	4	right	exit0	1.1	766	
+B	t269s	vvec1.d	2	main	5	right	exit0	1.1	779	
+B	t269s	vvec1.d	2	fix	5	right	exit0	1.2	838	
+B	t269s	vvec1.d	2	fix	6	right	exit0	1.1	811	
+B	t269s	vvec1.d	2	main	6	right	exit0	1.1	773	
+B	t269s	vvec1.d	2	main	7	right	exit0	1.1	783	
+B	t269s	vvec1.d	2	fix	7	right	exit0	1.0	737	
+B	t269s	vvec1.d	2	fix	8	right	exit0	1.1	795	
+B	t269s	vvec1.d	2	main	8	right	exit0	1.1	799	
+B	t269s	vvec1.d	2	main	9	right	exit0	1.2	787	
+B	t269s	vvec1.d	2	fix	9	right	exit0	1.1	809	
+B	t269s	vvec1.d	2	fix	10	right	exit0	1.1	720	
+B	t269s	vvec1.d	2	main	10	right	exit0	1.0	770	
+K	wcspace-p2	steady	4	main	1	crash	exit139	3.1	261	SIGSEGV at 0x18 in -86.2% HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+K	wcspace-p2	steady	4	main	2	right	exit0	6.8	427	
+K	wcspace-p2	steady	4	main	3	crash	exit139	2.8	164	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+K	wcspace-p2	steady	4	main	4	right	exit0	6.8	284	
+K	wcspace-p2	steady	4	main	5	right	exit0	7.1	535	
+K	wcspace-p2	steady	4	main	6	right	exit0	7.0	546	
+K	wcspace-p2	steady	4	main	7	crash	exit139	3.2	168	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+K	wcspace-p2	steady	4	main	8	right	exit0	6.9	478	
+K	wcspace-p2	steady	4	main	9	right	exit0	6.6	343	
+K	wcspace-p2	steady	4	main	10	right	exit0	6.5	498	
+K	wcspace-p2	deep	8	main	1	right	exit0	6.7	323	
+K	wcspace-p2	deep	8	main	2	right	exit0	6.5	305	
+K	wcspace-p2	deep	8	main	3	right	exit0	6.7	308	
+K	wcspace-p2	deep	8	main	4	crash	exit139	4.0	279	SIGSEGV at 0x7275000e3 in -77.5% 5: localFreeBlocks allocateBlocksWithPurpose
+K	wcspace-p2	deep	8	main	5	right	exit0	6.7	320	
+K	wcspace-p2	deep	8	main	6	crash	exit139	0.3	15	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+K	wcspace-p2	deep	8	main	7	crash	exit139	3.5	288	SIGSEGV at 0x7834297d0000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+K	wcspace-p2	deep	8	main	8	right	exit0	6.9	323	
+K	wcspace-p2	deep	8	main	9	crash	exit139	4.8	321	SIGSEGV at 0x7cdc08bdc000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+K	wcspace-p2	deep	8	main	10	crash	exit139	6.7	329	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+K	t269s	vvec1.l	8	main	1	crash	exit139	1.9	564	SIGSEGV at 0x628a933424f0 in tryMarkAndAddToWorkList markLoop CC_collectWithRoots CC_collectAtRoot
+K	t269s	vvec1.l	8	main	2	crash	exit139	2.0	595	SIGSEGV at 0xbd5a7 in Chunk_1 MLton_threadFunc MLton_main __libc_start_call_main
+K	t269s	vvec1.l	8	main	3	crash	exit139	2.1	597	SIGSEGV at 0x7f3200000008 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+K	t269s	vvec1.l	8	main	4	crash	exit134	0.7	143	SIGABRT
+K	t269s	vvec1.l	8	main	5	exn	exit1	0.3	631	Fail: Sequence.length
+K	t269s	vvec1.l	8	main	6	crash	exit139	2.3	625	SIGSEGV at 0x5ffa0e5ee520 in tryMarkAndAddToWorkList markLoop CC_collectWithRoots CC_collectAtRoot
+K	t269s	vvec1.l	8	main	7	crash	exit134	1.1	306	SIGABRT
+K	t269s	vvec1.l	8	main	8	crash	exit139	1.8	602	SIGSEGV at 0x30200135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+K	t269s	vvec1.l	8	main	9	crash	exit139	1.7	604	SIGSEGV at 0x30200135 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+K	t269s	vvec1.l	8	main	10	crash	exit134	1.0	272	SIGABRT
+K	t269s	vtup2.l	8	main	1	crash	exit139	1.3	329	SIGSEGV at (nil) in markAndAdd LGC_markAndScan HM_foreachPrivate HM_HHC_collectLocal
+K	t269s	vtup2.l	8	main	2	crash	exit134	1.7	180	SIGABRT
+K	t269s	vtup2.l	8	main	3	crash	exit139	18.2	201	SIGSEGV at 0x5e5acce0ee8c in computeObjectCopyParameters addEntangledToRemSet markAndAdd LGC_markAndScan
+K	t269s	vtup2.l	8	main	4	crash	exit139	1.3	196	SIGSEGV at (nil) in markAndAdd LGC_markAndScan HM_foreachPrivate HM_HHC_collectLocal
+K	t269s	vtup2.l	8	main	5	crash	exit139	2.8	780	SIGSEGV at 0x77cc89a181cd in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+K	t269s	vtup2.l	8	main	6	crash	exit139	33.1	777	SIGSEGV at 0x30 in saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots
+K	t269s	vtup2.l	8	main	7	crash	exit139	3.1	749	SIGSEGV at 0x30 in saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots
+K	t269s	vtup2.l	8	main	8	right	exit0	0.8	838	
+K	t269s	vtup2.l	8	main	9	crash	exit139	2.9	756	SIGSEGV at 0x5b4ec8afa0c8 in makeInitialElem CC_workList_push markLoop CC_collectWithRoots
+K	t269s	vtup2.l	8	main	10	crash	exit139	1.1	320	SIGSEGV at (nil) in copyStackObject relocateObject markAndAdd LGC_markAndScan

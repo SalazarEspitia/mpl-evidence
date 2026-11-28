@@ -1,0 +1,181 @@
+part	program	cell	procs	build	run	outcome	status	secs	peak_mb	detail
+C	wcspace	steady	4	main	1	right	exit0	6.9	322	
+C	wcspace	steady	4	base	1	right	exit0	6.8	346	
+C	wcspace	steady	4	weak	1	right	exit0	6.9	605	
+C	wcspace	steady	4	weak	2	right	exit0	6.8	366	
+C	wcspace	steady	4	base	2	right	exit0	6.9	379	
+C	wcspace	steady	4	main	2	right	exit0	7.0	406	
+C	wcspace	steady	4	main	3	right	exit0	6.7	333	
+C	wcspace	steady	4	base	3	right	exit0	6.7	516	
+C	wcspace	steady	4	weak	3	right	exit0	6.9	232	
+C	wcspace	steady	4	weak	4	right	exit0	6.9	375	
+C	wcspace	steady	4	base	4	right	exit0	6.5	365	
+C	wcspace	steady	4	main	4	right	exit0	7.2	351	
+C	wcspace	steady	4	main	5	right	exit0	7.1	260	
+C	wcspace	steady	4	base	5	right	exit0	6.8	390	
+C	wcspace	steady	4	weak	5	right	exit0	7.0	442	
+C	wcspace	steady	4	weak	6	right	exit0	6.7	332	
+C	wcspace	steady	4	base	6	right	exit0	6.5	349	
+C	wcspace	steady	4	main	6	right	exit0	7.0	356	
+C	wcspace	steady	4	main	7	right	exit0	7.0	376	
+C	wcspace	steady	4	base	7	right	exit0	6.5	324	
+C	wcspace	steady	4	weak	7	right	exit0	7.1	510	
+C	wcspace	steady	4	weak	8	right	exit0	6.6	432	
+C	wcspace	steady	4	base	8	right	exit0	6.5	222	
+C	wcspace	steady	4	main	8	right	exit0	7.2	605	
+C	wcspace	steady	4	main	9	right	exit0	6.6	366	
+C	wcspace	steady	4	base	9	right	exit0	6.6	390	
+C	wcspace	steady	4	weak	9	right	exit0	6.9	356	
+C	wcspace	steady	4	weak	10	right	exit0	6.7	423	
+C	wcspace	steady	4	base	10	right	exit0	6.5	437	
+C	wcspace	steady	4	main	10	right	exit0	7.0	389	
+C	wcspace	deep	4	main	1	crash	exit139	2.5	401	SIGSEGV at 0x18 in pinned HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	4	base	1	right	exit0	6.8	708	
+C	wcspace	deep	4	weak	1	right	exit0	7.2	456	
+C	wcspace	deep	4	weak	2	crash	exit139	7.3	740	SIGSEGV at 0x7993c00e3 in localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList
+C	wcspace	deep	4	base	2	right	exit0	7.0	1217	
+C	wcspace	deep	4	main	2	crash	exit139	4.2	610	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+C	wcspace	deep	4	main	3	crash	exit139	5.7	483	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+C	wcspace	deep	4	base	3	right	exit0	6.9	665	
+C	wcspace	deep	4	weak	3	right	exit0	7.4	807	
+C	wcspace	deep	4	weak	4	right	exit0	7.0	765	
+C	wcspace	deep	4	base	4	right	exit0	7.3	479	
+C	wcspace	deep	4	main	4	crash	exit139	7.7	754	SIGSEGV at 0x18 in par collecting pinned HM_foreachPublic
+C	wcspace	deep	4	main	5	crash	exit139	6.7	617	SIGSEGV at 0x7a943326b000 in -54.5% forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal
+C	wcspace	deep	4	base	5	right	exit0	7.3	625	
+C	wcspace	deep	4	weak	5	right	exit0	7.2	1005	
+C	wcspace	deep	4	weak	6	right	exit0	7.2	800	
+C	wcspace	deep	4	base	6	right	exit0	7.2	690	
+C	wcspace	deep	4	main	6	crash	exit139	0.2	9	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+C	wcspace	deep	4	main	7	right	exit0	6.9	543	
+C	wcspace	deep	4	base	7	right	exit0	7.1	1046	
+C	wcspace	deep	4	weak	7	right	exit0	7.0	725	
+C	wcspace	deep	4	weak	8	right	exit0	7.3	936	
+C	wcspace	deep	4	base	8	right	exit0	7.2	783	
+C	wcspace	deep	4	main	8	right	exit0	6.9	710	
+C	wcspace	deep	4	main	9	right	exit0	7.0	585	
+C	wcspace	deep	4	base	9	right	exit0	6.9	576	
+C	wcspace	deep	4	weak	9	right	exit0	7.4	686	
+C	wcspace	deep	4	weak	10	right	exit0	7.0	707	
+C	wcspace	deep	4	base	10	crash	exit139	5.5	722	SIGSEGV at 0x7f7b25833000 in 5: 5: 5: 5:
+C	wcspace	deep	4	main	10	right	exit0	7.2	821	
+C	wcspace	steady	8	main	1	right	exit0	8.1	223	
+C	wcspace	steady	8	base	1	right	exit0	7.7	303	
+C	wcspace	steady	8	weak	1	right	exit0	8.0	229	
+C	wcspace	steady	8	weak	2	right	exit0	8.0	349	
+C	wcspace	steady	8	base	2	right	exit0	7.6	291	
+C	wcspace	steady	8	main	2	right	exit0	8.1	338	
+C	wcspace	steady	8	main	3	right	exit0	8.3	251	
+C	wcspace	steady	8	base	3	right	exit0	7.6	371	
+C	wcspace	steady	8	weak	3	right	exit0	8.0	311	
+C	wcspace	steady	8	weak	4	right	exit0	8.0	217	
+C	wcspace	steady	8	base	4	right	exit0	7.5	345	
+C	wcspace	steady	8	main	4	crash	exit139	2.2	201	SIGSEGV at 0x779987f3e088 in Chunk_11 MLton_threadFunc MLton_main __libc_start_call_main
+C	wcspace	steady	8	main	5	right	exit0	8.5	287	
+C	wcspace	steady	8	base	5	right	exit0	7.6	287	
+C	wcspace	steady	8	weak	5	right	exit0	8.0	271	
+C	wcspace	steady	8	weak	6	right	exit0	8.2	272	
+C	wcspace	steady	8	base	6	right	exit0	7.6	397	
+C	wcspace	steady	8	main	6	right	exit0	8.3	223	
+C	wcspace	steady	8	main	7	right	exit0	8.3	352	
+C	wcspace	steady	8	base	7	right	exit0	7.8	365	
+C	wcspace	steady	8	weak	7	right	exit0	8.0	283	
+C	wcspace	steady	8	weak	8	crash	exit139	8.9	221	SIGSEGV at 0xa0 in -86.3% localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose
+C	wcspace	steady	8	base	8	right	exit0	8.0	279	
+C	wcspace	steady	8	main	8	right	exit0	8.3	449	
+C	wcspace	steady	8	main	9	right	exit0	8.3	306	
+C	wcspace	steady	8	base	9	right	exit0	7.9	372	
+C	wcspace	steady	8	weak	9	right	exit0	8.1	249	
+C	wcspace	steady	8	weak	10	right	exit0	7.9	324	
+C	wcspace	steady	8	base	10	right	exit0	8.2	233	
+C	wcspace	steady	8	main	10	crash	exit139	6.6	221	SIGSEGV at 0xa0 in par collecting pinned 3:
+C	wcspace	deep	8	main	1	right	exit0	8.8	323	
+C	wcspace	deep	8	base	1	crash	exit139	2.2	265	SIGSEGV at 0x7da32a457000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	weak	1	right	exit0	8.9	325	
+C	wcspace	deep	8	weak	2	right	exit0	9.0	313	
+C	wcspace	deep	8	base	2	crash	exit139	8.0	305	SIGSEGV at 0x785535630000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	main	2	crash	exit139	1.8	248	SIGSEGV at 0x78bbb0eb8608 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	main	3	crash	exit139	4.0	287	SIGSEGV at 0x7a1507066000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	base	3	right	exit0	8.9	316	
+C	wcspace	deep	8	weak	3	right	exit0	9.1	319	
+C	wcspace	deep	8	weak	4	right	exit0	9.0	317	
+C	wcspace	deep	8	base	4	right	exit0	8.7	320	
+C	wcspace	deep	8	main	4	crash	exit139	1.7	255	SIGSEGV at 0x7cd88b064000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	main	5	right	exit0	8.9	328	
+C	wcspace	deep	8	base	5	crash	exit139	2.9	270	SIGSEGV at 0x70858d8b3000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	weak	5	right	exit0	9.2	336	
+C	wcspace	deep	8	weak	6	right	exit0	9.0	326	
+C	wcspace	deep	8	base	6	crash	exit139	8.5	316	SIGSEGV at 0x7f2d29631000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	main	6	crash	exit139	9.0	320	SIGSEGV at 0x7d3720ed80b8 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	main	7	right	exit0	8.8	315	
+C	wcspace	deep	8	base	7	crash	exit139	9.0	347	SIGSEGV at 0x7da79947ba68 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	weak	7	right	exit0	9.0	326	
+C	wcspace	deep	8	weak	8	right	exit0	8.8	299	
+C	wcspace	deep	8	base	8	crash	exit139	2.4	280	SIGSEGV at 0x71b0a147e000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	main	8	crash	exit139	6.8	309	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+C	wcspace	deep	8	main	9	crash	exit139	5.4	311	SIGSEGV at 0x7dbf8b8a20bb in unmarkWrapper HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	base	9	right	exit0	8.8	323	
+C	wcspace	deep	8	weak	9	right	exit0	9.1	340	
+C	wcspace	deep	8	weak	10	right	exit0	9.1	321	
+C	wcspace	deep	8	base	10	crash	exit139	3.6	281	SIGSEGV at 0x7d9bb4bef000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	8	main	10	crash	exit139	5.3	311	SIGSEGV at 0x7028245ac770 in Chunk_2 Parallel_run MLton_threadFunc start_thread
+C	wcspace	steady	16	main	1	right	exit0	12.0	242	
+C	wcspace	steady	16	base	1	right	exit0	12.3	211	
+C	wcspace	steady	16	weak	1	crash	exit139	11.0	219	SIGSEGV at 0x37a200e3 in 3: 3: 3: 3:
+C	wcspace	steady	16	weak	2	right	exit0	12.7	334	
+C	wcspace	steady	16	base	2	crash	exit139	9.8	388	SIGSEGV at 0x726d0536e088 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+C	wcspace	steady	16	main	2	right	exit0	12.2	287	
+C	wcspace	steady	16	main	3	right	exit0	12.2	214	
+C	wcspace	steady	16	base	3	right	exit0	12.3	228	
+C	wcspace	steady	16	weak	3	right	exit0	12.7	237	
+C	wcspace	steady	16	weak	4	right	exit0	12.7	293	
+C	wcspace	steady	16	base	4	crash	exit139	5.1	190	SIGSEGV at 0x702480e87a70 in Chunk_2 Parallel_run MLton_threadFunc start_thread
+C	wcspace	steady	16	main	4	right	exit0	12.2	252	
+C	wcspace	steady	16	main	5	crash	exit139	9.8	280	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+C	wcspace	steady	16	base	5	right	exit0	12.3	271	
+C	wcspace	steady	16	weak	5	right	exit0	12.7	291	
+C	wcspace	steady	16	weak	6	right	exit0	12.8	262	
+C	wcspace	steady	16	base	6	right	exit0	12.4	215	
+C	wcspace	steady	16	main	6	right	exit0	12.1	292	
+C	wcspace	steady	16	main	7	right	exit0	12.3	292	
+C	wcspace	steady	16	base	7	right	exit0	12.2	330	
+C	wcspace	steady	16	weak	7	right	exit0	12.8	253	
+C	wcspace	steady	16	weak	8	right	exit0	12.7	410	
+C	wcspace	steady	16	base	8	right	exit0	12.3	230	
+C	wcspace	steady	16	main	8	right	exit0	12.2	207	
+C	wcspace	steady	16	main	9	right	exit0	11.9	273	
+C	wcspace	steady	16	base	9	right	exit0	12.4	272	
+C	wcspace	steady	16	weak	9	right	exit0	12.6	233	
+C	wcspace	steady	16	weak	10	right	exit0	12.6	297	
+C	wcspace	steady	16	base	10	right	exit0	12.6	282	
+C	wcspace	steady	16	main	10	right	exit0	12.0	336	
+C	wcspace	deep	16	main	1	crash	exit139	0.6	15	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+C	wcspace	deep	16	base	1	right	exit0	10.2	418	
+C	wcspace	deep	16	weak	1	right	exit0	10.5	397	
+C	wcspace	deep	16	weak	2	right	exit0	10.5	406	
+C	wcspace	deep	16	base	2	timeout	exit137	240.1	378	killed: timeout
+C	wcspace	deep	16	main	2	crash	exit139	4.2	374	SIGSEGV at 0x7c76b8cbf030 in CC_tryUnpinOrKeepPinned HM_foreachPrivate CC_filterPinned CC_collectWithRoots
+C	wcspace	deep	16	main	3	right	exit0	10.4	371	
+C	wcspace	deep	16	base	3	right	exit0	10.2	395	
+C	wcspace	deep	16	weak	3	right	exit0	10.6	413	
+C	wcspace	deep	16	weak	4	right	exit0	10.7	406	
+C	wcspace	deep	16	base	4	right	exit0	10.3	392	
+C	wcspace	deep	16	main	4	crash	exit139	9.9	393	SIGSEGV at 0x7a2e01750b88 in 2: freeUnionFind EBR_leaveQuiescentState GC_collect
+C	wcspace	deep	16	main	5	crash	exit139	2.3	313	SIGSEGV at 0x77ef8ac93000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	16	base	5	crash	exit139	2.7	355	SIGSEGV at 0x7a8714d90068 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	16	weak	5	crash	exit139	6.9	380	SIGSEGV at 0x4755600e3 in localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList
+C	wcspace	deep	16	weak	6	right	exit0	10.6	407	
+C	wcspace	deep	16	base	6	right	exit0	10.3	389	
+C	wcspace	deep	16	main	6	crash	exit139	8.3	382	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+C	wcspace	deep	16	main	7	crash	exit139	10.5	383	SIGSEGV at 0x76e99efe1000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+C	wcspace	deep	16	base	7	crash	exit139	4.3	350	SIGSEGV at 0x7cf0b0b2e030 in CC_tryUnpinOrKeepPinned HM_foreachPrivate CC_filterPinned CC_collectWithRoots
+C	wcspace	deep	16	weak	7	right	exit0	10.4	404	
+C	wcspace	deep	16	weak	8	right	exit0	10.6	391	
+C	wcspace	deep	16	base	8	crash	exit139	4.9	357	SIGSEGV at 0x71e281b11088 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+C	wcspace	deep	16	main	8	right	exit0	10.4	390	
+C	wcspace	deep	16	main	9	crash	exit139	8.0	369	SIGSEGV at 0x78539dd58098 in Parallel_fetchAndAdd32 Chunk_11 Parallel_run MLton_threadFunc
+C	wcspace	deep	16	base	9	crash	exit139	6.9	366	SIGSEGV at 0x7c228596e088 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+C	wcspace	deep	16	weak	9	right	exit0	10.6	402	
+C	wcspace	deep	16	weak	10	right	exit0	10.7	399	
+C	wcspace	deep	16	base	10	right	exit0	10.4	392	
+C	wcspace	deep	16	main	10	crash	exit139	3.1	339	SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence

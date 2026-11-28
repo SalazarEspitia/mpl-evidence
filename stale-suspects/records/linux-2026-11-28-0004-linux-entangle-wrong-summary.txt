@@ -1,0 +1,237 @@
+date: 2026-11-28 00:04 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; processors: 32; thread stack (ulimit -s, KiB): 8192
+cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+parts: C; runs A 10 (procs 1: 5), B 10, C 10 (procs 4 8 16), K 10; procs A 4 8 16 1 (wcspace-p2: 4 8 16), B 8 16 2
+limits: A 240 s, 6000 MB; B 120 s, 3000 MB; A's log options: 1; segvbt: 1
+ref main: dc5ddf163 = dc5ddf163d19dbf048b6fb3779fd957e9596ef42 (expected dc5ddf163) Merge pull request #267 from MPLLang/decheck-objptr-gcstate
+ref weak: fork/history/cc-suspects-weakcells-pre-5677a38 = c08f29257f96ddf372c922937de3727da9dfad7d (expected c08f29257) EBR: allocate its blocks on cache lines of their own
+ref base: fork/history/cc261-base-pre-5677a38 = 5336a5cc46110cb6523b87bb2c5856fd5165d7cc (expected 5336a5cc4) variant verify-3467159896: merge refs/bundle/fix-maybe-request-cc-merg
+build main: ~/mpl-gc/variants/verify-3972307802 (worktree at dc5ddf163d19dbf048b6fb3779fd957e9596ef42)
+build weak: ~/mpl-gc/variants/verify-984986264 (worktree at c08f29257f96ddf372c922937de3727da9dfad7d)
+build base: ~/mpl-gc/variants/verify-3358492247 (worktree at 5336a5cc46110cb6523b87bb2c5856fd5165d7cc)
+compiled: wcspace.base wcspace.main wcspace.weak 
+
+== C. wcspace on main, base (5336a5cc4) and weak (c08f29257): steady = small 200 40 4000 1 20000; deep = small 20 200 2000 4 20000, max-cc-depth 6
+   first Linux run (20261127-220752): procs 4-16, main 39 right of 60, weak 59 of 60
+  C.wcspace.steady.p4.main.1: right (6.9 s, 322 MB)
+  C.wcspace.steady.p4.base.1: right (6.8 s, 346 MB)
+  C.wcspace.steady.p4.weak.1: right (6.9 s, 605 MB)
+  C.wcspace.steady.p4.weak.2: right (6.8 s, 366 MB)
+  C.wcspace.steady.p4.base.2: right (6.9 s, 379 MB)
+  C.wcspace.steady.p4.main.2: right (7.0 s, 406 MB)
+  C.wcspace.steady.p4.main.3: right (6.7 s, 333 MB)
+  C.wcspace.steady.p4.base.3: right (6.7 s, 516 MB)
+  C.wcspace.steady.p4.weak.3: right (6.9 s, 232 MB)
+  C.wcspace.steady.p4.weak.4: right (6.9 s, 375 MB)
+  C.wcspace.steady.p4.base.4: right (6.5 s, 365 MB)
+  C.wcspace.steady.p4.main.4: right (7.2 s, 351 MB)
+  C.wcspace.steady.p4.main.5: right (7.1 s, 260 MB)
+  C.wcspace.steady.p4.base.5: right (6.8 s, 390 MB)
+  C.wcspace.steady.p4.weak.5: right (7.0 s, 442 MB)
+  C.wcspace.steady.p4.weak.6: right (6.7 s, 332 MB)
+  C.wcspace.steady.p4.base.6: right (6.5 s, 349 MB)
+  C.wcspace.steady.p4.main.6: right (7.0 s, 356 MB)
+  C.wcspace.steady.p4.main.7: right (7.0 s, 376 MB)
+  C.wcspace.steady.p4.base.7: right (6.5 s, 324 MB)
+  C.wcspace.steady.p4.weak.7: right (7.1 s, 510 MB)
+  C.wcspace.steady.p4.weak.8: right (6.6 s, 432 MB)
+  C.wcspace.steady.p4.base.8: right (6.5 s, 222 MB)
+  C.wcspace.steady.p4.main.8: right (7.2 s, 605 MB)
+  C.wcspace.steady.p4.main.9: right (6.6 s, 366 MB)
+  C.wcspace.steady.p4.base.9: right (6.6 s, 390 MB)
+  C.wcspace.steady.p4.weak.9: right (6.9 s, 356 MB)
+  C.wcspace.steady.p4.weak.10: right (6.7 s, 423 MB)
+  C.wcspace.steady.p4.base.10: right (6.5 s, 437 MB)
+  C.wcspace.steady.p4.main.10: right (7.0 s, 389 MB)
+  C wcspace steady procs 4 main: 10 right of 10
+  C wcspace steady procs 4 base: 10 right of 10
+  C wcspace steady procs 4 weak: 10 right of 10
+  C.wcspace.deep.p4.main.1: crash (2.5 s, 401 MB) | SIGSEGV at 0x18 in pinned HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p4.base.1: right (6.8 s, 708 MB)
+  C.wcspace.deep.p4.weak.1: right (7.2 s, 456 MB)
+  C.wcspace.deep.p4.weak.2: crash (7.3 s, 740 MB) | SIGSEGV at 0x7993c00e3 in localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList
+  C.wcspace.deep.p4.base.2: right (7.0 s, 1217 MB)
+  C.wcspace.deep.p4.main.2: crash (4.2 s, 610 MB) | SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+  C.wcspace.deep.p4.main.3: crash (5.7 s, 483 MB) | SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+  C.wcspace.deep.p4.base.3: right (6.9 s, 665 MB)
+  C.wcspace.deep.p4.weak.3: right (7.4 s, 807 MB)
+  C.wcspace.deep.p4.weak.4: right (7.0 s, 765 MB)
+  C.wcspace.deep.p4.base.4: right (7.3 s, 479 MB)
+  C.wcspace.deep.p4.main.4: crash (7.7 s, 754 MB) | SIGSEGV at 0x18 in par collecting pinned HM_foreachPublic
+  C.wcspace.deep.p4.main.5: crash (6.7 s, 617 MB) | SIGSEGV at 0x7a943326b000 in -54.5% forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal
+  C.wcspace.deep.p4.base.5: right (7.3 s, 625 MB)
+  C.wcspace.deep.p4.weak.5: right (7.2 s, 1005 MB)
+  C.wcspace.deep.p4.weak.6: right (7.2 s, 800 MB)
+  C.wcspace.deep.p4.base.6: right (7.2 s, 690 MB)
+  C.wcspace.deep.p4.main.6: crash (0.2 s, 9 MB) | SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect
+  C.wcspace.deep.p4.main.7: right (6.9 s, 543 MB)
+  C.wcspace.deep.p4.base.7: right (7.1 s, 1046 MB)
+  C.wcspace.deep.p4.weak.7: right (7.0 s, 725 MB)
+  C.wcspace.deep.p4.weak.8: right (7.3 s, 936 MB)
+  C.wcspace.deep.p4.base.8: right (7.2 s, 783 MB)
+  C.wcspace.deep.p4.main.8: right (6.9 s, 710 MB)
+  C.wcspace.deep.p4.main.9: right (7.0 s, 585 MB)
+  C.wcspace.deep.p4.base.9: right (6.9 s, 576 MB)
+  C.wcspace.deep.p4.weak.9: right (7.4 s, 686 MB)
+  C.wcspace.deep.p4.weak.10: right (7.0 s, 707 MB)
+  C.wcspace.deep.p4.base.10: crash (5.5 s, 722 MB) | SIGSEGV at 0x7f7b25833000 in 5: 5: 5: 5:
+  C.wcspace.deep.p4.main.10: right (7.2 s, 821 MB)
+  C wcspace deep procs 4 main: 4 right of 10, 6 crash
+  C wcspace deep procs 4 base: 9 right of 10, 1 crash
+  C wcspace deep procs 4 weak: 9 right of 10, 1 crash
+  C.wcspace.steady.p8.main.1: right (8.1 s, 223 MB)
+  C.wcspace.steady.p8.base.1: right (7.7 s, 303 MB)
+  C.wcspace.steady.p8.weak.1: right (8.0 s, 229 MB)
+  C.wcspace.steady.p8.weak.2: right (8.0 s, 349 MB)
+  C.wcspace.steady.p8.base.2: right (7.6 s, 291 MB)
+  C.wcspace.steady.p8.main.2: right (8.1 s, 338 MB)
+  C.wcspace.steady.p8.main.3: right (8.3 s, 251 MB)
+  C.wcspace.steady.p8.base.3: right (7.6 s, 371 MB)
+  C.wcspace.steady.p8.weak.3: right (8.0 s, 311 MB)
+  C.wcspace.steady.p8.weak.4: right (8.0 s, 217 MB)
+  C.wcspace.steady.p8.base.4: right (7.5 s, 345 MB)
+  C.wcspace.steady.p8.main.4: crash (2.2 s, 201 MB) | SIGSEGV at 0x779987f3e088 in Chunk_11 MLton_threadFunc MLton_main __libc_start_call_main
+  C.wcspace.steady.p8.main.5: right (8.5 s, 287 MB)
+  C.wcspace.steady.p8.base.5: right (7.6 s, 287 MB)
+  C.wcspace.steady.p8.weak.5: right (8.0 s, 271 MB)
+  C.wcspace.steady.p8.weak.6: right (8.2 s, 272 MB)
+  C.wcspace.steady.p8.base.6: right (7.6 s, 397 MB)
+  C.wcspace.steady.p8.main.6: right (8.3 s, 223 MB)
+  C.wcspace.steady.p8.main.7: right (8.3 s, 352 MB)
+  C.wcspace.steady.p8.base.7: right (7.8 s, 365 MB)
+  C.wcspace.steady.p8.weak.7: right (8.0 s, 283 MB)
+  C.wcspace.steady.p8.weak.8: crash (8.9 s, 221 MB) | SIGSEGV at 0xa0 in -86.3% localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose
+  C.wcspace.steady.p8.base.8: right (8.0 s, 279 MB)
+  C.wcspace.steady.p8.main.8: right (8.3 s, 449 MB)
+  C.wcspace.steady.p8.main.9: right (8.3 s, 306 MB)
+  C.wcspace.steady.p8.base.9: right (7.9 s, 372 MB)
+  C.wcspace.steady.p8.weak.9: right (8.1 s, 249 MB)
+  C.wcspace.steady.p8.weak.10: right (7.9 s, 324 MB)
+  C.wcspace.steady.p8.base.10: right (8.2 s, 233 MB)
+  C.wcspace.steady.p8.main.10: crash (6.6 s, 221 MB) | SIGSEGV at 0xa0 in par collecting pinned 3:
+  C wcspace steady procs 8 main: 8 right of 10, 2 crash
+  C wcspace steady procs 8 base: 10 right of 10
+  C wcspace steady procs 8 weak: 9 right of 10, 1 crash
+  C.wcspace.deep.p8.main.1: right (8.8 s, 323 MB)
+  C.wcspace.deep.p8.base.1: crash (2.2 s, 265 MB) | SIGSEGV at 0x7da32a457000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.weak.1: right (8.9 s, 325 MB)
+  C.wcspace.deep.p8.weak.2: right (9.0 s, 313 MB)
+  C.wcspace.deep.p8.base.2: crash (8.0 s, 305 MB) | SIGSEGV at 0x785535630000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.main.2: crash (1.8 s, 248 MB) | SIGSEGV at 0x78bbb0eb8608 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.main.3: crash (4.0 s, 287 MB) | SIGSEGV at 0x7a1507066000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.base.3: right (8.9 s, 316 MB)
+  C.wcspace.deep.p8.weak.3: right (9.1 s, 319 MB)
+  C.wcspace.deep.p8.weak.4: right (9.0 s, 317 MB)
+  C.wcspace.deep.p8.base.4: right (8.7 s, 320 MB)
+  C.wcspace.deep.p8.main.4: crash (1.7 s, 255 MB) | SIGSEGV at 0x7cd88b064000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.main.5: right (8.9 s, 328 MB)
+  C.wcspace.deep.p8.base.5: crash (2.9 s, 270 MB) | SIGSEGV at 0x70858d8b3000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.weak.5: right (9.2 s, 336 MB)
+  C.wcspace.deep.p8.weak.6: right (9.0 s, 326 MB)
+  C.wcspace.deep.p8.base.6: crash (8.5 s, 316 MB) | SIGSEGV at 0x7f2d29631000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.main.6: crash (9.0 s, 320 MB) | SIGSEGV at 0x7d3720ed80b8 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.main.7: right (8.8 s, 315 MB)
+  C.wcspace.deep.p8.base.7: crash (9.0 s, 347 MB) | SIGSEGV at 0x7da79947ba68 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.weak.7: right (9.0 s, 326 MB)
+  C.wcspace.deep.p8.weak.8: right (8.8 s, 299 MB)
+  C.wcspace.deep.p8.base.8: crash (2.4 s, 280 MB) | SIGSEGV at 0x71b0a147e000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.main.8: crash (6.8 s, 309 MB) | SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+  C.wcspace.deep.p8.main.9: crash (5.4 s, 311 MB) | SIGSEGV at 0x7dbf8b8a20bb in unmarkWrapper HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.base.9: right (8.8 s, 323 MB)
+  C.wcspace.deep.p8.weak.9: right (9.1 s, 340 MB)
+  C.wcspace.deep.p8.weak.10: right (9.1 s, 321 MB)
+  C.wcspace.deep.p8.base.10: crash (3.6 s, 281 MB) | SIGSEGV at 0x7d9bb4bef000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p8.main.10: crash (5.3 s, 311 MB) | SIGSEGV at 0x7028245ac770 in Chunk_2 Parallel_run MLton_threadFunc start_thread
+  C wcspace deep procs 8 main: 3 right of 10, 7 crash
+  C wcspace deep procs 8 base: 3 right of 10, 7 crash
+  C wcspace deep procs 8 weak: 10 right of 10
+  C.wcspace.steady.p16.main.1: right (12.0 s, 242 MB)
+  C.wcspace.steady.p16.base.1: right (12.3 s, 211 MB)
+  C.wcspace.steady.p16.weak.1: crash (11.0 s, 219 MB) | SIGSEGV at 0x37a200e3 in 3: 3: 3: 3:
+  C.wcspace.steady.p16.weak.2: right (12.7 s, 334 MB)
+  C.wcspace.steady.p16.base.2: crash (9.8 s, 388 MB) | SIGSEGV at 0x726d0536e088 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+  C.wcspace.steady.p16.main.2: right (12.2 s, 287 MB)
+  C.wcspace.steady.p16.main.3: right (12.2 s, 214 MB)
+  C.wcspace.steady.p16.base.3: right (12.3 s, 228 MB)
+  C.wcspace.steady.p16.weak.3: right (12.7 s, 237 MB)
+  C.wcspace.steady.p16.weak.4: right (12.7 s, 293 MB)
+  C.wcspace.steady.p16.base.4: crash (5.1 s, 190 MB) | SIGSEGV at 0x702480e87a70 in Chunk_2 Parallel_run MLton_threadFunc start_thread
+  C.wcspace.steady.p16.main.4: right (12.2 s, 252 MB)
+  C.wcspace.steady.p16.main.5: crash (9.8 s, 280 MB) | SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+  C.wcspace.steady.p16.base.5: right (12.3 s, 271 MB)
+  C.wcspace.steady.p16.weak.5: right (12.7 s, 291 MB)
+  C.wcspace.steady.p16.weak.6: right (12.8 s, 262 MB)
+  C.wcspace.steady.p16.base.6: right (12.4 s, 215 MB)
+  C.wcspace.steady.p16.main.6: right (12.1 s, 292 MB)
+  C.wcspace.steady.p16.main.7: right (12.3 s, 292 MB)
+  C.wcspace.steady.p16.base.7: right (12.2 s, 330 MB)
+  C.wcspace.steady.p16.weak.7: right (12.8 s, 253 MB)
+  C.wcspace.steady.p16.weak.8: right (12.7 s, 410 MB)
+  C.wcspace.steady.p16.base.8: right (12.3 s, 230 MB)
+  C.wcspace.steady.p16.main.8: right (12.2 s, 207 MB)
+  C.wcspace.steady.p16.main.9: right (11.9 s, 273 MB)
+  C.wcspace.steady.p16.base.9: right (12.4 s, 272 MB)
+  C.wcspace.steady.p16.weak.9: right (12.6 s, 233 MB)
+  C.wcspace.steady.p16.weak.10: right (12.6 s, 297 MB)
+  C.wcspace.steady.p16.base.10: right (12.6 s, 282 MB)
+  C.wcspace.steady.p16.main.10: right (12.0 s, 336 MB)
+  C wcspace steady procs 16 main: 9 right of 10, 1 crash
+  C wcspace steady procs 16 base: 8 right of 10, 2 crash
+  C wcspace steady procs 16 weak: 9 right of 10, 1 crash
+  C.wcspace.deep.p16.main.1: crash (0.6 s, 15 MB) | SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+  C.wcspace.deep.p16.base.1: right (10.2 s, 418 MB)
+  C.wcspace.deep.p16.weak.1: right (10.5 s, 397 MB)
+  C.wcspace.deep.p16.weak.2: right (10.5 s, 406 MB)
+  C.wcspace.deep.p16.base.2: timeout (240.1 s, 378 MB) | killed: timeout
+  C.wcspace.deep.p16.main.2: crash (4.2 s, 374 MB) | SIGSEGV at 0x7c76b8cbf030 in CC_tryUnpinOrKeepPinned HM_foreachPrivate CC_filterPinned CC_collectWithRoots
+  C.wcspace.deep.p16.main.3: right (10.4 s, 371 MB)
+  C.wcspace.deep.p16.base.3: right (10.2 s, 395 MB)
+  C.wcspace.deep.p16.weak.3: right (10.6 s, 413 MB)
+  C.wcspace.deep.p16.weak.4: right (10.7 s, 406 MB)
+  C.wcspace.deep.p16.base.4: right (10.3 s, 392 MB)
+  C.wcspace.deep.p16.main.4: crash (9.9 s, 393 MB) | SIGSEGV at 0x7a2e01750b88 in 2: freeUnionFind EBR_leaveQuiescentState GC_collect
+  C.wcspace.deep.p16.main.5: crash (2.3 s, 313 MB) | SIGSEGV at 0x77ef8ac93000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p16.base.5: crash (2.7 s, 355 MB) | SIGSEGV at 0x7a8714d90068 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p16.weak.5: crash (6.9 s, 380 MB) | SIGSEGV at 0x4755600e3 in localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList
+  C.wcspace.deep.p16.weak.6: right (10.6 s, 407 MB)
+  C.wcspace.deep.p16.base.6: right (10.3 s, 389 MB)
+  C.wcspace.deep.p16.main.6: crash (8.3 s, 382 MB) | SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+  C.wcspace.deep.p16.main.7: crash (10.5 s, 383 MB) | SIGSEGV at 0x76e99efe1000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances
+  C.wcspace.deep.p16.base.7: crash (4.3 s, 350 MB) | SIGSEGV at 0x7cf0b0b2e030 in CC_tryUnpinOrKeepPinned HM_foreachPrivate CC_filterPinned CC_collectWithRoots
+  C.wcspace.deep.p16.weak.7: right (10.4 s, 404 MB)
+  C.wcspace.deep.p16.weak.8: right (10.6 s, 391 MB)
+  C.wcspace.deep.p16.base.8: crash (4.9 s, 357 MB) | SIGSEGV at 0x71e281b11088 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+  C.wcspace.deep.p16.main.8: right (10.4 s, 390 MB)
+  C.wcspace.deep.p16.main.9: crash (8.0 s, 369 MB) | SIGSEGV at 0x78539dd58098 in Parallel_fetchAndAdd32 Chunk_11 Parallel_run MLton_threadFunc
+  C.wcspace.deep.p16.base.9: crash (6.9 s, 366 MB) | SIGSEGV at 0x7c228596e088 in Chunk_1 Parallel_run MLton_threadFunc start_thread
+  C.wcspace.deep.p16.weak.9: right (10.6 s, 402 MB)
+  C.wcspace.deep.p16.weak.10: right (10.7 s, 399 MB)
+  C.wcspace.deep.p16.base.10: right (10.4 s, 392 MB)
+  C.wcspace.deep.p16.main.10: crash (3.1 s, 339 MB) | SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+  C wcspace deep procs 16 main: 2 right of 10, 8 crash
+  C wcspace deep procs 16 base: 5 right of 10, 1 timeout, 4 crash
+  C wcspace deep procs 16 weak: 9 right of 10, 1 crash
+
+== C, table (wrong + exn = wrong results; crash = a signal or the runtime died)
+  program     cell    procs build   n right wrong  exn crash timeout mem  right s  details
+  wcspace     steady  4     main   10    10     0    0     0       0   0      7.0  
+  wcspace     steady  4     base   10    10     0    0     0       0   0      6.6  
+  wcspace     steady  4     weak   10    10     0    0     0       0   0      6.8  
+  wcspace     deep    4     main   10     4     0    0     6       0   0      7.0  1x SIGSEGV at 0x18 in pinned HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances; 1x SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence; 2x SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect; 1x SIGSEGV at 0x18 in par collecting pinned HM_foreachPublic; ...
+  wcspace     deep    4     base   10     9     0    0     1       0   0      7.1  1x SIGSEGV at 0x7f7b25833000 in 5: 5: 5: 5:
+  wcspace     deep    4     weak   10     9     0    0     1       0   0      7.2  1x SIGSEGV at 0x7993c00e3 in localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList
+  wcspace     steady  8     main   10     8     0    0     2       0   0      8.3  1x SIGSEGV at 0x779987f3e088 in Chunk_11 MLton_threadFunc MLton_main __libc_start_call_main; 1x SIGSEGV at 0xa0 in par collecting pinned 3:
+  wcspace     steady  8     base   10    10     0    0     0       0   0      7.8  
+  wcspace     steady  8     weak   10     9     0    0     1       0   0      8.0  1x SIGSEGV at 0xa0 in -86.3% localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose
+  wcspace     deep    8     main   10     3     0    0     7       0   0      8.8  1x SIGSEGV at 0x78bbb0eb8608 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances; 1x SIGSEGV at 0x7a1507066000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances; 1x SIGSEGV at 0x7cd88b064000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances; 1x SIGSEGV at 0x7d3720ed80b8 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances; ...
+  wcspace     deep    8     base   10     3     0    0     7       0   0      8.8  1x SIGSEGV at 0x7da32a457000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances; 1x SIGSEGV at 0x785535630000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances; 1x SIGSEGV at 0x70858d8b3000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances; 1x SIGSEGV at 0x7f2d29631000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances; ...
+  wcspace     deep    8     weak   10    10     0    0     0       0   0      9.0  
+  wcspace     steady  16    main   10     9     0    0     1       0   0     12.1  1x SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence
+  wcspace     steady  16    base   10     8     0    0     2       0   0     12.3  1x SIGSEGV at 0x726d0536e088 in Chunk_1 Parallel_run MLton_threadFunc start_thread; 1x SIGSEGV at 0x702480e87a70 in Chunk_2 Parallel_run MLton_threadFunc start_thread
+  wcspace     steady  16    weak   10     9     0    0     1       0   0     12.7  1x SIGSEGV at 0x37a200e3 in 3: 3: 3: 3:
+  wcspace     deep    16    main   10     2     0    0     8       0   0     10.4  3x SIGSEGV at 0x18 in HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence; 1x SIGSEGV at 0x7c76b8cbf030 in CC_tryUnpinOrKeepPinned HM_foreachPrivate CC_filterPinned CC_collectWithRoots; 1x SIGSEGV at 0x7a2e01750b88 in 2: freeUnionFind EBR_leaveQuiescentState GC_collect; 1x SIGSEGV at 0x77ef8ac93000 in forwardHHObjptr HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances; ...
+  wcspace     deep    16    base   10     5     0    0     4       1   0     10.3  1x killed: timeout; 1x SIGSEGV at 0x7a8714d90068 in tryUnpinOrKeepPinned HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances; 1x SIGSEGV at 0x7cf0b0b2e030 in CC_tryUnpinOrKeepPinned HM_foreachPrivate CC_filterPinned CC_collectWithRoots; 1x SIGSEGV at 0x71e281b11088 in Chunk_1 Parallel_run MLton_threadFunc start_thread; ...
+  wcspace     deep    16    weak   10     9     0    0     1       0   0     10.6  1x SIGSEGV at 0x4755600e3 in localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList
+
+each run's line: ~/mpl-gc/repro/out/linux-entangle-wrong/20261128-000425/runs.tsv; outputs (runs not right, and each cell's first run): ~/mpl-gc/repro/out/linux-entangle-wrong/20261128-000425/out/
+done: ~/mpl-gc/repro/out/linux-entangle-wrong/20261128-000425
