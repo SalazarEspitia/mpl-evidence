@@ -83,6 +83,11 @@ ev_def f5-dc5d c50b1aa854853278ab6a5a5ba12b31f5a7e1ea5f \
   "up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42 + fork:28c4bef9bf01ff55d50054d8544ef54634722ab5" \
   "upstream main dc5ddf163 + fix-boot-depth0-chunk (fork PR 5)"
 
+# --- make-entangled-stack/ (issue 269): fork PR 38's head, on upstream main 5677a3830
+ev_def mes 25bb1648762e05107490fd98b4849dd6e00df1be \
+  "fork:9d284b36d68724d2a603dcc291cbc5d5e1487d14" \
+  "fix-make-entangled-worklist (fork PR 38)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
