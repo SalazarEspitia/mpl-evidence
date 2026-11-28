@@ -1,0 +1,40 @@
+main, malloc, procs 2	right	5455		61	0
+main, aligned, procs 2	right	5696		61	0
+main, malloc, procs 2	right	5219		71	0
+main, aligned, procs 2	right	5976		65	0
+main, malloc, procs 2	right	5591		63	0
+main, aligned, procs 2	right	5086		67	0
+main, malloc, procs 2	right	5712		71	0
+main, aligned, procs 2	right	4713		69	0
+main, malloc, procs 2	right	5577		63	0
+main, aligned, procs 2	right	4595		67	0
+main, malloc, procs 3	crashed	2720	SIGSEGV in ES_foreachSuspect < ES_foreachSuspect < ES_clear < Chunk_10	87	139
+main, aligned, procs 3	crashed	3952	SIGSEGV in ES_foreachSuspect < ES_foreachSuspect < ES_clear < Chunk_10	98	139
+main, malloc, procs 3	crashed	2503	SIGSEGV in ES_foreachSuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	87	139
+main, aligned, procs 3	crashed	1887	SIGSEGV in ES_foreachSuspect < ES_foreachSuspect < ES_clear < Chunk_10	83	139
+main, malloc, procs 3	right	5841		114	0
+main, aligned, procs 3	crashed	2434	SIGSEGV in ES_foreachSuspect < ES_foreachSuspect < ES_clear < Chunk_10	90	139
+main, malloc, procs 3	crashed	5776	SIGSEGV in ES_foreachSuspect < ES_foreachSuspect < ES_clear < Chunk_10	93	139
+main, aligned, procs 3	right	4821		91	0
+main, malloc, procs 3	crashed	2753	SIGSEGV in ES_foreachSuspect < ES_foreachSuspect < ES_clear < Chunk_10	81	139
+main, aligned, procs 3	crashed	5377	SIGSEGV in ES_foreachSuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	103	139
+weak cells, malloc, procs 2	right	7057		61	0
+weak cells, aligned, procs 2	right	6512		64	0
+weak cells, malloc, procs 2	right	7375		71	0
+weak cells, aligned, procs 2	right	6178		62	0
+weak cells, malloc, procs 2	right	7869		65	0
+weak cells, aligned, procs 2	right	6600		63	0
+weak cells, malloc, procs 2	right	6952		65	0
+weak cells, aligned, procs 2	right	6001		67	0
+weak cells, malloc, procs 2	right	5554		71	0
+weak cells, aligned, procs 2	right	5435		65	0
+weak cells, malloc, procs 3	right	5061		112	0
+weak cells, aligned, procs 3	right	3459		97	0
+weak cells, malloc, procs 3	right	5182		95	0
+weak cells, aligned, procs 3	right	4155		96	0
+weak cells, malloc, procs 3	right	5429		107	0
+weak cells, aligned, procs 3	right	4222		108	0
+weak cells, malloc, procs 3	right	4076		107	0
+weak cells, aligned, procs 3	right	4317		108	0
+weak cells, malloc, procs 3	right	4608		113	0
+weak cells, aligned, procs 3	right	3839		95	0

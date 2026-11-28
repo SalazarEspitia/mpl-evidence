@@ -1,0 +1,58 @@
+### Crash family 2 (upstream PRs 272, 273; issue 274): crashes by class, upstream main dc5ddf163 against each fix
+
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-11-28 19:04 UTC, 644 s.
+
+| Run | Result | Median time of the right runs | Expected | Matches expected |
+|---|---|---|---|---|
+| ccscope: main, procs 3 | 17 right of 20; 3 crashed (SIGSEGV in CC_stack_data_push x2, SIGSEGV in allocateBlocksWithPurpose) | 2.68 s | Linux: 15 right of 20 at procs 4 (A 4, C 1), 9 of 20 at procs 8 (A 11); macOS rarely: A in 19 of 400 runs, B in 2 | - |
+| classes: main, procs 3 | A 0, B 0, C 1, barrier 2, other 0 | - | Linux: 15 right of 20 at procs 4 (A 4, C 1), 9 of 20 at procs 8 (A 11); macOS rarely: A in 19 of 400 runs, B in 2 | - |
+| ccscope: a, procs 3 | 18 right of 20; 2 crashed (SIGSEGV in CC_stack_data_push x2) | 2.76 s | no crash in class A (Linux 0 in 160 runs over procs 4-32; macOS 0 in 280); C and barrier can remain | - |
+| classes: a, procs 3 | A 0, B 0, C 0, barrier 2, other 0 | - | no crash in class A (Linux 0 in 160 runs over procs 4-32; macOS 0 in 280); C and barrier can remain | yes |
+| ccscope: b, procs 3 | 19 right of 20; 1 crashed (SIGSEGV in allocateBlocksWithPurpose) | 2.85 s | no crash in class B (macOS 0 in 280; B was never seen on Linux); A remains (Linux procs 4: 3 of 20) | - |
+| classes: b, procs 3 | A 0, B 0, C 1, barrier 0, other 0 | - | no crash in class B (macOS 0 in 280; B was never seen on Linux); A remains (Linux procs 4: 3 of 20) | yes |
+| ccscope: ab, procs 3 | 16 right of 20; 4 crashed (SIGSEGV in allocateBlocksWithPurpose x2, SIGSEGV in CC_stack_data_push x2) | 2.43 s | no crash in class A or B (Linux 20 of 20 right at procs 4 and 8; macOS A 0, B 0 in 400); C remains at higher procs | - |
+| classes: ab, procs 3 | A 0, B 0, C 2, barrier 2, other 0 | - | no crash in class A or B (Linux 20 of 20 right at procs 4 and 8; macOS A 0, B 0 in 400); C remains at higher procs | yes |
+| wcspace: main, deep, procs 3 | 4 right of 5; 1 crashed (SIGSEGV in HM_foreachPublic) | 19.46 s | class A in some runs; Linux (procs 4, 8, 16): A in 7 of 30 runs (2, 3, 2), 10 of 30 right | - |
+| wcspace classes: main, deep, procs 3 | A 1, B 0, C 0, barrier 0, other 0 | - | class A in some runs; Linux (procs 4, 8, 16): A in 7 of 30 runs (2, 3, 2), 10 of 30 right | - |
+| wcspace: a, deep, procs 3 | 5 right of 5 | 20.80 s | no crash in class A (Linux 0 in 30 runs at procs 4-16); other crashes remain (16 of 30 right) | - |
+| wcspace classes: a, deep, procs 3 | A 0, B 0, C 0, barrier 0, other 0 | - | no crash in class A (Linux 0 in 30 runs at procs 4-16); other crashes remain (16 of 30 right) | yes |
+| wcspace: b, deep, procs 3 | 5 right of 5 | 21.99 s | A remains (Linux: A in 4 of 30 runs at procs 4-16, 12 of 30 right) | - |
+| wcspace classes: b, deep, procs 3 | A 0, B 0, C 0, barrier 0, other 0 | - | A remains (Linux: A in 4 of 30 runs at procs 4-16, 12 of 30 right) | - |
+| wcspace: lgc, deep, procs 3 | 2 right of 5; 3 crashed (SIGSEGV in CC, SIGSEGV in HM_foreachPublic x2) | 20.46 s | A remains (Linux: crashes in HM_foreachPublic in 10 of 30 runs at procs 4-16, 8 of them class A; 11 of 30 right) | - |
+| wcspace classes: lgc, deep, procs 3 | A 2, B 0, C 0, barrier 0, other 1 | - | A remains (Linux: crashes in HM_foreachPublic in 10 of 30 runs at procs 4-16, 8 of them class A; 11 of 30 right) | - |
+
+Expectations (manifest.sh, finding): 4 of 4 rows match.
+
+- `ccscope 2 6 1000 ewr` with `@mpl procs P cc-seq-threshold-ratio 1.1 cc-threshold-ratio 1.1 min-cc-size 64K collection-threshold-ratio 1.5 min-collection-size 64K max-cc-depth 5` (frequent local and concurrent collections), 20 runs per build, builds alternating one run at a time. Right: exit 0 and `bad 0`. A crash's class comes from its fault address and its first frames (segvbt.c's backtrace; on Linux the frames are named by addr2line).
+- wcspace: `wcspace small 20 200 2000 4 20000` with `@mpl procs P gc-summary log-level block-allocator:info cc-collection:info block-usage-sample-interval 200m max-cc-depth 6`, 5 runs per build, builds alternating one run at a time; `lgc` is fork PR 19's head b3a633108 (issue 260's fix) on 5677a3830. Its crashes are classed as ccscope's. Only PR 272 removes the class-A crash; the other crashes (in the local collector, and C in the block allocator) stay on every one-fix build. On macOS the program also gives wrong results on every build (a separate finding).
+- main is upstream main dc5ddf163, the base the PRs were measured on and are rebased onto (5677a3830 differs from it in docs/ only).
+
+Builds:
+- `cf2-a`: `fix-foreach-public-appended (fork PR 30, upstream PR 272)` (fork:36ce2e291ad9bc91d63c6d9ea165353612377a03), tree a9d695e09, built by common/build.sh (reused)
+- `cf2-ab`: `upstream main dc5ddf163 + fork PRs 30 and 31` (up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42 + fork:36ce2e291ad9bc91d63c6d9ea165353612377a03 + fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2), tree 88d554578, built by common/build.sh (reused)
+- `cf2-b`: `fix-public-remset-publish (fork PR 31, upstream PR 273)` (fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2), tree 7f66e4099, built by common/build.sh (reused)
+- `lgc260`: `fix-lgc-stale-suspects (fork PR 19, issue 260's fix)` (fork:b3a633108b578192fcd696ebb8ea84f8caa7c111), tree 5423440ae, built by common/build.sh (reused)
+- `up-dc5d`: `upstream main dc5ddf163 (PR 267's merge)` (up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42), tree fc31b9846, built by common/build.sh (reused)
+
+Peak memory per run (MB, from /usr/bin/time -l): largest 303; each run's in runs.tsv.
+
+<details><summary>Crashes with a backtrace (14)</summary>
+
+```
+ccscope: ab, procs 3 run 3: SIGSEGV, fault address 0xc06800f3, frames: allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled
+ccscope: b, procs 3 run 5: SIGSEGV, fault address 0x10c9000f3, frames: allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled
+ccscope: ab, procs 3 run 5: SIGSEGV, fault address 0xf8, frames: CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4
+ccscope: main, procs 3 run 6: SIGSEGV, fault address 0x28, frames: CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4
+ccscope: ab, procs 3 run 6: SIGSEGV, fault address 0x10c4000f3, frames: allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled
+ccscope: ab, procs 3 run 10: SIGSEGV, fault address 0x90, frames: CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4
+ccscope: a, procs 3 run 12: SIGSEGV, fault address 0x90, frames: CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4
+ccscope: main, procs 3 run 14: SIGSEGV, fault address 0x1490800f3, frames: allocateBlocksWithPurpose < CC_workList_init < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+ccscope: main, procs 3 run 16: SIGSEGV, fault address 0xf8, frames: CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4
+ccscope: a, procs 3 run 20: SIGSEGV, fault address 0x90, frames: CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4
+wcspace: lgc, deep, procs 3 run 1: SIGSEGV, fault address 0x18, frames: CC < collecting < pinned < pinned
+wcspace: main, deep, procs 3 run 2: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+wcspace: lgc, deep, procs 3 run 3: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+wcspace: lgc, deep, procs 3 run 4: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+```
+</details>
+
