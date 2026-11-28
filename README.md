@@ -2,8 +2,8 @@
 
 This repository holds nothing but small test programs, scripts, and GitHub Actions workflows. Each folder is one
 finding about MPL's runtime: a claim, the program that shows it, and one command that runs it and prints a
-table. It started as the fork's `linux-evidence` branch, whose history it keeps; its workflow still runs the
-same commands on Linux x86-64, Linux on Arm and macOS (see "How the CI works").
+table. It started as the fork's `linux-evidence` branch, whose history it keeps. CI runs the same commands on
+Linux x86-64, Linux on Arm and macOS, one workflow per platform (see "How the CI works").
 
 Everything is built from commits of MPLLang/mpl and of the fork (`SalazarEspitia/mpl`), named in
 `common/refs.sh`. Nothing here changes MPL.
@@ -37,41 +37,44 @@ start. The last two are separate.
 
 ## How the CI works
 
-For now the CI is still the pack's: `.github/workflows/linux-evidence.yml`, unchanged, which `common/` keeps
-working (it builds with `common/build.sh NAME .builds/COMMIT`, which `ev_mpl` still finds). It is to be replaced
-by one reusable platform workflow with three thin callers (Linux x86-64, Linux arm64, macOS arm64) that only call
-`./ev plan --json`, `./ev build`, `./ev run` and `./ev collect`, and commit each platform's tables to a `results`
-branch; that is not written yet. What the current workflow does:
+Every workflow only calls `./ev`, so a CI job can be repeated by hand with the same command. There is one
+workflow per platform, each a thin caller of the reusable `.github/workflows/platform.yml`, so that each platform
+has its own mark: a macOS job that never gets a runner reddens the macOS mark only.
 
-`.github/workflows/linux-evidence.yml` runs on every push to this branch:
+| Workflow | Runner | What is particular |
+|---|---|---|
+| `linux-x86_64.yml` | `ubuntu-latest` | the reference platform (MPL's README lists it; upstream's CI runs there). One job per build and one per folder, in parallel |
+| `linux-aarch64.yml` | `ubuntu-24.04-arm` | not in MPL's README, so its jobs may fail without failing the run (`continue-on-error`). Ubuntu has no arm64 MLton, so it comes from MLton's own release |
+| `darwin-arm64.yml` | `macos-latest` | serial: one job builds every compiler, one after the other, and a second runs every folder, because GitHub runs few macOS jobs at a time and cancels the ones left waiting |
 
-1. **build**: `common/build.sh` fetches each commit and builds it the way upstream's `ci.yml` does on Linux
-   (`apt-get install mlton libgmp-dev gcc make`, then `make --silent`), and the way the README says on macOS
-   (`brew install mlton make gmp`, then `gmake WITH_GMP_DIR=$(brew --prefix gmp)`; upstream's CI has no Mac
-   job). Builds are cached by commit and platform, so a later push only reruns the tests.
-2. **finding**: restores the builds it needs, runs the folder's `run.sh`, writes the table to the job's
-   summary, and uploads `results.md`, the per-run table and every run's output as an artifact.
-3. **results by platform**: collects every platform's results and writes one table per finding with a column
-   per platform (`common/combine.sh`), in the run's summary and as the artifact `results-combined`.
+The platform workflows run on a push to `main` that changes anything but documentation (`*.md`, `docs/`) or
+another platform's caller, and on dispatch, with three inputs: `folder` (folders to run; empty: all), `runs` (runs
+per row; empty: each script's default) and `suite` (also run MPL's regression suite). `platform.yml`'s jobs:
 
-The platforms:
+1. **plan** (`ubuntu-latest`): `./ev plan --json --platform P`, on a push with `--changed` and the push's previous
+   commit (the changed folders; the smoke set, or every folder, when `common/` or `ev` changed).
+2. **index**: `./ev index --check`, so the README's table can't fall behind the manifests.
+3. **build**: `./ev build`, built the way upstream builds (`common/ci-deps.sh build` installs what upstream's CI or
+   README names), cached by platform, runner image and tree, then handed to the run's other jobs as an artifact.
+4. **folder**: `./ev run`, then `./ev check` and `./ev collect`; the table is in the job's summary. A finding's job
+   never fails on its results (crashes are its evidence); a guard's fails when a hard expectation doesn't hold.
+5. **suite**, when asked for or when `common/regsuite.sh` or `build.sh` changed: MPL's regression suite at `main`
+   with upstream's `-type-check true` (`./ev regsuite`, `REG_FLAGS`); informational, its page goes to
+   `results`.
+6. **publish**, on `main` only: commits the tables to the `results` branch (`./ev results --stage`, with
+   `common/results.sh`). It is the only job that can write to the repository.
 
-- `ubuntu-latest`: Linux x86-64, 4 cores. The main evidence. One job per build and one per finding, in
-  parallel.
-- `ubuntu-24.04-arm`: Linux on Arm, 4 cores, the same jobs. MPL's README doesn't name this platform and I
-  hadn't tested it, so its jobs are allowed to fail. Ubuntu has no arm64 package of MLton, so there MLton comes
-  from MLton's own release (`mlton-20241230-1.arm64-linux.ubuntu-24.04-arm_glibc2.39.tgz`), unpacked and put on
-  the `PATH`. If it runs, it shows Linux's heap placement together with Arm's weaker memory ordering.
-- `macos-latest`: macOS arm64, 3 cores, so the scripts use 2 and 3 processors there instead of 2 and 4. It
-  runs as two jobs, one that builds every commit and one that runs every finding, each one after the other:
-  GitHub runs only a few macOS jobs at a time, and with one job per build and finding most of them waited in
-  the queue until they were cancelled.
+The workflows use only the `GITHUB_TOKEN`, with `contents: read` everywhere but in the two publishing jobs
+(`contents: write`, and `issues: write` for the watch's issue), and no secrets. Actions are pinned to commits.
 
-Windows is left out: MPL supports Linux and macOS only, and on Windows it runs in WSL2, which is Linux.
+The **`results` branch** keeps each folder's latest table per platform (`FOLDER/PLATFORM.md`, with its `.tsv`
+tables, verdict and the run it came from), the suite's page, and `watch.md`; its `README.md` is an index of them,
+written at each commit. It outlives CI's 90-day logs and starts no workflow.
 
-A green job means the script ran to the end, not that nothing crashed: crashes are the evidence. Read the
-tables. The runners are shared machines with few cores, so counts will differ from the "expected" column, and
-the timing in `ebr-false-sharing/` is only an indication there.
+The runners are shared machines with few cores (4 on Linux, 3 on macOS, so the scripts use 2 and 3 processors there
+instead of 2 and 4), so counts will differ from the "expected" column, and the timing in `ebr-false-sharing/` is
+only an indication there. Windows is left out: MPL supports Linux and macOS only, and on Windows it runs in WSL2,
+which is Linux.
 
 ## Running it yourself
 
@@ -137,6 +140,7 @@ machine; the driver `./ev` calls these, and so can people.
 | `examples.sh` | The 13 examples with upstream's examples-workflow commands and expected outputs, in flavours `rel` and `dbg` (debug runtime), at each processor count: `run BUILD OUT`, `compare A B`. Settings: `EX_FLAVOURS` (`rel dbg`), `EX_PROCS` (`1 4`), `EX_ONLY`, `EX_SRC`, `EX_TLIMIT` (300), `EX_MEM_MB` (4000) |
 | `combine.sh` | One table per folder with a column per platform, from any tree of `results.tsv` / `PLATFORM.results.tsv` files; says per cell whether the row matched its expectations |
 | `results.sh` | The `results` branch: `commit STAGE [MESSAGE]` puts a folder in the branch's shape (`TOPIC/PLATFORM.md` and its tables, `watch.md`) onto it in one commit, writes its `README.md` again (`./ev index --results`), and moves the branch, without touching the working tree; `show [PATH]`. Locally it moves the local branch; with `EV_RESULTS_REMOTE=origin` (CI) it fetches, commits on the remote's tip and pushes, again when another job pushed first. Settings: `EV_RESULTS_BRANCH` (`results`; a scratch name to try it), `EV_RESULTS_REMOTE`, `EV_RESULTS_TRIES` (5). `./ev results FOLDER...` collects and commits a folder's tables |
+| `ci-deps.sh` | CI only: `build` installs what building MPL needs on a GitHub runner (apt's `mlton libgmp-dev gcc make`, MLton's own release on Linux Arm, brew's `mlton make gmp`), `run` what the programs need (GMP, gcc, binutils, GNU time) |
 | `segvbt.c` | Linked into test programs: the faulting thread's backtrace on SIGSEGV or SIGBUS |
 
 **A folder's `manifest.sh`** gives `KIND` (`guard`: its job fails when a hard expectation doesn't hold;

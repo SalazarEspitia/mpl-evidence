@@ -1,0 +1,53 @@
+name: linux-aarch64
+
+# Linux on Arm (ubuntu-24.04-arm): not in MPL's README, so its jobs may fail without failing the run. Ubuntu has
+# no arm64 MLton package; common/ci-deps.sh takes MLton's own release. It shows Linux's heap placement together
+# with Arm's weaker memory ordering.
+
+on:
+  push:
+    branches: [main]
+    # what a folder's result can depend on; docs, records and the other platforms' callers start nothing
+    paths:
+      - "**"
+      - "!**.md"
+      - "!docs/**"
+      - "!.github/workflows/**"
+      - ".github/workflows/platform.yml"
+      - ".github/workflows/linux-aarch64.yml"
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "folders to run, space-separated (empty: all)"
+        type: string
+        default: ""
+      runs:
+        description: "runs per row (empty: each script's default)"
+        type: string
+        default: ""
+      suite:
+        description: "also run MPL's regression suite at main with -type-check true"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # each push to main runs to the end in a group of its own: its plan covers only what that push changed, so a
+  # cancelled or replaced push run would leave those folders unrun (the results branch takes concurrent commits)
+  group: linux-aarch64-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/platform.yml
+    permissions:
+      contents: write   # only platform.yml's publish job uses it, to push the results branch
+    with:
+      platform: linux-aarch64
+      runner: ubuntu-24.04-arm
+      allow-failure: true
+      folder: ${{ inputs.folder || '' }}
+      runs: ${{ inputs.runs || '' }}
+      suite: ${{ inputs.suite || false }}

@@ -32,6 +32,8 @@
 #                                      ("yes" when a row's match with its expectations changed, or a new row
 #                                      doesn't match). Exit status 1 if a folder's run failed (a script error or
 #                                      a guard)
+#   ./ev suite-collect RUNDIR DEST     a run of ./ev regsuite run as a results page: DEST/suite-type-check/
+#                                      PLATFORM.md (or suite/, without -type-check true), .results.txt, .run.txt
 #   ./ev combine DIR [OUT.md]          one table per folder, a column per platform (common/combine.sh)
 #   ./ev index [--check]               write the folder table of README.md from the manifests (between the
 #                                      "ev index" markers); --check: exit 1 if README.md isn't up to date
@@ -168,8 +170,18 @@ cmd_check() {
   return $rc
 }
 
+# ev_runinfo FILE: where a result came from: this repo's commit, FILE's date, the CI run (or "local")
+ev_runinfo() {
+  local commit run
+  commit=${EV_COMMIT:-${GITHUB_SHA:-$(git -C "$ROOT" rev-parse HEAD 2>/dev/null)}}
+  if [ -n "${GITHUB_RUN_ID:-}" ]; then run="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/$GITHUB_RUN_ID/attempts/${GITHUB_RUN_ATTEMPT:-1}"
+  else run=local; fi
+  echo "commit: ${commit:-unknown}"
+  echo "date: $(date -u -r "$1" '+%Y-%m-%d %H:%M UTC' 2>/dev/null || date -u '+%Y-%m-%d %H:%M UTC')"
+  echo "run: $run"
+}
 cmd_collect() {
-  local f=${1%/} dest=$2 o plat commit run
+  local f=${1%/} dest=$2 o plat
   o=${EV_OUT:-$ROOT/$f/out}
   [ -r "$o/results.tsv" ] || { echo "ev collect: no $o/results.tsv (run ./ev run $f first)" >&2; return 1; }
   plat=$(cut -f3 "$o/results.tsv" | head -1)
@@ -180,11 +192,7 @@ cmd_collect() {
   cp "$o/results.tsv" "$dest/$f/$plat.results.tsv"
   [ -r "$o/runs.tsv" ] && cp "$o/runs.tsv" "$dest/$f/$plat.runs.tsv"
   [ -r "$o/verdict.txt" ] && cp "$o/verdict.txt" "$dest/$f/$plat.verdict.txt"
-  commit=${EV_COMMIT:-${GITHUB_SHA:-$(git -C "$ROOT" rev-parse HEAD 2>/dev/null)}}
-  if [ -n "${GITHUB_RUN_ID:-}" ]; then run="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:-}/actions/runs/$GITHUB_RUN_ID/attempts/${GITHUB_RUN_ATTEMPT:-1}"
-  else run=local; fi
-  { echo "commit: ${commit:-unknown}"; echo "date: $(date -u -r "$o/results.md" '+%Y-%m-%d %H:%M UTC' 2>/dev/null || date -u '+%Y-%m-%d %H:%M UTC')"
-    echo "run: $run"; } > "$dest/$f/$plat.run.txt"
+  ev_runinfo "$o/results.md" > "$dest/$f/$plat.run.txt"
   echo "$dest/$f/$plat.{md,results.tsv,runs.tsv,verdict.txt,run.txt}"
 }
 
@@ -399,6 +407,35 @@ cmd_watch() {
   return $rc
 }
 
+# suite-collect RUNDIR DEST: a run of the regression suite as a results page, DEST/TOPIC/PLATFORM.md and
+# .run.txt, TOPIC being suite-type-check when the run passed -type-check true, else suite
+cmd_suite_collect() {
+  local d=${1:?usage: ./ev suite-collect RUNDIR DEST} dest=${2:?usage: ./ev suite-collect RUNDIR DEST} n topic=suite plat t
+  [ -r "$d/results.txt" ] || { echo "ev suite-collect: no $d/results.txt" >&2; return 1; }
+  grep -q -- '-type-check true' "$d/info.txt" 2>/dev/null && topic=suite-type-check
+  plat=$(sed -n 's/^platform: \([^ ]*\).*/\1/p' "$d/info.txt" | head -1); plat=${plat:-$(ev_plat)}
+  mkdir -p "$dest/$topic"; t=$dest/$topic/$plat.md
+  {
+    echo "### MPL's regression suite$( [ "$topic" = suite-type-check ] && echo ', with -type-check true')"
+    echo
+    echo '```'
+    cat "$d/info.txt" "$d/summary.txt" 2>/dev/null
+    echo '```'
+    echo
+    n=$(grep -c -v -E ' (PASS|SKIP\(.*\))$' "$d/results.txt" || true)
+    if [ "$n" -gt 0 ]; then
+      echo "Not passing ($n), as \`common/regsuite.sh\` writes them (\`NAME RESULT [STATUS]\`):"
+      echo
+      echo '```'
+      grep -v -E ' (PASS|SKIP\(.*\))$' "$d/results.txt"
+      echo '```'
+    else echo "Every test that ran passed."; fi
+  } > "$t"
+  cp "$d/results.txt" "$dest/$topic/$plat.results.txt"
+  ev_runinfo "$t" > "$dest/$topic/$plat.run.txt"
+  echo "$t"
+}
+
 cmd=${1:-help}; shift || true
 case $cmd in
   list) cmd_list ;;
@@ -412,6 +449,7 @@ case $cmd in
   combine) exec "$ROOT/common/combine.sh" "$@" ;;
   index) cmd_index "$@" ;;
   watch) cmd_watch "$@" ;;
+  suite-collect) [ $# = 2 ] || { echo "usage: ./ev suite-collect RUNDIR DEST" >&2; exit 2; }; cmd_suite_collect "$@" ;;
   check) cmd_check "$@" ;;
   results) cmd_results "$@" ;;
   help|-h|--help) sed -n '2,/^# A folder is/p' "$0" | sed 's/^# \{0,1\}//' ;;
