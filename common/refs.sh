@@ -121,6 +121,15 @@ ev_def d0-o1 ef18397ce3c118711f55938770d5d44ed65b430c \
   "fork:3e1420b2adaad7cf0bc6b6334f1012cd0bc0b427" \
   "gc-depth0-callbacks-in-caller (fork PR 35, option 1)"
 
+# --- gc-statistics/ (issue 106): fork PRs 24-29, each as it stands on the fork (24 and 29 on upstream main
+#     5677a3830; 25 on 24, 26 on 25, 27 on 26, 28 on 27)
+ev_def gcs-24 2251693a6e2e64728a15f1b80992c2d41ec5e3ac "fork:c7c2fab2d5541b2a8944ce69452333ab4aad5d47" "gc-current-heap-size (fork PR 24)"
+ev_def gcs-25 f0a748a45bc9549dd45d34cd9b7388f79e8715d3 "fork:7e63fd3556ecc8f3a0b29d373b1b5b8c5d928a48" "gc-max-heap-size (fork PR 25)"
+ev_def gcs-26 8eb9cf9254059c6aca3896ae14641574201fc58d "fork:26f5e6b7420f7f9ff8eb94a83c3a88f2596926c0" "gc-summary-heap-size (fork PR 26)"
+ev_def gcs-27 dc7c2fecdf940fdd39c46e852421bceeef881696 "fork:1b10d0add357634b9018ec717b243464a57151c0" "gc-cpu-time (fork PR 27)"
+ev_def gcs-28 23ad974aa2a4501cd77841fd1d1f20f6e0010a07 "fork:b8aac140ff518ecc79f3a57ebeaea3df15dddddc" "gc-retire-dead-stats (fork PR 28)"
+ev_def gcs-29 e55d4ae3595a57e69ff6a12413abf99cad471ce7 "fork:7aafbf3b49759465b0048e9d8fc3780b3971ed4c" "gc-stat-counter-fixes (fork PR 29)"
+
 # --- groups-empty/: fork PR 21's head, on upstream main 5677a3830 (a compiler change)
 ev_def ge f92f18121c99f93363bef179773645f6789054a1 \
   "fork:f2a77a3ebc5e0b28a7476b1d65d0deb7c3604f59" \
