@@ -47,9 +47,10 @@
 #
 # Settings: EV_OUT (output folder; default FOLDER/out), EV_TLIMIT (s per run, 120), EV_MEM_MB (memory cap per
 # run, 5000), EV_POLL (s between samples, 0.2), EV_KEEP (all: keep every run's output, the default; failed: only
-# the runs that weren't right), EV_LOCK (the lock folder that keeps MPL programs one at a time; default .lock at
-# the top of the repo; "none" for no lock), EV_PLATFORM (the platform's label in the tables), EV_BUILDS (where
-# build.sh puts compilers; default .builds/ at the top of the repo).
+# the runs that weren't right), EV_LOCK (the lock folder that keeps MPL programs one at a time, shared with
+# other scripts on the machine: unset, empty or "none" for no lock, as on CI, where a runner runs one job; the
+# owner's machines set it to their shared lock, repro/out/.lock), EV_PLATFORM (the platform's label in the
+# tables), EV_BUILDS (where build.sh puts compilers; default .builds/ at the top of the repo).
 
 EV_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 . "$EV_ROOT/common/refs.sh"
@@ -60,7 +61,7 @@ EV_MEM_MB=${EV_MEM_MB:-5000}
 EV_ENV=${EV_ENV:-}
 EV_POLL=${EV_POLL:-0.2}
 EV_KEEP=${EV_KEEP:-all}
-EV_LOCK=${EV_LOCK:-$EV_ROOT/.lock}
+EV_LOCK=${EV_LOCK:-none}
 EV_BUILDS=${EV_BUILDS:-$EV_ROOT/.builds}
 case $EV_BUILDS in /*) ;; *) EV_BUILDS=$(pwd)/$EV_BUILDS ;; esac
 
