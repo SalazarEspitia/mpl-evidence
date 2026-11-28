@@ -26,7 +26,9 @@ done
 for s in $SIDES; do
   for P in 1 "$PROCS"; do
     for i in $(seq 1 "$RUNS"); do ev_run "pin, debug runtime, $s, procs $P" '^1267650600228229401496703205378$' "$EV_O/bin/pin.$s" @mpl procs "$P" --; done
-    for i in $(seq 1 "$RUNS"); do ev_run "markpr, debug runtime, $s, procs $P" '^0$' "$EV_O/bin/markpr.$s" @mpl procs "$P" --; done
+    # block-size 16K (macOS's default): with Linux's 4 KiB blocks the debug runtime's chunk-list checks make markpr
+    # take minutes on a 4-core runner (every run, on main too, killed at 120 s in CI run 46187516045); 0.3-0.7 s on macOS
+    for i in $(seq 1 "$RUNS"); do ev_run "markpr, debug runtime, $s, procs $P" '^0$' "$EV_O/bin/markpr.$s" @mpl procs "$P" block-size 16K --; done
     if [ "$s" = before ]; then
       if [ "$P" = 1 ]; then ev_row "pin, debug runtime, $s, procs $P" "toBignum's assertion fails (Linux: the pin bits)"; ev_row "markpr, debug runtime, $s, procs $P" "right (Linux)"
       else ev_row "pin, debug runtime, $s, procs $P" "right on Linux at procs 4; macOS: the assertion (5 of 5)"; ev_row "markpr, debug runtime, $s, procs $P" "toBignum's assertion fails (Linux: 3 of 3 at procs 4; the mark bit)"; fi
