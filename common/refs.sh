@@ -151,6 +151,12 @@ ev_def rd 274381e1e65d293fef6331688c0143b92b146369 \
   "fork:e93f529c8e1b0e461367a725d76c2c68799bdba7" \
   "hh-retire-dependants (fork PR 18)"
 
+# --- the guards (merged upstream PRs): each pair as merged, upstream main before the PR (the merge's first parent)
+#     and the PR's merge commit. Consecutive merges share their builds: 248, 245, 251, 255, 254 and 252 were
+#     merged one after another (seven commits), and 259, 246, 247 (four); 263-266 as one span (two)
+ev_def up-1943 eb3a2436fb72d56f5205bb2ac82594f8d3691cff "up:194301ef5260b7585e758707e1dec9a2cb865c15" "upstream main 194301ef5 (before PR 248)"
+ev_def up-f1d7 6a89bec6a1bff36d0dc83e3adcdcb55ffeb1b909 "up:f1d78f463634d9fe9b0f11e43688e2ed31ccb24e" "upstream main f1d78f463 (PR 248's merge; before PR 245)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
