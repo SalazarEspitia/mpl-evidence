@@ -39,7 +39,9 @@ Silicon machine. The times are for the scripts' default run counts with the comp
 adds about 5 minutes each. Each folder's README has the claim, how it happens with file and line, and the
 expected results.
 
-`stale-suspects/` is one bug seen three ways (its README is the place to start); the other two are separate.
+`stale-suspects/` is one bug seen three ways (its README is the place to start), and `crash-family-2/` three
+bugs of one program; each other folder is one finding. Most folders have a `records/` folder: the Linux runs behind
+their numbers, from the owner's 16-core (32-thread) machine, kept as tables.
 
 ## How the CI works
 
