@@ -120,6 +120,11 @@ ev_def st 1a7d5951d58ed169a97c5d4a0e5ac6b775196bcd \
   "fork:0c0c65234e285edff6cca4f059b3c5644338e56e" \
   "fix-splittypes-cas (fork PR 10)"
 
+# --- retire-dependants/ (issue 229): fork PR 18's head, on upstream main 5677a3830
+ev_def rd 274381e1e65d293fef6331688c0143b92b146369 \
+  "fork:e93f529c8e1b0e461367a725d76c2c68799bdba7" \
+  "hh-retire-dependants (fork PR 18)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
