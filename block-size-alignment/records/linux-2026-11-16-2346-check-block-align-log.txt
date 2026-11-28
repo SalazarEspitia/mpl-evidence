@@ -1,0 +1,63 @@
+### 2026-11-16 23:46 check-block-align: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64, page size 4096, 5 runs each
+--- reusing verify-2609468275 (origin/main)
+--- reusing verify-2701258347 (origin/main fork/fix-block-size-alignment)
+--- reusing verify-3477974168 (origin/main fork/fix-debug-decheck-memset)
+--- building verify-3391473950 from: origin/main fork/fix-debug-decheck-memset fork/fix-block-size-alignment
+### verify-3391473950 = a7e8b7188 variant verify-3391473950: merge fork/fix-block-size-alignme
+### starting from ~/mpl-gc/variants/verify-1341752217/build
+### built: ~/mpl-gc/variants/verify-3391473950/build/bin/mpl (fresh; log: ~/mpl-gc/variants/verify-3391473950/build-variant.log)
+--- compiling trivial for rel-main
+--- compiling trivial for rel-fix
+--- compiling trivial for dbg-main+1
+--- compiling trivial for dbg-fix+1
+./check-block-align.sh: line 67: 3986512 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3986544 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 79: 3986574 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 79: 3986604 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 75: 3986634 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3986692 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3986722 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 79: 3986752 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3986782 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 75: 3986812 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3986870 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3986900 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3986930 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3986960 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3986990 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3987365 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3988958 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3990519 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3992028 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3993489 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3995006 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3995045 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3996518 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 75: 3997991 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 3999441 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 4000847 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 75: 4002513 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 4004096 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 4005557 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 74: 4007051 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 75: 4007051 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 4008536 Aborted                 (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 67: 4010297 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 75: 4010476 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+./check-block-align.sh: line 75: 4010654 Segmentation fault      (core dumped) "$@" < /dev/null > "$out" 2>&1
+
+=== summary: runs that printed their argument and exited 0, of 5
+build\size	32K p1	32K p4	64K p1	64K p4	128K p1	128K p4
+rel-main	5/5	0/5 (5 crash)	5/5	0/5 (5 crash)	5/5	0/5 (5 crash)
+rel-fix	5/5	5/5	5/5	5/5	5/5	5/5
+dbg-main+1	5/5	0/5 (5 misaligned-assert)	4/5 (1 misaligned-assert)	0/5 (5 misaligned-assert)	5/5	0/5 (5 misaligned-assert)
+dbg-fix+1	5/5	5/5	5/5	5/5	5/5	5/5
+
+mmap alignment on main (strace):
+  strace-main-128K-p1: 0 of 1 block-multiple mappings misaligned
+  strace-main-128K-p4: 3 of 4 block-multiple mappings misaligned
+  strace-main-32K-p1: 0 of 1 block-multiple mappings misaligned
+  strace-main-32K-p4: 3 of 4 block-multiple mappings misaligned
+  strace-main-64K-p1: 0 of 1 block-multiple mappings misaligned
+  strace-main-64K-p4: 3 of 4 block-multiple mappings misaligned
+### done 23:50: out/block-align/20261116-234603

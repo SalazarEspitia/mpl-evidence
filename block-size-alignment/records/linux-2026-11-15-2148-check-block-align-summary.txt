@@ -1,0 +1,13 @@
+build\size	32K p1	32K p4	64K p1	64K p4	128K p1	128K p4
+rel-main	5/5	0/5 (5 crash)	5/5	0/5 (5 crash)	5/5	0/5 (5 crash)
+rel-fix	5/5	5/5	5/5	5/5	5/5	5/5
+dbg-main+4	5/5	0/5 (5 misaligned-assert)	5/5	0/5 (5 misaligned-assert)	5/5	0/5 (5 misaligned-assert)
+dbg-fix+4	5/5	5/5	5/5	5/5	5/5	5/5
+
+mmap alignment on main (strace):
+  strace-main-128K-p1: 0 of 1 block-multiple mappings misaligned
+  strace-main-128K-p4: 3 of 4 block-multiple mappings misaligned
+  strace-main-32K-p1: 0 of 1 block-multiple mappings misaligned
+  strace-main-32K-p4: 3 of 4 block-multiple mappings misaligned
+  strace-main-64K-p1: 0 of 1 block-multiple mappings misaligned
+  strace-main-64K-p4: 3 of 4 block-multiple mappings misaligned

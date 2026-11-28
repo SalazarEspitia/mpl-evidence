@@ -157,6 +157,7 @@ ev_def rd 274381e1e65d293fef6331688c0143b92b146369 \
 ev_def up-1943 eb3a2436fb72d56f5205bb2ac82594f8d3691cff "up:194301ef5260b7585e758707e1dec9a2cb865c15" "upstream main 194301ef5 (before PR 248)"
 ev_def up-f1d7 6a89bec6a1bff36d0dc83e3adcdcb55ffeb1b909 "up:f1d78f463634d9fe9b0f11e43688e2ed31ccb24e" "upstream main f1d78f463 (PR 248's merge; before PR 245)"
 ev_def up-f541 2af54e92063f6432f9d78706d1fa7f790526a698 "up:f541b82d53a2cd498288fcbd0f30a18d6acf3bc5" "upstream main f541b82d5 (PR 245's merge; before PR 251)"
+ev_def up-2543 b577879ec9e9bf267f326510eae45e9ca46f63d4 "up:254325b5946f609f76458f0d9509a3206e0521cd" "upstream main 254325b59 (PR 251's merge; before PR 255)"
 
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
