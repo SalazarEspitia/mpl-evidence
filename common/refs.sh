@@ -88,6 +88,18 @@ ev_def mes 25bb1648762e05107490fd98b4849dd6e00df1be \
   "fork:9d284b36d68724d2a603dcc291cbc5d5e1487d14" \
   "fix-make-entangled-worklist (fork PR 38)"
 
+# --- crash-family-2/ (upstream PRs 272, 273; issue 274): fork PRs 30 and 31, each on upstream main dc5ddf163
+#     (the pair they were measured on; dc5ddf163's code is 5677a3830's outside docs/), and both merged
+ev_def cf2-a a9d695e0920683bed98a01494e45f2325def65f5 \
+  "fork:36ce2e291ad9bc91d63c6d9ea165353612377a03" \
+  "fix-foreach-public-appended (fork PR 30, upstream PR 272)"
+ev_def cf2-b 7f66e4099bac76e33358530a974e4a988184d5ea \
+  "fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2" \
+  "fix-public-remset-publish (fork PR 31, upstream PR 273)"
+ev_def cf2-ab 88d554578659387bb03c202ebf24ee2aaf625409 \
+  "up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42 + fork:36ce2e291ad9bc91d63c6d9ea165353612377a03 + fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2" \
+  "upstream main dc5ddf163 + fork PRs 30 and 31"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi

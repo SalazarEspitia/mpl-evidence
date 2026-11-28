@@ -1,0 +1,165 @@
+date: 2026-11-22 20:52 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+main: ddb5b5c08 = ddb5b5c08 Merge pull request #259 from SalazarEspitia/fix-intinf-pinne
+crash2-base: refs/bundle/crash2-base = d9e59104f Merge fix-lgc-stale-suspects (1375820da) into the barrier fi
+crash2-probe: refs/bundle/crash2-probe = 2f672f0d1 MEASUREMENT ONLY: stamp, record and quarantine freed remembe
+fix-foreach-public-appended: refs/bundle/fix-foreach-public-appended = c16dfee2f HM_foreachPublic: go on from the last chunk scanned when chu
+fix-public-remset-publish: refs/bundle/fix-public-remset-publish = 72059cb8c HM_foreachPublic: check a chunk again when its scan stopped 
+parts: A P D ; A: procs 4 8 16 32, 20 runs per build and procs, limit 120 s; P: procs 8 32, delays 0 2000, 8 runs; D: procs 8, 3 runs, limit 420 s
+addr2line: yes
+gdb: yes
+== A. crashes per build (alternating builds one run at a time); right, and crashes by class (A B C barrier other); timeouts, wrong output
+  base procs 4 run 3: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 4 run 4: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 4 run 7: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 4 run 11: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 MLton_threadFunc MLton_main libc.so.6+0x2a1ca 
+  base procs 4 run 13: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 4 run 14: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 4 run 18: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+procs 4, main: 19 right of 20; crashes A 1, B 0, C 0, barrier 0, other 0; timeouts 0; wrong output or other exit 0
+procs 4, base: 14 right of 20; crashes A 6, B 0, C 0, barrier 0, other 0; timeouts 0; wrong output or other exit 0
+procs 4, fixab: 20 right of 20; crashes A 0, B 0, C 0, barrier 0, other 0; timeouts 0; wrong output or other exit 0
+  base procs 8 run 1: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 8 run 3: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 MLton_threadFunc MLton_main libc.so.6+0x2a1ca 
+  base procs 8 run 3: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 8 run 4: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 8 run 4: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 8 run 6: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 8 run 8: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 MLton_threadFunc MLton_main libc.so.6+0x2a1ca 
+  base procs 8 run 8: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 8 run 9: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 8 run 10: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 8 run 10: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 8 run 11: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 8 run 14: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 8 run 15: exit139, class C, fault 0x7277248f0d68: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose HM_allocateChunkWithPurpose HM_HH_extend HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 
+  base procs 8 run 16: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 8 run 17: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 8 run 17: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 8 run 19: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 8 run 19: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 MLton_threadFunc MLton_main libc.so.6+0x2a1ca 
+procs 8, main: 11 right of 20; crashes A 8, B 0, C 1, barrier 0, other 0; timeouts 0; wrong output or other exit 0
+procs 8, base: 10 right of 20; crashes A 10, B 0, C 0, barrier 0, other 0; timeouts 0; wrong output or other exit 0
+procs 8, fixab: 20 right of 20; crashes A 0, B 0, C 0, barrier 0, other 0; timeouts 0; wrong output or other exit 0
+  main procs 16 run 1: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 1: exit139, class C, fault 0x1438800e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 16 run 2: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 2: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 16 run 3: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 3: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 16 run 4: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 4: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 16 run 5: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 5: exit139, class C, fault 0x77b515a000b2: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 16 run 6: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 6: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 16 run 6: exit139, class C, fault 0x72204cd2d1b0: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 16 run 7: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 7: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 16 run 8: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 8: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 16 run 9: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 9: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 16 run 9: exit139, class C, fault 0x9e9800e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose HM_allocateChunkWithPurpose HM_HH_extend HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 
+  main procs 16 run 10: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 10: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 16 run 10: exit139, class C, fault 0x1a20000e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 16 run 11: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_handlerEnterHeapOfThread Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 11: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 16 run 11: exit139, class C, fault 0x7b4319090b50: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 16 run 12: exit139, class other, fault 0x18: 
+  base procs 16 run 12: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 16 run 12: exit139, class C, fault 0x7560d9b1e180: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose HM_allocateChunkWithPurpose HM_HH_extend HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 
+  base procs 16 run 13: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 16 run 14: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 14: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 16 run 14: exit139, class C, fault 0x5161000e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 16 run 15: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 15: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 16 run 15: exit139, class barrier, fault 0x3a8: pthread_mutex_lock CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+  main procs 16 run 16: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 16: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 16 run 16: exit139, class C, fault 0x1d6c200e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 16 run 17: exit139, class C, fault 0xa0: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  base procs 16 run 17: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 16 run 18: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 18: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 16 run 19: exit139, class C, fault 0x70c5063bfee0: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  base procs 16 run 19: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 16 run 19: exit139, class barrier, fault 0x218: pthread_mutex_lock CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+  main procs 16 run 20: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 16 run 20: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+procs 16, main: 1 right of 20; crashes A 16, B 0, C 2, barrier 0, other 1; timeouts 0; wrong output or other exit 0
+procs 16, base: 0 right of 20; crashes A 18, B 0, C 2, barrier 0, other 0; timeouts 0; wrong output or other exit 0
+procs 16, fixab: 11 right of 20; crashes A 0, B 0, C 7, barrier 2, other 0; timeouts 0; wrong output or other exit 0
+  main procs 32 run 1: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 1: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 1: exit139, class C, fault 0x4692000e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose HM_allocateChunkWithPurpose HM_HH_extend HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 
+  main procs 32 run 2: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 2: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 2: exit139, class C, fault 0xa0: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 3: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 3: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 3: exit139, class C, fault 0xa0: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 4: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 4: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 4: exit139, class C, fault 0x1c7ae00e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 5: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 5: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 5: exit139, class C, fault 0xa0: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 6: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 6: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 6: exit139, class C, fault 0x18b7a00e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 7: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 7: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 7: exit139, class C, fault 0x2c28600e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 8: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 8: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 8: exit139, class C, fault 0x3efec00e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 9: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 9: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 9: exit139, class barrier, fault 0x5d8: pthread_mutex_lock CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+  main procs 32 run 10: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 10: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 32 run 11: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 MLton_threadFunc MLton_main libc.so.6+0x2a1ca 
+  base procs 32 run 11: exit139, class C, fault 0x3ba7600e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose HM_allocateChunkWithPurpose HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_handlerEnterHeapOfThread Chunk_1 
+  fixab procs 32 run 11: exit139, class C, fault 0x3b06200e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 12: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 12: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 12: exit139, class C, fault 0x6820800e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 13: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 13: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 13: exit139, class C, fault 0xa0: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose HM_allocateChunkWithPurpose HM_HH_extend HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 
+  main procs 32 run 14: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 14: exit139, class C, fault 0x78fe00e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  fixab procs 32 run 14: exit139, class C, fault 0xa0: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 15: exit139, class C, fault 0x4c21a00e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  base procs 32 run 15: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 15: exit139, class C, fault 0x79d3740354e0: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 16: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 16: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 16: exit139, class C, fault 0x27b5400e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 17: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 17: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 17: exit139, class C, fault 0x23b8000e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 18: exit139, class C, fault 0xa0: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  base procs 32 run 18: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  main procs 32 run 19: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  base procs 32 run 19: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+  fixab procs 32 run 19: exit139, class C, fault 0x173000e3: localFreeBlocks allocateBlocksWithPurpose HM_getFreeChunkWithPurpose allocateChunkInConcList CC_storeInConcListWithPurpose HM_HH_rememberAtLevel make_entangled manage_entangled 
+  main procs 32 run 20: exit139, class other, fault 0x71bdcfa7e138: 
+  base procs 32 run 20: exit139, class A, fault 0x18: HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_3 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 
+procs 32, main: 0 right of 20; crashes A 17, B 0, C 2, barrier 0, other 1; timeouts 0; wrong output or other exit 0
+procs 32, base: 0 right of 20; crashes A 18, B 0, C 2, barrier 0, other 0; timeouts 0; wrong output or other exit 0
+procs 32, fixab: 3 right of 20; crashes A 0, B 0, C 16, barrier 1, other 0; timeouts 0; wrong output or other exit 0
+== P. the probe: counts summed over the runs that printed a summary (crash2: summary), per procs and delay
+probe procs 8, delay 0: 8 of 8 printed a summary (0 did not); torn entries 0 (in 0 runs); stores into freed chunks 2 (in 2 runs; past the quarantine 0); stores into popped chunks 201; appends during a fishy walk 10; detailed reports: freed at hhc:720 2, elsewhere 0
+probe procs 8, delay 2000: 8 of 8 printed a summary (0 did not); torn entries 0 (in 0 runs); stores into freed chunks 17 (in 8 runs; past the quarantine 0); stores into popped chunks 1137; appends during a fishy walk 15; detailed reports: freed at hhc:720 17, elsewhere 0
+probe procs 32, delay 0: 8 of 8 printed a summary (0 did not); torn entries 0 (in 0 runs); stores into freed chunks 23 (in 8 runs; past the quarantine 0); stores into popped chunks 718; appends during a fishy walk 78; detailed reports: freed at hhc:720 23, elsewhere 0
+probe procs 32, delay 2000: 8 of 8 printed a summary (0 did not); torn entries 0 (in 0 runs); stores into freed chunks 518 (in 8 runs; past the quarantine 0); stores into popped chunks 13306; appends during a fishy walk 119; detailed reports: freed at hhc:720 190, elsewhere 0
+== D. the debug runtime (c2base), procs 8, limit 420 s
+  debug run 1: TIMEOUT after 465 s, ASSERTION: 0x000055555559a7e6 in assertSuperBlockOkay (s=0x5555555ffcd0, sb=0x7fffc0ea2000, ball=0x555555604100, class=0, fg=NEARLY_FULL) at gc/block-allocator.c:91
+    threads at the limit (top frames):  GC_handler x7; assertSuperBlockOkay x1; 0x000055555559a7e6 in assertSuperBlockOkay x1;
+  debug run 2: exit0 after 162 s, right
+  debug run 3: exit0 after 30 s
+done: /home/jlse/mpl-gc/repro/out/linux-crash2/20261122-205255
