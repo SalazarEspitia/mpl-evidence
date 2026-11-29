@@ -1,12 +1,39 @@
 # MPL runtime findings: evidence you can run
 
 This repository holds nothing but small test programs, scripts, and GitHub Actions workflows. Each folder is one
-finding about MPL's runtime: a claim, the program that shows it, and one command that runs it and prints a
-table. It started as the fork's `linux-evidence` branch, whose history it keeps. CI runs the same commands on
-Linux x86-64, Linux on Arm and macOS, one workflow per platform (see "How the CI works").
+claim about MPL's runtime or compiler, the program that shows it, and one command that runs it and prints a
+table. CI runs the same commands on Linux x86-64, Linux on Arm and macOS, one workflow per platform (see "How the
+CI works"). It started as the fork's `linux-evidence` branch, whose history it keeps.
 
 Everything is built from commits of MPLLang/mpl and of the fork (`SalazarEspitia/mpl`), named in
 `common/refs.sh`. Nothing here changes MPL.
+
+**What it is for: checking results, not timing them.** A folder answers "does this bug show on `main`, and does the
+fix remove it?" by counting how many runs were right, wrong, crashed or hung, and by measuring peak memory, on each
+platform. Anyone can rerun it and should get the same answer, though not the same counts: races show more or less
+often from machine to machine. It is not a benchmark. GitHub's runners are shared machines with few cores, so the
+times they give are only indications; where a claim is about speed (`ebr-false-sharing/`), the measured tables were
+made on quiet machines and are kept as records, with the commands that made them.
+
+**Two kinds of folder** (the "Kind" column below):
+- a **finding** is an open issue or PR. Its job never fails on its results, since a crash on `main` is the
+  evidence; the table says whether each row matched what the folder expects.
+- a **guard** is a fix already merged upstream that must keep holding. Its job fails when a hard expectation
+  doesn't hold, and every week `watch.yml` runs each guard against upstream `main`'s newest commit, opening an
+  issue here only when something changed.
+
+## Where to find things
+
+| Looking for | Where |
+|---|---|
+| Every folder: its claim, the issue and PRs, the expected results, the latest CI tables | the table below |
+| One folder in full: the claim, how it happens with file and line, the expected results, how to run it | the folder's `README.md` |
+| The Linux runs behind a folder's "Expected on Linux" numbers | the folder's `records/` |
+| The latest CI table of each folder on each platform, the regression suite's page, the weekly watch | the [`results` branch](../../tree/results) (`FOLDER/PLATFORM.md`, `watch.md`; its [`README.md`](../../blob/results/README.md) is an index) |
+| A CI run's full log | the Actions tab (GitHub keeps logs 90 days; the tables stay on `results`) |
+| The builds | `./ev refs`, and "The builds" below |
+| How the tooling works: the driver, manifests, builds, the results branch | "common/" below, and [`docs/common-v2.md`](docs/common-v2.md) |
+| The discussion of each finding | the upstream issue and PRs, and the fork PRs, named in the table |
 
 ## The findings
 
@@ -130,18 +157,19 @@ failed assertion), and **hung** when it is still running at the time limit.
 
 ## The builds
 
-`./ev refs` lists them. Each is a recipe of `common/refs.sh` with the tree of its result:
+`./ev refs` lists them all (forty): name, the tree of the result, the recipe, and a label. Each is a recipe of
+`common/refs.sh`: one or more commits of upstream (`up`) or the fork, merged in order at build time, and checked
+against the tree. Every commit is public, so GitHub can fetch it by hash. The names follow a few patterns:
 
-| Name | Recipe | What it is |
-|---|---|---|
-| `main` | up 73b576a61 | upstream `main` at PR 264's merge |
-| `base` | fork 5336a5cc4 (`cc261-base`) | upstream `main` at ddb5b5c08 plus four fixes for other crashes of the same test program (see `stale-suspects/README.md`) |
-| `weak` | fork c08f29257 (`cc-suspects-weakcells`) | `base` plus the weak-cells prototype, plus the EBR alignment change |
-| `weak0` | fork f57e866d8 (the parent of `weak`) | `weak` without the EBR alignment change |
-| `hint` | fork 757d675aa (`heapaddr-hint`) | `base` plus a measurement-only `MPL_HEAP_HINT` |
-| `ebr` | fork fb5828e01 (`gc-ebr-align`) | upstream `main` plus the EBR alignment change |
-| `up-dc5d` | up dc5ddf163 | upstream `main` at PR 267's merge |
-| `f5-dc5d` | up dc5ddf163 + fork 28c4bef9b (`fix-boot-depth0-chunk`) | fork PR 5 merged onto that `main`, at build time |
+| Name | What it is |
+|---|---|
+| `main` | upstream `main` at the commit the findings were last checked on (5677a3830 today; the first line of `./ev refs`) |
+| `up-XXXX` | upstream `main` at commit XXXX: a guard's "before" and "after", the merge of its PR and the commit before it |
+| a short name (`f5`, `rf`, `mes`, `cf2-a`, `lgc260`, `d0-a`, `ebr`, ...) | a fork PR's head; the label names the branch and the PR |
+| `NAME-XXXX` (`f5-dc5d`, ...), or a recipe with `+` | a fork branch merged onto upstream commit XXXX at build time |
+| `base`, `weak`, `weak0`, `hint` | the stale-suspects builds: `main` at ddb5b5c08 with four fixes for other crashes of the same program, then weak cells (fork PR 36) with and without the EBR alignment, and a measurement-only heap-address hint (see `stale-suspects/README.md`) |
+
+The weekly watch builds upstream `main`'s newest commit in place of `main`.
 
 ## common/
 
@@ -153,7 +181,7 @@ machine; the driver `./ev` calls these, and so can people.
 | `refs.sh` | The builds by name: `ev_def NAME TREE "RECIPE" "LABEL"`. A recipe is `SOURCE:COMMIT [+ SOURCE:COMMIT ...]` (full commits; `up` is MPLLang/mpl, `fork` SalazarEspitia/mpl), merged in order at build time; `TREE` is the result's git tree. A folder can define more with `ev_def` in its `run.sh`. Settings: `MPL_UP_REPO`, `MPL_FORK_REPO` |
 | `build.sh` | `build.sh NAME\|RECIPE [OUTDIR]`: fetches the commits by hash into a bare cache repository (`.builds/git`; depth 1 for one commit, deeper for a merge, until the merge bases are there), merges with `git merge-tree` (no commit made), checks the result's tree against `refs.sh` and stops on a mismatch, then builds as upstream does (Linux: `make`, with apt's `mlton libgmp-dev gcc make`; macOS: `gmake WITH_GMP_DIR=$(brew --prefix gmp)`, with brew's `mlton make gmp`). Cached in `.builds/PLATFORM/TREE`. When a finished build on the platform has a compiler from the same `mlton/` tree, it starts from a copy of it and rebuilds only the runtime and the basis library. The build folder keeps `bin/`, `lib/`, `src/regression` and `src/examples`, and its record (`.tree`, `.recipe`, `.mlton-tree`, `ev-build.txt`). Settings: `EV_BUILDS`, `EV_REUSE` (more build folders to reuse a compiler from, globs allowed), `NO_REUSE=1`, `EV_GIT_ALTERNATES` (local clones whose objects may be read instead of fetching), `EV_FETCH_DEPTH`, `JOBS`, `GMP`, `KEEP_SRC=1` |
 | `lib.sh` | Sourced by every script. `ev_mpl NAME` (a compiler: `MPL_<NAME>`, or built); `ev_exec OUT CMD...` (one program: time limit, memory cap that kills the whole process tree, exact peak memory, exit/signal/hung/memory status, one TSV line with `ev_tsv`); the pack's folder interface (`ev_init`, `ev_compile`, `ev_run`, `ev_row`, `ev_row_text`, `ev_note`, `ev_finish`), now also reading the folder's `manifest.sh` and checking its `EXPECT` lines. Settings: `EV_TLIMIT` (120 s), `EV_MEM_MB` (5000), `EV_POLL` (0.2 s), `EV_KEEP` (`all` or `failed`), `EV_LOCK` (a lock folder shared with other scripts on the machine; unset or `none`: no lock), `EV_OUT`, `EV_PLATFORM`, `EV_BUILDS` |
-| `lock.sh` | One MPL program at a time: the owner's lock (a directory, first come first served), unchanged, so this repo and his scripts can share one lock on a machine (`EV_LOCK=.../repro/out/.lock`); without `EV_LOCK` nothing is locked, as on CI |
+| `lock.sh` | One MPL program at a time: the owner's lock (a directory, first come first served), unchanged, so this repo and the owner's scripts can share one lock on a machine (`EV_LOCK=.../repro/out/.lock`); without `EV_LOCK` nothing is locked, as on CI |
 | `footprint.c` | macOS: the physical footprint of a process tree and its lifetime peak, which count compressed memory (RSS doesn't); built on first use into `.builds/.tools/` |
 | `regsuite.sh` | MPL's regression suite at a build, as upstream's `bin/regression` runs it (same `.mlb`, per-test flags, `.ok` choice by `-show path-map`), each compile and run under limits: `run BUILD OUT`, `compare A B` (test by test; exit 3 when different), `pair A B OUT`. Writes `results.txt` (the owner's earlier format), `results.tsv`, `info.txt`, `summary.txt`. Settings: `REG_TESTS`, `REG_SRC`, `REG_FLAGS`, `REG_TLIMIT` (60), `REG_CTLIMIT` (300), `REG_MEM_MB` (4000), `REG_KEEP` |
 | `examples.sh` | The 13 examples with upstream's examples-workflow commands and expected outputs, in flavours `rel` and `dbg` (debug runtime), at each processor count: `run BUILD OUT`, `compare A B`. Settings: `EX_FLAVOURS` (`rel dbg`), `EX_PROCS` (`1 4`), `EX_ONLY`, `EX_SRC`, `EX_TLIMIT` (300), `EX_MEM_MB` (4000) |
