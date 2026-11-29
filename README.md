@@ -34,6 +34,7 @@ made on quiet machines and are kept as records, with the commands that made them
 | The builds | `./ev refs`, and "The builds" below |
 | How the tooling works: the driver, manifests, builds, the results branch | "common/" below, and [`docs/common-v2.md`](docs/common-v2.md) |
 | The discussion of each finding | the upstream issue and PRs, and the fork PRs, named in the table |
+| Mechanized proofs (Rocq): the weak-cells design for stale suspect entries, under C11 | [`proofs/weakcells-gpfsl/`](proofs/weakcells-gpfsl/) (its `README.md`: what is proved and not, the findings, how to build it); not run by the CI |
 
 ## The findings
 
