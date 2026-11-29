@@ -8,8 +8,8 @@ FORK_PR="13 (merged)"
 UPSTREAM_PR="259 (merged 2026-11-22, ddb5b5c08)"
 BUILDS="up-a3c3 up-ddb5 main"
 PLATFORMS="linux-x86_64 linux-aarch64 darwin-arm64"
-EXPECTED_LINUX="before: pin fails toBignum's assertion at procs 1, markpr at procs 4; after and main: pin right, markpr never asserts (on GitHub's runners its debug runs are slow)"
-EXPECTED_MACOS="before: pin fails toBignum's assertion at procs 1 and 4, markpr at procs 4; after and main: pin right, markpr never asserts (on GitHub's runner its debug runs are slow)"
+EXPECTED_LINUX="before: pin fails toBignum's assertion at procs 1, markpr at procs 4; after and main: all right"
+EXPECTED_MACOS="before: pin fails toBignum's assertion at procs 1 and 4, markpr at procs 4; after and main: all right"
 MINUTES="1-2"
 WATCH_ENV="SIDES=main"   # the watch: main only (a guard is watched by default)
 
@@ -17,13 +17,11 @@ WATCH_ENV="SIDES=main"   # the watch: main only (a guard is watched by default)
 # asks only that the fixed builds never show the assertion
 EXPECT "pin, debug runtime, after, *" 'right=all'
 EXPECT "pin, debug runtime, main, *" 'right=all'
-# markpr on GitHub's runners: its debug runs take 50-120 s or more on every build, the side before the fix too
-# (macOS 56-93 s, CI run 46187518026; Linux x86-64 and arm64 past the 120 s limit, runs 46187516045, 46193577522,
-# 46193579922), against 0.3-0.8 s on a Mac and on a 16-core WSL2 machine. Not looked into (GAPS). So the guard asks
-# only that the fixed builds never show the bug's own symptom, toBignum's assertion; a run killed at the limit counts
-# as hung, not as that.
-EXPECT "markpr, debug runtime, after, *" 'crashed=0'
-EXPECT "markpr, debug runtime, main, *" 'crashed=0'
+# markpr runs its debug builds with heartbeat-us 5000 (run.sh): at the default 500 us its debug runs crawled on GitHub's
+# runners (50-120 s or more, on every build) while taking 0.3-0.8 s on a Mac and on a 16-core WSL2 machine; with it,
+# 0.4-1.6 s on all three runners (CI runs 46203713721, 46203719890, 46203722039). So every run must be right again.
+EXPECT "markpr, debug runtime, after, *" 'right=all'
+EXPECT "markpr, debug runtime, main, *" 'right=all'
 # before the merge (soft: a record of the bug, on Linux)
 EXPECT --soft --on "linux-*" "pin, debug runtime, before, procs 1" 'crashed>=1'
 EXPECT --soft --on "linux-*" "markpr, debug runtime, before, procs [34]" 'crashed>=1'
