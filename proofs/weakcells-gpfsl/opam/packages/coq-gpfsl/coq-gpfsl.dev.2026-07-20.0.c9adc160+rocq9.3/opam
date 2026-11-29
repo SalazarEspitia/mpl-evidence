@@ -1,0 +1,21 @@
+opam-version: "2.0"
+synopsis: "gpfsl (iRC11, with ORC11) at c9adc160 (2026-07-20), for the installed Iris snapshot on Rocq 9.3"
+description: """
+A copy of gpfsl's own coq-gpfsl.opam at commit c9adc1603 (the newest
+commit whose recipe pins rocq-iris dev.2026-07-19.0.5b67fadf). The one change:
+that pin is relaxed to the patched build of the same Iris snapshot built for
+Rocq 9.3, dev.2026-07-19.0.5b67fadf+rocq9.3 (the same Iris sources, with
+only Iris's Rocq bound raised to 9.3). ORC11 is part of this package
+(gpfsl/orc11). The examples (gpfsl-examples) are not built, as upstream."""
+maintainer: "SalazarEspitia/mpl-evidence"
+authors: "The GPFSL Team"
+license: "BSD-3-Clause"
+homepage: "https://gitlab.mpi-sws.org/iris/gpfsl"
+bug-reports: "https://gitlab.mpi-sws.org/iris/gpfsl/issues"
+dev-repo: "git+https://gitlab.mpi-sws.org/iris/gpfsl.git"
+depends: [
+  "rocq-iris" {= "dev.2026-07-19.0.5b67fadf+rocq9.3"}
+]
+build: ["./make-package" "gpfsl" "-j%{jobs}%"]
+install: ["./make-package" "gpfsl" "install"]
+url { src: "git+https://gitlab.mpi-sws.org/iris/gpfsl.git#c9adc16039fc4bcb166f1a0a6dd6dd806a0d387e" }
