@@ -1,0 +1,58 @@
+Times are the median repetition time, then the median over rounds; ratio = build / main (above 1 is slower),
+over the rounds where both builds finished (marked * where that's fewer than all rounds).
+bench	procs	main_s	main_MB	r258_s	r258_ratio	r258_MB	r258f246_s	r258f246_ratio	r258f246_MB	r258ours_s	r258ours_ratio	r258ours_MB
+msort	1	2.5391	632	2.5342	0.998	630	2.5309	0.997	631	2.5376	0.999	630
+msort	4	0.8147	698	0.8111	0.995	675	0.8102	0.995	670	0.8093	0.993	676
+msort	8	0.4184	877	0.4170	0.997	712	0.4173	0.997	706	0.4165	0.995	712
+msort	16	0.2340	874	0.2380	1.017	800	0.2384	1.019	800	0.2312	0.988	878
+msort-strings	1	1.1797	540	1.1200	0.949	541	1.1301	0.958	557	1.1294	0.957	540
+msort-strings	4	0.5289	706	0.5088	0.962	590	0.5059	0.956	636	0.5243	0.991	782
+msort-strings	8	0.3350	820	0.3505	1.046	762	0.2805	0.837	823	0.3644	1.088	1032
+msort-strings	16	0.2130	1404	0.2032	0.954	1717	0.2015	0.946	1684	0.2139	1.004	3232
+nqueens	1	0.6375	18	0.6362	0.998	8	0.6350	0.996	6	0.6361	0.998	7
+nqueens	4	0.2361	90	0.2277	0.965	60	0.2287	0.969	71	0.2287	0.969	79
+nqueens	8	0.1219	133	0.1179	0.967	114	0.1181	0.969	124	0.1181	0.969	118
+nqueens	16	0.0668	164	0.0662	0.990	160	0.0658	0.985	158	0.0652	0.976	158
+ocaml-binarytrees5	1	0.7780	81	0.7686	0.988	82	0.7761	0.998	80	0.7757	0.997	82
+ocaml-binarytrees5	4	0.4185	365	0.4009	0.958	316	0.3811	0.911	272	0.4056	0.969	330
+ocaml-binarytrees5	8	0.2912	679	0.2831	0.972	602	0.2659	0.913	510	0.2795	0.960	608
+ocaml-binarytrees5	16	0.1831	610	0.1850	1.010	728	0.1749	0.955	642	0.1860	1.015	738
+ocaml-game-of-life	1	0.4460	36	0.4659	1.045	36	0.4706	1.055	36	0.4706	1.055	36
+ocaml-game-of-life	4	0.2146	38	0.2268	1.057	38	0.2267	1.056	38	0.2260	1.053	38
+ocaml-game-of-life	8	0.1153	40	0.1244	1.078	40	0.1230	1.067	40	0.1216	1.055	40
+ocaml-game-of-life	16	0.0693	44	0.0729	1.052	44	0.0728	1.051	43	0.0726	1.048	43
+range-tree	1	16.2955	3499	16.6530	1.022	3468	16.7950	1.031	3454	16.7936	1.031	3464
+range-tree	4	4.6770	4684	4.7647	1.019	4815	4.7020	1.005	4594	4.7620	1.018	4816
+range-tree	8	2.4361	6027	2.4263	0.996	5618	2.4129	0.990	5580	2.4476	1.005	5770
+range-tree	16	1.2439	4951	1.3213	1.062	6242	1.2520	1.007	6032	1.3216	1.063	6246
+suffix-array	1	1.9927	1145	2.0252	1.016	1144	2.0190	1.013	1144	2.0526	1.030	1144
+suffix-array	4	0.7121	1162	0.7161	1.006	1160	0.7175	1.008	1160	0.7188	1.009	1162
+suffix-array	8	0.3734	1173	0.3748	1.004	1172	0.3752	1.005	1172	0.3736	1.001	1172
+suffix-array	16	0.2195	1574	0.2225	1.014	1343	0.2235	1.018	1340	0.2209	1.007	1340
+tokens	1	0.6674	1045	0.6847	1.026	1042	0.6790	1.017	1042	0.6837	1.024	1042
+tokens	4	0.2927	1710	0.2923	0.998	1704	0.2929	1.001	1703	0.2948	1.007	1704
+tokens	8	0.1557	2349	0.1560	1.002	1724	0.1578	1.013	1716	0.1572	1.010	1726
+tokens	16	0.0941	1717	0.0934	0.993	1726	0.0928	0.986	1722	0.0930	0.989	1726
+
+geomean time ratio r258/main, procs 1: 1.005 over 8 benchmarks
+geomean time ratio r258/main, procs 4: 0.994 over 8 benchmarks
+geomean time ratio r258/main, procs 8: 1.007 over 8 benchmarks
+geomean time ratio r258/main, procs 16: 1.011 over 8 benchmarks
+geomean time ratio r258f246/main, procs 1: 1.008 over 8 benchmarks
+geomean time ratio r258f246/main, procs 4: 0.987 over 8 benchmarks
+geomean time ratio r258f246/main, procs 8: 0.972 over 8 benchmarks
+geomean time ratio r258f246/main, procs 16: 0.995 over 8 benchmarks
+geomean time ratio r258ours/main, procs 1: 1.011 over 8 benchmarks
+geomean time ratio r258ours/main, procs 4: 1.001 over 8 benchmarks
+geomean time ratio r258ours/main, procs 8: 1.009 over 8 benchmarks
+geomean time ratio r258ours/main, procs 16: 1.011 over 8 benchmarks
+
+output of suffix-array at procs 1: varies between rounds of the same build (nondeterministic; not compared)
+output of suffix-array at procs 4: varies between rounds of the same build (nondeterministic; not compared)
+output of suffix-array at procs 8: varies between rounds of the same build (nondeterministic; not compared)
+output of suffix-array at procs 16: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 1: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 4: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 8: varies between rounds of the same build (nondeterministic; not compared)
+output of tokens at procs 16: varies between rounds of the same build (nondeterministic; not compared)
+outputs compared for 32 benchmark/procs pairs; any difference is listed above

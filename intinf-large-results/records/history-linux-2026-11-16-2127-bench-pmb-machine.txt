@@ -1,0 +1,11 @@
+date: 2026-11-16 21:27 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+processors: 32; memory: 63867 MB
+environment: WSL
+parallel-ml-bench: 342bfd3 2025-12-08; mpllib: 6cfabda8fd78ffc8d9739abc456a7009bebb50a9
+main: ca16e27ea Merge pull request #244 from konstde00/fix/227-uf-path-compr
+build main: origin/main
+build pr3: origin/main fork/fix-large-intinf-results
+build pr11: origin/main refs/bundle/fix-gctask-handoff
+procs: 1 4 8; repeat 10; warmup 2s; rounds 2; affinity: set-affinity

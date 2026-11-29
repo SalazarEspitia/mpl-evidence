@@ -1,0 +1,18 @@
+Medians; base = #7 without its compiler change (#7's runtime, main's compiler). Ratios above 1 are slower.
+bench	procs	main_s	base_s	p7_s	p7/base	base/main	p7/main	main_MB	p7_MB
+sub-1k	1	2.070	1.930	2.100	1.088	0.932	1.014	2779	2758
+sub-10k	1	2.040	1.930	1.940	1.005	0.946	0.951	2771	2771
+sub-100k	1	1.630	1.760	1.750	0.994	1.080	1.074	2660	2660
+xorb-1k	1	1.780	1.690	1.720	1.018	0.949	0.966	2779	2758
+xorb-10k	1	1.340	1.340	1.320	0.985	1.000	0.985	2771	2771
+xorb-100k	1	1.500	1.600	1.630	1.019	1.067	1.087	2660	2660
+mul-1k	1	4.620	4.660	4.620	0.991	1.009	1.000	637	632
+mul-10k	1	4.500	4.510	4.540	1.007	1.002	1.009	316	316
+output of sub-1k: identical in every run
+output of sub-10k: identical in every run
+output of sub-100k: identical in every run
+output of xorb-1k: identical in every run
+output of xorb-10k: identical in every run
+output of xorb-100k: identical in every run
+output of mul-1k: identical in every run
+output of mul-10k: identical in every run

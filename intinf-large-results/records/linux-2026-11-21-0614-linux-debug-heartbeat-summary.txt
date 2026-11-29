@@ -1,0 +1,8 @@
+date: 2026-11-21 06:14 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096
+#247: fork/fix-large-intinf-results-rt = e121f6954 IntInf: keep the limit's store before the read of signalIsPending
+== #247, debug, heartbeat every 100 ms
+intinf-par debug procs 1: exit0 in 38 s | intinf-par: ok 16326
+top-shift debug procs 1: exit0 in 1 s | top-shift: ok 60206 digits
+top-shift debug procs 4: exit0 in 1 s | top-shift: ok 60206 digits
+done: ~/mpl-gc/repro/out/linux-debug-heartbeat/20261121-061413

@@ -1,0 +1,18 @@
+### 2026-11-18 02:26 verify-prs: 11
+#11: fork/fix-gctask-handoff (9215b6c90)
+upstream main: ca16e27ea Merge pull request #244 from konstde00/fix/227-uf-path-compr
+
+=== PR #11: cases [gc-task-pins paregex ]
+--- reusing verify-2609468275 (origin/main)
+--- building verify-1654781315 from: origin/main fork/fix-gctask-handoff
+### verify-1654781315 = 895fe7e3d variant verify-1654781315: merge fork/fix-gctask-handoff
+### starting from ~/mpl-gc/variants/verify-1690850206/build
+### built: ~/mpl-gc/variants/verify-1654781315/build/bin/mpl (fresh; log: ~/mpl-gc/variants/verify-1654781315/build-variant.log)
+before: FAIL  gc-task-pins  1705 CGCs, 1704 pinned after the last; peak 14 MB (exit0)  main: +1 pinned per CGC (7,150-8,350 pinned, 117-137 MB on macOS arm64; all fixes but #11: 5,435, 90 MB); fixed: 0 pinned, about 10 MB
+        FAIL  paregex     p1: 6113 CGCs, 6112 pinned, 31 MB, 0.80 s; p4: 2076 CGCs, 2 pinned, 15 MB, 0.12 s; p8: 2249 CGCs, 0 pinned, 20 MB, 0.12 s  main: p1 +1 pinned per CGC (7,465 pinned, 123 MB, 3.1 s on macOS arm64); fixed: 0 pinned, about 6 MB, 0.15 s
+after:  PASS  gc-task-pins  1237 CGCs, 0 pinned after the last; peak 8 MB (exit0)  main: +1 pinned per CGC (7,150-8,350 pinned, 117-137 MB on macOS arm64; all fixes but #11: 5,435, 90 MB); fixed: 0 pinned, about 10 MB
+        PASS  paregex     p1: 4354 CGCs, 0 pinned, 9 MB, 0.13 s; p4: 2060 CGCs, 0 pinned, 16 MB, 0.12 s; p8: 2266 CGCs, 0 pinned, 21 MB, 0.12 s  main: p1 +1 pinned per CGC (7,465 pinned, 123 MB, 3.1 s on macOS arm64); fixed: 0 pinned, about 6 MB, 0.15 s
+
+=== summary
+#11 [gc-task-pins paregex ]: reproduced, and fixed
+### done 02:27

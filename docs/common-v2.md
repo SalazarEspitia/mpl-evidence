@@ -154,7 +154,8 @@ Commits on `common-v2` after 8482395be, each tested as said; nothing has run on 
   first run.
 - High-core runs (procs 8-16) on the owner's machines: deferred (owner, 2026-11-27).
 - No folder has `SMOKE=yes` yet; a `common/` change runs every folder until the folder count makes that slow.
-- Only `write-barrier-depth` is watched; the guards (with the merged-PR folders) will all be.
+- The watch runs every guard (a guard is watched unless its manifest says `WATCH=no`; added with the guards,
+  2026-11-28) and each finding with `WATCH=yes`.
 - `darwin-x86_64.yml` is not written (optional in LAYOUT).
 - `--json` output is built by hand in bash; fine for the current fields, but a field with a newline would break
   it.

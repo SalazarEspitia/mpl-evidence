@@ -1,0 +1,11 @@
+Medians; base = #3 without its compiler change (#3's runtime, main's compiler). Ratios above 1 are slower.
+bench	procs	base_s	p7_s	p7/base	base_MB	p7_MB
+micro	1	1.125	1.120	0.996	4	4
+micro	4	1.120	1.135	1.013	4	4
+pidigits	1	1.705	1.700	0.997	10	10
+pidigits	4	1.820	1.820	1.000	12	12
+smith-normal-form	1	1.020	1.030	1.010	87	88
+smith-normal-form	4	1.055	1.050	0.995	88	88
+output of micro: identical in every run
+output of pidigits: identical in every run
+output of smith-normal-form: identical in every run

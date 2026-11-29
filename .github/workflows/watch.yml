@@ -1,8 +1,8 @@
 name: watch
 
 # Each week: upstream main's head (MPLLang/mpl), built on Linux x86-64 and put in place of the build "main", and
-# every folder with WATCH=yes in its manifest run on it (./ev watch): a guard's check that its fix still holds,
-# a finding's "main" side, to see whether it still shows. watch.md and watch.tsv go to the results branch; an
+# every guard (unless its manifest says WATCH=no) and every finding with WATCH=yes run on it (./ev watch): a
+# guard's check that its fix still holds, a finding's "main" side, to see whether it still shows. watch.md and watch.tsv go to the results branch; an
 # issue in this repository is opened only when something changed against the previous watch (a row's match
 # with its expectations, or a new row that doesn't match). Only the GITHUB_TOKEN is used: contents: read to
 # build and run, contents: write and issues: write in the job that publishes. No secrets.

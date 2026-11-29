@@ -1,0 +1,12 @@
+date: 2026-11-21 12:10 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+processors: 32; memory: 63867 MB
+environment: WSL
+parallel-ml-bench: 342bfd3 2025-12-08; mpllib: 6cfabda8fd78ffc8d9739abc456a7009bebb50a9
+main: 695aa7360 Merge pull request #253 from MPLLang/vibe-amd64
+build main: origin/main
+build cnt258: refs/bundle/cc-op-counts
+build cnt246: refs/bundle/cc-op-counts-246
+build cntours: refs/bundle/cc-op-counts-ours
+procs: 1; repeat 1; warmup 0s; rounds 1; affinity: set-affinity

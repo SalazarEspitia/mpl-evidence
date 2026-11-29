@@ -151,6 +151,23 @@ ev_def rd 274381e1e65d293fef6331688c0143b92b146369 \
   "fork:e93f529c8e1b0e461367a725d76c2c68799bdba7" \
   "hh-retire-dependants (fork PR 18)"
 
+# --- the guards (merged upstream PRs): each pair as merged, upstream main before the PR (the merge's first parent)
+#     and the PR's merge commit. Consecutive merges share their builds: 248, 245, 251, 255, 254 and 252 were
+#     merged one after another (seven commits), and 259, 246, 247 (four); 263-266 as one span (two)
+ev_def up-1943 eb3a2436fb72d56f5205bb2ac82594f8d3691cff "up:194301ef5260b7585e758707e1dec9a2cb865c15" "upstream main 194301ef5 (before PR 248)"
+ev_def up-f1d7 6a89bec6a1bff36d0dc83e3adcdcb55ffeb1b909 "up:f1d78f463634d9fe9b0f11e43688e2ed31ccb24e" "upstream main f1d78f463 (PR 248's merge; before PR 245)"
+ev_def up-f541 2af54e92063f6432f9d78706d1fa7f790526a698 "up:f541b82d53a2cd498288fcbd0f30a18d6acf3bc5" "upstream main f541b82d5 (PR 245's merge; before PR 251)"
+ev_def up-2543 b577879ec9e9bf267f326510eae45e9ca46f63d4 "up:254325b5946f609f76458f0d9509a3206e0521cd" "upstream main 254325b59 (PR 251's merge; before PR 255)"
+ev_def up-18ad 05661c3d7ad4b32de688ec7328b9b77551010914 "up:18add3dc562c07cd3eb7fe1e65a45f7c5a4ec79a" "upstream main 18add3dc5 (PR 255's merge; before PR 254)"
+ev_def up-73c5 31cb13e2f731a9f03889da7fa5ba2becc5742e25 "up:73c55d1225f1588e5ca9b94db03e2198f1491ba9" "upstream main 73c55d122 (PR 254's merge; before PR 252)"
+ev_def up-64a1 170a02969547a67ef92d1a30fd01897c813b919e "up:64a1816ec0e36f19f24261fa45d3ae2d55d575f7" "upstream main 64a1816ec (PR 252's merge)"
+ev_def up-a3c3 049f3e4aa89b956a3d09a8ce534a0acd0bb4cbb4 "up:a3c3237c87125e8536f7141bb9550c17591f113c" "upstream main a3c3237c8 (before PR 259)"
+ev_def up-ddb5 8653a8057a20aab975943fadb02f13cb7757ee58 "up:ddb5b5c08ec0115eddc66a3bfe202469d19f9a5c" "upstream main ddb5b5c08 (PR 259's merge; before PR 246)"
+ev_def up-6384 228ec6b9c441b3a335a64a2fc35934ab8bb12f4f "up:6384f3815806725f8a2683db253dc8264e9a0661" "upstream main 6384f3815 (PR 246's merge; before PR 247)"
+ev_def up-9418 1c5f5d54f83b1d05cdfb51ef01c8bacc9a7d4e29 "up:9418c55cef7de2c49b7564070497b65cfc14cf08" "upstream main 9418c55ce (PR 247's merge)"
+ev_def up-bd82 81b9bc4d7b02eda6940fd838cc9c9390654d92f1 "up:bd820dc405babd8949b911c43472ab4446ea90ab" "upstream main bd820dc40 (before PRs 263-266)"
+ev_def up-73b5 1040ce6d6e26c6646b957ed646e7c5d8ecbb6d56 "up:73b576a619fb7ac725c56622e3b0cb3012a168d2" "upstream main 73b576a61 (PR 264's merge, the last of 263-266)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi

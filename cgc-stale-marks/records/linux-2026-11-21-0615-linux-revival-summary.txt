@@ -1,0 +1,27 @@
+date: 2026-11-21 06:15 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+5fc8b6d33 = 5fc8b6d33 default max-cc-depth to 1
+2728a66a7 = 2728a66a7 CGCs at pars again, with separate par and seq thresholds
+refs/bundle/fix-revival-stale-marks = 0d85c4fca CGC: log marked values in unmarkList only, so marking still ends
+runs per case: 8; right answer: 1099149
+== C1. 5fc8b6d33 (the branch's first version)
+rev1, procs 4: 0 of 8 right; wrong: [exit0 procs 4 1099110] [exit0 procs 4 1099195] [exit0 procs 4 1099171] [exit0 procs 4 1099209] [exit0 procs 4 1099174] [exit0 procs 4 1099280] [exit0 procs 4 1099043] [exit0 procs 4 1099182]
+rev1, procs 1: 2 of 2 right
+== C2. 2728a66a7 (Sam's latest), default thresholds
+rev2, procs 4: 5 of 8 right; wrong: [exit0 procs 4 1099150] [exit0 procs 4 1099150] [exit0 procs 4 1099150]
+== C3. 2728a66a7, cc-seq-threshold-ratio 2
+rev2-t2, procs 4, cc-seq-threshold-ratio 2: 0 of 8 right; wrong: [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result]
+rev2-t2, procs 2, cc-seq-threshold-ratio 2: 0 of 8 right; wrong: [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result] [exit139 no result]
+      BAD step 26164572 slot 86665: length 33, expected 20; last visit 26177228; reset at ~1 dropping a list headed ~1; element 19 = 26523476, element 20 = 26686449
+      BAD step 26099476 slot 23157: length 34, expected 21; last visit 26181080; reset at ~1 dropping a list headed ~1; element 20 = 26504267, element 21 = 26509961
+      BAD step 25691917 slot 95802: length 33, expected 21; last visit 26485912; reset at ~1 dropping a list headed ~1; element 20 = 25925373, element 21 = 26117059
+      BAD step 25612099 slot 31802: length 21, expected 17; last visit 25713271; reset at ~1 dropping a list headed ~1; element 16 = 25664146, element 17 = 25673056
+rev2-t2-check, procs 4, cc-seq-threshold-ratio 2: 0 of 3 right; wrong: [exit139 no result] [exit139 no result] [exit139 no result]
+== C4. the fix, cc-seq-threshold-ratio 2
+fix-t2, procs 4, cc-seq-threshold-ratio 2: 8 of 8 right
+fix-t2, procs 2, cc-seq-threshold-ratio 2: 8 of 8 right
+fix-t2-check, procs 4, cc-seq-threshold-ratio 2: 3 of 3 right
+== C5. the fix, default thresholds
+fix, procs 4: 8 of 8 right
+fix, procs 1: 2 of 2 right
+done: ~/mpl-gc/repro/out/linux-revival/20261121-061502

@@ -1,0 +1,8 @@
+date: 2026-11-19 13:43 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64
+cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+processors: 32; page size: 4096
+main: 254325b59 Merge pull request #251 from SalazarEspitia/fix-block-size-a
+old #3: b25400e8a IntInf: update the comments on the result space
+runtime-only (refs/bundle/p3-rt): 1df819d3d IntInf: skip the oversized-chunk check when the request fit 
+prev (refs/bundle/p3-rt~1): b7fd373a2 IntInf: move a small result back, free an empty chunk, keep 
