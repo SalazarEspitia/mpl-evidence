@@ -1,13 +1,13 @@
 ### splitTypes and compareAndSwap: upstream main against fork PR 10
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-11-28 19:31 UTC, 278 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-11-29 02:07 UTC, 168 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| passes off (the reference), main | 15 right of 15 | 0.03 s | all 15 compile and run | yes |
-| splitTypes on, main | 3 right of 15; 12 crashed (compile fails: TypeError (SSA) x5, compile fails: SplitTypes.transform.conTycon: dummy x3, compile fails: SplitTypes.TypeInfo.mergeFresh: Inconsistent tycons in val global x2, compile fails: Fail: st_0 has no RemoveUnused x2) | 0.03 s | 3 right of 15 (t4, t5, cas-int); the other 12 fail to compile: an SSA type error, SplitTypes' conTycon or mergeFresh, or RemoveUnused (macOS, 5677a3830; Linux on t1-t5: 2 of 5) | yes |
-| passes off (the reference), fix | 15 right of 15 | 0.04 s | all 15 compile and run | yes |
-| splitTypes on, fix | 15 right of 15 | 0.04 s | 15 right of 15: each compiles and prints what it prints with the passes off | yes |
+| passes off (the reference), main | 15 right of 15 | 0.02 s | all 15 compile and run | yes |
+| splitTypes on, main | 3 right of 15; 12 crashed (compile fails: TypeError (SSA) x5, compile fails: SplitTypes.transform.conTycon: dummy x3, compile fails: SplitTypes.TypeInfo.mergeFresh: Inconsistent tycons in val global x2, compile fails: Fail: st_0 has no RemoveUnused x2) | 0.02 s | 3 right of 15 (t4, t5, cas-int); the other 12 fail to compile: an SSA type error, SplitTypes' conTycon or mergeFresh, or RemoveUnused (macOS, 5677a3830; Linux on t1-t5: 2 of 5) | yes |
+| passes off (the reference), fix | 15 right of 15 | 0.02 s | all 15 compile and run | yes |
+| splitTypes on, fix | 15 right of 15 | 0.03 s | 15 right of 15: each compiles and prints what it prints with the passes off | yes |
 
 Expectations (manifest.sh, finding): 4 of 4 rows match.
 

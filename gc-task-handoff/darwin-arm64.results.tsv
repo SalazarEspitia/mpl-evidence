@@ -1,0 +1,6 @@
+gc-task-handoff	gc-task-pins, before	darwin-arm64	0 right of 2; 2 hung	-	right (prints ok)	-
+gc-task-handoff	gc-task-pins, before: pinned after the last collection	darwin-arm64	concurrent collections per run: 22343 20529; pinned after the last: 22342 20528	-	one GC task left pinned per concurrent collection (Linux: 1,704-1,920 after the last; macOS: 7,150-14,077)	yes
+gc-task-handoff	gc-task-pins, after	darwin-arm64	2 right of 2	1.59 s	right (prints ok)	yes
+gc-task-handoff	gc-task-pins, after: pinned after the last collection	darwin-arm64	concurrent collections per run: 2650 3175; pinned after the last: 0 0	-	0 pinned after every concurrent collection	yes
+gc-task-handoff	gc-task-pins, main	darwin-arm64	2 right of 2	1.44 s	right (prints ok)	yes
+gc-task-handoff	gc-task-pins, main: pinned after the last collection	darwin-arm64	concurrent collections per run: 2553 2926; pinned after the last: 0 0	-	0 pinned after every concurrent collection	yes

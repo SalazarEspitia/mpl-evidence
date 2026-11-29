@@ -1,36 +1,36 @@
 ### Stale suspect entries (issues 260, 261): the base against weak cells, the parallel clear, heap placement, and wcspace
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-11-28 19:56 UTC, 1472 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-11-29 02:26 UTC, 1110 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| msvspots: base, procs 2 | 10 right of 10 | 7.28 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | - |
-| msvspots: weak, procs 2 | 10 right of 10 | 6.91 s | all right (80 of 80 on that machine) | yes |
-| msvspots: base, procs 3 | 10 right of 10 | 5.09 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | - |
-| msvspots: weak, procs 3 | 10 right of 10 | 5.41 s | all right (80 of 80 on that machine) | yes |
-| msvspots: base, procs 3, frequent collections | 10 right of 10 | 11.60 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | - |
-| msvspots: weak, procs 3, frequent collections | 10 right of 10 | 11.67 s | all right (80 of 80 on that machine) | yes |
-| parallel clear: base, plain, procs 1, early collections | 5 right of 5 | 4.92 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, plain, procs 1, early collections | 5 right of 5 | 5.51 s | all right | yes |
-| parallel clear: base, plain, procs 2 | 5 right of 5 | 5.00 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, plain, procs 2 | 5 right of 5 | 5.23 s | all right | yes |
-| parallel clear: base, plain, procs 3 | 5 right of 5 | 5.33 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, plain, procs 3 | 5 right of 5 | 5.26 s | all right | yes |
-| parallel clear: base, half, procs 1, early collections | 5 right of 5 | 5.68 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, half, procs 1, early collections | 5 right of 5 | 5.96 s | all right | yes |
-| parallel clear: base, half, procs 2 | 5 right of 5 | 5.33 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, half, procs 2 | 5 right of 5 | 5.04 s | all right | yes |
-| parallel clear: base, tree, procs 3 | 5 right of 5 | 0.93 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, tree, procs 3 | 5 right of 5 | 1.00 s | all right | yes |
-| parallel clear: base, big, procs 2 | 5 right of 5 | 5.76 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, big, procs 2 | 5 right of 5 | 5.71 s | all right | yes |
-| parallel clear: stale entries weak cells met and dropped, all runs | 3637846 pointing into freed chunks, 0 at forwarded objects | - | above 0: each is a write the base makes into freed or moved memory (about 200,000 in one plain run at 2 processors) | yes |
-| heap placement: default | 15 right of 15 | 4.20 s | Linux: in between (24 of 50 right on our 16-core (32-thread) x86-64 machine); macOS: right (5 of 5) | - |
-| heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000) | 15 right of 15 | 4.74 s | all right (Linux 50 of 50, macOS 5 of 5) | yes |
-| heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) | 5 right of 15; 10 crashed (SIGSEGV in MLton_threadFunc x2, SIGSEGV in Parallel_run x7, SIGSEGV in CC_filterPinned) | 5.32 s | crashes in most runs (Linux 4 of 50 right, macOS 2 of 5) | yes |
-| wcspace: main, deep, procs 3 | 2 right of 5; 3 crashed (SIGBUS in allocateBlocksWithPurpose, SIGSEGV in allocateBlocksWithPurpose, SIGSEGV in HM_foreachPublic) | 25.19 s | crashes in some runs; Linux: not measured right; macOS: wrong results too (bad N, Subscript), as on every build there | - |
-| wcspace: base, deep, procs 3 | 4 right of 5; 1 crashed (SIGBUS in allocateBlocksWithPurpose) | 27.76 s | mostly right at procs 4, crashes in some runs at 8 and more; Linux: not measured right | - |
-| wcspace: weak, deep, procs 3 | 5 right of 5 | 27.91 s | right, but for a rare crash (localFreeBlocks); Linux: not measured right | - |
+| msvspots: base, procs 2 | 10 right of 10 | 5.32 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | - |
+| msvspots: weak, procs 2 | 10 right of 10 | 4.91 s | all right (80 of 80 on that machine) | yes |
+| msvspots: base, procs 3 | 10 right of 10 | 3.18 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | - |
+| msvspots: weak, procs 3 | 10 right of 10 | 3.09 s | all right (80 of 80 on that machine) | yes |
+| msvspots: base, procs 3, frequent collections | 10 right of 10 | 7.08 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | - |
+| msvspots: weak, procs 3, frequent collections | 10 right of 10 | 7.23 s | all right (80 of 80 on that machine) | yes |
+| parallel clear: base, plain, procs 1, early collections | 5 right of 5 | 4.25 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, plain, procs 1, early collections | 5 right of 5 | 4.46 s | all right | yes |
+| parallel clear: base, plain, procs 2 | 5 right of 5 | 4.08 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, plain, procs 2 | 5 right of 5 | 4.34 s | all right | yes |
+| parallel clear: base, plain, procs 3 | 5 right of 5 | 5.53 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, plain, procs 3 | 5 right of 5 | 6.12 s | all right | yes |
+| parallel clear: base, half, procs 1, early collections | 5 right of 5 | 4.98 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, half, procs 1, early collections | 5 right of 5 | 5.42 s | all right | yes |
+| parallel clear: base, half, procs 2 | 5 right of 5 | 4.74 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, half, procs 2 | 5 right of 5 | 4.71 s | all right | yes |
+| parallel clear: base, tree, procs 3 | 5 right of 5 | 0.86 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, tree, procs 3 | 5 right of 5 | 0.92 s | all right | yes |
+| parallel clear: base, big, procs 2 | 5 right of 5 | 5.90 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, big, procs 2 | 5 right of 5 | 6.05 s | all right | yes |
+| parallel clear: stale entries weak cells met and dropped, all runs | 3511483 pointing into freed chunks, 0 at forwarded objects | - | above 0: each is a write the base makes into freed or moved memory (about 200,000 in one plain run at 2 processors) | yes |
+| heap placement: default | 15 right of 15 | 3.83 s | Linux: in between (24 of 50 right on our 16-core (32-thread) x86-64 machine); macOS: right (5 of 5) | - |
+| heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000) | 15 right of 15 | 3.49 s | all right (Linux 50 of 50, macOS 5 of 5) | yes |
+| heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) | 6 right of 15; 9 crashed (SIGSEGV in MLton_threadFunc x2, SIGSEGV in ES_foreachSuspect, SIGSEGV in Parallel_run x4, SIGSEGV in CC_filterPinned x2) | 3.87 s | crashes in most runs (Linux 4 of 50 right, macOS 2 of 5) | yes |
+| wcspace: main, deep, procs 3 | 3 right of 5; 2 crashed (SIGSEGV in HM_foreachPublic x2) | 16.40 s | crashes in some runs; Linux: not measured right; macOS: wrong results too (bad N, Subscript), as on every build there | - |
+| wcspace: base, deep, procs 3 | 4 right of 5; 1 crashed (SIGBUS in allocateBlocksWithPurpose) | 17.17 s | mostly right at procs 4, crashes in some runs at 8 and more; Linux: not measured right | - |
+| wcspace: weak, deep, procs 3 | 3 right of 5; 2 crashed (SIGSEGV in allocateBlocksWithPurpose x2) | 17.59 s | right, but for a rare crash (localFreeBlocks); Linux: not measured right | - |
 
 Expectations (manifest.sh, finding): 13 of 13 rows match.
 
@@ -45,25 +45,25 @@ Builds:
 - `up-dc5d`: `upstream main dc5ddf163 (PR 267's merge)` (up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42), tree fc31b9846, built by common/build.sh (reused)
 - `weak`: `cc-suspects-weakcells` (fork:c08f29257f96ddf372c922937de3727da9dfad7d), tree e8ed21380, built by common/build.sh (reused)
 
-Peak memory per run (MB, from /usr/bin/time -l): largest 2658; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -l): largest 2663; each run's in runs.tsv.
 
 <details><summary>Crashes with a backtrace (14)</summary>
 
 ```
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 2: SIGSEGV, fault address 0x300000b22920, frames: MLton_threadFunc < MLton_threadFunc < MLton_main < start
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 4: SIGSEGV, fault address 0x30000417e4b8, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 6: SIGSEGV, fault address 0x3000022c1068, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 7: SIGSEGV, fault address 0x3000017c0030, frames: CC_filterPinned < CC_collectWithRoots < CC_collectAtRoot < Chunk_10
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 8: SIGSEGV, fault address 0x3000019f0bc0, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 9: SIGSEGV, fault address 0x300000ba25f8, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 10: SIGSEGV, fault address 0x30000581fad0, frames: MLton_threadFunc < MLton_threadFunc < MLton_main < start
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 11: SIGSEGV, fault address 0x300005c279f8, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 13: SIGSEGV, fault address 0x300005205068, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 15: SIGSEGV, fault address 0x3000056f6ad8, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
-wcspace: main, deep, procs 3 run 1: SIGBUS, fault address 0x2773800f3, frames: allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled
-wcspace: main, deep, procs 3 run 3: SIGSEGV, fault address 0xa1, frames: allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled
-wcspace: base, deep, procs 3 run 3: SIGBUS, fault address 0x2498000f3, frames: allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 1: SIGSEGV, fault address 0x30000016e0e8, frames: MLton_threadFunc < MLton_threadFunc < MLton_main < start
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 3: SIGSEGV, fault address 0x300000ea7198, frames: ES_foreachSuspect < ES_foreachSuspect < ES_clear < Chunk_10
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 6: SIGSEGV, fault address 0x30000241cd20, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 7: SIGSEGV, fault address 0x300001497bc8, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 9: SIGSEGV, fault address 0x300000fa1020, frames: MLton_threadFunc < MLton_threadFunc < MLton_main < start
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 10: SIGSEGV, fault address 0x3000037234e8, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 12: SIGSEGV, fault address 0x30000362c030, frames: CC_filterPinned < CC_collectWithRoots < CC_collectAtRoot < Chunk_10
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 13: SIGSEGV, fault address 0x300003ef7dd8, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 15: SIGSEGV, fault address 0x300002508030, frames: CC_filterPinned < CC_collectWithRoots < CC_collectAtRoot < Chunk_10
+wcspace: weak, deep, procs 3 run 1: SIGSEGV, fault address 0xc37a3580c4d, frames: allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled
+wcspace: main, deep, procs 3 run 3: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+wcspace: base, deep, procs 3 run 3: SIGBUS, fault address 0x1b55000f3, frames: allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled
 wcspace: main, deep, procs 3 run 5: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+wcspace: weak, deep, procs 3 run 5: SIGSEGV, fault address 0x331a8e583330, frames: allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled
 ```
 </details>
 

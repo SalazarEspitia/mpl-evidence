@@ -1,0 +1,12 @@
+gc-summary-live	gc-summary text, before	darwin-arm64	1 right of 1	0.10 s	right	-
+gc-summary-live	gc-summary text, before: counter lines	darwin-arm64	lines of live counters per run: 0; of always-0 counters: 6	-	no live counter lines, 6 always-0 ones	yes
+gc-summary-live	gc-summary json, before	darwin-arm64	1 right of 1	0.07 s	right	-
+gc-summary-live	gc-summary json, before: the JSON file	darwin-arm64	per run: doesn't parse (JSONDecodeError: Illegal trailing comma before end of object: line 1 c)	-	doesn't parse: it ends with ", }"	yes
+gc-summary-live	gc-summary text, after	darwin-arm64	1 right of 1	0.07 s	right	yes
+gc-summary-live	gc-summary text, after: counter lines	darwin-arm64	lines of live counters per run: 4; of always-0 counters: 0	-	live counter lines (4 per run on macOS and Linux), no always-0 ones	yes
+gc-summary-live	gc-summary json, after	darwin-arm64	1 right of 1	0.10 s	right	yes
+gc-summary-live	gc-summary json, after: the JSON file	darwin-arm64	per run: parses	-	parses	yes
+gc-summary-live	gc-summary text, main	darwin-arm64	1 right of 1	0.08 s	right	yes
+gc-summary-live	gc-summary text, main: counter lines	darwin-arm64	lines of live counters per run: 4; of always-0 counters: 0	-	live counter lines (4 per run on macOS and Linux), no always-0 ones	yes
+gc-summary-live	gc-summary json, main	darwin-arm64	1 right of 1	0.08 s	right	yes
+gc-summary-live	gc-summary json, main: the JSON file	darwin-arm64	per run: parses	-	parses	yes
