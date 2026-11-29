@@ -3,7 +3,8 @@
 A cost and space layer on the level-1 model of **design E** for MPLLang/mpl issue
 [115](https://github.com/MPLLang/mpl/issues/115), in [`../depth0-optE-rocq/`](../depth0-optE-rocq/) (read its README
 first). It proves the written proof's claim **S8**: the collections the policy starts before the boot cost
-O(A + G·A/m) together, A the bytes allocated, and the heap stays within a constant times the live data. It also
+O(A + G·A/m) together, A the bytes allocated, and size(H) stays within (1 + r)·S + (4/3)·U + m + C, S the size of H
+after the last collection. It also
 proves that every run of level 1 lifts to these layers, adds the IntInf chunk free, and bounds what one runtime
 call adds. The level-1 model isn't changed: these files import its modules and use its J5,
 `S4_collect_only_before_boot` and `init_state`, and restate nothing.
@@ -14,7 +15,7 @@ next thread. Threads made before the boot have no heap of their own, and the loc
 leaf heap, at the usual threshold. The code is SalazarEspitia/mpl
 [PR 34](https://github.com/SalazarEspitia/mpl/pull/34) (branch `gc-depth0-one-heap`), a prototype. The model
 follows E at 7ecbbee07; the PR's current tip (561d10e69) is the same commits rebased onto MPLLang/mpl main
-5677a3830, and in the files cited here only the `GC_state s` arguments that upstream's PRs 263 to 267 added differ,
+5677a3830, and in the files cited here only the `GC_state s` arguments that upstream's PRs 263 and 264 added differ (265 and 266 were already in b15d33857),
 with line numbers moved by up to seven lines. The line numbers below are 7ecbbee07's.
 
 The written proof cited is design E's (`depth0-optE-proof.md`, sections 4.4, 4.5 and 7.2), which isn't in this
@@ -23,7 +24,7 @@ repository.
 ## What is proved
 
 **Notation.** B the block size, m `minCollectionSize`, r = rn/rd `collectionThresholdRatio`, G the root slots
-(the globals, 5 per processor, 4 more); cost constants c0 (fixed per collection), cL (per survivor byte), cG (per
+(the globals, 5 per processor, 4 more; a free parameter, since the model doesn't count them); cost constants c0 (fixed per collection), cL (per survivor byte), cG (per
 root slot), cK (per chunk of H), cS (any other step). **A**: the sum of the rises of the allocation counter over
 the run's steps that aren't collections. **W**: the work of the collections the policy started. a: the counter (the
 running thread's, by level 1's J5). **S**: size(H) just after the last collection (the survivors in whole chunks);
@@ -44,8 +45,8 @@ for the space bounds).
   size(H) = S + a + U exactly.
 - **Completeness against level 1.** Every run of level 1 before the boot with sizes given to its chunks lifts to a
   run of the cost layer, and of the space layer, with the same state and the counters as these layers define them,
-  under the named hypotheses below. So the bounds hold for those runs. The hypotheses aren't contradictory: the
-  start of every run satisfies them.
+  under the named hypotheses below. So the bounds hold for those runs. The hypotheses aren't contradictory: a start
+  satisfies them (one processor, `init_state 1`, every chunk a block).
 - **The IntInf chunk free.** With the free of an oversized IntInf chunk as a step: J1 to J5 hold after it, and the
   work and space bounds hold with A taken net of the frees.
 - **What one runtime call adds (the bound on C).** With the runtime calls as steps, a check provably precedes every
@@ -82,7 +83,7 @@ The extensions:
 | completeness | `crun_reachable`, `srun_reachable` | a sized run is a level-1 run |
 | completeness | `lift_cost`, `lift_cost_bounds` | every sized run of level 1 is a run of the cost layer with A its counter's rises; so m·N ≤ 4A, counter ≤ A, B·m·W ≤ κ·A |
 | completeness | `lift_space`, `lift_space_bound` | the same for the space layer, with the two space hypotheses; so the space bound holds (r ≥ 1) |
-| completeness | `crun_init_exists` | the start of every run satisfies the hypotheses |
+| completeness | `crun_init_exists` | a start satisfies the hypotheses (one processor, `init_state 1`, every chunk a block) |
 | IntInf free | `inv_ifree` (`IntInf.v`) | J1 to J5 hold after the free |
 | IntInf free | `xreach_ixreach`, `yreach_iyreach` | every run of the cost (space) layer is one of the layer with the free |
 | IntInf free | `S8F_total_work`, `S8F_collection_count`, `S8F_counter_le_allocated` | with frees, A net of them: B·m·W ≤ κ·A, m·N ≤ 4A, counter ≤ A |
@@ -102,8 +103,8 @@ The extensions:
 
 - **What level 1 can't say, since it has no sizes.** In `Cost.v` and `Space.v` these are premises of the layers'
   steps. For the lift (`Complete.v`) they are named hypotheses of a sized run, on a sizing `sz s c` (the bytes of
-  chunk c in state s), each kept to what the layer's step needs, and none restricts level 1's state change itself
-  (`crun_reachable`):
+  chunk c in state s), each kept to what the layer's step needs. They add no step beyond level 1's (`crun_reachable`); they fix
+  only what level 1 leaves free: sizes, the finiteness of H's chunks, the counted bytes, the survivor count:
   - `HZ_fin`: H has finitely many chunks at the start and after each collection. Level 1 doesn't bound the
     chunk table at the start, and its collection's to-space is any set of fresh chunks; every other step adds at
     most one chunk (proved, `chunks_monotone`).
@@ -141,13 +142,16 @@ The extensions:
   live stack, a chunk per large sequence), which needs object sizes per chunk.
 - **Not modelled:** the rounding of `ratio * L′` in double; the bytes a step that isn't a collection copies
   (`copyStack`, a grown stack), which are mutator work; the keep branch of the IntInf epilogue
-  (`int-inf.c:226-234`), which changes neither the counter nor size(H) (read in the code).
+  (`int-inf.c:226-234`): its own changes (the chunk stays, maybe marked single-object; the thread goes back to
+  `prev`) change neither the counter nor size(H) (read in the code); its extend when there is no `prev` (`:232`) is
+  the budget's second extend (`KIntInf`, below).
 
 ## Findings
 
 - **The work bound holds as written**, with the constants made exact: W ≤ 4(cL + cK/B)·A + 4(c0 + cG·G)·A/m, at
   most 4A/m collections. Lemma 2's two facts (size(H) ≤ 4a, a ≥ m/4) are exactly the trigger's tests at
-  `hierarchical-heap.c:1398-1403`; the ratio test (`:1386`) isn't needed for the work. The fixed cost per
+  `hierarchical-heap.c:1395-1403`; the proof uses neither the ratio test (`:1383-1384`) nor the size test
+  (`:1419-1420`). The fixed cost per
   collection c0 adds a term in A/m, which the written O(A + G·A/m) absorbs.
 - **The written proof's space sentence (7.2, "Space") uses one S for two collections.** It says that during a
   collection the to-space adds the next S, for "at most about (r + 2)·S + m (plus 4u/3)". What is proved: at a
@@ -156,8 +160,7 @@ The extensions:
   collection. So (r + 2)·S + m holds when the live data doesn't grow (S′ ≤ S), and (r + 2)·max(S, S′) + m in
   general, plus 4U/3 and C. The part before the collection agrees with the written S + u + max(r·L′, (S + u)/3, m);
   its four cases are the trigger's four tests, and it needs r ≥ 1/3 (the code enforces r ≥ 1). The written proof
-  marked the constant as inferred; it is now proved, in this form. The written proof carries a correction note
-  that says this.
+  marked the constant as inferred; it is now proved, in this form.
 - **C was bounded too low in an earlier reading** ("a stack chunk and an allocation chunk, or a large sequence's
   own chunk"). One call adds, after its check, the ensure's grown stack chunk and allocation chunk
   (`local-heap.c:126-155`), **and then** what its caller adds (read in the code):
@@ -167,8 +170,7 @@ The extensions:
   - an IntInf primitive, the epilogue's chunk (`int-inf.c:210` or `:232`).
 
   Proved: at most one grown stack chunk and three counted chunks (three only for a copy, through its one
-  inferred budget entry; two otherwise), so C ≤ cs + 3·ca. The written proof's correction note says "plus C" and
-  isn't affected.
+  inferred budget entry; two otherwise), so C ≤ cs + 3·ca.
 - **A net of the IntInf free is right**, and what the free takes off is what the counter lost, min(chunk size, a)
   (`int-inf.c:222-223`), not the chunk's size. With it the work bounds still hold, which is stronger than with A
   gross. The two coincide when the chunk freed was counted since the last collection, which the call structure
@@ -184,7 +186,7 @@ Files are under `runtime/gc/` at 7ecbbee07.
 
 | Model | C |
 |---|---|
-| the trigger `policy`: rn·L′ ≤ rd·a, m ≤ 4a, size ≤ 4a, m ≤ size | `HM_HH_desiredCollectionScope` (`hierarchical-heap.c:1372-1440`) before the boot (no deque, the root heap, scope 0, no ancestor): the tests at `:1386-1387`, `:1398-1403` (budget 4a), `:1422`; a and L′ the running thread's two counters; r = 8 and m = 1 MiB by default (`init.c:549-550`), r ≥ 1 (`init.c:427`) |
+| the trigger `policy`: rn·L′ ≤ rd·a, m ≤ 4a, size ≤ 4a, m ≤ size | `HM_HH_desiredCollectionScope` (`hierarchical-heap.c:1372-1440`) before the boot (no deque, the root heap, scope 0, no ancestor): the tests at `:1383-1387`, `:1395-1403` (budget 4a), `:1419-1420`; a and L′ the running thread's two counters; r = 8 and m = 1 MiB by default (`init.c:549-550`), r ≥ 1 (`init.c:427`) |
 | a policy collection must pass `policy`; a forced one passes nothing | `local-heap.c:91-96`: scope 0 when forced, else the trigger's result; forced is `GC_collect`'s `force` (`MLton.GC.collect`) |
 | size(H) = `hsz`: the sizes of the chunks whose level head is H | `HM_getChunkListSize(HM_HH_getChunkList(hh))` (`chunk.c:472-475`) |
 | every chunk ≥ B, sizes fixed while a chunk stays | chunks are whole blocks |
@@ -194,7 +196,7 @@ Files are under `runtime/gc/` at 7ecbbee07.
 | U, uncounted chunks | `growStackCurrent`'s chunk (`garbage-collection.c:73-94`) |
 | `YCheck`, the trigger saying "don't collect", resets C | `HM_ensureHierarchicalHeapAssurances` (`local-heap.c:91-96`), before every chunk the runtime adds |
 | `chunks_monotone`: four steps add one chunk each | `hierarchical-heap.c:635` (`HM_HH_extend`), `sequence-allocate.c:100`, `new-object.c:296` (via `:117`), `garbage-collection.c:85` |
-| `HZ_count`: `SAlloc`, `SCopyCurrent` count nothing | `newObject` (`new-object.c:15-61`) and `newThread` (`:168-170`) don't call `HM_HH_addRecentBytesAllocated`; `HM_HH_updateValues` counts only statistics (`hierarchical-heap.c:1284-1303`) |
+| `HZ_count`: `SAlloc`, `SCopyCurrent` count nothing | `newObject` (`new-object.c:15-61`) and `newThread` (`:168-170`) don't call `HM_HH_addRecentBytesAllocated` directly (`newObject`'s block-crossing extend, `:40`, is an `SExtend`); `HM_HH_updateValues` counts only statistics (`hierarchical-heap.c:1284-1303`) |
 | `ifree`, the IntInf free | `leaveOversizedChunk` (`int-inf.c:174-254`): the chunk before (`:207-209`) or a fresh one (`:210`), the copy (`:212-218`), the counter (`:221-223`), the unlink and free (`:224-225`) |
 | `zstep`: a call opens with a check or a collection; chunks only while open, within the kind's budget; return | `local-heap.c:91-103` (the check, or the forced or policy collection), `:126-138` (grow), `:143-155` (extend) |
 | `KCollect`, `KSwitch`: grow + extend | `garbage-collection.c:190`, `switch-thread.c:217` (nothing after the ensure adds a chunk) |

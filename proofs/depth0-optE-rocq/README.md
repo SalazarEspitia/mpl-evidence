@@ -13,7 +13,8 @@ leaf heap, with the globals and the threads `GC_state` holds as extra roots. The
 
 **Which commit.** The model follows E at 7ecbbee07 (14 commits on MPLLang/mpl main b15d33857). The PR's current tip
 (561d10e69) is the same 14 commits rebased onto main 5677a3830. In the files this model cites, the rebase changed
-only the `GC_state s` arguments that upstream's PRs 263 to 267 added, and line numbers by up to seven lines. The
+only the `GC_state s` arguments that upstream's PRs 263 and 264 added (265 and 266 were already in b15d33857), and
+line numbers by up to seven lines. The
 line numbers below are 7ecbbee07's.
 
 **The written proof.** The model mechanizes a written proof of design E made by reading the code
@@ -130,12 +131,13 @@ runtime state can't derive.
   checked exhaustively).
 - **The Q_p objects must point nowhere into H**, as the written proof's 4.2 says: the collector doesn't scan
   them, so such a pointer would dangle after a collection. It is part of the invariant, and holds.
-- **Side observation, outside the model, not checked (inferred):** `Proc_signalInitialization`
-  (`processor.c:47-52`) stores `Proc_initializedCount = 1` and then `Proc_beginInit = TRUE` as two plain
-  `volatile` stores. On a weakly ordered machine (arm64) a waiting processor might see the second before the first,
-  and its `__sync_add_and_fetch` (`:34`) could then be overwritten by the store of 1, so the count would not reach
-  the processor count and the start would hang. This is `main`'s code, not E's, and a liveness question; no run
-  has shown it.
+- **Outside the model:** `Proc_signalInitialization` (`processor.c:47-52` at 7ecbbee07, `:33-38` on main)
+  stores `Proc_initializedCount = 1` and then `Proc_beginInit = TRUE` as two plain `volatile` stores. On a weakly
+  ordered processor (arm64) a waiting processor could see the flag first; its `__sync_add_and_fetch` (`:34`, `:26`
+  on main) would then be overwritten by the store of 1, and start-up would hang. This is `main`'s code, not E's.
+  SalazarEspitia/mpl [PR 40](https://github.com/SalazarEspitia/mpl/pull/40) makes the flag a release store and an
+  acquire load. It is a robustness fix: no run has shown the hang, and a stress test of the sequence lost no
+  increment in 800,000 trials.
 
 ## How the model relates to the C
 
@@ -148,7 +150,7 @@ Steps are in `Model.v` (25 kinds); files are under `runtime/gc/` at 7ecbbee07 un
 | `SAllocLarge` | a large sequence's chunk (`sequence-allocate.c:100`) |
 | `SWrite` | a store and the write barrier's same-level-head return (`assign.c:167-171`); the cross-heap case is abstract |
 | `SSetGlobal`, `SSetSlot`, `SReadSlot` | stores to globals; `Prim.setSaved`, `setCallFromCHandlers`, `setSignalHandlers`; `Prim.saved` (`GC_getSavedThread`, `gc_state.c:379-391`) |
-| `SCopyBegin`, `SCopyEnd` | `copyThreadWithHeap` (`copy-thread.c:40-85`): savedThread at `:51`, `newThreadInCurrentHeap` (`new-object.c:178-184`; `newThreadWithStack` `:92-166`, the stack counted at `:124-125`) or `newThreadWithHeap` (`:58`), `copyStack` (`:65-67`), the slot cleared (`:60`) |
+| `SCopyBegin`, `SCopyEnd` | `copyThreadWithHeap` (`copy-thread.c:40-85`): savedThread at `:51`, `newThreadInCurrentHeap` (`new-object.c:178-184`; `newThreadWithStack` `:92-166`, the stack counted at `:124-125`) or `newThreadWithHeap` (`copy-thread.c:58`), `copyStack` (`:65-67`), the slot cleared (`:60`) |
 | `SCopyCurrent` | `GC_copyCurrentThread` (`copy-thread.c:87-114`), `newThread` (`new-object.c:168-170`) |
 | `SGrowStack` | `growStackCurrent` (`garbage-collection.c:15`; the new chunk at `:73-94`) |
 | `handover` | `handOverHeapExceptSyncDepths` (`switch-thread.c:10-27`) as called by `handOverHeapBeforeBoot` (`:58-83`) |

@@ -15,17 +15,20 @@ next thread. Threads made before the boot have no heap of their own, and the loc
 leaf heap. The code is SalazarEspitia/mpl [PR 34](https://github.com/SalazarEspitia/mpl/pull/34) (branch
 `gc-depth0-one-heap`), a prototype. The model follows E at 7ecbbee07; the PR's current tip (561d10e69) is the same
 commits rebased onto MPLLang/mpl main 5677a3830, and in the files cited here only the `GC_state s` arguments that
-upstream's PRs 263 to 267 added differ, with line numbers moved by up to seven lines. The line numbers below are
+upstream's PRs 263 and 264 added differ (265 and 266 were already in b15d33857), with line numbers moved by up to seven lines. The line numbers below are
 7ecbbee07's.
 
-The written proofs cited are design E's (`depth0-optE-proof.md`, sections 7.1 and 7.2) and option 1's
-(`depth0-opt1-proof.md`, lemma 4.2, which E's 7.1 takes over); neither is in this repository.
+The written proofs cited are design E's (`depth0-optE-proof.md`, sections 7.1 and 7.2) and that of option 1, the
+other design that collects the root heap before the boot (SalazarEspitia/mpl
+[PR 35](https://github.com/SalazarEspitia/mpl/pull/35); `depth0-opt1-proof.md`, lemma 4.2, which E's 7.1 takes
+over). Neither is in this repository; each label is explained where it's used.
 
 ## What is proved
 
 - **L1, weak pointers are strong before the boot.** In a reachable state, a collection of H keeps the target of
   every weak pointer of an object reachable from the roots, and the weak field still holds it. Before the boot,
-  the target of a weak pointer of a live object is live, so `MLton.Weak.get` never returns `NONE` then.
+  the target of a weak pointer of a live object is live, so `MLton.Weak.get` never returns `NONE` then
+  (inferred: `MLton.Weak` itself isn't modelled).
 - **S7, the part that is E's: no grace period is needed.** In every reachable state of the heap-record model,
   every record that a live chunk's level head leads to, through any number of parent links, is live. So after a
   collection of H no chunk leads to the record it retired, and a processor that reads level heads afterwards
@@ -64,8 +67,8 @@ The written proofs cited are design E's (`depth0-optE-proof.md`, sections 7.1 an
 
 - **Weak pointers:** the weak object's layout and `MLton.Weak` itself; the collections after the boot, where weak
   pointers are weak; the concurrent collector, which runs only after the boot.
-- **Heap records:** the reclamation protocol itself (epochs, announcements, the quiescent bit, the fence of option
-  1's fix, the reader's two loads on ARM). `Ebr.v` shows only the part option 1's lemma 4.2 adds for E: a record is
+- **Heap records:** the reclamation protocol itself (epochs, announcements, the quiescent bit, the fence in option
+  1's quiescent wait, the reader's two loads on ARM). `Ebr.v` shows only the part option 1's lemma 4.2 adds for E: a record is
   retired only when no chunk can lead to it. A reader that took a record pointer *before* the retirement and still
   holds it is the reclamation protocol's job; before the boot a waiting processor holds none (option 1's 4.1).
 - Path compression in the union-find isn't modelled (it only shortens paths among live records).

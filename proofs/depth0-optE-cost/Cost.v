@@ -60,11 +60,11 @@ Record X := mkX {
 Definition hsz (x : X) : nat := sumsz (csz x) (hc x).
 Definition kc (x : X) : nat := length (hc x).
 
-(** ** The trigger (hierarchical-heap.c:1386-1423, before the boot) *)
+(** ** The trigger (hierarchical-heap.c:1383-1420, before the boot) *)
 
 (** Before the boot the scope is 0 and H has no ancestor, so [HM_HH_desiredCollectionScope]
-    collects exactly when: not [a < ratio * L'] (:1386), not [4a < m] and not
-    [size(H) > 4a] (:1398-1403), not [size(H) < m] (:1422); [a], [L'] the running thread's
+    collects exactly when: not [a < ratio * L'] (:1383-1384), not [4a < m] and not
+    [size(H) > 4a] (:1395-1403), not [size(H) < m] (:1419-1420); [a], [L'] the running thread's
     [bytesAllocatedSinceLastCollection] and [bytesSurvivedLastCollection]. *)
 Definition policy (tr : Thr) (size : nat) : Prop :=
   rn * th_surv tr <= rd * th_alloc tr /\ m <= 4 * th_alloc tr /\
