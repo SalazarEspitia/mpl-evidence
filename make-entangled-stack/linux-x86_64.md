@@ -1,6 +1,6 @@
 ### make_entangled's recursion and the C stack (issue 269): upstream main against fork PR 38
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-28 18:00 UTC, 53 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-29 00:57 UTC, 60 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -8,15 +8,15 @@ Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-28 18
 | t269, fix, procs 4, n 20000 | 3 right of 3 | 0.01 s | all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10) | yes |
 | t269, main, procs 4, n 100000 | 3 right of 3 | 0.03 s | right on Linux at procs 4 (9 of 10; it crashes at procs 16); on macOS's 512 KiB worker stacks some runs overflow (procs 8: 4 of 10 right) | - |
 | t269, fix, procs 4, n 100000 | 3 right of 3 | 0.03 s | all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10) | yes |
-| t269, main, procs 4, n 500000 | 2 right of 3; 1 crashed (SIGSEGV) | 0.09 s | crashes on Linux (procs 4: 0 of 5, SIGSEGV, the stack guard); macOS procs 8: 1 of 10 right (SIGBUS) | yes |
-| t269, fix, procs 4, n 500000 | 3 right of 3 | 0.12 s | all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10) | yes |
-| t269 debug runtime, fix, procs 4, n 20000 | 2 right of 2 | 5.20 s | all right, no assertion (Linux 3 of 3 at procs 4; macOS 5 of 5) | yes |
-| wide vlist, main, procs 4 | 1 right of 2; 1 crashed (SIGSEGV) | 0.12 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
-| wide vlist, fix, procs 4 | 2 right of 2 | 0.15 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | yes |
-| wide vtup2, main, procs 4 | 2 right of 2 | 0.17 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
-| wide vtup2, fix, procs 4 | 2 right of 2 | 0.17 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | yes |
-| wide vvec1, main, procs 4 | 2 right of 2 | 0.34 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
-| wide vvec1, fix, procs 4 | 2 right of 2 | 0.38 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | yes |
+| t269, main, procs 4, n 500000 | 1 right of 3; 2 crashed (SIGSEGV x2) | 0.07 s | crashes on Linux (procs 4: 0 of 5, SIGSEGV, the stack guard); macOS procs 8: 1 of 10 right (SIGBUS) | yes |
+| t269, fix, procs 4, n 500000 | 3 right of 3 | 0.10 s | all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10) | yes |
+| t269 debug runtime, fix, procs 4, n 20000 | 2 right of 2 | 6.81 s | all right, no assertion (Linux 3 of 3 at procs 4; macOS 5 of 5) | yes |
+| wide vlist, main, procs 4 | 2 right of 2 | 0.12 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
+| wide vlist, fix, procs 4 | 2 right of 2 | 0.13 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | yes |
+| wide vtup2, main, procs 4 | 2 right of 2 | 0.18 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
+| wide vtup2, fix, procs 4 | 2 right of 2 | 0.18 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | yes |
+| wide vvec1, main, procs 4 | 2 right of 2 | 0.38 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
+| wide vvec1, fix, procs 4 | 2 right of 2 | 0.39 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | yes |
 
 Expectations (manifest.sh, finding): 8 of 8 rows match.
 
@@ -28,12 +28,5 @@ Builds:
 - `main`: `upstream main 5677a3830` (up:5677a3830ffc7fd3ce7cf99750b6a89940fee150), tree dcc9ff2ce, built by common/build.sh (fresh)
 - `mes`: `fix-make-entangled-worklist (fork PR 38)` (fork:9d284b36d68724d2a603dcc291cbc5d5e1487d14), tree 25bb16487, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 366; each run's in runs.tsv.
-
-<details><summary>Crashes with a backtrace (1)</summary>
-
-```
-wide vlist, main, procs 4 run 1: SIGSEGV, fault address 0x8, frames: none
-```
-</details>
+Peak memory per run (MB, from /usr/bin/time -v): largest 380; each run's in runs.tsv.
 

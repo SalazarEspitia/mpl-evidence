@@ -1,0 +1,6 @@
+cgc-stale-marks	mutate, before, procs 4, cc-seq-threshold-ratio 2	linux-x86_64	0 right of 5; 5 crashed (SIGSEGV in Chunk_1 x5)	-	wrong or crashed in most runs (macOS procs 4: 2 of 8 right, and 0 of 6; Linux, PR 258's heads: 0 of 8 right)	yes
+cgc-stale-marks	mutate, after, procs 4, cc-seq-threshold-ratio 2	linux-x86_64	5 right of 5	34.61 s	right in every run (macOS 8 of 8 at procs 4 and 2; Linux 8 of 8)	yes
+cgc-stale-marks	mutate, main, procs 4, cc-seq-threshold-ratio 2	linux-x86_64	5 right of 5	35.60 s	right in every run (macOS 8 of 8 at procs 4 and 2; Linux 8 of 8)	yes
+cgc-stale-marks	cgc-stale-marks, before, procs 4	linux-x86_64	0 right of 10; 10 crashed (SIGSEGV in Chunk_5 x4, SIGSEGV in Chunk_1 x6)	-	crashes (macOS: 13 of 13, SIGSEGV; Linux, on the main before PR 258: 0, 4 and 1 of 5 right)	yes
+cgc-stale-marks	cgc-stale-marks, after, procs 4	linux-x86_64	10 right of 10	0.28 s	right in every run	yes
+cgc-stale-marks	cgc-stale-marks, main, procs 4	linux-x86_64	10 right of 10	0.28 s	right in every run	yes

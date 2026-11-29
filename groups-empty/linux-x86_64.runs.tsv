@@ -1,10 +1,10 @@
 shift 24191 bits, main	right	5		2	0
 shift 24191 bits, fix	right	5		2	0
-shift 24192 bits, main	crashed	2192	compile fails: restrictAllocInBlock: groups empty	673	1
+shift 24192 bits, main	crashed	2388	compile fails: restrictAllocInBlock: groups empty	673	1
 shift 24192 bits, fix	right	5		2	0
-shift 24223 bits, main	crashed	2150	compile fails: restrictAllocInBlock: groups empty	673	1
-shift 24223 bits, fix	right	4		2	0
-shift 25600 bits, main	crashed	2168	compile fails: restrictAllocInBlock: groups empty	673	1
-shift 25600 bits, fix	right	5		2	0
-regression test int-inf.const-shift, main	crashed	2202	compile fails: restrictAllocInBlock: groups empty	672	1
+shift 24223 bits, main	crashed	2411	compile fails: restrictAllocInBlock: groups empty	673	1
+shift 24223 bits, fix	right	5		2	0
+shift 25600 bits, main	crashed	2365	compile fails: restrictAllocInBlock: groups empty	673	1
+shift 25600 bits, fix	right	6		2	0
+regression test int-inf.const-shift, main	crashed	2386	compile fails: restrictAllocInBlock: groups empty	671	1
 regression test int-inf.const-shift, fix	right	5		2	0

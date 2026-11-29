@@ -1,36 +1,36 @@
 ### Stale suspect entries (issues 260, 261): the base against weak cells, the parallel clear, heap placement, and wcspace
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-28 18:16 UTC, 1016 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1018-aws x86_64, 4 cores), 2026-11-29 01:15 UTC, 912 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| msvspots: base, procs 2 | 2 right of 10; 8 crashed (SIGSEGV in CC_tryUnpinOrKeepPinned x2, SIGSEGV in Chunk_3 x6) | 6.07 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | yes |
-| msvspots: weak, procs 2 | 10 right of 10 | 5.88 s | all right (80 of 80 on that machine) | yes |
-| msvspots: base, procs 4 | 4 right of 10; 6 crashed (SIGSEGV in saveNoForward x2, SIGSEGV in CC_tryUnpinOrKeepPinned x4) | 4.65 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | yes |
-| msvspots: weak, procs 4 | 10 right of 10 | 4.53 s | all right (80 of 80 on that machine) | yes |
-| msvspots: base, procs 4, frequent collections | 5 right of 10; 5 crashed (SIGSEGV in CC_tryUnpinOrKeepPinned, SIGSEGV in clear_suspect x2, SIGSEGV in Chunk_3 x2) | 9.45 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | yes |
-| msvspots: weak, procs 4, frequent collections | 10 right of 10 | 9.48 s | all right (80 of 80 on that machine) | yes |
-| parallel clear: base, plain, procs 1, early collections | 5 right of 5 | 4.48 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, plain, procs 1, early collections | 5 right of 5 | 4.58 s | all right | yes |
-| parallel clear: base, plain, procs 2 | 4 right of 5; 1 crashed (SIGSEGV in Assignable_writeBarrier) | 3.60 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, plain, procs 2 | 5 right of 5 | 3.71 s | all right | yes |
-| parallel clear: base, plain, procs 4 | 2 right of 5; 3 crashed (SIGSEGV in Assignable_writeBarrier x3) | 4.28 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, plain, procs 4 | 5 right of 5 | 4.39 s | all right | yes |
-| parallel clear: base, half, procs 1, early collections | 5 right of 5 | 4.54 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, half, procs 1, early collections | 5 right of 5 | 4.66 s | all right | yes |
-| parallel clear: base, half, procs 2 | 3 right of 5; 2 crashed (SIGSEGV in Assignable_writeBarrier x2) | 3.64 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, half, procs 2 | 5 right of 5 | 3.76 s | all right | yes |
-| parallel clear: base, tree, procs 4 | 5 right of 5 | 0.91 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, tree, procs 4 | 5 right of 5 | 0.95 s | all right | yes |
-| parallel clear: base, big, procs 2 | 5 right of 5 | 4.34 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
-| parallel clear: weak, big, procs 2 | 5 right of 5 | 4.40 s | all right | yes |
-| parallel clear: stale entries weak cells met and dropped, all runs | 2980425 pointing into freed chunks, 0 at forwarded objects | - | above 0: each is a write the base makes into freed or moved memory (about 200,000 in one plain run at 2 processors) | yes |
-| heap placement: default | 9 right of 15; 6 crashed (SIGSEGV in CC_tryUnpinOrKeepPinned x5, SIGSEGV in Chunk_3) | 4.25 s | Linux: in between (24 of 50 right on our 16-core (32-thread) x86-64 machine); macOS: right (5 of 5) | - |
-| heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000) | 15 right of 15 | 4.25 s | all right (Linux 50 of 50, macOS 5 of 5) | yes |
-| heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) | 2 right of 15; 13 crashed (SIGSEGV in Chunk_3 x4, SIGSEGV in CC_tryUnpinOrKeepPinned x6, SIGSEGV in clear_suspect x2, SIGSEGV in saveNoForward) | 4.25 s | crashes in most runs (Linux 4 of 50 right, macOS 2 of 5) | yes |
-| wcspace: main, deep, procs 4 | 3 right of 5; 2 crashed (SIGSEGV in HM_foreachPublic x2) | 11.34 s | crashes in some runs; Linux: 18 of 30 (crashes mostly at 0x18 in HM_foreachPublic) right; macOS: wrong results too (bad N, Subscript), as on every build there | yes |
-| wcspace: base, deep, procs 4 | 5 right of 5 | 11.17 s | mostly right at procs 4, crashes in some runs at 8 and more; Linux: 9 of 10 right | - |
-| wcspace: weak, deep, procs 4 | 4 right of 5; 1 crashed (SIGSEGV in localFreeBlocks) | 11.35 s | right, but for a rare crash (localFreeBlocks); Linux: 19 of 20 right | yes |
+| msvspots: base, procs 2 | 3 right of 10; 7 crashed (SIGSEGV in Chunk_3 x6, SIGSEGV in CC_tryUnpinOrKeepPinned) | 7.36 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | yes |
+| msvspots: weak, procs 2 | 10 right of 10 | 6.94 s | all right (80 of 80 on that machine) | yes |
+| msvspots: base, procs 4 | 2 right of 10; 8 crashed (SIGSEGV in Chunk_3 x5, SIGSEGV in CC_tryUnpinOrKeepPinned x2, SIGSEGV in clear_suspect) | 4.16 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | yes |
+| msvspots: weak, procs 4 | 10 right of 10 | 3.55 s | all right (80 of 80 on that machine) | yes |
+| msvspots: base, procs 4, frequent collections | 3 right of 10; 7 crashed (SIGSEGV in CC_tryUnpinOrKeepPinned, SIGSEGV in tryUnmarkAndAddToWorkList, SIGSEGV in clear_suspect x4, SIGSEGV in Chunk_3) | 8.54 s | Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right | yes |
+| msvspots: weak, procs 4, frequent collections | 10 right of 10 | 8.08 s | all right (80 of 80 on that machine) | yes |
+| parallel clear: base, plain, procs 1, early collections | 5 right of 5 | 3.64 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, plain, procs 1, early collections | 5 right of 5 | 3.87 s | all right | yes |
+| parallel clear: base, plain, procs 2 | 5 right of 5 | 2.80 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, plain, procs 2 | 5 right of 5 | 3.47 s | all right | yes |
+| parallel clear: base, plain, procs 4 | 5 right of 5 | 2.88 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, plain, procs 4 | 5 right of 5 | 3.39 s | all right | yes |
+| parallel clear: base, half, procs 1, early collections | 5 right of 5 | 3.73 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, half, procs 1, early collections | 5 right of 5 | 3.92 s | all right | yes |
+| parallel clear: base, half, procs 2 | 5 right of 5 | 3.56 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, half, procs 2 | 5 right of 5 | 3.56 s | all right | yes |
+| parallel clear: base, tree, procs 4 | 5 right of 5 | 0.69 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, tree, procs 4 | 5 right of 5 | 0.77 s | all right | yes |
+| parallel clear: base, big, procs 2 | 5 right of 5 | 3.21 s | mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine) | - |
+| parallel clear: weak, big, procs 2 | 5 right of 5 | 3.20 s | all right | yes |
+| parallel clear: stale entries weak cells met and dropped, all runs | 304851 pointing into freed chunks, 0 at forwarded objects | - | above 0: each is a write the base makes into freed or moved memory (about 200,000 in one plain run at 2 processors) | yes |
+| heap placement: default | 6 right of 15; 9 crashed (SIGSEGV in CC_tryUnpinOrKeepPinned x5, SIGSEGV in clear_suspect, SIGSEGV in Chunk_3 x3) | 4.11 s | Linux: in between (24 of 50 right on our 16-core (32-thread) x86-64 machine); macOS: right (5 of 5) | - |
+| heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000) | 15 right of 15 | 4.13 s | all right (Linux 50 of 50, macOS 5 of 5) | yes |
+| heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) | 0 right of 15; 15 crashed (SIGSEGV in Chunk_3 x9, SIGSEGV in CC_tryUnpinOrKeepPinned x6) | - | crashes in most runs (Linux 4 of 50 right, macOS 2 of 5) | yes |
+| wcspace: main, deep, procs 4 | 1 right of 5; 4 crashed (SIGSEGV in HM_foreachPublic x3, SIGSEGV in CC) | 10.01 s | crashes in some runs; Linux: 18 of 30 (crashes mostly at 0x18 in HM_foreachPublic) right; macOS: wrong results too (bad N, Subscript), as on every build there | yes |
+| wcspace: base, deep, procs 4 | 5 right of 5 | 9.71 s | mostly right at procs 4, crashes in some runs at 8 and more; Linux: 9 of 10 right | - |
+| wcspace: weak, deep, procs 4 | 5 right of 5 | 10.21 s | right, but for a rare crash (localFreeBlocks); Linux: 19 of 20 right | yes |
 
 Expectations (manifest.sh, finding): 18 of 18 rows match.
 
@@ -45,57 +45,60 @@ Builds:
 - `up-dc5d`: `upstream main dc5ddf163 (PR 267's merge)` (up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42), tree fc31b9846, built by common/build.sh (fresh)
 - `weak`: `cc-suspects-weakcells` (fork:c08f29257f96ddf372c922937de3727da9dfad7d), tree e8ed21380, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 2460; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 3968; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (47)</summary>
+<details><summary>Crashes with a backtrace (50)</summary>
 
 ```
-msvspots: base, procs 2 run 1: SIGSEGV, fault address 0x73a989e91030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-msvspots: base, procs 2 run 2: SIGSEGV, fault address 0x760783152a80, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-msvspots: base, procs 2 run 3: SIGSEGV, fault address 0x7b9bb5e91030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-msvspots: base, procs 2 run 5: SIGSEGV, fault address 0x7772ae0b3238, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
-msvspots: base, procs 2 run 6: SIGSEGV, fault address 0x75ee278eb9fb, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-msvspots: base, procs 2 run 8: SIGSEGV, fault address 0x7792b5ce3663, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-msvspots: base, procs 2 run 9: SIGSEGV, fault address 0x76a2bdaef988, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-msvspots: base, procs 2 run 10: SIGSEGV, fault address 0x71bd27730e00, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-msvspots: base, procs 4 run 1: SIGSEGV, fault address 0x77193ff8b030, frames: saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots
-msvspots: base, procs 4 run 2: SIGSEGV, fault address 0x78bd88eda030, frames: saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots
-msvspots: base, procs 4 run 6: SIGSEGV, fault address 0x76a59dd24030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-msvspots: base, procs 4 run 7: SIGSEGV, fault address 0x7aedb94a6030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-msvspots: base, procs 4 run 8: SIGSEGV, fault address 0x76ac88595030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-msvspots: base, procs 4 run 10: SIGSEGV, fault address 0x72918584a030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-msvspots: base, procs 4, frequent collections run 3: SIGSEGV, fault address 0x7da28e5bd030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-msvspots: base, procs 4, frequent collections run 4: SIGSEGV, fault address 0x716aae7adad8, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
-msvspots: base, procs 4, frequent collections run 5: SIGSEGV, fault address 0x7c5c35e311c0, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-msvspots: base, procs 4, frequent collections run 9: SIGSEGV, fault address 0x7d3591b8e6d8, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
-msvspots: base, procs 4, frequent collections run 10: SIGSEGV, fault address 0x71b4997b6b38, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
-parallel clear: base, plain, procs 2 run 4: SIGSEGV, fault address 0x78df9c302000, frames: Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc
-parallel clear: base, plain, procs 4 run 1: SIGSEGV, fault address 0x754e85c5c000, frames: Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc
-parallel clear: base, plain, procs 4 run 2: SIGSEGV, fault address 0x70661eee2000, frames: Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc
-parallel clear: base, plain, procs 4 run 3: SIGSEGV, fault address 0x7aa72052d000, frames: Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc
-parallel clear: base, half, procs 2 run 1: SIGSEGV, fault address 0x7d70b2254000, frames: Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main
-parallel clear: base, half, procs 2 run 3: SIGSEGV, fault address 0x7ea030175000, frames: Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main
-heap placement: default run 1: SIGSEGV, fault address 0x7ac384b28030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 1: SIGSEGV, fault address 0x30000269b790, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-heap placement: default run 2: SIGSEGV, fault address 0x738ab8ba5030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 2: SIGSEGV, fault address 0x300006094150, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 3: SIGSEGV, fault address 0x300004f2fdb3, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 4: SIGSEGV, fault address 0x300002fc6030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 5: SIGSEGV, fault address 0x300000c41030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 6: SIGSEGV, fault address 0x300001573030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 7: SIGSEGV, fault address 0x30000186c588, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
-heap placement: default run 8: SIGSEGV, fault address 0x70f8ad9fb49b, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 8: SIGSEGV, fault address 0x300000519030, frames: saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 10: SIGSEGV, fault address 0x300006b1e030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 11: SIGSEGV, fault address 0x3000028e1030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-heap placement: default run 12: SIGSEGV, fault address 0x7eb99e11c030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 12: SIGSEGV, fault address 0x3000027b5148, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
-heap placement: default run 13: SIGSEGV, fault address 0x76cbb16c0030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 13: SIGSEGV, fault address 0x3000014b2030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-heap placement: default run 14: SIGSEGV, fault address 0x782895191030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 15: SIGSEGV, fault address 0x300000dd3828, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-wcspace: weak, deep, procs 4 run 2: SIGSEGV, fault address 0x439e600e3, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
-wcspace: main, deep, procs 4 run 4: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+msvspots: base, procs 2 run 1: SIGSEGV, fault address 0x7ee1198cd9e0, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+msvspots: base, procs 2 run 3: SIGSEGV, fault address 0x784ea5a82030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+msvspots: base, procs 2 run 4: SIGSEGV, fault address 0x794c37ce7570, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
+msvspots: base, procs 2 run 7: SIGSEGV, fault address 0x7b5f2f70e590, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
+msvspots: base, procs 2 run 8: SIGSEGV, fault address 0x7b13b9448948, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
+msvspots: base, procs 2 run 9: SIGSEGV, fault address 0x75babe7afd73, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+msvspots: base, procs 2 run 10: SIGSEGV, fault address 0x78ae0b623968, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
+msvspots: base, procs 4 run 1: SIGSEGV, fault address 0x798c2b1a4dd8, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+msvspots: base, procs 4 run 2: SIGSEGV, fault address 0x752531ac4030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+msvspots: base, procs 4 run 3: SIGSEGV, fault address 0x7c18a1f5687b, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
+msvspots: base, procs 4 run 5: SIGSEGV, fault address 0x7bf7952ac030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+msvspots: base, procs 4 run 7: SIGSEGV, fault address 0x7406a5bfe738, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+msvspots: base, procs 4 run 8: SIGSEGV, fault address 0x73fc398a4a38, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+msvspots: base, procs 4 run 9: SIGSEGV, fault address 0x752b3daeb0b8, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+msvspots: base, procs 4 run 10: SIGSEGV, fault address 0x7b7836f40ca8, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+msvspots: base, procs 4, frequent collections run 1: SIGSEGV, fault address 0x7d773a897030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+msvspots: base, procs 4, frequent collections run 3: SIGSEGV, fault address 0x75613775b030, frames: tryUnmarkAndAddToWorkList < unmarkLoop < CC_collectWithRoots < CC_collectAtRoot
+msvspots: base, procs 4, frequent collections run 4: SIGSEGV, fault address 0x7eb83f516240, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+msvspots: base, procs 4, frequent collections run 5: SIGSEGV, fault address 0x77670189e4f0, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
+msvspots: base, procs 4, frequent collections run 6: SIGSEGV, fault address 0x70fc352223e0, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+msvspots: base, procs 4, frequent collections run 8: SIGSEGV, fault address 0x76af86c45d90, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+msvspots: base, procs 4, frequent collections run 9: SIGSEGV, fault address 0x7cb01fbc6680, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+heap placement: default run 1: SIGSEGV, fault address 0x7db93d419030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 1: SIGSEGV, fault address 0x300001359808, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 2: SIGSEGV, fault address 0x300001d77030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+heap placement: default run 3: SIGSEGV, fault address 0x7d2d2207a6c8, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 3: SIGSEGV, fault address 0x300000b4b030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+heap placement: default run 4: SIGSEGV, fault address 0x7d63185f6848, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 4: SIGSEGV, fault address 0x300001d7b030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+heap placement: default run 5: SIGSEGV, fault address 0x7ce2a426e030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 5: SIGSEGV, fault address 0x300003260030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+heap placement: default run 6: SIGSEGV, fault address 0x7b5917953030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 6: SIGSEGV, fault address 0x300004646d5b, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+heap placement: default run 7: SIGSEGV, fault address 0x7bd722324030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 7: SIGSEGV, fault address 0x300000ada208, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 8: SIGSEGV, fault address 0x300003399030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+heap placement: default run 9: SIGSEGV, fault address 0x757189897030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 9: SIGSEGV, fault address 0x3000058c4113, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
+heap placement: default run 10: SIGSEGV, fault address 0x786725c3ed90, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 10: SIGSEGV, fault address 0x300006218410, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+heap placement: default run 11: SIGSEGV, fault address 0x70c0a66377c0, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 11: SIGSEGV, fault address 0x300001631b7b, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 12: SIGSEGV, fault address 0x30000145d9b0, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 13: SIGSEGV, fault address 0x3000025f0448, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 14: SIGSEGV, fault address 0x300002d62173, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000) run 15: SIGSEGV, fault address 0x300000573030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+wcspace: main, deep, procs 4 run 1: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+wcspace: main, deep, procs 4 run 3: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+wcspace: main, deep, procs 4 run 4: SIGSEGV, fault address 0x18, frames: CC < collecting < pinned < pinned
 wcspace: main, deep, procs 4 run 5: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
 ```
 </details>

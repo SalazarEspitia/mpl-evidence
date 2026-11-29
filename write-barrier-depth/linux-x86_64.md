@@ -1,6 +1,6 @@
 ### Write barrier: an unpin depth deeper than the writing thread (upstream main)
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-28 18:07 UTC, 425 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-29 01:08 UTC, 458 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -8,8 +8,8 @@ Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-28 18
 | wb217b nowrite, release (control) | 5 right of 5 | 1.68 s | all right (macOS arm64: 5 of 5) | yes |
 | wb217b write, release | 0 right of 5; 1 crashed (SIGSEGV in Chunk_125); 4 hung | - | crashes or hangs (macOS arm64: 5 of 5 SIGSEGV) | yes |
 | lost work: forkleftgc, release (the left branch collects) | 0 right of 3; 3 hung | - | hangs (the join never comes) or crashes: macOS 13 of 13 (12 hung, 1 SIGSEGV), Linux 5 of 5 hung | yes |
-| lost work: forkrightgc, release (the right branch collects) | 3 right of 3 | 1.64 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
-| lost work: forkpure, release (no collection in the fork) | 3 right of 3 | 0.77 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
+| lost work: forkrightgc, release (the right branch collects) | 3 right of 3 | 1.63 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
+| lost work: forkpure, release (no collection in the fork) | 3 right of 3 | 0.58 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
 
 Expectations (manifest.sh, finding): 6 of 6 rows match.
 
@@ -19,12 +19,12 @@ Expectations (manifest.sh, finding): 6 of 6 rows match.
 Builds:
 - `main`: `upstream main 5677a3830` (up:5677a3830ffc7fd3ce7cf99750b6a89940fee150), tree dcc9ff2ce, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 44; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 45; each run's in runs.tsv.
 
 <details><summary>Crashes with a backtrace (1)</summary>
 
 ```
-wb217b write, release run 4: SIGSEGV, fault address 0x8, frames: Chunk_125 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+wb217b write, release run 5: SIGSEGV, fault address 0x8, frames: Chunk_125 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
 ```
 </details>
 
