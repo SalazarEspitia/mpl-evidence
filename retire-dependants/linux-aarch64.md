@@ -1,6 +1,6 @@
 ### HM_HH_freeAllDependants always retires (issue 229): upstream main against fork PR 18
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-28 18:03 UTC, 470 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-29 01:00 UTC, 460 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -12,10 +12,10 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-28 
 | deps N=200000 R=16, rel, procs 4, fix | 2 right of 2 | 0.08 s | right, the same sum as main | yes |
 | deps N=200000 R=4, rel, procs 1, main | 2 right of 2 | 0.06 s | right (macOS: every configuration) | yes |
 | deps N=200000 R=4, rel, procs 1, fix | 2 right of 2 | 0.06 s | right, the same sum as main | yes |
-| deps N=50000 R=2, dbg, procs 1, main | 2 right of 2 | 0.20 s | right (macOS: every configuration) | yes |
-| deps N=50000 R=2, dbg, procs 1, fix | 2 right of 2 | 0.19 s | right, the same sum as main | yes |
+| deps N=50000 R=2, dbg, procs 1, main | 2 right of 2 | 0.19 s | right (macOS: every configuration) | yes |
+| deps N=50000 R=2, dbg, procs 1, fix | 2 right of 2 | 0.20 s | right, the same sum as main | yes |
 | deps N=50000 R=2, dbg, procs 4, main | 2 right of 2 | 0.09 s | right (macOS: every configuration) | yes |
-| deps N=50000 R=2, dbg, procs 4, fix | 2 right of 2 | 0.09 s | right, the same sum as main | yes |
+| deps N=50000 R=2, dbg, procs 4, fix | 2 right of 2 | 0.08 s | right, the same sum as main | yes |
 | examples, main | 52 right of 52 | 0.01 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
 | examples, fix | 52 right of 52 | 0.01 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
 | examples, main against the fix, run by run | identical, run by run (52 runs) | - | identical | yes |
@@ -29,5 +29,5 @@ Builds:
 - `main`: `upstream main 5677a3830` (up:5677a3830ffc7fd3ce7cf99750b6a89940fee150), tree dcc9ff2ce, built by common/build.sh (fresh)
 - `rd`: `hh-retire-dependants (fork PR 18)` (fork:e93f529c8e1b0e461367a725d76c2c68799bdba7), tree 274381e1e, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 24; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 21; each run's in runs.tsv.
 

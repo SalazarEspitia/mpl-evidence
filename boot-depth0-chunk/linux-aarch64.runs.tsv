@@ -1,24 +1,24 @@
-top-ref, main, procs 1	right	553		543	0
-top-ref, fix, procs 1	right	69		4	0
-top-ref, main, procs 1	right	542		543	0
-top-ref, fix, procs 1	right	68		4	0
-top-ref, main, procs 1	right	527		543	0
-top-ref, fix, procs 1	right	70		4	0
-top-ref, main, procs 4	right	261		569	0
-top-ref, fix, procs 4	right	88		30	0
-top-ref, main, procs 4	right	255		568	0
-top-ref, fix, procs 4	right	83		21	0
-top-ref, main, procs 4	right	254		569	0
-top-ref, fix, procs 4	right	94		60	0
-stress 300 rounds, main, procs 1	right	768		124	0
-stress 300 rounds, fix, procs 1	right	323		9	0
-stress 300 rounds, main, procs 1	right	765		121	0
-stress 300 rounds, fix, procs 1	right	327		9	0
-stress 300 rounds, main, procs 4	right	249		259	0
-stress 300 rounds, fix, procs 4	right	196		47	0
-stress 300 rounds, main, procs 4	right	251		274	0
-stress 300 rounds, fix, procs 4	right	195		49	0
+top-ref, main, procs 1	right	531		543	0
+top-ref, fix, procs 1	right	67		4	0
+top-ref, main, procs 1	right	536		543	0
+top-ref, fix, procs 1	right	67		4	0
+top-ref, main, procs 1	right	529		543	0
+top-ref, fix, procs 1	right	67		4	0
+top-ref, main, procs 4	right	252		563	0
+top-ref, fix, procs 4	right	91		67	0
+top-ref, main, procs 4	right	250		569	0
+top-ref, fix, procs 4	right	75		19	0
+top-ref, main, procs 4	right	253		568	0
+top-ref, fix, procs 4	right	79		24	0
+stress 300 rounds, main, procs 1	right	735		124	0
+stress 300 rounds, fix, procs 1	right	321		9	0
+stress 300 rounds, main, procs 1	right	723		124	0
+stress 300 rounds, fix, procs 1	right	316		9	0
+stress 300 rounds, main, procs 4	right	245		283	0
+stress 300 rounds, fix, procs 4	right	181		45	0
+stress 300 rounds, main, procs 4	right	255		314	0
+stress 300 rounds, fix, procs 4	right	185		44	0
 stress 200 rounds, fix, debug runtime, procs 1	hung	120000	killed at 120 s	28	137
 stress 200 rounds, fix, debug runtime, procs 1	hung	120000	killed at 120 s	28	137
-stress 200 rounds, fix, debug runtime, procs 2	hung	120000	killed at 120 s	31	137
-stress 200 rounds, fix, debug runtime, procs 2	hung	120000	killed at 120 s	32	137
+stress 200 rounds, fix, debug runtime, procs 2	hung	120000	killed at 120 s	28	137
+stress 200 rounds, fix, debug runtime, procs 2	hung	120000	killed at 120 s	30	137

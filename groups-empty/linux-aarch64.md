@@ -1,10 +1,10 @@
 ### restrictAllocInBlock and big static transfers: upstream main against fork PR 21
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-28 17:55 UTC, 33 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-29 00:52 UTC, 32 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| shift 24191 bits, main | 1 right of 1 | 0.00 s | compiles and prints 24191 | yes |
+| shift 24191 bits, main | 1 right of 1 | 0.01 s | compiles and prints 24191 | yes |
 | shift 24191 bits, fix | 1 right of 1 | 0.00 s | compiles and prints 24191 | yes |
 | shift 24192 bits, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: LimitCheck.restrictAllocInBlock: groups empty (Linux and macOS) | yes |
 | shift 24192 bits, fix | 1 right of 1 | 0.00 s | compiles and prints 24192 | yes |

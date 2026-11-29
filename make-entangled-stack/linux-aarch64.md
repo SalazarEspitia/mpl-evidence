@@ -1,24 +1,24 @@
 ### make_entangled's recursion and the C stack (issue 269): upstream main against fork PR 38
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-28 17:59 UTC, 68 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-29 00:54 UTC, 68 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | t269, main, procs 4, n 20000 | 3 right of 3 | 0.01 s | right (Linux 5 of 5 at procs 4; macOS 20 of 20) | - |
 | t269, fix, procs 4, n 20000 | 3 right of 3 | 0.01 s | all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10) | yes |
-| t269, main, procs 4, n 100000 | 3 right of 3 | 0.02 s | right on Linux at procs 4 (9 of 10; it crashes at procs 16); on macOS's 512 KiB worker stacks some runs overflow (procs 8: 4 of 10 right) | - |
+| t269, main, procs 4, n 100000 | 3 right of 3 | 0.01 s | right on Linux at procs 4 (9 of 10; it crashes at procs 16); on macOS's 512 KiB worker stacks some runs overflow (procs 8: 4 of 10 right) | - |
 | t269, fix, procs 4, n 100000 | 3 right of 3 | 0.02 s | all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10) | yes |
-| t269, main, procs 4, n 500000 | 1 right of 3; 2 crashed (SIGSEGV x2) | 0.07 s | crashes on Linux (procs 4: 0 of 5, SIGSEGV, the stack guard); macOS procs 8: 1 of 10 right (SIGBUS) | yes |
-| t269, fix, procs 4, n 500000 | 3 right of 3 | 0.07 s | all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10) | yes |
-| t269 debug runtime, fix, procs 4, n 20000 | 2 right of 2 | 8.59 s | all right, no assertion (Linux 3 of 3 at procs 4; macOS 5 of 5) | yes |
-| wide vlist, main, procs 4 | 2 right of 2 | 0.09 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
-| wide vlist, fix, procs 4 | 2 right of 2 | 0.09 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | yes |
-| wide vtup2, main, procs 4 | 2 right of 2 | 0.15 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
-| wide vtup2, fix, procs 4 | 2 right of 2 | 0.15 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | yes |
-| wide vvec1, main, procs 4 | 2 right of 2 | 0.29 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
-| wide vvec1, fix, procs 4 | 1 right of 2; 1 crashed (SIGSEGV in makeInitialElem) | 0.32 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | no: right=all |
+| t269, main, procs 4, n 500000 | 0 right of 3; 3 crashed (SIGSEGV x3) | - | crashes on Linux (procs 4: 0 of 5, SIGSEGV, the stack guard); macOS procs 8: 1 of 10 right (SIGBUS) | yes |
+| t269, fix, procs 4, n 500000 | 3 right of 3 | 0.09 s | all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10) | yes |
+| t269 debug runtime, fix, procs 4, n 20000 | 2 right of 2 | 9.58 s | all right, no assertion (Linux 3 of 3 at procs 4; macOS 5 of 5) | yes |
+| wide vlist, main, procs 4 | 2 right of 2 | 0.08 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
+| wide vlist, fix, procs 4 | 2 right of 2 | 0.10 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | yes |
+| wide vtup2, main, procs 4 | 2 right of 2 | 0.14 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
+| wide vtup2, fix, procs 4 | 2 right of 2 | 0.14 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | yes |
+| wide vvec1, main, procs 4 | 2 right of 2 | 0.33 s | macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size | - |
+| wide vvec1, fix, procs 4 | 2 right of 2 | 0.32 s | all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8) | yes |
 
-Expectations (manifest.sh, finding): 7 of 8 rows match; 1 don't (1 on a hard expectation).
+Expectations (manifest.sh, finding): 8 of 8 rows match.
 
 - t269: `t269 N` (the program of issue 269), compiled with `-detect-entanglement true`; 3 runs per row, main and the fix alternating, procs 4. Right: exit 0 and two numbers. A crash on main is the worker's C stack overflowing in make_entangled's recursion: SIGSEGV on Linux; on macOS SIGBUS, which shows here as SIGILL: the backtrace handler linked in (segvbt.c) can't run on the overflowed stack, and macOS then kills the program with SIGILL.
 - debug: the fix compiled with `-debug true` (its traverseAndCheck uses the same explicit stack), 2 runs.
@@ -28,12 +28,5 @@ Builds:
 - `main`: `upstream main 5677a3830` (up:5677a3830ffc7fd3ce7cf99750b6a89940fee150), tree dcc9ff2ce, built by common/build.sh (fresh)
 - `mes`: `fix-make-entangled-worklist (fork PR 38)` (fork:9d284b36d68724d2a603dcc291cbc5d5e1487d14), tree 25bb16487, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 371; each run's in runs.tsv.
-
-<details><summary>Crashes with a backtrace (1)</summary>
-
-```
-wide vvec1, fix, procs 4 run 1: SIGSEGV, fault address 0xab880dfcc0a0, frames: makeInitialElem < CC_workList_push < forwardPinned < HM_foreachPrivate
-```
-</details>
+Peak memory per run (MB, from /usr/bin/time -v): largest 367; each run's in runs.tsv.
 
