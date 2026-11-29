@@ -22,8 +22,24 @@ if the cell is dead. The model follows the C at c08f29257. The PR's current tip 
 - **A closed program is safe.** One thread makes a chunk and an entry, forks a thread that uses the entry, and
   frees the chunk at the same time. The program is `adequate NotStuck` in ORC11, so there is no use after free and
   no data race (`client_safe`).
-- **Proof hygiene:** 20 theorems, all closed under the global context, with no axioms (not even gpfsl's or
-  Iris's) and no `Admitted`. `make check` fails otherwise.
+- **I1 under C11, with cells freed and recycled** (the extension, `CodeR.v` to `ClosedR.v`):
+  - The model frees a published cell where the C does.
+  - P1 and the specifications above still hold, with the same statements, checked mechanically.
+  - A cell is freed only by the thread whose RMW left it dead with no lease and no reference, when no other thread
+    holds an entry, a lease, a part of the chunk or an access in progress. The free comes after every other
+    thread's last access to the cell, and no access follows it.
+- **The join's hand-off** (`Join.v`): the scheduler's join counter, as a fetch-and-add, gives the second side to
+  arrive both sides' resources: entries made by the other thread, and its part of the chunk. A fork-join program in
+  which both sides add a suspect at once, and the second to arrive uses both entries and frees the chunk, is
+  `adequate NotStuck`.
+- **The killer's wait** (`Wait.v`, a transition system in plain Rocq):
+  - the wait ends if only finitely many leases begin during it, every lease is released, and the killer is
+    scheduled;
+  - without the first condition there is an execution in which it never ends.
+- **Proof hygiene:**
+  - 20 theorems in level 2 and 37 in the extension, all closed under the global context;
+  - no axioms (not even gpfsl's or Iris's) and no `Admitted`;
+  - `make check` fails otherwise.
 
 | Rocq | Statement, briefly |
 |---|---|
@@ -43,22 +59,26 @@ if the cell is dead. The model follows the C at c08f29257. The PR's current tip 
 
 ## What is not proved (yet)
 
-- **I1: a cell is freed only after every thread's last access to it.** The model never frees a published cell
-  (`free_cell` is a no-op there), so recycled cells aren't covered. P1 in the C rests on I1 too: a recycled cell
-  could in principle let a lease succeed on another chunk's cell. The counting I1 rests on is proved: references =
-  entries + 1 while the chunk lives, and leases = the set of lease holders.
+- **A1, the adders' precondition, as a property of the heaps.** The model proves that an add needs a part of the
+  chunk, that the free needs all of it, and that lending a part across a fork and getting it back at the join is
+  sound. That each collector frees a chunk only after every add to it, in C11's happens-before sense, is stated as
+  an assumption (HH-A1), with the reasons per call site. Proving it needs a model of the collectors' scopes, the
+  CC's marking and EBR.
+- **Steals:** entries handed over through the deque aren't modelled; the join is.
+- **The wait's first condition in MPL:** whether the clears that lease a dying chunk's cell begin only finitely
+  many leases during the wait. Also assumed there: loads eventually read the newest value, which ORC11 doesn't
+  give and C11 only recommends (7.17.3p16). The transition system's moves are read off the specifications, not
+  derived from the Iris model.
 - **P2's forwarding case:** an entry must never follow a stale forwarding pointer left by an earlier collection.
-  That's a property of the collectors' scopes and the fork-join discipline, not of the memory model.
-- **That the killer's wait terminates:** Iris proves safety, not termination.
-- **Two preconditions:**
-  - that a thread adding an entry holds part of the chunk;
-  - that entries pass between threads only through a synchronization (the scheduler's joins and steals).
+  That's a property of the collectors' scopes and the fork-join discipline, not of the memory model, and it isn't
+  in this folder.
 
 ## How the model relates to the C
 
 | Model (`Code.v`) | C (`runtime/gc/` at c08f29257) |
 |---|---|
 | `cell_of` | `ES_cellOf`, `entanglement-suspects.c:68-87` |
+| `free_cell` (`CodeR.v`; a no-op in `Code.v`) | `ES_freeCell` on a published cell, `:122-123`, `:208-209` (and `:105-106`, unreachable) |
 | `new_entry` | `ES_newEntry`, `:89-112` |
 | `mark`, `es_add` | `mark_suspect`, `:223-252`; `ES_add`, `:334-348` |
 | `lease`, `release` | `ES_lease`, `:114-133`; `ES_release`, `:170-177` |
@@ -93,6 +113,17 @@ if the cell is dead. The model follows the C at c08f29257. The PR's current tip 
   most one lease per processor. The C checks the bound only with a debug assertion (`entanglement-suspects.c:118`).
 - **`ES_newEntry`'s dead branch is unreachable** for a thread holding part of the chunk (`new_entry_spec`), as the
   code's comment at `:93-102` says.
+- **The killer's wait needs more than "every lease ends".** Leases can begin while the killer waits (the dead bit
+  is set only by the kill CAS, which needs zero leases), and two processors whose leases overlap can keep a lease
+  held forever while every lease ends (`wait_can_starve`). It's a liveness caveat, not a safety one; the loop
+  already yields after 100 tries (`entanglement-suspects.c:195`).
+- **The cell pointer left dangling for a moment is harmless.** Between the killer's free of the cell (`:209`) and
+  its NULL store (`:214`), the chunk's field points at a freed cell. Only adders dereference the field, and the
+  killer holds the whole chunk then (`killer_excludes_adders`).
+- **A1 is a happens-before condition.** The comment at `entanglement-suspects.h:69-74` says no collector is freeing
+  the chunk "while this runs"; under C11 the free must also happen after the add, through a synchronization, or
+  its writes race with the add's.
+- **The join's hand-off needs only acq_rel** on the counter; the C's `__sync_fetch_and_add` is seq_cst.
 
 ## Building it
 
@@ -101,7 +132,7 @@ make            # builds, writes assumptions.log, runs the check
 make clean
 ```
 
-A clean build with the check takes about 50 s. It needs:
+A clean build with the check takes about 2 min 10 s (level 2 alone, about 50 s). It needs:
 - **Rocq 9.3.0**;
 - **Iris** at dev snapshot 5b67fadf (dev.2026-07-19), with **std++** dec47225 (dev.2026-07-16);
 - **gpfsl** at c9adc16039fc4bcb166f1a0a6dd6dd806a0d387e, which includes ORC11.
@@ -126,4 +157,8 @@ What was used:
 | `Spec.v` | the specifications of every function, proved |
 | `Closed.v` | the closed program and its safety |
 | `Assumptions.v` | `Print Assumptions` for the 20 theorems |
+| `CodeR.v`, `DefsR.v`, `SpecR.v`, `ClosedR.v` | the extension: the code with published cells freed; the invariants with a permit per access in progress; the specifications again, with the same statements; the closed program again |
+| `Join.v` | the scheduler's join as a fetch-and-add hand-off, and a fork-join client |
+| `Wait.v` | the killer's wait as a transition system: when it ends, and an execution where it doesn't |
+| `AssumptionsR.v` | `Print Assumptions` for the extension's 37 theorems |
 | `opam/` | the local opam repository with the gpfsl recipe |
