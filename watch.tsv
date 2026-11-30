@@ -1,0 +1,112 @@
+# head	8fc5819248dfadc78eabec06a4f8350ad98ddbf3	420e71a5fcea89cc4c8859a04bc4f55e13eeb0e1	linux-x86_64	2026-11-30 20:08 UTC
+block-size-alignment	guard	block-size 32K, main, procs 1	yes	2 right of 2
+block-size-alignment	guard	block-size 32K, main, procs 4	yes	2 right of 2
+block-size-alignment	guard	block-size 64K, main, procs 1	yes	2 right of 2
+block-size-alignment	guard	block-size 64K, main, procs 4	yes	2 right of 2
+block-size-alignment	guard	block-size 128K, main, procs 1	yes	2 right of 2
+block-size-alignment	guard	block-size 128K, main, procs 4	yes	2 right of 2
+block-size-alignment	guard	block-size 48K, main	yes	refused as not a power of two (exit 134)
+boot-depth0-chunk	finding	top-ref, main, procs 1	yes	3 right of 3
+boot-depth0-chunk	finding	top-ref, fix, procs 1	yes	3 right of 3
+boot-depth0-chunk	finding	top-ref peak memory, procs 1	yes	main largest 544 MB, fix largest 4 MB; fix at most 64 MB: yes; main above 64 MB: yes
+boot-depth0-chunk	finding	top-ref, main, procs 4	yes	3 right of 3
+boot-depth0-chunk	finding	top-ref, fix, procs 4	yes	3 right of 3
+boot-depth0-chunk	finding	top-ref peak memory, procs 4	no: text~fix at most 64 MB: yes	main largest 579 MB, fix largest 71 MB; fix at most 64 MB: no; main above 64 MB: yes
+boot-depth0-chunk	finding	remembered downptr 0->1 lines, n 2000, procs 1	yes	main 2000, fix 0
+boot-depth0-chunk	finding	stress 300 rounds, main, procs 1	yes	2 right of 2
+boot-depth0-chunk	finding	stress 300 rounds, fix, procs 1	yes	2 right of 2
+boot-depth0-chunk	finding	stress 300 rounds, main, procs 4	yes	2 right of 2
+boot-depth0-chunk	finding	stress 300 rounds, fix, procs 4	yes	2 right of 2
+boot-depth0-chunk	finding	stress 200 rounds, fix, debug runtime, procs 1	no: right=all	0 right of 2; 2 hung
+boot-depth0-chunk	finding	stress 200 rounds, fix, debug runtime, procs 2	no: right=all	0 right of 2; 2 hung
+bytes-allocated	guard	alloc-count, collection on, main	yes	1 right of 1
+bytes-allocated	guard	alloc-count, collection off, main	yes	1 right of 1
+bytes-allocated	guard	alloc-count, main: bytes allocated with collection / without	yes	ratio 1.00 (734 / 734 MB, 14 local collections)
+cgc-stale-marks	guard	mutate, main, procs 4, cc-seq-threshold-ratio 2	yes	5 right of 5
+cgc-stale-marks	guard	cgc-stale-marks, main, procs 4	yes	10 right of 10
+decheck-memset	guard	trivial, debug runtime, main, procs 2	yes	3 right of 3
+depth0-root-heap	finding	loop, procs 1, main	-	0 right of 1; 1 crashed (killed over 2500 MB)
+depth0-root-heap	finding	loop, procs 1, A (PR 23)	yes	1 right of 1
+depth0-root-heap	finding	loop, procs 1, E (PR 34)	yes	1 right of 1
+depth0-root-heap	finding	loop, procs 1, option 1 (PR 35)	yes	1 right of 1
+depth0-root-heap	finding	loop, procs 1, peak memory (MB)	yes	main over 2564 (stopped), A (PR 23) 4, E (PR 34) 4, option 1 (PR 35) 4; the designs under 300 MB: yes; main above 1000 MB: yes
+depth0-root-heap	finding	live, procs 1, main	-	0 right of 1; 1 crashed (killed over 2500 MB)
+depth0-root-heap	finding	live, procs 1, A (PR 23)	yes	1 right of 1
+depth0-root-heap	finding	live, procs 1, E (PR 34)	yes	1 right of 1
+depth0-root-heap	finding	live, procs 1, option 1 (PR 35)	yes	1 right of 1
+depth0-root-heap	finding	live, procs 1, peak memory (MB)	yes	main over 2781 (stopped), A (PR 23) 237, E (PR 34) 237, option 1 (PR 35) 237; the designs under 300 MB: yes; main above 1000 MB: yes
+depth0-root-heap	finding	export, procs 1, main	-	0 right of 1; 1 crashed (killed over 2500 MB)
+depth0-root-heap	finding	export, procs 1, A (PR 23)	yes	1 right of 1
+depth0-root-heap	finding	export, procs 1, E (PR 34)	yes	1 right of 1
+depth0-root-heap	finding	export, procs 1, option 1 (PR 35)	yes	1 right of 1
+depth0-root-heap	finding	export, procs 1, peak memory (MB)	yes	main over 2620 (stopped), A (PR 23) 5, E (PR 34) 4, option 1 (PR 35) 4; the designs under 300 MB: yes; main above 1000 MB: yes
+depth0-root-heap	finding	xheapa, procs 1, main	-	1 right of 1
+depth0-root-heap	finding	xheapa, procs 1, A (PR 23)	yes	1 right of 1
+depth0-root-heap	finding	xheapa, procs 1, E (PR 34)	yes	1 right of 1
+depth0-root-heap	finding	xheapa, procs 1, option 1 (PR 35)	yes	1 right of 1
+depth0-root-heap	finding	xheapa, procs 1, peak memory (MB)	yes	main 2180, A (PR 23) 27, E (PR 34) 27, option 1 (PR 35) 27; the designs under 300 MB: yes; main above 1000 MB: yes
+depth0-root-heap	finding	xheapb, procs 1, main	-	1 right of 1
+depth0-root-heap	finding	xheapb, procs 1, A (PR 23)	yes	1 right of 1
+depth0-root-heap	finding	xheapb, procs 1, E (PR 34)	yes	1 right of 1
+depth0-root-heap	finding	xheapb, procs 1, option 1 (PR 35)	yes	1 right of 1
+depth0-root-heap	finding	xheapb, procs 1, peak memory (MB)	yes	main 2235, A (PR 23) 27, E (PR 34) 25, option 1 (PR 35) 22; the designs under 300 MB: yes; main above 1000 MB: yes
+depth0-root-heap	finding	boot, procs 1, main	-	1 right of 1
+depth0-root-heap	finding	boot, procs 1, A (PR 23)	yes	1 right of 1
+depth0-root-heap	finding	boot, procs 1, E (PR 34)	yes	1 right of 1
+depth0-root-heap	finding	boot, procs 1, option 1 (PR 35)	yes	1 right of 1
+depth0-root-heap	finding	boot, procs 1, peak memory (MB)	yes	main 1634, A (PR 23) 110, E (PR 34) 110, option 1 (PR 35) 110; the designs under 300 MB: yes; main above 1000 MB: yes
+depth0-root-heap	finding	boot, procs 4, main	-	1 right of 1
+depth0-root-heap	finding	boot, procs 4, A (PR 23)	yes	1 right of 1
+depth0-root-heap	finding	boot, procs 4, E (PR 34)	yes	1 right of 1
+depth0-root-heap	finding	boot, procs 4, option 1 (PR 35)	yes	1 right of 1
+depth0-root-heap	finding	boot, procs 4, peak memory (MB)	yes	main 1646, A (PR 23) 117, E (PR 34) 118, option 1 (PR 35) 115; the designs under 300 MB: yes; main above 1000 MB: yes
+gc-summary-live	guard	gc-summary text, main	yes	1 right of 1
+gc-summary-live	guard	gc-summary text, main: counter lines	yes	lines of live counters per run: 4; of always-0 counters: 0
+gc-summary-live	guard	gc-summary json, main	yes	1 right of 1
+gc-summary-live	guard	gc-summary json, main: the JSON file	yes	per run: parses
+gc-task-handoff	guard	gc-task-pins, main	yes	2 right of 2
+gc-task-handoff	guard	gc-task-pins, main: pinned after the last collection	yes	concurrent collections per run: 2908 2855; pinned after the last: 0 0
+groups-empty	finding	shift 24191 bits, main	yes	1 right of 1
+groups-empty	finding	shift 24192 bits, main	yes	0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty)
+groups-empty	finding	shift 24223 bits, main	yes	0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty)
+groups-empty	finding	shift 25600 bits, main	yes	0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty)
+groups-empty	finding	regression test int-inf.const-shift, main	yes	0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty)
+intinf-large-results	guard	intinf-store, main, procs 1	yes	3 right of 3
+intinf-large-results	guard	intinf-par, main, procs 4	yes	3 right of 3
+intinf-large-results	guard	intinf-bitops, main, procs 1	yes	3 right of 3
+intinf-large-results	guard	top-shift, main, procs 1	yes	3 right of 3
+intinf-large-results	guard	top-shift, main, procs 4	yes	3 right of 3
+intinf-large-results	guard	bigvec-seq, debug runtime, main, procs 1	yes	0 right of 1; 1 crashed (SIGABRT: Assertion (size_t)(HM_getChunkLimit(getThreadCurrent(s)->currentChunk) - (pointer)(getThre)
+intinf-pinned-header	guard	pin, debug runtime, main, procs 1	yes	5 right of 5
+intinf-pinned-header	guard	markpr, debug runtime, main, procs 1	yes	5 right of 5
+intinf-pinned-header	guard	pin, debug runtime, main, procs 4	yes	5 right of 5
+intinf-pinned-header	guard	markpr, debug runtime, main, procs 4	yes	5 right of 5
+lgc-pin-any	finding	t269s vvec1: main, procs 8	yes	2 right of 5; 3 crashed (SIGABRT x2, SIGSEGV in tryMarkAndAddToWorkList)
+lgc-pin-any	finding	t269s vtup2: main, procs 8	yes	0 right of 5; 5 crashed (SIGSEGV in makeInitialElem x3, SIGSEGV in markAndAdd, SIGABRT)
+lgc-pin-any	finding	t269s vlist: main, procs 8	yes	1 right of 5; 4 crashed (SIGSEGV in Chunk_1 x4)
+lost-store	finding	lost.sml, main, procs 4	yes	0 right of 3; 3 wrong
+lost-store	finding	lost.sml debug runtime, main, procs 4	yes	0 right of 3; 3 wrong
+make-entangled-stack	finding	t269, main, procs 4, n 20000	-	3 right of 3
+make-entangled-stack	finding	t269, main, procs 4, n 100000	-	3 right of 3
+make-entangled-stack	finding	t269, main, procs 4, n 500000	yes	0 right of 3; 3 crashed (SIGSEGV x3)
+pass-gcstate	guard	parallel lock, main, opt, procs 1	yes	2 right of 2
+pass-gcstate	guard	parallel lock, main, opt, procs 4	yes	2 right of 2
+pass-gcstate	guard	parallel lock, main, dbg, procs 1	yes	2 right of 2
+pass-gcstate	guard	parallel lock, main, dbg, procs 4	yes	2 right of 2
+pass-gcstate	guard	parallel lock, main, nodetect, procs 1	yes	2 right of 2
+pass-gcstate	guard	parallel lock, main, nodetect, procs 4	yes	2 right of 2
+pass-gcstate	guard	examples, main	yes	52 right of 52
+refflatten-cas	finding	issue 268's program, refFlatten off (the reference)	no: right=all	0 right of 1; 1 crashed (t268: compile fails: Fail: Process)
+refflatten-cas	finding	issue 268's program, main	not run	not run
+refflatten-cas	finding	variants, refFlatten off (the reference)	no: right=all	0 right of 12; 12 crashed (t268b: compile fails: Fail: Process, t268c: compile fails: Fail: Process, t268d: compile fails: Fail: Process, t268e: compile fails: Fail: Process, t268f: compile fails: Fail: Process, t268g: compile fails: Fail: Process, t268h: compile fails: Fail: Process, t268i: compile fails: Fail: Process, t268j: compile fails: Fail: Process, t268k: compile fails: Fail: Process, t268l: compile fails: Fail: Process, t268all: compile fails: Fail: Process)
+refflatten-cas	finding	variants, main	not run	not run
+refflatten-cas	finding	regression test ref-flatten-cas, main	yes	0 right of 1; 1 crashed (compile fails: TypeError (SSA2))
+splittypes-cas	finding	passes off (the reference), main	yes	15 right of 15
+splittypes-cas	finding	splitTypes on, main	yes	3 right of 15; 12 crashed (compile fails: TypeError (SSA) x5, compile fails: SplitTypes.transform.conTycon: dummy x3, compile fails: SplitTypes.TypeInfo.mergeFresh: Inconsistent tycons in val global x2, compile fails: Fail: st_0 has no RemoveUnused x2)
+stale-bytes-needed	guard	stale-bytes-needed, debug runtime, main, procs 4	yes	10 right of 10
+write-barrier-depth	finding	wb217, debug runtime	yes	0 right of 3; 3 crashed (SIGABRT: Assertion depth <= thread->currentDepth failed. x3)
+write-barrier-depth	finding	wb217b nowrite, release (control)	yes	5 right of 5
+write-barrier-depth	finding	wb217b write, release	yes	0 right of 5; 1 crashed (SIGSEGV in Chunk_125); 4 hung
+write-barrier-depth	finding	lost work: forkleftgc, release (the left branch collects)	yes	0 right of 3; 3 hung
+write-barrier-depth	finding	lost work: forkrightgc, release (the right branch collects)	yes	3 right of 3
+write-barrier-depth	finding	lost work: forkpure, release (no collection in the fork)	yes	3 right of 3

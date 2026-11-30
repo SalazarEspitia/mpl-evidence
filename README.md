@@ -6,6 +6,8 @@ nothing here is edited by hand. A folder's page on a platform is `FOLDER/PLATFOR
 (`.results.tsv`, `.runs.tsv`, `.verdict.txt`, and `.run.txt`: the commit and the CI run it came from).
 A finding's cell counts the rows that matched its manifest's expectations; only a guard can fail.
 
+The weekly watch of upstream main's head: [`watch.md`](watch.md).
+
 | Folder | Kind | `linux-x86_64` | `linux-aarch64` | `darwin-arm64` |
 |---|---|---|---|---|
 | [`block-size-alignment`](block-size-alignment/) Blocks aligned to the block size: upstream PR 251 before and after its merge, and main | guard | [pass, 17 of 17 rows as expected](block-size-alignment/linux-x86_64.md) (2026-11-30, cf3a411f1, [run](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/46463143350/attempts/1)) | [pass, 14 of 14 rows as expected](block-size-alignment/linux-aarch64.md) (2026-11-30, cf3a411f1, [run](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/46463142881/attempts/1)) | [pass, 14 of 14 rows as expected](block-size-alignment/darwin-arm64.md) (2026-11-30, e7f6a4782, [run](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/46331691694/attempts/1)) |
