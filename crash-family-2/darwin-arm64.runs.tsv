@@ -1,100 +1,100 @@
-ccscope: main, procs 3	right	1898		27	0
-ccscope: a, procs 3	right	1876		26	0
-ccscope: b, procs 3	right	1837		34	0
-ccscope: ab, procs 3	right	1821		28	0
-ccscope: main, procs 3	right	1852		30	0
-ccscope: a, procs 3	right	2165		28	0
-ccscope: b, procs 3	right	1874		30	0
-ccscope: ab, procs 3	right	1835		29	0
-ccscope: main, procs 3	crashed	1801	SIGSEGV in CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4	34	139
-ccscope: a, procs 3	right	1857		34	0
-ccscope: b, procs 3	crashed	1622	SIGSEGV in CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4	29	139
-ccscope: ab, procs 3	right	1963		28	0
-ccscope: main, procs 3	right	1875		30	0
-ccscope: a, procs 3	right	1834		32	0
-ccscope: b, procs 3	right	1819		30	0
-ccscope: ab, procs 3	right	1968		29	0
-ccscope: main, procs 3	right	2033		29	0
-ccscope: a, procs 3	right	1837		26	0
-ccscope: b, procs 3	right	1843		32	0
-ccscope: ab, procs 3	right	1828		37	0
-ccscope: main, procs 3	right	1815		33	0
-ccscope: a, procs 3	crashed	1667	SIGSEGV in CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4	32	139
-ccscope: b, procs 3	right	1833		30	0
-ccscope: ab, procs 3	right	1824		33	0
-ccscope: main, procs 3	right	1861		33	0
-ccscope: a, procs 3	right	1873		30	0
-ccscope: b, procs 3	right	2098		30	0
-ccscope: ab, procs 3	right	1874		28	0
-ccscope: main, procs 3	right	1821		33	0
-ccscope: a, procs 3	right	1814		32	0
-ccscope: b, procs 3	right	2197		38	0
-ccscope: ab, procs 3	right	1854		32	0
-ccscope: main, procs 3	crashed	267	SIGSEGV in CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4	24	139
-ccscope: a, procs 3	right	2052		31	0
-ccscope: b, procs 3	right	1819		30	0
-ccscope: ab, procs 3	right	1815		30	0
-ccscope: main, procs 3	right	1827		32	0
-ccscope: a, procs 3	right	1838		30	0
-ccscope: b, procs 3	right	2373		34	0
-ccscope: ab, procs 3	right	1871		32	0
-ccscope: main, procs 3	right	1833		27	0
-ccscope: a, procs 3	right	1854		35	0
-ccscope: b, procs 3	right	1850		30	0
-ccscope: ab, procs 3	right	2156		34	0
-ccscope: main, procs 3	right	1833		34	0
-ccscope: a, procs 3	right	1816		35	0
-ccscope: b, procs 3	crashed	923	SIGSEGV in CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4	30	139
-ccscope: ab, procs 3	right	1919		33	0
-ccscope: main, procs 3	right	1862		34	0
-ccscope: a, procs 3	right	2230		38	0
-ccscope: b, procs 3	right	1828		32	0
-ccscope: ab, procs 3	right	1852		31	0
-ccscope: main, procs 3	right	1838		30	0
-ccscope: a, procs 3	right	1858		36	0
-ccscope: b, procs 3	right	2028		36	0
-ccscope: ab, procs 3	right	2050		31	0
-ccscope: main, procs 3	right	1889		35	0
-ccscope: a, procs 3	right	1899		29	0
-ccscope: b, procs 3	right	2192		30	0
-ccscope: ab, procs 3	right	2157		34	0
-ccscope: main, procs 3	right	2121		27	0
-ccscope: a, procs 3	right	1856		36	0
-ccscope: b, procs 3	right	1906		33	0
-ccscope: ab, procs 3	right	1837		41	0
-ccscope: main, procs 3	right	1877		27	0
-ccscope: a, procs 3	right	2600		36	0
-ccscope: b, procs 3	right	1830		34	0
-ccscope: ab, procs 3	right	1836		26	0
-ccscope: main, procs 3	right	1852		29	0
-ccscope: a, procs 3	right	1877		33	0
-ccscope: b, procs 3	right	2165		35	0
-ccscope: ab, procs 3	right	1825		31	0
-ccscope: main, procs 3	right	1820		37	0
-ccscope: a, procs 3	right	1859		31	0
-ccscope: b, procs 3	right	1841		30	0
-ccscope: ab, procs 3	right	2067		36	0
-ccscope: main, procs 3	right	1826		28	0
-ccscope: a, procs 3	right	1822		30	0
-ccscope: b, procs 3	right	1861		28	0
-ccscope: ab, procs 3	right	1864		30	0
-wcspace: main, deep, procs 3	right	15036		210	0
-wcspace: a, deep, procs 3	right	15059		243	0
-wcspace: b, deep, procs 3	crashed	13441	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < allocateSmallSequence	209	139
-wcspace: lgc, deep, procs 3	right	15128		226	0
-wcspace: lgc, deep, procs 3	right	17858		213	0
-wcspace: b, deep, procs 3	crashed	970	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < HM_HH_getRoot	155	139
-wcspace: a, deep, procs 3	right	22858		232	0
-wcspace: main, deep, procs 3	crashed	6249	SIGBUS in allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled	210	138
-wcspace: main, deep, procs 3	right	21517		209	0
-wcspace: a, deep, procs 3	right	20661		274	0
-wcspace: b, deep, procs 3	crashed	4269	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	193	139
-wcspace: lgc, deep, procs 3	crashed	4274	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < allocateSmallSequence	170	139
-wcspace: lgc, deep, procs 3	right	21003		279	0
-wcspace: b, deep, procs 3	right	20635		209	0
-wcspace: a, deep, procs 3	right	21204		247	0
-wcspace: main, deep, procs 3	right	21276		199	0
-wcspace: main, deep, procs 3	right	19822		208	0
-wcspace: a, deep, procs 3	right	20760		277	0
-wcspace: b, deep, procs 3	crashed	18497	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	253	139
-wcspace: lgc, deep, procs 3	crashed	2722	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	193	139
+ccscope: main, procs 4	right	1389		55	0
+ccscope: a, procs 4	right	1551		43	0
+ccscope: b, procs 4	right	1708		42	0
+ccscope: ab, procs 4	right	1545		43	0
+ccscope: main, procs 4	crashed	1340	SIGBUS in allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled	43	138
+ccscope: a, procs 4	right	1748		44	0
+ccscope: b, procs 4	right	1522		43	0
+ccscope: ab, procs 4	right	1264		49	0
+ccscope: main, procs 4	right	1240		37	0
+ccscope: a, procs 4	right	1261		38	0
+ccscope: b, procs 4	right	1318		44	0
+ccscope: ab, procs 4	right	1399		36	0
+ccscope: main, procs 4	right	1283		40	0
+ccscope: a, procs 4	right	1273		45	0
+ccscope: b, procs 4	right	1283		42	0
+ccscope: ab, procs 4	right	1280		45	0
+ccscope: main, procs 4	right	1233		38	0
+ccscope: a, procs 4	right	1349		36	0
+ccscope: b, procs 4	right	1351		36	0
+ccscope: ab, procs 4	right	1415		40	0
+ccscope: main, procs 4	right	1425		49	0
+ccscope: a, procs 4	right	1173		38	0
+ccscope: b, procs 4	right	1290		39	0
+ccscope: ab, procs 4	right	1177		42	0
+ccscope: main, procs 4	right	1157		52	0
+ccscope: a, procs 4	right	1188		38	0
+ccscope: b, procs 4	right	1146		39	0
+ccscope: ab, procs 4	right	1165		36	0
+ccscope: main, procs 4	right	1199		43	0
+ccscope: a, procs 4	right	1362		42	0
+ccscope: b, procs 4	right	1415		38	0
+ccscope: ab, procs 4	right	1307		44	0
+ccscope: main, procs 4	right	1327		39	0
+ccscope: a, procs 4	right	1224		40	0
+ccscope: b, procs 4	right	1321		45	0
+ccscope: ab, procs 4	right	1349		41	0
+ccscope: main, procs 4	right	1195		41	0
+ccscope: a, procs 4	right	1188		45	0
+ccscope: b, procs 4	right	1230		40	0
+ccscope: ab, procs 4	right	1237		35	0
+ccscope: main, procs 4	right	1201		45	0
+ccscope: a, procs 4	crashed	742	SIGSEGV in CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4	32	139
+ccscope: b, procs 4	right	1220		39	0
+ccscope: ab, procs 4	right	1352		38	0
+ccscope: main, procs 4	right	1349		52	0
+ccscope: a, procs 4	right	1477		41	0
+ccscope: b, procs 4	right	1596		41	0
+ccscope: ab, procs 4	right	1767		54	0
+ccscope: main, procs 4	right	1428		40	0
+ccscope: a, procs 4	right	1606		42	0
+ccscope: b, procs 4	right	1367		40	0
+ccscope: ab, procs 4	right	1293		37	0
+ccscope: main, procs 4	right	1379		42	0
+ccscope: a, procs 4	crashed	966	SIGSEGV in CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4	54	139
+ccscope: b, procs 4	right	1389		42	0
+ccscope: ab, procs 4	right	1376		46	0
+ccscope: main, procs 4	crashed	557	SIGSEGV in CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4	36	139
+ccscope: a, procs 4	right	1441		40	0
+ccscope: b, procs 4	right	1389		35	0
+ccscope: ab, procs 4	right	1469		48	0
+ccscope: main, procs 4	right	1408		54	0
+ccscope: a, procs 4	right	1434		48	0
+ccscope: b, procs 4	right	1364		47	0
+ccscope: ab, procs 4	right	1412		43	0
+ccscope: main, procs 4	right	1218		44	0
+ccscope: a, procs 4	right	1163		36	0
+ccscope: b, procs 4	right	1431		43	0
+ccscope: ab, procs 4	right	1242		40	0
+ccscope: main, procs 4	right	1254		45	0
+ccscope: a, procs 4	right	1210		35	0
+ccscope: b, procs 4	right	1208		42	0
+ccscope: ab, procs 4	right	1227		49	0
+ccscope: main, procs 4	right	1195		42	0
+ccscope: a, procs 4	right	1209		41	0
+ccscope: b, procs 4	right	1201		45	0
+ccscope: ab, procs 4	right	1178		33	0
+ccscope: main, procs 4	right	1195		42	0
+ccscope: a, procs 4	right	1220		39	0
+ccscope: b, procs 4	right	1231		41	0
+ccscope: ab, procs 4	crashed	1173	SIGSEGV in CC_stack_data_push < CC_stack_data_push < Assignable_writeBarrier < Chunk_4	41	139
+wcspace: main, deep, procs 4	crashed	731	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	221	139
+wcspace: a, deep, procs 4	right	6571		311	0
+wcspace: b, deep, procs 4	crashed	2399	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	280	139
+wcspace: lgc, deep, procs 4	right	6508		474	0
+wcspace: lgc, deep, procs 4	right	6583		492	0
+wcspace: b, deep, procs 4	right	6658		532	0
+wcspace: a, deep, procs 4	right	6550		347	0
+wcspace: main, deep, procs 4	right	6533		329	0
+wcspace: main, deep, procs 4	right	6550		437	0
+wcspace: a, deep, procs 4	right	6581		357	0
+wcspace: b, deep, procs 4	right	6611		350	0
+wcspace: lgc, deep, procs 4	right	6581		487	0
+wcspace: lgc, deep, procs 4	right	6647		326	0
+wcspace: b, deep, procs 4	right	6564		381	0
+wcspace: a, deep, procs 4	right	6484		365	0
+wcspace: main, deep, procs 4	crashed	2436	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	295	139
+wcspace: main, deep, procs 4	right	6389		327	0
+wcspace: a, deep, procs 4	right	6540		533	0
+wcspace: b, deep, procs 4	crashed	440	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < allocateSmallSequence	175	139
+wcspace: lgc, deep, procs 4	right	6464		315	0
