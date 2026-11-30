@@ -1,21 +1,21 @@
 ### toBignum's assertion and an IntInf's pin and mark bits, debug runtime (upstream PR 259, issue 257): before and after the merge, and main
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-30 01:11 UTC, 432 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-30 16:48 UTC, 531 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | pin, debug runtime, before, procs 1 | 0 right of 5; 5 crashed (SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed. x5) | - | toBignum's assertion fails (Linux: the pin bits) | yes |
-| markpr, debug runtime, before, procs 1 | 5 right of 5 | 1.18 s | right (Linux) | - |
-| pin, debug runtime, before, procs 4 | 0 right of 5; 5 crashed (SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed. x5) | - | right on Linux at procs 4; macOS: the assertion (5 of 5) | - |
+| markpr, debug runtime, before, procs 1 | 5 right of 5 | 0.95 s | right (Linux) | - |
+| pin, debug runtime, before, procs 4 | 2 right of 5; 3 crashed (SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed. x3) | 0.02 s | right on Linux at procs 4; macOS: the assertion (5 of 5) | - |
 | markpr, debug runtime, before, procs 4 | 0 right of 5; 5 crashed (SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed. x5) | - | toBignum's assertion fails (Linux: 3 of 3 at procs 4; the mark bit) | yes |
-| pin, debug runtime, after, procs 1 | 5 right of 5 | 0.02 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, after, procs 1 | 5 right of 5 | 1.19 s | right: prints 0 | yes |
-| pin, debug runtime, after, procs 4 | 5 right of 5 | 0.03 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, after, procs 4 | 5 right of 5 | 0.71 s | right: prints 0 | yes |
-| pin, debug runtime, main, procs 1 | 5 right of 5 | 0.02 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, main, procs 1 | 5 right of 5 | 1.07 s | right: prints 0 | yes |
-| pin, debug runtime, main, procs 4 | 5 right of 5 | 0.03 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, main, procs 4 | 5 right of 5 | 0.68 s | right: prints 0 | yes |
+| pin, debug runtime, after, procs 1 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
+| markpr, debug runtime, after, procs 1 | 5 right of 5 | 0.93 s | right: prints 0 | yes |
+| pin, debug runtime, after, procs 4 | 5 right of 5 | 0.02 s | right: prints 2^100 + 2 | yes |
+| markpr, debug runtime, after, procs 4 | 5 right of 5 | 0.53 s | right: prints 0 | yes |
+| pin, debug runtime, main, procs 1 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
+| markpr, debug runtime, main, procs 1 | 5 right of 5 | 0.86 s | right: prints 0 | yes |
+| pin, debug runtime, main, procs 4 | 5 right of 5 | 0.02 s | right: prints 2^100 + 2 | yes |
+| markpr, debug runtime, main, procs 4 | 5 right of 5 | 0.51 s | right: prints 0 | yes |
 
 Expectations (manifest.sh, guard): 10 of 10 rows match.
 
