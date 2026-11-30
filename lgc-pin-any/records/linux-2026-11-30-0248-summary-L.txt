@@ -1,0 +1,42 @@
+date: 2026-11-30 02:48 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+main: 300aaf276 = 300aaf276 Merge pull request #277 from SalazarEspitia/fix-lgc-stale-su
+fix: refs/bundle/up-fix-maybe-request-cc-merge-depth = 787f69564 HM_HH_maybeRequestCC: the merge comment no longer says "at a
+pin: fork/fix-lgc-drop-pin-any = aa12b62d2 LGC: keep a PIN_ANY object whose down-pointer entry the unpi
+pra: fork/fix-foreach-public-appended = 36ce2e291 HM_foreachPublic: go on from the last chunk scanned when chu
+prb: fork/fix-public-remset-publish = ecef7ab9c HM_foreachPublic: check a chunk again when its scan did not 
+parts: B L S ; B: procs 8 16 32, 20 runs per build, procs and arguments set (2 6 200 w|2 6 200 ewr|2 6 1000 ewr); L: procs 8 16, 5 runs; S: procs 1 4 8 16; limit 120 s
+addr2line: yes
+build mainab: ~/mpl-gc/variants/verify-3450436424/build/bin/mpl
+build fixab: ~/mpl-gc/variants/verify-3006486686/build/bin/mpl
+== L. issue 282: t269s wide list rows, main against the fix (alternating), default collectors
+  vvec1 procs 8 main run 1: exit139,  fault 0x7b97000002af: Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+  vvec1 procs 8 main run 3: exit139,  fault 0x30200135: Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+  vvec1 procs 8 main run 4: exit139,  fault 0x30200135: Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+procs 8, vvec1: main 2 right of 5, the fix 5 right of 5
+  vtup2 procs 8 main run 1: exit139,  fault 0x58a731dd90c8: makeInitialElem CC_workList_push markLoop CC_collectWithRoots CC_collectAtRoot Chunk_15 Parallel_run MLton_threadFunc 
+  vtup2 procs 8 main run 2: exit139,  fault 0x786728f931ed: makeInitialElem CC_workList_push markLoop CC_collectWithRoots CC_collectAtRoot Chunk_15 Parallel_run MLton_threadFunc 
+  vtup2 procs 8 main run 3: exit139,  fault 0x0: markAndAdd LGC_markAndScan HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence GC_sequenceAllocate Chunk_9 
+  vtup2 procs 8 main run 4: exit139,  fault 0x30: saveNoForward tryMarkAndAddToWorkList markLoop CC_collectWithRoots CC_collectAtRoot Chunk_15 Parallel_run MLton_threadFunc 
+  vtup2 procs 8 main run 5: exit139,  fault 0x0: makeInitialElem CC_workList_push markLoop CC_collectWithRoots CC_collectAtRoot Chunk_15 MLton_threadFunc MLton_main 
+procs 8, vtup2: main 0 right of 5, the fix 5 right of 5
+  vlist procs 8 main run 2: exit139,  fault 0x30200135: Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+  vlist procs 8 main run 3: exit139,  fault 0x135: Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+  vlist procs 8 main run 4: exit139,  fault 0x135: Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+  vlist procs 8 main run 5: exit139,  fault 0x30200135: Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+procs 8, vlist: main 1 right of 5, the fix 5 right of 5
+  vvec1 procs 16 main run 2: exit139,  fault 0x30200135: Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+  vvec1 procs 16 main run 3: exit1, unhandled exception: Fail: Sequence.length
+  vvec1 procs 16 main run 4: exit134, ERROR  [P14|gc/cc-work-list.c:118]: makeInitialElem: cannot handle tag 3
+procs 16, vvec1: main 2 right of 5, the fix 5 right of 5
+  vtup2 procs 16 main run 1: exit134, ERROR  [P11|gc/cc-work-list.c:118]: makeInitialElem: cannot handle tag 12583096
+  vtup2 procs 16 main run 2: exit139,  fault 0x135: Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+  vtup2 procs 16 main run 3: exit139,  fault 0x0: markAndAdd LGC_markAndScan HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances allocateSmallSequence GC_sequenceAllocate Chunk_9 
+  vtup2 procs 16 main run 4: exit134, ERROR  [P15|gc/cc-work-list.c:118]: makeInitialElem: cannot handle tag 524295
+  vtup2 procs 16 main run 5: exit139,  fault 0x0: makeInitialElem CC_workList_push markLoop CC_collectWithRoots CC_collectAtRoot Chunk_15 MLton_threadFunc MLton_main 
+procs 16, vtup2: main 0 right of 5, the fix 5 right of 5
+  vlist procs 16 main run 1: exit139,  fault 0xd: Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+  vlist procs 16 main run 3: exit139,  fault 0x0: markAndAdd LGC_markAndScan HM_foreachPrivate HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_switchToThread Chunk_9 Parallel_run 
+  vlist procs 16 main run 4: exit139,  fault 0x30100135: Chunk_1 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c 
+procs 16, vlist: main 2 right of 5, the fix 5 right of 5
