@@ -105,7 +105,7 @@ kept compressed (the log is about 12 MB a run).
 | `up-dc5d` (main) | upstream main dc5ddf163 | dc5ddf163 |
 | `cf2-a` (a) | + MPLLang/mpl#272 (`fix-foreach-public-appended`, SalazarEspitia/mpl#30): `remembered-set.c` | 36ce2e291 |
 | `cf2-b` (b) | + MPLLang/mpl#273 (`fix-public-remset-publish`, SalazarEspitia/mpl#31, three commits) | ecef7ab9c |
-| `lgc260` (lgc) | 5677a3830 + the fix for MPLLang/mpl#260 (`fix-lgc-stale-suspects`, SalazarEspitia/mpl#19): `hierarchical-heap-collection.c` | b3a633108 |
+| `lgc260` (lgc) | 5677a3830 + the fix for MPLLang/mpl#260 (`fix-lgc-stale-suspects`, SalazarEspitia/mpl#19; merged upstream as MPLLang/mpl#277 with a stopgap comment added): `hierarchical-heap-collection.c` | b3a633108 |
 
 Each is a fork PR head checked by its full commit; outside `docs/` each changes main by one fix.
 

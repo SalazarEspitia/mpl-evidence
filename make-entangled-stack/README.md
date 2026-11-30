@@ -1,6 +1,6 @@
 # make_entangled's recursion and the C stack (issue 269)
 
-**Upstream (MPLLang/mpl):** [issue 269](https://github.com/MPLLang/mpl/issues/269); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** [PR 38](https://github.com/SalazarEspitia/mpl/pull/38) (branch `fix-make-entangled-worklist`).
+**Upstream (MPLLang/mpl):** [issue 269](https://github.com/MPLLang/mpl/issues/269); upstream PR [276](https://github.com/MPLLang/mpl/pull/276), open. **Fork PR (SalazarEspitia/mpl):** [PR 38](https://github.com/SalazarEspitia/mpl/pull/38) (branch `fix-make-entangled-worklist`).
 
 **Run:** `./ev run make-entangled-stack` (or `./run.sh` here). It builds upstream `main` and the fork PR's head if
 they aren't built yet, then prints the table below and writes it to `out/results.md`.
