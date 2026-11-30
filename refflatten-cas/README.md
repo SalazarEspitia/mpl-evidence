@@ -1,6 +1,6 @@
 # refFlatten and compareAndSwap (issue 268)
 
-**Upstream (MPLLang/mpl):** [issue 268](https://github.com/MPLLang/mpl/issues/268); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** [PR 37](https://github.com/SalazarEspitia/mpl/pull/37) (branch `fix-refflatten-cas-unify`).
+**Upstream (MPLLang/mpl):** [issue 268](https://github.com/MPLLang/mpl/issues/268); upstream PR [280](https://github.com/MPLLang/mpl/pull/280), open (the fork PR's two commits on main 300aaf276). **Fork PR (SalazarEspitia/mpl):** [PR 37](https://github.com/SalazarEspitia/mpl/pull/37) (branch `fix-refflatten-cas-unify`).
 
 **Run:** `./ev run refflatten-cas` (or `./run.sh` here). It builds upstream `main` and the fork PR's head (a
 compiler change: the first build of the fix makes a full compiler), then compiles and runs each program and prints
