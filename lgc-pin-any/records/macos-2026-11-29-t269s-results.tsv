@@ -1,0 +1,32 @@
+# macOS arm64 (Apple M5 Pro), 2026-11-29: t269s at procs 8, main 300aaf276 (m300) against fork PR 45's head aa12b62d2 (pin300), alternating, 5 runs per payload; one line per run: tag, status (ok, WRONG, exitN), peak RSS MB, seconds, GC counters, the result line
+tag	status	maxrss_mb	real_s	lgcs	result
+s1.t269s.m300.m-.p8.vtup2_1500_2000_10_0_l.1	exit139	787	0.37	0	 ERR: ~/mpl-gc/bin/tlimit: line 9: 55213 Segmentation fault: 11  "$@"
+s2.t269s.pin300.m-.p8.vtup2_1500_2000_10_0_l.1	ok	942	0.57	81507	vtup2 pattern l n 1500 w 2000 grain 10 churn 0: kept 1495 724 bad 0 checksum A45FDFF90EB6D964 expect A45FDFF90EB6D964 ok
+s3.t269s.pin300.m-.p8.vtup2_1500_2000_10_0_l.1	ok	964	0.47	89029	vtup2 pattern l n 1500 w 2000 grain 10 churn 0: kept 1499 781 bad 0 checksum F4F8550D079F66E0 expect F4F8550D079F66E0 ok
+s4.t269s.m300.m-.p8.vtup2_1500_2000_10_0_l.1	exit138	770	0.26	0	 ERR: ~/mpl-gc/bin/tlimit: line 9: 55831 Bus error: 10           "$@"
+s5.t269s.m300.m-.p8.vtup2_1500_2000_10_0_l.1	exit139	788	0.27	0	 ERR: ~/mpl-gc/bin/tlimit: line 9: 55955 Segmentation fault: 11  "$@"
+s6.t269s.pin300.m-.p8.vtup2_1500_2000_10_0_l.1	ok	952	0.46	85701	vtup2 pattern l n 1500 w 2000 grain 10 churn 0: kept 1495 689 bad 0 checksum BFB4B445A1ECA860 expect BFB4B445A1ECA860 ok
+s7.t269s.pin300.m-.p8.vtup2_1500_2000_10_0_l.1	ok	954	0.45	81272	vtup2 pattern l n 1500 w 2000 grain 10 churn 0: kept 1499 688 bad 0 checksum E9B400A4DD09CEE4 expect E9B400A4DD09CEE4 ok
+s8.t269s.m300.m-.p8.vtup2_1500_2000_10_0_l.1	exit138	748	0.23	0	 ERR: ~/mpl-gc/bin/tlimit: line 9: 56401 Bus error: 10           "$@"
+s9.t269s.m300.m-.p8.vtup2_1500_2000_10_0_l.1	exit138	744	0.24	0	 ERR: ~/mpl-gc/bin/tlimit: line 9: 56523 Bus error: 10           "$@"
+s10.t269s.pin300.m-.p8.vtup2_1500_2000_10_0_l.1	ok	950	0.46	85568	vtup2 pattern l n 1500 w 2000 grain 10 churn 0: kept 1496 707 bad 0 checksum CDE12148BB75BDA4 expect CDE12148BB75BDA4 ok
+s11.t269s.m300.m-.p8.vvec1_1500_500_10_0_l.1	exit139	311	0.03	0	 ERR: ~/mpl-gc/bin/tlimit: line 9: 56802 Segmentation fault: 11  "$@"
+s12.t269s.pin300.m-.p8.vvec1_1500_500_10_0_l.1	ok	653	0.19	27024	vvec1 pattern l n 1500 w 500 grain 10 churn 0: kept 1491 354 bad 0 checksum 6A40E09F38FA3E1D expect 6A40E09F38FA3E1D ok
+s13.t269s.pin300.m-.p8.vvec1_1500_500_10_0_l.1	ok	659	0.17	28157	vvec1 pattern l n 1500 w 500 grain 10 churn 0: kept 1491 353 bad 0 checksum 4BEC82F3DCD39F99 expect 4BEC82F3DCD39F99 ok
+s14.t269s.m300.m-.p8.vvec1_1500_500_10_0_l.1	exit139	574	0.05	0	 ERR: ~/mpl-gc/bin/tlimit: line 9: 57242 Segmentation fault: 11  "$@"
+s15.t269s.m300.m-.p8.vvec1_1500_500_10_0_l.1	exit139	608	0.16	0	 ERR: ~/mpl-gc/bin/tlimit: line 9: 57354 Segmentation fault: 11  "$@"
+s16.t269s.pin300.m-.p8.vvec1_1500_500_10_0_l.1	ok	688	0.18	30369	vvec1 pattern l n 1500 w 500 grain 10 churn 0: kept 1497 343 bad 0 checksum 919E1152876248DD expect 919E1152876248DD ok
+s17.t269s.pin300.m-.p8.vvec1_1500_500_10_0_l.1	ok	670	0.17	28381	vvec1 pattern l n 1500 w 500 grain 10 churn 0: kept 1487 335 bad 0 checksum D1B712C535B471F7 expect D1B712C535B471F7 ok
+s18.t269s.m300.m-.p8.vvec1_1500_500_10_0_l.1	exit139	593	0.17	0	 ERR: ~/mpl-gc/bin/tlimit: line 9: 57752 Segmentation fault: 11  "$@"
+s19.t269s.m300.m-.p8.vvec1_1500_500_10_0_l.1	exit139	320	0.02	0	 ERR: ~/mpl-gc/bin/tlimit: line 9: 57877 Segmentation fault: 11  "$@"
+s20.t269s.pin300.m-.p8.vvec1_1500_500_10_0_l.1	ok	644	0.17	27253	vvec1 pattern l n 1500 w 500 grain 10 churn 0: kept 1492 324 bad 0 checksum AA760566555FAC67 expect AA760566555FAC67 ok
+s21.t269s.m300.m-.p8.vlist_1500_2000_10_0_l.1	WRONG	722	0.24	30393	vlist pattern l n 1500 w 2000 grain 10 churn 0: kept 1474 327 bad 1 checksum 15B8168D86861A9B expect 1D187FA44AD07D3 WRO
+s22.t269s.pin300.m-.p8.vlist_1500_2000_10_0_l.1	ok	705	0.18	29501	vlist pattern l n 1500 w 2000 grain 10 churn 0: kept 1469 346 bad 0 checksum 36AD3F7DAA2C234A expect 36AD3F7DAA2C234A ok
+s23.t269s.pin300.m-.p8.vlist_1500_2000_10_0_l.1	ok	735	0.17	30703	vlist pattern l n 1500 w 2000 grain 10 churn 0: kept 1483 354 bad 0 checksum C8F5F842A9D84CF expect C8F5F842A9D84CF ok
+s24.t269s.m300.m-.p8.vlist_1500_2000_10_0_l.1	ok	705	0.18	31338	vlist pattern l n 1500 w 2000 grain 10 churn 0: kept 1462 399 bad 0 checksum 8CD78B8F540CE1AE expect 8CD78B8F540CE1AE ok
+s25.t269s.m300.m-.p8.vlist_1500_2000_10_0_l.1	ok	735	0.18	29997	vlist pattern l n 1500 w 2000 grain 10 churn 0: kept 1438 366 bad 0 checksum AFC0B07BE1BF0E16 expect AFC0B07BE1BF0E16 ok
+s26.t269s.pin300.m-.p8.vlist_1500_2000_10_0_l.1	ok	685	0.17	32177	vlist pattern l n 1500 w 2000 grain 10 churn 0: kept 1469 326 bad 0 checksum 86702858907643DE expect 86702858907643DE ok
+s27.t269s.pin300.m-.p8.vlist_1500_2000_10_0_l.1	ok	686	0.16	28985	vlist pattern l n 1500 w 2000 grain 10 churn 0: kept 1413 330 bad 0 checksum 8EA48AC15AACBBDB expect 8EA48AC15AACBBDB ok
+s28.t269s.m300.m-.p8.vlist_1500_2000_10_0_l.1	ok	694	0.17	30672	vlist pattern l n 1500 w 2000 grain 10 churn 0: kept 1476 343 bad 0 checksum 5B0F608E9A498EAE expect 5B0F608E9A498EAE ok
+s29.t269s.m300.m-.p8.vlist_1500_2000_10_0_l.1	ok	711	0.17	28867	vlist pattern l n 1500 w 2000 grain 10 churn 0: kept 1471 378 bad 0 checksum 5B499A198CDBF7CE expect 5B499A198CDBF7CE ok
+s30.t269s.pin300.m-.p8.vlist_1500_2000_10_0_l.1	ok	706	0.17	30764	vlist pattern l n 1500 w 2000 grain 10 churn 0: kept 1478 364 bad 0 checksum 1F2BF805A7ADE392 expect 1F2BF805A7ADE392 ok

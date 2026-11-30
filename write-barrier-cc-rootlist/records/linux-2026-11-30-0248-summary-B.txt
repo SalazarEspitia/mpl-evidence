@@ -1,0 +1,31 @@
+date: 2026-11-30 02:48 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; cores: 32
+cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+main: 300aaf276 = 300aaf276 Merge pull request #277 from SalazarEspitia/fix-lgc-stale-su
+fix: refs/bundle/up-fix-maybe-request-cc-merge-depth = 787f69564 HM_HH_maybeRequestCC: the merge comment no longer says "at a
+pin: fork/fix-lgc-drop-pin-any = aa12b62d2 LGC: keep a PIN_ANY object whose down-pointer entry the unpi
+pra: fork/fix-foreach-public-appended = 36ce2e291 HM_foreachPublic: go on from the last chunk scanned when chu
+prb: fork/fix-public-remset-publish = ecef7ab9c HM_foreachPublic: check a chunk again when its scan did not 
+parts: B L S ; B: procs 8 16 32, 20 runs per build, procs and arguments set (2 6 200 w|2 6 200 ewr|2 6 1000 ewr); L: procs 8 16, 5 runs; S: procs 1 4 8 16; limit 120 s
+addr2line: yes
+build mainab: ~/mpl-gc/variants/verify-3450436424/build/bin/mpl
+build fixab: ~/mpl-gc/variants/verify-3006486686/build/bin/mpl
+== B. issue 281: ccscope, mainab against fixab (alternating, order swapped every round); right, crashes by class
+procs 8, 2 6 200 w, mainab: 19 right of 20; crashes barrier 1, A 0, B 0, C 0, other 0; timeouts 0; wrong output or other exit 0
+procs 8, 2 6 200 w, fixab: 20 right of 20; crashes barrier 0, A 0, B 0, C 0, other 0; timeouts 0; wrong output or other exit 0
+procs 16, 2 6 200 w, mainab: 13 right of 20; crashes barrier 7, A 0, B 0, C 0, other 0; timeouts 0; wrong output or other exit 0
+procs 16, 2 6 200 w, fixab: 20 right of 20; crashes barrier 0, A 0, B 0, C 0, other 0; timeouts 0; wrong output or other exit 0
+procs 32, 2 6 200 w, mainab: 20 right of 20; crashes barrier 0, A 0, B 0, C 0, other 0; timeouts 0; wrong output or other exit 0
+procs 32, 2 6 200 w, fixab: 20 right of 20; crashes barrier 0, A 0, B 0, C 0, other 0; timeouts 0; wrong output or other exit 0
+procs 8, 2 6 200 ewr, mainab: 20 right of 20; crashes barrier 0, A 0, B 0, C 0, other 0; timeouts 0; wrong output or other exit 0
+procs 8, 2 6 200 ewr, fixab: 19 right of 20; crashes barrier 0, A 0, B 0, C 1, other 0; timeouts 0; wrong output or other exit 0
+procs 16, 2 6 200 ewr, mainab: 15 right of 20; crashes barrier 3, A 0, B 0, C 2, other 0; timeouts 0; wrong output or other exit 0
+procs 16, 2 6 200 ewr, fixab: 13 right of 20; crashes barrier 0, A 0, B 0, C 7, other 0; timeouts 0; wrong output or other exit 0
+procs 32, 2 6 200 ewr, mainab: 10 right of 20; crashes barrier 0, A 0, B 0, C 9, other 1; timeouts 0; wrong output or other exit 0
+procs 32, 2 6 200 ewr, fixab: 14 right of 20; crashes barrier 0, A 0, B 0, C 6, other 0; timeouts 0; wrong output or other exit 0
+procs 8, 2 6 1000 ewr, mainab: 17 right of 20; crashes barrier 0, A 0, B 0, C 3, other 0; timeouts 0; wrong output or other exit 0
+procs 8, 2 6 1000 ewr, fixab: 20 right of 20; crashes barrier 0, A 0, B 0, C 0, other 0; timeouts 0; wrong output or other exit 0
+procs 16, 2 6 1000 ewr, mainab: 14 right of 20; crashes barrier 1, A 0, B 0, C 5, other 0; timeouts 0; wrong output or other exit 0
+procs 16, 2 6 1000 ewr, fixab: 11 right of 20; crashes barrier 0, A 0, B 0, C 9, other 0; timeouts 0; wrong output or other exit 0
+procs 32, 2 6 1000 ewr, mainab: 5 right of 20; crashes barrier 0, A 0, B 0, C 14, other 1; timeouts 0; wrong output or other exit 0
+procs 32, 2 6 1000 ewr, fixab: 8 right of 20; crashes barrier 0, A 0, B 0, C 12, other 0; timeouts 0; wrong output or other exit 0

@@ -172,6 +172,18 @@ ev_def up-73b5 1040ce6d6e26c6646b957ed646e7c5d8ecbb6d56 "up:73b576a619fb7ac725c5
 ev_def up-300a 13a1215ecea2904dc485f11402b72a774123551a "up:300aaf2762305733959613e1591224802ce81bf7" "upstream main 300aaf276 (PR 277's merge)"
 ev_def lcw 40b7f7f6098af120d42e5bc74136d5a58cd6c67d "fork:3c0eb5b9682f15751c5f7420c9f54a04be010a7a" "lgc-cas-writeback (fork PR 43)"
 
+# --- write-barrier-cc-rootlist/ (issue 281): upstream main 300aaf276 with upstream PRs 272 and 273 (so their crashes
+#     don't end runs first), and the same with fork PR 44's head (HM_HH_maybeRequestCC merges at the leaf's depth)
+ev_def cf2-ab300 3ee1a5524aef77b1defb1118bfd7ba8ccd948c22 \
+  "up:300aaf2762305733959613e1591224802ce81bf7 + fork:36ce2e291ad9bc91d63c6d9ea165353612377a03 + fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2" \
+  "upstream main 300aaf276 + fork PRs 30 and 31 (upstream PRs 272, 273)"
+ev_def bfix-ab300 eb2667500ae8e4c53dda3512575d83adc2ccf478 \
+  "up:300aaf2762305733959613e1591224802ce81bf7 + fork:36ce2e291ad9bc91d63c6d9ea165353612377a03 + fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2 + fork:787f695647eb83096a7f75431e68e911e64b8880" \
+  "the same + fix-maybe-request-cc-merge-depth (fork PR 44)"
+
+# --- lgc-pin-any/ (issue 282): fork PR 45's head, on upstream main 300aaf276
+ev_def pin 369b66a63a868fedd2204caf83e4005f1030e9e8 "fork:aa12b62d21628e4c588b05c10a177ff93a3a39c7" "fix-lgc-drop-pin-any (fork PR 45)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
