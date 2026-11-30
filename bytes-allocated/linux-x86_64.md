@@ -1,18 +1,18 @@
 ### gc-summary's bytes allocated, with collection and without (upstream PR 254): before and after the merge, and main
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-29 00:59 UTC, 23 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-30 01:04 UTC, 17 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| alloc-count, collection on, before | 1 right of 1 | 0.34 s | right | - |
-| alloc-count, collection off, before | 1 right of 1 | 0.55 s | right | - |
-| alloc-count, before: bytes allocated with collection / without | ratio 1.14 (975 / 858 MB, 14 local collections) | - | above 1 (Linux and macOS: 1.13): the collector's chunks counted | yes |
-| alloc-count, collection on, after | 1 right of 1 | 0.33 s | right | yes |
-| alloc-count, collection off, after | 1 right of 1 | 0.55 s | right | yes |
-| alloc-count, after: bytes allocated with collection / without | ratio 1.00 (734 / 734 MB, 14 local collections) | - | 1.00 (within 2%) | yes |
-| alloc-count, collection on, main | 1 right of 1 | 0.33 s | right | yes |
-| alloc-count, collection off, main | 1 right of 1 | 0.56 s | right | yes |
-| alloc-count, main: bytes allocated with collection / without | ratio 1.00 (734 / 734 MB, 14 local collections) | - | 1.00 (within 2%) | yes |
+| alloc-count, collection on, before | 1 right of 1 | 0.25 s | right | - |
+| alloc-count, collection off, before | 1 right of 1 | 0.40 s | right | - |
+| alloc-count, before: bytes allocated with collection / without | ratio 1.14 (974 / 858 MB, 15 local collections) | - | above 1 (Linux and macOS: 1.13): the collector's chunks counted | yes |
+| alloc-count, collection on, after | 1 right of 1 | 0.23 s | right | yes |
+| alloc-count, collection off, after | 1 right of 1 | 0.39 s | right | yes |
+| alloc-count, after: bytes allocated with collection / without | ratio 1.00 (734 / 734 MB, 15 local collections) | - | 1.00 (within 2%) | yes |
+| alloc-count, collection on, main | 1 right of 1 | 0.23 s | right | yes |
+| alloc-count, collection off, main | 1 right of 1 | 0.40 s | right | yes |
+| alloc-count, main: bytes allocated with collection / without | ratio 1.00 (734 / 734 MB, 15 local collections) | - | 1.00 (within 2%) | yes |
 
 Expectations (manifest.sh, guard): 7 of 7 rows match.
 

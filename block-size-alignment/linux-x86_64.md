@@ -1,28 +1,28 @@
 ### Blocks aligned to the block size (upstream PR 251): before and after the merge, and main
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-29 00:57 UTC, 25 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-30 01:02 UTC, 23 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| block-size 32K, before, procs 1 | 2 right of 2 | 0.01 s | right on Linux (5 of 5); macOS: most runs crash | - |
-| block-size 32K, before, procs 4 | 0 right of 2; 2 crashed (SIGSEGV in Assignable_writeBarrier, SIGSEGV) | - | Linux x86-64: crashes (0 of 5 right at each size); macOS: most runs crash | yes |
-| block-size 64K, before, procs 1 | 2 right of 2 | 0.01 s | right on Linux (5 of 5); macOS: most runs crash | - |
-| block-size 64K, before, procs 4 | 0 right of 2; 2 crashed (SIGSEGV x2) | - | Linux x86-64: crashes (0 of 5 right at each size); macOS: most runs crash | yes |
-| block-size 128K, before, procs 1 | 2 right of 2 | 0.01 s | right on Linux (5 of 5); macOS: most runs crash | - |
-| block-size 128K, before, procs 4 | 0 right of 2; 2 crashed (SIGSEGV, SIGSEGV in Assignable_writeBarrier) | - | Linux x86-64: crashes (0 of 5 right at each size); macOS: most runs crash | yes |
+| block-size 32K, before, procs 1 | 2 right of 2 | 0.00 s | right on Linux (5 of 5); macOS: most runs crash | - |
+| block-size 32K, before, procs 4 | 0 right of 2; 2 crashed (SIGSEGV x2) | - | Linux x86-64: crashes (0 of 5 right at each size); macOS: most runs crash | yes |
+| block-size 64K, before, procs 1 | 2 right of 2 | 0.00 s | right on Linux (5 of 5); macOS: most runs crash | - |
+| block-size 64K, before, procs 4 | 0 right of 2; 2 crashed (SIGSEGV, SIGSEGV in Assignable_writeBarrier) | - | Linux x86-64: crashes (0 of 5 right at each size); macOS: most runs crash | yes |
+| block-size 128K, before, procs 1 | 2 right of 2 | 0.00 s | right on Linux (5 of 5); macOS: most runs crash | - |
+| block-size 128K, before, procs 4 | 0 right of 2; 2 crashed (SIGSEGV x2) | - | Linux x86-64: crashes (0 of 5 right at each size); macOS: most runs crash | yes |
 | block-size 48K, before | exit 134 (signal): alloc-chunk must be a multiple of the block-size (49152) | - | refused only by an unrelated check (alloc-blocks-min-size), or accepted | - |
-| block-size 32K, after, procs 1 | 2 right of 2 | 0.01 s | right | yes |
+| block-size 32K, after, procs 1 | 2 right of 2 | 0.00 s | right | yes |
 | block-size 32K, after, procs 4 | 2 right of 2 | 0.01 s | right | yes |
 | block-size 64K, after, procs 1 | 2 right of 2 | 0.01 s | right | yes |
 | block-size 64K, after, procs 4 | 2 right of 2 | 0.01 s | right | yes |
 | block-size 128K, after, procs 1 | 2 right of 2 | 0.01 s | right | yes |
 | block-size 128K, after, procs 4 | 2 right of 2 | 0.01 s | right | yes |
 | block-size 48K, after | refused as not a power of two (exit 134) | - | refused as not a power of two | yes |
-| block-size 32K, main, procs 1 | 2 right of 2 | 0.01 s | right | yes |
+| block-size 32K, main, procs 1 | 2 right of 2 | 0.00 s | right | yes |
 | block-size 32K, main, procs 4 | 2 right of 2 | 0.01 s | right | yes |
 | block-size 64K, main, procs 1 | 2 right of 2 | 0.01 s | right | yes |
 | block-size 64K, main, procs 4 | 2 right of 2 | 0.01 s | right | yes |
-| block-size 128K, main, procs 1 | 2 right of 2 | 0.01 s | right | yes |
+| block-size 128K, main, procs 1 | 2 right of 2 | 0.00 s | right | yes |
 | block-size 128K, main, procs 4 | 2 right of 2 | 0.01 s | right | yes |
 | block-size 48K, main | refused as not a power of two (exit 134) | - | refused as not a power of two | yes |
 
@@ -37,14 +37,13 @@ Builds:
 
 Peak memory per run (MB, from /usr/bin/time -v): largest 3; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (5)</summary>
+<details><summary>Crashes with a backtrace (4)</summary>
 
 ```
-block-size 32K, before, procs 4 run 1: SIGSEGV, fault address (nil), frames: Assignable_writeBarrier < Chunk_1 < Parallel_run < MLton_threadFunc
+block-size 32K, before, procs 4 run 2: SIGSEGV, fault address (nil), frames: none
 block-size 64K, before, procs 4 run 1: SIGSEGV, fault address (nil), frames: none
-block-size 64K, before, procs 4 run 2: SIGSEGV, fault address (nil), frames: none
-block-size 128K, before, procs 4 run 1: SIGSEGV, fault address (nil), frames: none
-block-size 128K, before, procs 4 run 2: SIGSEGV, fault address (nil), frames: Assignable_writeBarrier < Chunk_1 < Parallel_run < MLton_threadFunc
+block-size 64K, before, procs 4 run 2: SIGSEGV, fault address (nil), frames: Assignable_writeBarrier < Chunk_1 < Parallel_run < MLton_threadFunc
+block-size 128K, before, procs 4 run 2: SIGSEGV, fault address (nil), frames: none
 ```
 </details>
 
