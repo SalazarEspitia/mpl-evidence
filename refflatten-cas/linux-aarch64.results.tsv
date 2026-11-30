@@ -5,4 +5,4 @@ refflatten-cas	variants, refFlatten off (the reference)	linux-aarch64	12 right o
 refflatten-cas	variants, main	linux-aarch64	2 right of 12; 10 crashed (compile fails: TypeError (SSA2) x10)	0.00 s	2 right of 12 (t268d, t268h); the other 10 fail to compile, TypeError (SSA2)	yes
 refflatten-cas	variants, fix	linux-aarch64	12 right of 12	0.00 s	12 right of 12: the output of refFlatten off	yes
 refflatten-cas	regression test ref-flatten-cas, main	linux-aarch64	0 right of 1; 1 crashed (compile fails: TypeError (SSA2))	-	compile fails: TypeError (SSA2)	yes
-refflatten-cas	regression test ref-flatten-cas, fix	linux-aarch64	1 right of 1	0.01 s	right: prints its .ok	yes
+refflatten-cas	regression test ref-flatten-cas, fix	linux-aarch64	1 right of 1	0.00 s	right: prints its .ok	yes

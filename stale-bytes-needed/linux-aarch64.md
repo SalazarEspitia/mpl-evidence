@@ -1,6 +1,6 @@
 ### The frontier invariant and a stale bytesNeeded, debug runtime (upstream PR 252, issue 213): before and after the merge, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-30 01:09 UTC, 272 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-30 16:52 UTC, 271 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -17,5 +17,5 @@ Builds:
 - `up-64a1`: `upstream main 64a1816ec (PR 252's merge)` (up:64a1816ec0e36f19f24261fa45d3ae2d55d575f7), tree 170a02969, built by common/build.sh (fresh)
 - `up-73c5`: `upstream main 73c55d122 (PR 254's merge; before PR 252)` (up:73c55d1225f1588e5ca9b94db03e2198f1491ba9), tree 31cb13e2f, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 8; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 9; each run's in runs.tsv.
 

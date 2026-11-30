@@ -1,6 +1,6 @@
 ### refFlatten and compareAndSwap (issue 268): upstream main against fork PR 37
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-30 01:12 UTC, 154 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-30 16:51 UTC, 145 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-30 
 | variants, main | 2 right of 12; 10 crashed (compile fails: TypeError (SSA2) x10) | 0.00 s | 2 right of 12 (t268d, t268h); the other 10 fail to compile, TypeError (SSA2) | yes |
 | variants, fix | 12 right of 12 | 0.00 s | 12 right of 12: the output of refFlatten off | yes |
 | regression test ref-flatten-cas, main | 0 right of 1; 1 crashed (compile fails: TypeError (SSA2)) | - | compile fails: TypeError (SSA2) | yes |
-| regression test ref-flatten-cas, fix | 1 right of 1 | 0.01 s | right: prints its .ok | yes |
+| regression test ref-flatten-cas, fix | 1 right of 1 | 0.00 s | right: prints its .ok | yes |
 
 Expectations (manifest.sh, finding): 8 of 8 rows match.
 

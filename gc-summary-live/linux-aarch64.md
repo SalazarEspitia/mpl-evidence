@@ -1,6 +1,6 @@
 ### gc-summary's live statistics and its JSON (upstream PR 255): before and after the merge, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-30 01:10 UTC, 21 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-30 16:46 UTC, 22 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -26,5 +26,5 @@ Builds:
 - `up-18ad`: `upstream main 18add3dc5 (PR 255's merge; before PR 254)` (up:18add3dc562c07cd3eb7fe1e65a45f7c5a4ec79a), tree 05661c3d7, built by common/build.sh (fresh)
 - `up-2543`: `upstream main 254325b59 (PR 251's merge; before PR 255)` (up:254325b5946f609f76458f0d9509a3206e0521cd), tree b577879ec, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 6; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 5; each run's in runs.tsv.
 

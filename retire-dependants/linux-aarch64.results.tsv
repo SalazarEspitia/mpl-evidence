@@ -1,13 +1,13 @@
 retire-dependants	deps N=200000 R=1, rel, procs 4, main	linux-aarch64	2 right of 2	0.01 s	right (macOS: every configuration)	yes
-retire-dependants	deps N=200000 R=1, rel, procs 4, fix	linux-aarch64	2 right of 2	0.02 s	right, the same sum as main	yes
+retire-dependants	deps N=200000 R=1, rel, procs 4, fix	linux-aarch64	2 right of 2	0.01 s	right, the same sum as main	yes
 retire-dependants	deps N=200000 R=4, rel, procs 4, main	linux-aarch64	2 right of 2	0.03 s	right (macOS: every configuration)	yes
 retire-dependants	deps N=200000 R=4, rel, procs 4, fix	linux-aarch64	2 right of 2	0.03 s	right, the same sum as main	yes
 retire-dependants	deps N=200000 R=16, rel, procs 4, main	linux-aarch64	2 right of 2	0.08 s	right (macOS: every configuration)	yes
 retire-dependants	deps N=200000 R=16, rel, procs 4, fix	linux-aarch64	2 right of 2	0.08 s	right, the same sum as main	yes
-retire-dependants	deps N=200000 R=4, rel, procs 1, main	linux-aarch64	2 right of 2	0.06 s	right (macOS: every configuration)	yes
-retire-dependants	deps N=200000 R=4, rel, procs 1, fix	linux-aarch64	2 right of 2	0.06 s	right, the same sum as main	yes
+retire-dependants	deps N=200000 R=4, rel, procs 1, main	linux-aarch64	2 right of 2	0.05 s	right (macOS: every configuration)	yes
+retire-dependants	deps N=200000 R=4, rel, procs 1, fix	linux-aarch64	2 right of 2	0.05 s	right, the same sum as main	yes
 retire-dependants	deps N=50000 R=2, dbg, procs 1, main	linux-aarch64	2 right of 2	0.20 s	right (macOS: every configuration)	yes
-retire-dependants	deps N=50000 R=2, dbg, procs 1, fix	linux-aarch64	2 right of 2	0.22 s	right, the same sum as main	yes
+retire-dependants	deps N=50000 R=2, dbg, procs 1, fix	linux-aarch64	2 right of 2	0.19 s	right, the same sum as main	yes
 retire-dependants	deps N=50000 R=2, dbg, procs 4, main	linux-aarch64	2 right of 2	0.09 s	right (macOS: every configuration)	yes
 retire-dependants	deps N=50000 R=2, dbg, procs 4, fix	linux-aarch64	2 right of 2	0.08 s	right, the same sum as main	yes
 retire-dependants	examples, main	linux-aarch64	52 right of 52	0.01 s	13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs	yes

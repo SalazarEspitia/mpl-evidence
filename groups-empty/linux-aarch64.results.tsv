@@ -5,6 +5,6 @@ groups-empty	shift 24192 bits, fix	linux-aarch64	1 right of 1	0.00 s	compiles an
 groups-empty	shift 24223 bits, main	linux-aarch64	0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty)	-	compile fails: LimitCheck.restrictAllocInBlock: groups empty (Linux and macOS)	yes
 groups-empty	shift 24223 bits, fix	linux-aarch64	1 right of 1	0.00 s	compiles and prints 24223	yes
 groups-empty	shift 25600 bits, main	linux-aarch64	0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty)	-	compile fails: LimitCheck.restrictAllocInBlock: groups empty (Linux and macOS)	yes
-groups-empty	shift 25600 bits, fix	linux-aarch64	1 right of 1	0.01 s	compiles and prints 25600	yes
+groups-empty	shift 25600 bits, fix	linux-aarch64	1 right of 1	0.00 s	compiles and prints 25600	yes
 groups-empty	regression test int-inf.const-shift, main	linux-aarch64	0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty)	-	compile fails: groups empty	yes
 groups-empty	regression test int-inf.const-shift, fix	linux-aarch64	1 right of 1	0.00 s	compiles and prints its .ok (24223)	yes
