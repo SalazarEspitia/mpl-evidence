@@ -1,32 +1,32 @@
-t269, main, procs 4, n 20000	right	7		8	0
-t269, fix, procs 4, n 20000	right	11		6	0
 t269, main, procs 4, n 20000	right	7		5	0
+t269, fix, procs 4, n 20000	right	7		6	0
+t269, main, procs 4, n 20000	right	7		6	0
+t269, fix, procs 4, n 20000	right	6		5	0
+t269, main, procs 4, n 20000	right	7		6	0
 t269, fix, procs 4, n 20000	right	7		5	0
-t269, main, procs 4, n 20000	right	7		5	0
-t269, fix, procs 4, n 20000	right	9		6	0
-t269, main, procs 4, n 100000	right	13		13	0
-t269, fix, procs 4, n 100000	right	28		20	0
-t269, main, procs 4, n 100000	right	14		20	0
-t269, fix, procs 4, n 100000	right	19		17	0
-t269, main, procs 4, n 100000	right	23		23	0
-t269, fix, procs 4, n 100000	right	23		17	0
-t269, main, procs 4, n 500000	crashed	466	SIGSEGV	77	139
-t269, fix, procs 4, n 500000	right	98		73	0
-t269, main, procs 4, n 500000	crashed	327	SIGSEGV	52	139
-t269, fix, procs 4, n 500000	right	86		69	0
-t269, main, procs 4, n 500000	crashed	467	SIGSEGV	80	139
-t269, fix, procs 4, n 500000	right	86		62	0
-t269 debug runtime, fix, procs 4, n 20000	right	11529		10	0
-t269 debug runtime, fix, procs 4, n 20000	right	7639		10	0
-wide vlist, main, procs 4	right	90		108	0
+t269, main, procs 4, n 100000	right	23		33	0
+t269, fix, procs 4, n 100000	right	29		17	0
+t269, main, procs 4, n 100000	right	32		43	0
+t269, fix, procs 4, n 100000	right	23		16	0
+t269, main, procs 4, n 100000	right	20		14	0
+t269, fix, procs 4, n 100000	right	12		13	0
+t269, main, procs 4, n 500000	right	61		75	0
+t269, fix, procs 4, n 500000	right	66		61	0
+t269, main, procs 4, n 500000	crashed	335	SIGSEGV	53	139
+t269, fix, procs 4, n 500000	right	81		69	0
+t269, main, procs 4, n 500000	crashed	335	SIGSEGV	58	139
+t269, fix, procs 4, n 500000	right	81		70	0
+t269 debug runtime, fix, procs 4, n 20000	right	2824		8	0
+t269 debug runtime, fix, procs 4, n 20000	right	10750		11	0
+wide vlist, main, procs 4	right	77		104	0
+wide vlist, fix, procs 4	right	81		97	0
+wide vlist, main, procs 4	right	79		100	0
 wide vlist, fix, procs 4	right	90		107	0
-wide vlist, main, procs 4	right	79		101	0
-wide vlist, fix, procs 4	right	101		103	0
-wide vtup2, main, procs 4	right	137		126	0
-wide vtup2, fix, procs 4	right	136		121	0
-wide vtup2, main, procs 4	right	143		124	0
-wide vtup2, fix, procs 4	right	150		117	0
-wide vvec1, main, procs 4	right	284		352	0
-wide vvec1, fix, procs 4	right	335		355	0
-wide vvec1, main, procs 4	right	368		367	0
-wide vvec1, fix, procs 4	right	312		351	0
+wide vtup2, main, procs 4	right	161		129	0
+wide vtup2, fix, procs 4	right	143		126	0
+wide vtup2, main, procs 4	right	136		126	0
+wide vtup2, fix, procs 4	right	141		125	0
+wide vvec1, main, procs 4	right	279		341	0
+wide vvec1, fix, procs 4	right	334		370	0
+wide vvec1, main, procs 4	right	285		374	0
+wide vvec1, fix, procs 4	right	276		343	0
