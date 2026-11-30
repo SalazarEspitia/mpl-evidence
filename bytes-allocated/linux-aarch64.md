@@ -1,16 +1,16 @@
 ### gc-summary's bytes allocated, with collection and without (upstream PR 254): before and after the merge, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-29 00:52 UTC, 21 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-30 01:09 UTC, 22 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| alloc-count, collection on, before | 1 right of 1 | 0.39 s | right | - |
-| alloc-count, collection off, before | 1 right of 1 | 0.41 s | right | - |
+| alloc-count, collection on, before | 1 right of 1 | 0.40 s | right | - |
+| alloc-count, collection off, before | 1 right of 1 | 0.42 s | right | - |
 | alloc-count, before: bytes allocated with collection / without | ratio 1.13 (973 / 858 MB, 15 local collections) | - | above 1 (Linux and macOS: 1.13): the collector's chunks counted | yes |
 | alloc-count, collection on, after | 1 right of 1 | 0.39 s | right | yes |
 | alloc-count, collection off, after | 1 right of 1 | 0.41 s | right | yes |
 | alloc-count, after: bytes allocated with collection / without | ratio 1.00 (734 / 734 MB, 15 local collections) | - | 1.00 (within 2%) | yes |
-| alloc-count, collection on, main | 1 right of 1 | 0.38 s | right | yes |
+| alloc-count, collection on, main | 1 right of 1 | 0.39 s | right | yes |
 | alloc-count, collection off, main | 1 right of 1 | 0.40 s | right | yes |
 | alloc-count, main: bytes allocated with collection / without | ratio 1.00 (734 / 734 MB, 15 local collections) | - | 1.00 (within 2%) | yes |
 

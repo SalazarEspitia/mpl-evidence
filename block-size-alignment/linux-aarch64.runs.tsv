@@ -1,36 +1,36 @@
-block-size 32K, before, procs 1	crashed	186	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 32K, before, procs 1	crashed	120	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 32K, before, procs 4	right	7		3	0
-block-size 32K, before, procs 4	right	6		3	0
-block-size 64K, before, procs 1	crashed	77	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 64K, before, procs 1	crashed	69	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 64K, before, procs 4	right	6		3	0
+block-size 32K, before, procs 1	right	4		2	0
+block-size 32K, before, procs 1	crashed	71	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 32K, before, procs 4	right	5		3	0
+block-size 32K, before, procs 4	right	5		3	0
+block-size 64K, before, procs 1	crashed	68	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 64K, before, procs 1	crashed	67	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
 block-size 64K, before, procs 4	crashed	124	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 128K, before, procs 1	crashed	78	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 128K, before, procs 1	crashed	77	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 128K, before, procs 4	crashed	134	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 128K, before, procs 4	crashed	136	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 64K, before, procs 4	right	6		3	0
+block-size 128K, before, procs 1	crashed	71	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 128K, before, procs 1	right	4		2	0
+block-size 128K, before, procs 4	crashed	124	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 128K, before, procs 4	crashed	129	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
 block-size 32K, after, procs 1	right	5		2	0
-block-size 32K, after, procs 1	right	5		2	0
-block-size 32K, after, procs 4	right	8		3	0
+block-size 32K, after, procs 1	right	4		2	0
+block-size 32K, after, procs 4	right	6		3	0
 block-size 32K, after, procs 4	right	6		3	0
 block-size 64K, after, procs 1	right	4		2	0
 block-size 64K, after, procs 1	right	4		2	0
-block-size 64K, after, procs 4	right	10		3	0
-block-size 64K, after, procs 4	right	9		3	0
-block-size 128K, after, procs 1	right	5		2	0
-block-size 128K, after, procs 1	right	5		2	0
-block-size 128K, after, procs 4	right	8		3	0
-block-size 128K, after, procs 4	right	5		3	0
+block-size 64K, after, procs 4	right	5		3	0
+block-size 64K, after, procs 4	right	6		3	0
+block-size 128K, after, procs 1	right	4		2	0
+block-size 128K, after, procs 1	right	4		2	0
+block-size 128K, after, procs 4	right	6		3	0
+block-size 128K, after, procs 4	right	6		3	0
 block-size 32K, main, procs 1	right	4		2	0
-block-size 32K, main, procs 1	right	5		2	0
-block-size 32K, main, procs 4	right	8		3	0
-block-size 32K, main, procs 4	right	5		3	0
-block-size 64K, main, procs 1	right	5		2	0
-block-size 64K, main, procs 1	right	5		2	0
-block-size 64K, main, procs 4	right	6		3	0
+block-size 32K, main, procs 1	right	4		2	0
+block-size 32K, main, procs 4	right	10		3	0
+block-size 32K, main, procs 4	right	12		3	0
+block-size 64K, main, procs 1	right	4		2	0
+block-size 64K, main, procs 1	right	4		2	0
+block-size 64K, main, procs 4	right	5		3	0
 block-size 64K, main, procs 4	right	7		3	0
+block-size 128K, main, procs 1	right	5		2	0
 block-size 128K, main, procs 1	right	4		2	0
-block-size 128K, main, procs 1	right	4		2	0
-block-size 128K, main, procs 4	right	12		3	0
-block-size 128K, main, procs 4	right	10		3	0
+block-size 128K, main, procs 4	right	6		3	0
+block-size 128K, main, procs 4	right	4		3	0
