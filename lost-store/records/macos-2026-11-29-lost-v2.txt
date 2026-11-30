@@ -1,0 +1,12 @@
+main rel procs 4 #1 rc=0: lost.sml: 19 of 20 rounds lost stores WRONG
+main rel procs 4 #2 rc=0: lost.sml: 20 of 20 rounds lost stores WRONG
+main rel procs 4 #3 rc=0: lost.sml: 19 of 20 rounds lost stores WRONG
+main dbg procs 4 #1 rc=0: lost.sml: 20 of 20 rounds lost stores WRONG
+main dbg procs 4 #2 rc=0: lost.sml: 20 of 20 rounds lost stores WRONG
+main dbg procs 4 #3 rc=0: lost.sml: 20 of 20 rounds lost stores WRONG
+fix rel procs 4 #1 rc=0: lost.sml: 0 of 20 rounds lost stores ok
+fix rel procs 4 #2 rc=0: lost.sml: 0 of 20 rounds lost stores ok
+fix rel procs 4 #3 rc=0: lost.sml: 0 of 20 rounds lost stores ok
+fix dbg procs 4 #1 rc=0: lost.sml: 0 of 20 rounds lost stores ok
+fix dbg procs 4 #2 rc=0: lost.sml: 0 of 20 rounds lost stores ok
+fix dbg procs 4 #3 rc=0: lost.sml: 0 of 20 rounds lost stores ok

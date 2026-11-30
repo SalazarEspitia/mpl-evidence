@@ -171,3 +171,7 @@ ev_def up-73b5 1040ce6d6e26c6646b957ed646e7c5d8ecbb6d56 "up:73b576a619fb7ac725c5
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
+
+# lost-store/ (2026-11-29)
+ev_def up-300a 13a1215ecea2904dc485f11402b72a774123551a "up:300aaf2762305733959613e1591224802ce81bf7" "upstream main 300aaf276 (PR 277's merge)"
+ev_def lcw 40b7f7f6098af120d42e5bc74136d5a58cd6c67d "fork:3c0eb5b9682f15751c5f7420c9f54a04be010a7a" "lgc-cas-writeback (fork PR 43)"
