@@ -8,11 +8,11 @@ FORK_PR="43 (branch lgc-cas-writeback)"
 UPSTREAM_PR=""
 BUILDS="up-300a lcw"
 PLATFORMS="linux-x86_64 linux-aarch64 darwin-arm64"
-EXPECTED_LINUX="not run on Linux yet"
+EXPECTED_LINUX="GitHub's runners, procs 4 (2026-11-30): main wrong in every run, release and debug, on x86-64 and arm64 (18-20 of 20 rounds lost stores); the fix right in every run"
 EXPECTED_MACOS="procs 4: main lost stores in 118 of 120 rounds (release 58 of 60, debug 60 of 60), every run wrong; the fix 0 of 120"
 MINUTES="1"
-WATCH=no           # until a Linux run (CI's ubuntu-latest runs the watch) shows main wrong in every run there;
-                   # then WATCH=yes with WATCH_ENV="SIDES=main MAIN_BUILD=main"
+WATCH=yes          # main's rows on upstream main's head; on ubuntu-latest every run of main was wrong (2026-11-30)
+WATCH_ENV="SIDES=main MAIN_BUILD=main"
 
 # the fix: right everywhere
 EXPECT "lost.sml, fix, *" 'right=all'

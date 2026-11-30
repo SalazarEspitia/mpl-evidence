@@ -37,7 +37,9 @@ slot is checked. `lost ROUNDS` runs ROUNDS rounds (20 by default) and prints, fo
 | release runtime | wrong in 3 of 3 runs: 58 of 60 rounds lost stores (1-11 per round) | right in 3 of 3: 0 of 60 |
 | debug runtime | wrong in 3 of 3: 60 of 60 rounds (2-8 per round) | right in 3 of 3: 0 of 60 |
 
-Every run exits 0. Linux: not run yet. The loss depends on timing, so the counts differ between machines; on CI's
+Every run exits 0. On GitHub's runners (2026-11-30, procs 4 on Linux, 3 on macOS) every run of main was wrong too,
+release and debug, on Linux x86-64, Linux arm64 and macOS (18-20 of 20 rounds lost stores on Linux), and every run
+of the fix right. The loss depends on timing, so the counts differ between machines; on CI's
 runners (3-4 cores) the runs use 4 processors on Linux and 3 on macOS.
 
 **Not here** (in fork PR 43): a larger test with the same pattern and its control, a probe build that counted the
