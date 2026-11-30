@@ -1,6 +1,6 @@
 ### The frontier invariant and a stale bytesNeeded, debug runtime (upstream PR 252, issue 213): before and after the merge, and main
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-11-29 02:08 UTC, 26 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-11-30 02:08 UTC, 27 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|

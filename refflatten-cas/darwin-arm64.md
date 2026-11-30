@@ -1,17 +1,17 @@
 ### refFlatten and compareAndSwap (issue 268): upstream main against fork PR 37
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 5 cores), 2026-11-30 01:01 UTC, 88 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-11-30 01:59 UTC, 126 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| issue 268's program, refFlatten off (the reference) | 1 right of 1 | 0.01 s | compiles and prints 0 | yes |
+| issue 268's program, refFlatten off (the reference) | 1 right of 1 | 0.02 s | compiles and prints 0 | yes |
 | issue 268's program, main | 0 right of 1; 1 crashed (compile fails: TypeError (SSA2)) | - | compile fails: TypeError (SSA2) (Linux and macOS) | yes |
-| issue 268's program, fix | 1 right of 1 | 0.01 s | right: prints 0, as with refFlatten off | yes |
-| variants, refFlatten off (the reference) | 12 right of 12 | 0.02 s | 12 of 12 compile and run | yes |
+| issue 268's program, fix | 1 right of 1 | 0.03 s | right: prints 0, as with refFlatten off | yes |
+| variants, refFlatten off (the reference) | 12 right of 12 | 0.03 s | 12 of 12 compile and run | yes |
 | variants, main | 2 right of 12; 10 crashed (compile fails: TypeError (SSA2) x10) | 0.02 s | 2 right of 12 (t268d, t268h); the other 10 fail to compile, TypeError (SSA2) | yes |
-| variants, fix | 12 right of 12 | 0.02 s | 12 right of 12: the output of refFlatten off | yes |
+| variants, fix | 12 right of 12 | 0.03 s | 12 right of 12: the output of refFlatten off | yes |
 | regression test ref-flatten-cas, main | 0 right of 1; 1 crashed (compile fails: TypeError (SSA2)) | - | compile fails: TypeError (SSA2) | yes |
-| regression test ref-flatten-cas, fix | 1 right of 1 | 0.02 s | right: prints its .ok | yes |
+| regression test ref-flatten-cas, fix | 1 right of 1 | 0.04 s | right: prints its .ok | yes |
 
 Expectations (manifest.sh, finding): 8 of 8 rows match.
 
