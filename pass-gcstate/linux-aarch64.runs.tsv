@@ -1,39 +1,39 @@
+parallel lock, before, opt, procs 1	right	13		4	0
 parallel lock, before, opt, procs 1	right	12		4	0
-parallel lock, before, opt, procs 1	right	12		4	0
-parallel lock, before, opt, procs 4	right	13		9	0
-parallel lock, before, opt, procs 4	right	16		9	0
-parallel lock, before, dbg, procs 1	right	267		5	0
-parallel lock, before, dbg, procs 1	right	265		5	0
-parallel lock, before, dbg, procs 4	right	124		10	0
-parallel lock, before, dbg, procs 4	right	109		12	0
+parallel lock, before, opt, procs 4	right	14		9	0
+parallel lock, before, opt, procs 4	right	15		9	0
+parallel lock, before, dbg, procs 1	right	269		5	0
+parallel lock, before, dbg, procs 1	right	270		5	0
+parallel lock, before, dbg, procs 4	right	120		9	0
+parallel lock, before, dbg, procs 4	right	114		11	0
 parallel lock, before, nodetect, procs 1	right	13		4	0
 parallel lock, before, nodetect, procs 1	right	13		4	0
-parallel lock, before, nodetect, procs 4	right	15		11	0
-parallel lock, before, nodetect, procs 4	right	14		8	0
+parallel lock, before, nodetect, procs 4	right	17		8	0
+parallel lock, before, nodetect, procs 4	right	18		9	0
 parallel lock, after, opt, procs 1	right	12		4	0
-parallel lock, after, opt, procs 1	right	12		4	0
-parallel lock, after, opt, procs 4	right	13		8	0
-parallel lock, after, opt, procs 4	right	13		9	0
-parallel lock, after, dbg, procs 1	right	266		5	0
-parallel lock, after, dbg, procs 1	right	268		5	0
-parallel lock, after, dbg, procs 4	right	120		11	0
-parallel lock, after, dbg, procs 4	right	118		11	0
+parallel lock, after, opt, procs 1	right	13		4	0
+parallel lock, after, opt, procs 4	right	12		8	0
+parallel lock, after, opt, procs 4	right	15		9	0
+parallel lock, after, dbg, procs 1	right	265		5	0
+parallel lock, after, dbg, procs 1	right	275		5	0
+parallel lock, after, dbg, procs 4	right	103		11	0
+parallel lock, after, dbg, procs 4	right	116		11	0
 parallel lock, after, nodetect, procs 1	right	12		4	0
 parallel lock, after, nodetect, procs 1	right	12		4	0
-parallel lock, after, nodetect, procs 4	right	15		9	0
-parallel lock, after, nodetect, procs 4	right	13		8	0
+parallel lock, after, nodetect, procs 4	right	13		9	0
+parallel lock, after, nodetect, procs 4	right	13		9	0
 parallel lock, main, opt, procs 1	right	12		4	0
-parallel lock, main, opt, procs 1	right	12		4	0
-parallel lock, main, opt, procs 4	right	18		9	0
-parallel lock, main, opt, procs 4	right	13		8	0
-parallel lock, main, dbg, procs 1	right	272		5	0
-parallel lock, main, dbg, procs 1	right	270		5	0
-parallel lock, main, dbg, procs 4	right	119		10	0
-parallel lock, main, dbg, procs 4	right	120		10	0
+parallel lock, main, opt, procs 1	right	13		4	0
+parallel lock, main, opt, procs 4	right	14		8	0
+parallel lock, main, opt, procs 4	right	20		8	0
+parallel lock, main, dbg, procs 1	right	263		5	0
+parallel lock, main, dbg, procs 1	right	273		5	0
+parallel lock, main, dbg, procs 4	right	118		12	0
+parallel lock, main, dbg, procs 4	right	106		11	0
+parallel lock, main, nodetect, procs 1	right	13		4	0
 parallel lock, main, nodetect, procs 1	right	12		4	0
-parallel lock, main, nodetect, procs 1	right	12		4	0
-parallel lock, main, nodetect, procs 4	right	13		8	0
-parallel lock, main, nodetect, procs 4	right	13		8	0
+parallel lock, main, nodetect, procs 4	right	17		8	0
+parallel lock, main, nodetect, procs 4	right	14		9	0
 examples, before	right	4		3	0
 examples, before	right	4		3	0
 examples, before	right	4		3	0
@@ -44,149 +44,149 @@ examples, before	right	4		3	0
 examples, before	right	11		4	0
 examples, before	right	5		3	0
 examples, before	right	4		3	0
-examples, before	right	4		3	0
+examples, before	right	5		3	0
 examples, before	right	8		4	0
-examples, before	right	4		3	0
 examples, before	right	5		3	0
-examples, before	right	5		3	0
-examples, before	right	4		3	0
-examples, before	right	6		4	0
-examples, before	right	4		3	0
-examples, before	right	9		8	0
-examples, before	right	5		3	0
-examples, before	right	9		7	0
-examples, before	right	6		4	0
-examples, before	right	4		3	0
+examples, before	right	6		3	0
+examples, before	right	6		3	0
+examples, before	right	7		3	0
+examples, before	right	7		4	0
+examples, before	right	6		3	0
+examples, before	right	10		8	0
 examples, before	right	9		3	0
+examples, before	right	8		7	0
 examples, before	right	6		4	0
-examples, before	right	5		4	0
+examples, before	right	7		3	0
+examples, before	right	6		3	0
+examples, before	right	10		4	0
+examples, before	right	6		4	0
 examples, before	right	6		3	0
 examples, before	right	5		3	0
-examples, before	right	5		3	0
-examples, before	right	7		3	0
+examples, before	right	6		3	0
+examples, before	right	8		3	0
 examples, before	right	5		3	0
 examples, before	right	40		7	0
-examples, before	right	9		3	0
-examples, before	right	25		5	0
-examples, before	right	6		3	0
-examples, before	right	5		3	0
 examples, before	right	7		3	0
-examples, before	right	13		4	0
-examples, before	right	5		3	0
+examples, before	right	33		5	0
+examples, before	right	6		3	0
+examples, before	right	7		3	0
+examples, before	right	6		3	0
+examples, before	right	9		4	0
+examples, before	right	6		3	0
 examples, before	right	12		3	0
-examples, before	right	14		3	0
-examples, before	right	12		3	0
-examples, before	right	15		4	0
 examples, before	right	11		3	0
-examples, before	right	53		9	0
-examples, before	right	16		4	0
+examples, before	right	6		3	0
+examples, before	right	10		4	0
+examples, before	right	6		4	0
+examples, before	right	47		8	0
+examples, before	right	11		4	0
 examples, before	right	21		7	0
-examples, before	right	13		4	0
-examples, before	right	13		3	0
-examples, before	right	9		3	0
-examples, before	right	23		5	0
-examples, before	right	14		4	0
-examples, after	right	4		3	0
-examples, after	right	4		3	0
-examples, after	right	4		3	0
-examples, after	right	6		3	0
-examples, after	right	5		3	0
-examples, after	right	10		5	0
-examples, after	right	5		3	0
-examples, after	right	12		4	0
-examples, after	right	4		3	0
-examples, after	right	5		3	0
-examples, after	right	3		3	0
-examples, after	right	6		4	0
-examples, after	right	5		3	0
-examples, after	right	10		3	0
-examples, after	right	5		3	0
-examples, after	right	5		3	0
-examples, after	right	7		4	0
-examples, after	right	5		3	0
-examples, after	right	9		8	0
-examples, after	right	7		4	0
-examples, after	right	8		7	0
-examples, after	right	6		4	0
+examples, before	right	12		4	0
+examples, before	right	11		3	0
+examples, before	right	14		3	0
+examples, before	right	12		5	0
+examples, before	right	7		4	0
 examples, after	right	5		3	0
 examples, after	right	4		3	0
-examples, after	right	7		4	0
-examples, after	right	6		4	0
-examples, after	right	6		3	0
-examples, after	right	6		3	0
 examples, after	right	5		3	0
 examples, after	right	7		3	0
 examples, after	right	5		3	0
-examples, after	right	40		7	0
-examples, after	right	8		3	0
-examples, after	right	24		5	0
+examples, after	right	11		5	0
+examples, after	right	5		3	0
+examples, after	right	11		4	0
+examples, after	right	5		3	0
+examples, after	right	5		3	0
+examples, after	right	4		3	0
+examples, after	right	6		4	0
+examples, after	right	5		3	0
 examples, after	right	6		3	0
 examples, after	right	5		3	0
 examples, after	right	6		3	0
-examples, after	right	10		4	0
-examples, after	right	5		3	0
-examples, after	right	10		3	0
-examples, after	right	9		3	0
-examples, after	right	8		3	0
-examples, after	right	8		4	0
-examples, after	right	8		3	0
-examples, after	right	37		9	0
-examples, after	right	8		4	0
-examples, after	right	14		7	0
-examples, after	right	10		4	0
-examples, after	right	8		3	0
-examples, after	right	8		3	0
-examples, after	right	14		5	0
 examples, after	right	7		4	0
+examples, after	right	6		3	0
+examples, after	right	13		8	0
+examples, after	right	5		3	0
+examples, after	right	14		7	0
+examples, after	right	6		4	0
+examples, after	right	6		3	0
+examples, after	right	6		3	0
+examples, after	right	10		4	0
+examples, after	right	11		4	0
+examples, after	right	6		3	0
+examples, after	right	6		3	0
+examples, after	right	6		3	0
+examples, after	right	8		3	0
+examples, after	right	5		3	0
+examples, after	right	41		7	0
+examples, after	right	6		3	0
+examples, after	right	25		5	0
+examples, after	right	7		3	0
+examples, after	right	5		3	0
+examples, after	right	7		3	0
+examples, after	right	11		4	0
+examples, after	right	7		3	0
+examples, after	right	10		3	0
+examples, after	right	13		3	0
+examples, after	right	11		3	0
+examples, after	right	11		4	0
+examples, after	right	11		3	0
+examples, after	right	38		8	0
+examples, after	right	8		4	0
+examples, after	right	17		7	0
+examples, after	right	11		4	0
+examples, after	right	11		3	0
+examples, after	right	14		3	0
+examples, after	right	19		5	0
+examples, after	right	9		4	0
 examples, main	right	4		3	0
 examples, main	right	4		3	0
-examples, main	right	4		3	0
-examples, main	right	6		3	0
 examples, main	right	5		3	0
-examples, main	right	10		5	0
+examples, main	right	7		3	0
 examples, main	right	4		3	0
+examples, main	right	11		5	0
+examples, main	right	5		3	0
 examples, main	right	11		4	0
-examples, main	right	4		3	0
-examples, main	right	4		3	0
 examples, main	right	5		3	0
+examples, main	right	5		3	0
+examples, main	right	4		3	0
 examples, main	right	6		4	0
-examples, main	right	5		3	0
-examples, main	right	11		3	0
+examples, main	right	8		3	0
 examples, main	right	5		3	0
 examples, main	right	6		3	0
+examples, main	right	5		3	0
 examples, main	right	7		4	0
 examples, main	right	5		3	0
-examples, main	right	9		7	0
+examples, main	right	10		7	0
 examples, main	right	6		3	0
-examples, main	right	11		7	0
+examples, main	right	10		7	0
+examples, main	right	10		4	0
+examples, main	right	6		3	0
+examples, main	right	6		3	0
+examples, main	right	10		5	0
 examples, main	right	6		4	0
 examples, main	right	5		3	0
+examples, main	right	8		3	0
 examples, main	right	5		3	0
-examples, main	right	7		4	0
-examples, main	right	6		4	0
-examples, main	right	4		3	0
+examples, main	right	10		3	0
 examples, main	right	5		3	0
+examples, main	right	40		7	0
 examples, main	right	5		3	0
+examples, main	right	24		5	0
+examples, main	right	7		3	0
+examples, main	right	6		3	0
+examples, main	right	5		3	0
+examples, main	right	10		4	0
+examples, main	right	8		3	0
+examples, main	right	6		3	0
+examples, main	right	14		3	0
+examples, main	right	9		3	0
+examples, main	right	9		4	0
+examples, main	right	9		3	0
+examples, main	right	42		8	0
+examples, main	right	9		4	0
+examples, main	right	15		7	0
+examples, main	right	9		4	0
 examples, main	right	12		3	0
 examples, main	right	6		3	0
-examples, main	right	41		7	0
-examples, main	right	9		3	0
-examples, main	right	24		5	0
-examples, main	right	6		3	0
-examples, main	right	6		3	0
-examples, main	right	5		3	0
-examples, main	right	9		4	0
-examples, main	right	6		3	0
-examples, main	right	10		3	0
-examples, main	right	13		3	0
-examples, main	right	16		3	0
-examples, main	right	14		4	0
-examples, main	right	7		3	0
-examples, main	right	31		8	0
-examples, main	right	11		4	0
-examples, main	crashed	300000	dbg procs 4 nqueens: hung	9	0
-examples, main	right	9		4	0
-examples, main	right	9		3	0
-examples, main	right	10		3	0
 examples, main	right	11		5	0
-examples, main	right	16		4	0
+examples, main	right	14		4	0
