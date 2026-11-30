@@ -11,17 +11,17 @@ table and writes it to `out/results.md`.
 with the old value: no crash, no assertion, a wrong result. With default settings.
 
 **How it happens** (`runtime/gc/hierarchical-heap-collection.c` at 300aaf276). In its first phase, a local
-collection scans the pinned objects of the heaps it collects in place (`markAndAdd`). Other tasks can reach these
-objects: they are entangled. For each field, the collection reads the value, copies the object it points to if that
-object is in scope, and writes the new address back with a plain store (`*opp = fop;`, the line with the comment
-`SAM_UNSAFE :: potential bug here because race with reader`, and `*opp = op_new;`). If another task stores into the
+collection traces the entangled (`PIN_ANY`) objects of the heaps it collects, in place (`markAndAdd`, `:1229`). Other
+tasks can reach these objects. For each field, the collection reads the value, copies the object it points to if
+that object is in scope, and writes the new address back with a plain store (`*opp = fop;` at `:1261`, the line
+with the comment `SAM_UNSAFE :: potential bug here because race with reader`, and `*opp = op_new;` at `:1299`). If another task stores into the
 field between the read and the write-back, the write-back overwrites that store. The comment names a race with a
 reader; this one is with a writer.
 
 Fork PR 43 writes back with `__sync_bool_compare_and_swap(opp, op, newOp)` against the value read; if the field
 changed, it's left alone, which is the state `main` reaches when the other task's store lands just after the
-write-back. The copying phase (`forwardHHObjptr`) keeps the plain store: no other task stores into the fields it
-writes back.
+write-back. The copying phase (`forwardHHObjptr`, `:1709`) keeps the plain store; the PR argues that no other task
+stores into the fields it writes back.
 
 **The program.** `lost.sml` (45 lines). Per round, task Y makes an array of 45,000 slots that all hold one element
 Y allocated, and publishes it in a shared ref; task W reads the array through that ref (an entangled read, which
@@ -30,12 +30,12 @@ stores: they copy Y's element and write its new address back into the slots that
 slot is checked. `lost ROUNDS` runs ROUNDS rounds (20 by default) and prints, for each round that lost stores,
 `round R: K stores lost`, then a last line ending `ok` or `WRONG`.
 
-**Expected** (macOS arm64, procs 4, 3 runs of 20 rounds per row; `records/`):
+**Expected** (macOS arm64, procs 4, 3 runs of 20 rounds per row; [records/](records/)):
 
 | | main 300aaf276 | the fix (fork PR 43) |
 |---|---|---|
 | release runtime | wrong in 3 of 3 runs: 58 of 60 rounds lost stores (1-11 per round) | right in 3 of 3: 0 of 60 |
-| debug runtime | wrong in 3 of 3: 60 of 60 rounds | right in 3 of 3: 0 of 60 |
+| debug runtime | wrong in 3 of 3: 60 of 60 rounds (2-8 per round) | right in 3 of 3: 0 of 60 |
 
 Every run exits 0. Linux: not run yet. The loss depends on timing, so the counts differ between machines; on CI's
 runners (3-4 cores) the runs use 4 processors on Linux and 3 on macOS.
@@ -45,4 +45,5 @@ write-backs whose field changed since the read (in exactly the wrong runs), the 
 on the fix (the same as `main`), and the timing (parallel-ml-bench geometric means 0.995-1.001).
 
 **Settings:** `PARTS` (`lost debug`), `SIDES` (`main fix`), `RUNS` (3), `ROUNDS` (20), `PROCS`, `MAIN_BUILD`
-(`up-300a`; the weekly watch uses upstream main's head), `MPL_UP_300A` and `MPL_LCW` for compilers already built.
+(`up-300a`; `main` runs it on upstream main's head, as the weekly watch would), `MPL_UP_300A` and `MPL_LCW` for compilers already built, `PROCS` (4; 3 under 4
+cores), `LOST_TLIMIT` (seconds before a run counts as hung, 120).

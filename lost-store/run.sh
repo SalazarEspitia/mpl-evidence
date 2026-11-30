@@ -27,6 +27,7 @@ for b in $SIDES; do
   if part debug; then ev_compile "$M" "lost.$b.dbg" "$HERE/lost.mlb" -debug-runtime true || exit 1; fi
 done
 
+case " $SIDES " in *" main "*" fix "*|*" fix "*" main "*) SIDES_TXT="main and the fix alternating" ;; *) SIDES_TXT="$SIDES only" ;; esac
 # right: exit 0 and the last line "lost.sml: 0 of R rounds lost stores ok"
 OK=' ok$'
 for m in lost debug; do
@@ -39,5 +40,5 @@ for m in lost debug; do
   case " $SIDES " in *" main "*) ev_row "$label, main, procs $PROCS" "wrong in every run: stores lost in most rounds (macOS procs 4: release 58 of 60 rounds, debug 60 of 60)" ;; esac
   case " $SIDES " in *" fix "*) ev_row "$label, fix, procs $PROCS" "all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug)" ;; esac
 done
-ev_note "\`lost ROUNDS\`: per round, task Y makes an array of 45,000 slots that all hold one element Y allocated and publishes it; task W stores a fresh ref into every slot while Y keeps allocating, so Y's local collections run during W's stores. A slot that doesn't hold W's ref afterwards lost its store. Right: exit 0 and a last line ending \`ok\` (no round lost a store); wrong: exit 0 and \`WRONG\`, with \`round R: K stores lost\` for each bad round. $RUNS runs per row, main and the fix alternating, procs $PROCS, default runtime settings. The loss depends on timing, so counts differ between machines."
+ev_note "\`lost ROUNDS\`: per round, task Y makes an array of 45,000 slots that all hold one element Y allocated and publishes it; task W stores a fresh ref into every slot while Y keeps allocating, so Y's local collections run during W's stores. A slot that doesn't hold W's ref afterwards lost its store. Right: exit 0 and a last line ending \`ok\` (no round lost a store); wrong: exit 0 and \`WRONG\`, with \`round R: K stores lost\` for each bad round. $RUNS runs per row ($SIDES_TXT), procs $PROCS, default runtime settings. The loss depends on timing, so counts differ between machines."
 ev_finish

@@ -1,12 +1,157 @@
-main rel procs 4 #1 rc=0: lost.sml: 19 of 20 rounds lost stores WRONG
-main rel procs 4 #2 rc=0: lost.sml: 20 of 20 rounds lost stores WRONG
-main rel procs 4 #3 rc=0: lost.sml: 19 of 20 rounds lost stores WRONG
-main dbg procs 4 #1 rc=0: lost.sml: 20 of 20 rounds lost stores WRONG
-main dbg procs 4 #2 rc=0: lost.sml: 20 of 20 rounds lost stores WRONG
-main dbg procs 4 #3 rc=0: lost.sml: 20 of 20 rounds lost stores WRONG
-fix rel procs 4 #1 rc=0: lost.sml: 0 of 20 rounds lost stores ok
-fix rel procs 4 #2 rc=0: lost.sml: 0 of 20 rounds lost stores ok
-fix rel procs 4 #3 rc=0: lost.sml: 0 of 20 rounds lost stores ok
-fix dbg procs 4 #1 rc=0: lost.sml: 0 of 20 rounds lost stores ok
-fix dbg procs 4 #2 rc=0: lost.sml: 0 of 20 rounds lost stores ok
-fix dbg procs 4 #3 rc=0: lost.sml: 0 of 20 rounds lost stores ok
+lost.sml on macOS arm64 (Apple M5 Pro), 2026-11-29: upstream main 300aaf276 ("main") and fork PR 43's head 3c0eb5b96 ("fix"),
+release ("rel") and -debug-runtime true ("dbg"), procs 4, 3 runs of 20 rounds each, one program at a time, 60 s limit.
+Each run: its exit code, then its whole output (one line per round that lost stores, then the summary).
+
+== main rel procs 4 run 1: exit 0
+round 1: 1 stores lost
+round 2: 4 stores lost
+round 4: 1 stores lost
+round 5: 3 stores lost
+round 6: 6 stores lost
+round 7: 7 stores lost
+round 8: 6 stores lost
+round 9: 5 stores lost
+round 10: 2 stores lost
+round 11: 7 stores lost
+round 12: 5 stores lost
+round 13: 5 stores lost
+round 14: 2 stores lost
+round 15: 3 stores lost
+round 16: 1 stores lost
+round 17: 3 stores lost
+round 18: 2 stores lost
+round 19: 3 stores lost
+round 20: 8 stores lost
+lost.sml: 19 of 20 rounds lost stores WRONG
+
+== main rel procs 4 run 2: exit 0
+round 1: 5 stores lost
+round 2: 2 stores lost
+round 3: 1 stores lost
+round 4: 3 stores lost
+round 5: 4 stores lost
+round 6: 5 stores lost
+round 7: 3 stores lost
+round 8: 4 stores lost
+round 9: 2 stores lost
+round 10: 3 stores lost
+round 11: 6 stores lost
+round 12: 3 stores lost
+round 13: 6 stores lost
+round 14: 4 stores lost
+round 15: 6 stores lost
+round 16: 2 stores lost
+round 17: 6 stores lost
+round 18: 4 stores lost
+round 19: 4 stores lost
+round 20: 5 stores lost
+lost.sml: 20 of 20 rounds lost stores WRONG
+
+== main rel procs 4 run 3: exit 0
+round 1: 11 stores lost
+round 2: 1 stores lost
+round 3: 3 stores lost
+round 5: 4 stores lost
+round 6: 6 stores lost
+round 7: 4 stores lost
+round 8: 5 stores lost
+round 9: 2 stores lost
+round 10: 2 stores lost
+round 11: 4 stores lost
+round 12: 2 stores lost
+round 13: 2 stores lost
+round 14: 2 stores lost
+round 15: 4 stores lost
+round 16: 3 stores lost
+round 17: 4 stores lost
+round 18: 1 stores lost
+round 19: 3 stores lost
+round 20: 3 stores lost
+lost.sml: 19 of 20 rounds lost stores WRONG
+
+== main dbg procs 4 run 1: exit 0
+round 1: 6 stores lost
+round 2: 4 stores lost
+round 3: 4 stores lost
+round 4: 3 stores lost
+round 5: 5 stores lost
+round 6: 5 stores lost
+round 7: 3 stores lost
+round 8: 5 stores lost
+round 9: 5 stores lost
+round 10: 4 stores lost
+round 11: 3 stores lost
+round 12: 5 stores lost
+round 13: 2 stores lost
+round 14: 5 stores lost
+round 15: 4 stores lost
+round 16: 4 stores lost
+round 17: 3 stores lost
+round 18: 3 stores lost
+round 19: 4 stores lost
+round 20: 5 stores lost
+lost.sml: 20 of 20 rounds lost stores WRONG
+
+== main dbg procs 4 run 2: exit 0
+round 1: 5 stores lost
+round 2: 2 stores lost
+round 3: 6 stores lost
+round 4: 4 stores lost
+round 5: 6 stores lost
+round 6: 5 stores lost
+round 7: 4 stores lost
+round 8: 4 stores lost
+round 9: 3 stores lost
+round 10: 5 stores lost
+round 11: 4 stores lost
+round 12: 3 stores lost
+round 13: 2 stores lost
+round 14: 4 stores lost
+round 15: 3 stores lost
+round 16: 3 stores lost
+round 17: 4 stores lost
+round 18: 4 stores lost
+round 19: 5 stores lost
+round 20: 5 stores lost
+lost.sml: 20 of 20 rounds lost stores WRONG
+
+== main dbg procs 4 run 3: exit 0
+round 1: 8 stores lost
+round 2: 2 stores lost
+round 3: 4 stores lost
+round 4: 5 stores lost
+round 5: 3 stores lost
+round 6: 3 stores lost
+round 7: 3 stores lost
+round 8: 4 stores lost
+round 9: 4 stores lost
+round 10: 4 stores lost
+round 11: 4 stores lost
+round 12: 4 stores lost
+round 13: 5 stores lost
+round 14: 4 stores lost
+round 15: 3 stores lost
+round 16: 5 stores lost
+round 17: 5 stores lost
+round 18: 3 stores lost
+round 19: 3 stores lost
+round 20: 4 stores lost
+lost.sml: 20 of 20 rounds lost stores WRONG
+
+== fix rel procs 4 run 1: exit 0
+lost.sml: 0 of 20 rounds lost stores ok
+
+== fix rel procs 4 run 2: exit 0
+lost.sml: 0 of 20 rounds lost stores ok
+
+== fix rel procs 4 run 3: exit 0
+lost.sml: 0 of 20 rounds lost stores ok
+
+== fix dbg procs 4 run 1: exit 0
+lost.sml: 0 of 20 rounds lost stores ok
+
+== fix dbg procs 4 run 2: exit 0
+lost.sml: 0 of 20 rounds lost stores ok
+
+== fix dbg procs 4 run 3: exit 0
+lost.sml: 0 of 20 rounds lost stores ok

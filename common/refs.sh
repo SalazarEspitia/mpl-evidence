@@ -168,10 +168,10 @@ ev_def up-9418 1c5f5d54f83b1d05cdfb51ef01c8bacc9a7d4e29 "up:9418c55cef7de2c49b75
 ev_def up-bd82 81b9bc4d7b02eda6940fd838cc9c9390654d92f1 "up:bd820dc405babd8949b911c43472ab4446ea90ab" "upstream main bd820dc40 (before PRs 263-266)"
 ev_def up-73b5 1040ce6d6e26c6646b957ed646e7c5d8ecbb6d56 "up:73b576a619fb7ac725c56622e3b0cb3012a168d2" "upstream main 73b576a61 (PR 264's merge, the last of 263-266)"
 
+# --- lost-store/: upstream main 300aaf276 and fork PR 43's head
+ev_def up-300a 13a1215ecea2904dc485f11402b72a774123551a "up:300aaf2762305733959613e1591224802ce81bf7" "upstream main 300aaf276 (PR 277's merge)"
+ev_def lcw 40b7f7f6098af120d42e5bc74136d5a58cd6c67d "fork:3c0eb5b9682f15751c5f7420c9f54a04be010a7a" "lgc-cas-writeback (fork PR 43)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
-
-# lost-store/ (2026-11-29)
-ev_def up-300a 13a1215ecea2904dc485f11402b72a774123551a "up:300aaf2762305733959613e1591224802ce81bf7" "upstream main 300aaf276 (PR 277's merge)"
-ev_def lcw 40b7f7f6098af120d42e5bc74136d5a58cd6c67d "fork:3c0eb5b9682f15751c5f7420c9f54a04be010a7a" "lgc-cas-writeback (fork PR 43)"

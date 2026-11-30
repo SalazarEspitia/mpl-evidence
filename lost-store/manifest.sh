@@ -10,9 +10,9 @@ BUILDS="up-300a lcw"
 PLATFORMS="linux-x86_64 linux-aarch64 darwin-arm64"
 EXPECTED_LINUX="not run on Linux yet"
 EXPECTED_MACOS="procs 4: main lost stores in 118 of 120 rounds (release 58 of 60, debug 60 of 60), every run wrong; the fix 0 of 120"
-MINUTES="2-4"
-WATCH=yes          # the main rows run on upstream main's head
-WATCH_ENV="SIDES=main MAIN_BUILD=main"
+MINUTES="1"
+WATCH=no           # until a Linux run (CI's ubuntu-latest runs the watch) shows main wrong in every run there;
+                   # then WATCH=yes with WATCH_ENV="SIDES=main MAIN_BUILD=main"
 
 # the fix: right everywhere
 EXPECT "lost.sml, fix, *" 'right=all'
