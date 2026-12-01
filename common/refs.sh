@@ -182,7 +182,21 @@ ev_def bfix-ab300 eb2667500ae8e4c53dda3512575d83adc2ccf478 \
   "the same + fix-maybe-request-cc-merge-depth (fork PR 44)"
 
 # --- lgc-pin-any/ (issue 282): fork PR 45's head, on upstream main 300aaf276
-ev_def pin 369b66a63a868fedd2204caf83e4005f1030e9e8 "fork:aa12b62d21628e4c588b05c10a177ff93a3a39c7" "fix-lgc-drop-pin-any (fork PR 45)"
+ev_def pin 2dd9ffb376402ce3f24605c0a7c4e7c51175834b "fork:929cfa14d7560d4c16cb4ea0925774216715244e" "fix-lgc-drop-pin-any (fork PR 45, both commits, on 8fc581924)"
+
+# --- upstream main 8fc581924 (PR 278's merge), the base of fork PRs 45, 46 and 50; write-barrier-depth-fix/,
+# write-barrier-null/, src-acq/ and lgc-pin-any/
+ev_def m8fc 420e71a5fcea89cc4c8859a04bc4f55e13eeb0e1 "up:8fc5819248dfadc78eabec06a4f8350ad98ddbf3" "upstream main 8fc581924 (PR 278's merge)"
+ev_def cap  883fe9e8c8ff09ba39c15f3f6de65aa113abb0af "fork:358949955fd6803c7545e03818239f78e5500224" "fix-entangled-unpin-depth (fork PR 50)"
+ev_def w286 f356e4a125bb1423e62e6ed7a686f8779354be36 "fork:e42102522dc5273b472969616f09231d7e68a350" "fix-wb-traverse-null (fork PR 46)"
+
+# --- parallel-clear-nolgc/ (issue 261's parallel join clear): upstream main 8fc581924 + a probe that counts
+#     chunks freed while suspect entries point into them, and the same + the maintainer's proposal (no local collection
+#     of the clear set's depth during the clear)
+ev_def pcmain 5c5117be7c60576719824e02529996cf4fd6f273 "fork:12ed1188725bc9bfb20a0ed032fd45576a124fdd" "probe-parclear-count (main 8fc581924 + probe)"
+ev_def pcnolgc 70cec550bc07b3462a7fdde415a2d3384b5d0124 \
+  "fork:a4e8dce6586f2fa3c41b67c239ab237e2ee38ff8 + fork:12ed1188725bc9bfb20a0ed032fd45576a124fdd" \
+  "try-parclear-no-lgc + probe-parclear-count"
 
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)

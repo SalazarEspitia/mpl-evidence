@@ -63,5 +63,11 @@ Copies of the small text results of real Linux runs (WSL2 x86-64, 16 cores / 32 
   - source: `mpl-gc-linux-archive/transfer-out-2026-11-26-ebr-align-placement/20261126-094110/raw.tsv`
   - machine: `uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64` (from machine.txt beside it)
 
+- `linux-2026-12-01-0852-ebrlayout-summary.txt`: where EBR's six blocks land and how many EBR operations run in the
+  slowdown's builds (`ebrlayout-linux.sh` in the owner's repro package; a diagnostic build, untimed: its times are not a
+  measurement). In every pair of builds the one with more sharing of a 64-byte line between hot EBR words was the
+  slower in the earlier timed runs; rotations and epoch-advance CASes were 2-5 times higher in the slow layouts.
+  - machine: the owner's Linux machine (WSL2 x86-64, 16 cores, 32 threads), 2026-12-01 08:52
+
 Paths: the Linux machine's home directory is written `~` in these files (it was spelled out in the originals, which
 are otherwise unchanged and kept in the owner's local archive).
