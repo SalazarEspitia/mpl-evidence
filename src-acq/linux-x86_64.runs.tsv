@@ -1,0 +1,24 @@
+group A, release: main, procs 2	wrong	11024	entanglements 8168152 local-gcs 50021 pinned-bytes 1583312	43	0
+group A, release: main, procs 4	right	10903		83	0
+group A, release: main, procs 8	crashed	2223	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	45	139
+group A, release: main, procs 2	right	10211		43	0
+group A, release: main, procs 4	crashed	3741	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	63	139
+group A, release: main, procs 8	crashed	5489	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	85	139
+group A, release: main, procs 2	right	9987		43	0
+group A, release: main, procs 4	crashed	5186	SIGSEGV in Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	44	139
+group A, release: main, procs 8	wrong	9185	entanglements 6369633 local-gcs 796507 pinned-bytes 1331592	81	0
+group A, release: main, procs 2	right	10094		43	0
+group A, release: main, procs 4	crashed	6869	SIGSEGV	63	139
+group A, release: main, procs 8	crashed	5460	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	64	139
+group A, release: main, procs 2	right	10970		43	0
+group A, release: main, procs 4	wrong	8636	entanglements 5681116 local-gcs 295581 pinned-bytes 1268512	84	0
+group A, release: main, procs 8	crashed	2293	exit 1	24	1
+control (r in the parent's heap): main, procs 4	right	9765		86	0
+control (r in the parent's heap): main, procs 8	right	11165		128	0
+control (r in the parent's heap): main, procs 4	right	10084		86	0
+control (r in the parent's heap): main, procs 8	right	11201		127	0
+control (r in the parent's heap): main, procs 4	right	10017		86	0
+control (r in the parent's heap): main, procs 8	right	10995		128	0
+group A, debug runtime: main, procs 2	crashed	36218	SIGABRT: Assertion 0 == chunk->numSuspects failed.	12	134
+group A, debug runtime: main, procs 2	crashed	38966	SIGABRT: Assertion 0 == chunk->numSuspects failed.	21	134
+group A, debug runtime: main, procs 2	right	11022		21	0

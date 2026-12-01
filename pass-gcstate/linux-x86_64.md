@@ -1,14 +1,14 @@
 ### The GC_state passed, not looked up (upstream PRs 263-266, issue 256): before and after the merges, and main
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-30 16:52 UTC, 702 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-01 23:18 UTC, 764 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | parallel lock, before, opt, procs 1 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, before, opt, procs 4 | 2 right of 2 | 0.02 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
-| parallel lock, before, dbg, procs 1 | 2 right of 2 | 0.27 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
-| parallel lock, before, dbg, procs 4 | 2 right of 2 | 0.17 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
-| parallel lock, before, nodetect, procs 1 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
+| parallel lock, before, dbg, procs 1 | 2 right of 2 | 0.28 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
+| parallel lock, before, dbg, procs 4 | 2 right of 2 | 0.16 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
+| parallel lock, before, nodetect, procs 1 | 2 right of 2 | 0.02 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, before, nodetect, procs 4 | 2 right of 2 | 0.02 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, after, opt, procs 1 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, after, opt, procs 4 | 2 right of 2 | 0.02 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
@@ -37,5 +37,5 @@ Builds:
 - `up-73b5`: `upstream main 73b576a61 (PR 264's merge, the last of 263-266)` (up:73b576a619fb7ac725c56622e3b0cb3012a168d2), tree 1040ce6d6, built by common/build.sh (fresh)
 - `up-bd82`: `upstream main bd820dc40 (before PRs 263-266)` (up:bd820dc405babd8949b911c43472ab4446ea90ab), tree 81b9bc4d7, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 13; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 11; each run's in runs.tsv.
 

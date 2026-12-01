@@ -1,6 +1,6 @@
 ### Write barrier: an unpin depth deeper than the writing thread (upstream main)
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-30 16:48 UTC, 456 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-01 23:13 UTC, 459 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -9,7 +9,7 @@ Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-11-30 16
 | wb217b write, release | 0 right of 5; 1 crashed (SIGSEGV in Chunk_125); 4 hung | - | crashes or hangs (macOS arm64: 5 of 5 SIGSEGV) | yes |
 | lost work: forkleftgc, release (the left branch collects) | 0 right of 3; 3 hung | - | hangs (the join never comes) or crashes: macOS 13 of 13 (12 hung, 1 SIGSEGV), Linux 5 of 5 hung | yes |
 | lost work: forkrightgc, release (the right branch collects) | 3 right of 3 | 1.63 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
-| lost work: forkpure, release (no collection in the fork) | 3 right of 3 | 0.49 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
+| lost work: forkpure, release (no collection in the fork) | 3 right of 3 | 0.69 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
 
 Expectations (manifest.sh, finding): 6 of 6 rows match.
 
@@ -24,7 +24,7 @@ Peak memory per run (MB, from /usr/bin/time -v): largest 44; each run's in runs.
 <details><summary>Crashes with a backtrace (1)</summary>
 
 ```
-wb217b write, release run 5: SIGSEGV, fault address 0x8, frames: Chunk_125 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+wb217b write, release run 3: SIGSEGV, fault address 0x8, frames: Chunk_125 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
 ```
 </details>
 

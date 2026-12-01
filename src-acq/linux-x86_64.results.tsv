@@ -1,0 +1,6 @@
+src-acq	group A, release: main, procs 2	linux-x86_64	4 right of 5; 1 wrong	10.15 s	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: main, procs 4	linux-x86_64	1 right of 5; 3 crashed (SIGSEGV in HM_HH_rememberAtLevel, SIGSEGV in Chunk_7, SIGSEGV); 1 wrong	10.90 s	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: main, procs 8	linux-x86_64	0 right of 5; 4 crashed (SIGSEGV in HM_HH_rememberAtLevel x2, SIGSEGV in forwardHHObjptr, exit 1); 1 wrong	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	control (r in the parent's heap): main, procs 4	linux-x86_64	3 right of 3	10.02 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	control (r in the parent's heap): main, procs 8	linux-x86_64	3 right of 3	11.16 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	group A, debug runtime: main, procs 2	linux-x86_64	1 right of 3; 2 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed. x2)	11.02 s	stops at an assertion (CHUNK_MAGIC or numSuspects; Linux 4 of 4 at procs 2)	yes
