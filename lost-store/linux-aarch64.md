@@ -1,6 +1,6 @@
 ### Stores lost to a local collection's write-back: upstream main against fork PR 43
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-30 16:47 UTC, 43 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-01 23:02 UTC, 42 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -17,5 +17,5 @@ Builds:
 - `lcw`: `lgc-cas-writeback (fork PR 43)` (fork:3c0eb5b9682f15751c5f7420c9f54a04be010a7a), tree 40b7f7f60, built by common/build.sh (fresh)
 - `up-300a`: `upstream main 300aaf276 (PR 277's merge)` (up:300aaf2762305733959613e1591224802ce81bf7), tree 13a1215ec, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 26; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 32; each run's in runs.tsv.
 

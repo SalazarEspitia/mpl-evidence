@@ -1,6 +1,6 @@
 ### The debug runtime's synch-depths table without a memset (upstream PR 245): before and after the merge, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-30 16:42 UTC, 20 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-01 23:00 UTC, 20 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-11-30 
 
 Expectations (manifest.sh, guard): 3 of 3 rows match.
 
-- before: peak memory per run (MB): 1289, 1218, 1284.
+- before: peak memory per run (MB): 1289, 1267, 1230.
 - after: peak memory per run (MB): 3, 3, 3.
 - main: peak memory per run (MB): 3, 3, 3.
 - `trivial a b` compiled with `-debug-runtime true`, run at `@mpl procs 2`, 3 runs per side, under a 1000 MB cap on the process tree (sampled every 0.05 s). Right: exit 0 and the arguments printed.

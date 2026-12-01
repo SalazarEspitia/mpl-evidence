@@ -1,0 +1,24 @@
+group A, release: main, procs 2	right	14450		43	0
+group A, release: main, procs 4	crashed	7643	SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7	83	139
+group A, release: main, procs 8	crashed	1936	exit 1	24	1
+group A, release: main, procs 2	right	14047		43	0
+group A, release: main, procs 4	crashed	8286	SIGBUS in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	63	135
+group A, release: main, procs 8	crashed	1375	SIGSEGV in pinObjectInfo < make_entangled < manage_entangled < Chunk_7	23	139
+group A, release: main, procs 2	wrong	14494	entanglements 5134121 local-gcs 50066 pinned-bytes 1594992	43	0
+group A, release: main, procs 4	crashed	4598	SIGSEGV in LGC_markAndScan < HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	44	139
+group A, release: main, procs 8	crashed	260	SIGBUS	4	135
+group A, release: main, procs 2	right	13831		43	0
+group A, release: main, procs 4	crashed	1736	SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7	24	139
+group A, release: main, procs 8	crashed	1761	exit 1	23	1
+group A, release: main, procs 2	crashed	8922	SIGSEGV in LGC_markAndScan < HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	43	139
+group A, release: main, procs 4	crashed	13351	SIGSEGV in Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	64	139
+group A, release: main, procs 8	crashed	1537	exit 1	22	1
+control (r in the parent's heap): main, procs 4	right	20984		85	0
+control (r in the parent's heap): main, procs 8	right	22476		128	0
+control (r in the parent's heap): main, procs 4	right	22129		66	0
+control (r in the parent's heap): main, procs 8	right	22997		108	0
+control (r in the parent's heap): main, procs 4	right	21732		85	0
+control (r in the parent's heap): main, procs 8	right	23254		128	0
+group A, debug runtime: main, procs 2	right	18156		20	0
+group A, debug runtime: main, procs 2	right	18657		20	0
+group A, debug runtime: main, procs 2	crashed	35964	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	20	134
