@@ -13,7 +13,7 @@ EXPECTED_MACOS="main: every reproducer fails (assertion, crash, hang, memory); t
 MINUTES="8-15"
 
 # main: the bug (a schedule, so the release rows are soft); the controls are right
-EXPECT "main: wb217, debug runtime" 'crashed=all'
+EXPECT "main: wb217, debug runtime" 'right=0'   # the assertion; on CI the abort sometimes hangs after it (killed at the limit)
 EXPECT "main: wb217b nowrite, release (control)" 'right=all'
 EXPECT --soft "main: wb217b write, release" 'right=0'
 EXPECT --soft "main: forkleftgc write, release" 'right=0'

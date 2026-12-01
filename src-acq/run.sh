@@ -17,8 +17,11 @@ EV_TLIMIT=${SA_TLIMIT:-120}
 
 ev_init src-acq "Read barrier: an entangled read of an object whose chunk was freed (issue 287)"
 M=$(ev_mpl m8fc) || exit 1
-ev_compile "$M" srcacq "$HERE/srcacq.mlb" -detect-entanglement true || exit 1
-ev_compile "$M" srcacq.dbg "$HERE/srcacq.mlb" -detect-entanglement true -debug true || exit 1
+# The program has a compare-and-swap on a pointer, which GCC 14 and later reject on main 8fc581924 (issue 283; upstream
+# PR 284 fixes it): the warning is kept a warning, which changes nothing in the generated code.
+CC=(-cc-opt -Wno-error=incompatible-pointer-types)
+ev_compile "$M" srcacq "$HERE/srcacq.mlb" -detect-entanglement true "${CC[@]}" || exit 1
+ev_compile "$M" srcacq.dbg "$HERE/srcacq.mlb" -detect-entanglement true -debug true "${CC[@]}" || exit 1
 OK='^srcacq .* ok$'
 A="arr 10 5000 700 1000 1 8 0 0"; D="arr 5 2000 700 1000 1 8 0 0"; K="arr 10 5000 700 1000 1 8 0 1"
 for i in $(seq 1 "$RUNS"); do
