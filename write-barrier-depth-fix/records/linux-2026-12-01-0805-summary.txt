@@ -1,0 +1,94 @@
+date: 2026-12-01 08:05 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; cores: 32
+page size: 4096 (the runtime's default block size)
+limit 40 s per run, 3072 MB
+main: 8fc5819248df = 8fc581924 Merge pull request #278 from MPLLang/cc-keep-suspect-chunks
+cap:  fork/fix-entangled-unpin-depth = 358949955 decheck: cap the entangled unpin depth by the source's heap and the th
+cap's parent is main: 8fc581924 (expected 8fc581924)
+build main: ~/mpl-gc/variants/verify-2667125190/build/bin/mpl
+build cap:  ~/mpl-gc/variants/verify-3423598232/build/bin/mpl
+
+== runs (limit 40 s, cap 3072 MB)
+  wb217.main.dbg.p4.-.1: SIG6 (16.3 s, 13 MB) | last: phase 1 done
+  wb217.main.dbg.p4.-.2: SIG6 (16.3 s, 13 MB) | last: phase 1 done
+  wb217.cap.dbg.p4.-.1: ok (0.2 s, 9 MB) | last: end
+  wb217.cap.dbg.p4.-.2: ok (0.2 s, 10 MB) | last: end
+  wb217.cap.dbg.p4.-.3: ok (0.2 s, 10 MB) | last: end
+  wb217b.main.p4.-.write.1: TIMEOUT (40.0 s, 38 MB) | last: phase 2 done
+  wb217b.main.p4.-.write.2: TIMEOUT (40.1 s, 40 MB) | last: phase 2 done
+  wb217b.main.p4.-.write.3: TIMEOUT (40.1 s, 40 MB) | last: phase 2 done
+  wb217b.cap.p4.-.write.1: ok (1.7 s, 25 MB) | last: end
+  wb217b.cap.p4.-.write.2: ok (1.8 s, 25 MB) | last: end
+  wb217b.cap.p4.-.write.3: ok (1.8 s, 25 MB) | last: end
+  wb217b.cap.p4.-.write.4: ok (1.8 s, 25 MB) | last: end
+  wb217b.cap.p4.-.write.5: ok (1.8 s, 25 MB) | last: end
+  wb217b.cap.p4.-.nowrite.1: ok (1.8 s, 26 MB) | last: end
+  wb217b.cap.p4.-.nowrite.2: ok (1.8 s, 26 MB) | last: end
+  forkleftgc.main.p4.-.write.1: TIMEOUT (40.0 s, 26 MB) | last: == left: done (proc 2, 456 local GCs during the branch) | right: done (proc 3, 0 local GCs during the branch);left: done (proc 2, 456 local GCs during the branch)
+  forkleftgc.main.p4.-.write.2: TIMEOUT (40.0 s, 24 MB) | last: == left: done (proc 3, 482 local GCs during the branch) | right: done (proc 1, 0 local GCs during the branch);left: done (proc 3, 482 local GCs during the branch)
+  forkleftgc.main.p4.-.write.3: TIMEOUT (40.1 s, 25 MB) | last: == left: done (proc 3, 476 local GCs during the branch) | right: done (proc 2, 0 local GCs during the branch);left: done (proc 3, 476 local GCs during the branch)
+  forkleftgc.cap.p4.-.write.1: ok (1.6 s, 19 MB) | last: end | right: done (proc 2, 0 local GCs during the branch);left: done (proc 0, 1477 local GCs during the branch)
+  forkleftgc.cap.p4.-.write.2: ok (1.6 s, 19 MB) | last: end | right: done (proc 1, 0 local GCs during the branch);left: done (proc 0, 1529 local GCs during the branch)
+  forkleftgc.cap.p4.-.write.3: ok (1.6 s, 18 MB) | last: end | right: done (proc 1, 0 local GCs during the branch);left: done (proc 0, 1535 local GCs during the branch)
+  forkleftgc.cap.p4.-.write.4: ok (1.6 s, 19 MB) | last: end | right: done (proc 3, 0 local GCs during the branch);left: done (proc 0, 1489 local GCs during the branch)
+  forkleftgc.cap.p4.-.write.5: ok (1.6 s, 19 MB) | last: end | right: done (proc 3, 0 local GCs during the branch);left: done (proc 0, 1473 local GCs during the branch)
+  forkleftgc.cap.p2.-.write.1: ok (1.6 s, 18 MB) | last: end | right: done (proc 1, 0 local GCs during the branch);left: done (proc 0, 1631 local GCs during the branch)
+  forkleftgc.cap.p2.-.write.2: ok (1.6 s, 18 MB) | last: end | right: done (proc 1, 0 local GCs during the branch);left: done (proc 0, 1558 local GCs during the branch)
+  forkleftgc.cap.p8.-.write.1: ok (1.6 s, 25 MB) | last: end | right: done (proc 2, 0 local GCs during the branch);left: done (proc 3, 1572 local GCs during the branch)
+  forkleftgc.cap.p8.-.write.2: ok (1.6 s, 25 MB) | last: end | right: done (proc 3, 0 local GCs during the branch);left: done (proc 7, 1526 local GCs during the branch)
+  forkleftgc.cap.p16.-.write.1: ok (1.7 s, 26 MB) | last: end | right: done (proc 9, 0 local GCs during the branch);left: done (proc 13, 1484 local GCs during the branch)
+  forkleftgc.cap.p16.-.write.2: ok (1.6 s, 27 MB) | last: end | right: done (proc 12, 0 local GCs during the branch);left: done (proc 7, 1441 local GCs during the branch)
+  forkleftgc.cap.p4.-.nowrite.1: ok (1.6 s, 19 MB) | last: end | right: done (proc 2, 0 local GCs during the branch);left: done (proc 0, 1551 local GCs during the branch)
+  forkleftgc.cap.p4.-.nowrite.2: ok (1.6 s, 24 MB) | last: end | right: done (proc 1, 0 local GCs during the branch);left: done (proc 2, 1554 local GCs during the branch)
+  forkleftgc.cap.dbg.p4.-.write.1: ok (1.6 s, 23 MB) | last: end | right: done (proc 3, 0 local GCs during the branch);left: done (proc 2, 489 local GCs during the branch)
+  forkleftgc.cap.dbg.p4.-.write.2: ok (1.6 s, 26 MB) | last: end | right: done (proc 0, 0 local GCs during the branch);left: done (proc 3, 500 local GCs during the branch)
+  nofork.main.p4.-.write.1: ok (2.9 s, 2032 MB) | last: end | churn start (proc 0, local GCs on it so far 75);churn done (proc 0, local GCs on it so far 75)
+  nofork.cap.p4.-.write.1: ok (2.7 s, 32 MB) | last: end | churn start (proc 0, local GCs on it so far 90);churn done (proc 0, local GCs on it so far 641)
+  nofork.cap.p4.-.write.2: ok (2.7 s, 34 MB) | last: end | churn start (proc 1, local GCs on it so far 1228);churn done (proc 1, local GCs on it so far 1757)
+  nofork.cap.p4.-.nowrite.1: ok (2.7 s, 32 MB) | last: end | churn start (proc 0, local GCs on it so far 81);churn done (proc 0, local GCs on it so far 630)
+  gcbefore.main.p4.-.write.1: SIG11 (0.2 s, 11 MB) | last: == collect (proc 0, local GCs on it so far 86) | collect (proc 0, local GCs on it so far 86)
+  gcbefore.main.p4.-.write.2: SIG11 (0.3 s, 13 MB) | last: == collect (proc 0, local GCs on it so far 79) | collect (proc 0, local GCs on it so far 79)
+  gcbefore.cap.p4.-.write.1: ok (1.8 s, 26 MB) | last: end | collect (proc 0, local GCs on it so far 92);collected (proc 0, local GCs on it so far 93)
+  gcbefore.cap.p4.-.write.2: ok (1.8 s, 25 MB) | last: end | collect (proc 0, local GCs on it so far 95);collected (proc 0, local GCs on it so far 96)
+  gcbefore.cap.p4.-.write.3: ok (1.8 s, 26 MB) | last: end | collect (proc 0, local GCs on it so far 85);collected (proc 0, local GCs on it so far 86)
+  join.main.p4.max-cc-depth_1.write.1: TIMEOUT (40.1 s, 11 MB) | last: (none)
+  join.main.p4.max-cc-depth_1.write.2: TIMEOUT (40.0 s, 11 MB) | last: (none)
+  join.main.p4.max-cc-depth_1.write.3: TIMEOUT (40.0 s, 11 MB) | last: (none)
+  join.cap.p4.max-cc-depth_1.write.1: ok (0.1 s, 0 MB) | last: end
+  join.cap.p4.max-cc-depth_1.write.2: ok (0.1 s, 0 MB) | last: end
+  join.cap.p4.max-cc-depth_1.write.3: ok (0.1 s, 0 MB) | last: end
+  join.cap.p4.max-cc-depth_1.write.4: ok (0.1 s, 0 MB) | last: end
+  join.cap.p4.max-cc-depth_1.write.5: ok (0.1 s, 0 MB) | last: end
+  join.main.p4.max-cc-depth_1.nowrite.1: ok (0.1 s, 0 MB) | last: end
+  join.main.p4.max-cc-depth_1.nowrite.2: ok (0.1 s, 0 MB) | last: end
+  join.cap.p4.max-cc-depth_1.nowrite.1: ok (0.1 s, 0 MB) | last: end
+  join.cap.p4.max-cc-depth_1.nowrite.2: ok (0.1 s, 0 MB) | last: end
+  join.cap.dbg.p4.max-cc-depth_1.write.1: ok (0.1 s, 0 MB) | last: end
+
+== table: outcomes per program, build, procs, flags and argument
+  program     build     procs flags           arg      n   outcomes
+  wb217       main.dbg  4     -               -        2   2 SIG6
+  wb217       cap.dbg   4     -               -        3   3 ok
+  wb217b      main      4     -               write    3   3 TIMEOUT
+  wb217b      cap       4     -               write    5   5 ok
+  wb217b      cap       4     -               nowrite  2   2 ok
+  forkleftgc  main      4     -               write    3   3 TIMEOUT
+  forkleftgc  cap       4     -               write    5   5 ok
+  forkleftgc  cap       2     -               write    2   2 ok
+  forkleftgc  cap       8     -               write    2   2 ok
+  forkleftgc  cap       16    -               write    2   2 ok
+  forkleftgc  cap       4     -               nowrite  2   2 ok
+  forkleftgc  cap.dbg   4     -               write    2   2 ok
+  nofork      main      4     -               write    1   1 ok
+  nofork      cap       4     -               write    2   2 ok
+  nofork      cap       4     -               nowrite  1   1 ok
+  gcbefore    main      4     -               write    2   2 SIG11
+  gcbefore    cap       4     -               write    3   3 ok
+  join        main      4     max-cc-depth,1  write    3   3 TIMEOUT
+  join        cap       4     max-cc-depth,1  write    5   5 ok
+  join        main      4     max-cc-depth,1  nowrite  2   2 ok
+  join        cap       4     max-cc-depth,1  nowrite  2   2 ok
+  join        cap.dbg   4     max-cc-depth,1  write    1   1 ok
+
+each run's output: ~/mpl-gc/repro/out/linux-i270cap/20261201-080507/out/
+done: ~/mpl-gc/repro/out/linux-i270cap/20261201-080507

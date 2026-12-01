@@ -1,0 +1,28 @@
+# Read by common/lib.sh (ev_init) and by ./ev. See common/lib.sh for the fields.
+KIND=finding
+TITLE="The parallel join clear: upstream main 8fc581924 against the maintainer's proposal (no LGC during the clear), with a probe"
+AREA="entanglement, collection, scheduler"
+CLAIM="after PR 278, a local collection between ES_takeClearSet and the clear moves or frees suspects without seeing their entries; raising the thread's minimum local-collection depth during the clear closes that window"
+UPSTREAM="issue 261"
+FORK_PR="- (branches try-parclear-no-lgc, probe-parclear-count)"
+UPSTREAM_PR=""
+BUILDS="pcmain pcnolgc"
+PLATFORMS="linux-x86_64 linux-aarch64"
+EXPECTED_LINUX="CI (2026-11-30, 4 cores, procs 1-4, 5 runs per release row): main crashed in 9 of 35 release runs on x86-64 and 7 of 35 on aarch64 (the probe fired in 7 and 8), the proposal 35 of 35 right with the probe at 0; debug main 4 of 6 and 5 of 6 at the numSuspects assertion, the proposal 6 of 6. The owner's machine (32 threads): main crashed in 21 of 90, the proposal 0 of 90"
+EXPECTED_MACOS="release, 10 runs per cell: main's probe fires in 6 of 9 cells, the proposal's in none (90 runs); all right on both. Debug: main fails the numSuspects assertion; the proposal right at procs 1, very slow at procs 2"
+MINUTES="20-60"
+
+# the proposal: right, and no chunk freed under a suspect entry
+EXPECT "t3 plain*: route, *" 'right=all'
+EXPECT "t3 half*: route, *" 'right=all'
+EXPECT "t3 tree*: route, *" 'right=all'
+EXPECT "t3 big*: route, *" 'right=all'
+EXPECT "probe t3 *: route, *" 'text~^0 '
+EXPECT "t3 debug *, procs 1: route, *" 'right=all'
+# the debug runtime at procs 2 and up is very slow on main and the route alike (mostly its concurrent collections), so
+# a run there can reach the time limit: reported, not a failure
+EXPECT --soft "t3 debug *, procs 2: route, *" 'right=all'
+# main: the window is hit in most plain and half cells (soft: a race)
+EXPECT --soft "probe t3 plain, procs 2: main, *" 'text~^[1-9]'
+EXPECT --soft "probe t3 half, procs 2: main, *" 'text~^[1-9]'
+EXPECT --soft "t3 debug *: main, *" 'bad>=1'   # a schedule: main's debug runs at procs 1 can miss the window

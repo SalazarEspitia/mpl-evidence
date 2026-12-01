@@ -1,6 +1,6 @@
 # Stores lost to a local collection's write-back
 
-**Upstream (MPLLang/mpl):** no issue yet; upstream PR: none. **Fork PR (SalazarEspitia/mpl):**
+**Upstream (MPLLang/mpl):** [issue 285](https://github.com/MPLLang/mpl/issues/285); upstream PR [291](https://github.com/MPLLang/mpl/pull/291), open. **Fork PR (SalazarEspitia/mpl):**
 [PR 43](https://github.com/SalazarEspitia/mpl/pull/43) (branch `lgc-cas-writeback`).
 
 **Run:** `./ev run lost-store` (or `./run.sh` here). It builds upstream `main` 300aaf276 and the fork PR's head if

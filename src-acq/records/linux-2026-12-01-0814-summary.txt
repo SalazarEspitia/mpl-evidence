@@ -1,0 +1,134 @@
+date: 2026-12-01 08:14 PST
+uname: Linux 6.18.33.2-microsoft-standard-WSL2 x86_64; page size: 4096; processors: 32
+cpu: AMD RYZEN AI MAX+ 395 w/ Radeon 8060S
+addr2line: yes
+parts: A K P; A release procs 2 4 8 16 32 x 10, A debug procs 2 4 8 x 4, K procs 4 8 16 32 x 5, P procs 4 8 x 3 + delayed procs 4 x 2
+limits: release 120 s, debug 240 s, 4000 MB
+arguments: A release 'arr 10 5000 700 1000 1 8 0 0'; A debug 'arr 5 2000 700 1000 1 8 0 0'; K 'arr 10 5000 700 1000 1 8 0 1'; P delayed 'arr 5 2000 700 1000 1 8 0 0'
+ref main 8fc5819248df = 8fc581924 Merge pull request #278 from MPLLang/cc-keep-suspect-chunks
+ref probe refs/bundle/probe-src-acq = 164243445 probe: count the acquired objects whose chunk was already freed when t
+build main: ~/mpl-gc/variants/verify-2667125190/build/bin/mpl
+build probe: ~/mpl-gc/variants/verify-474312176/build/bin/mpl
+compiled: srcacq.main srcacq.main.dbg srcacq.probe 
+cells: 15, runs: 90, in up to 10 rounds (part C = P's delayed cell)
+lock taken: 08:14:57
+== runs (round i runs each cell's i-th run)
+  A.main.p2.1: crash (4.9 s, 41 MB; rounds 3, bad rounds 1, first bad: length 291; max reads/round 246173136) | exit 139, signal 11 at 0x1400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca __libc_start_main
+  A.main.p4.1: crash (8.3 s, 82 MB; rounds 6, bad rounds 3, first bad: length 145; max reads/round 284160263) | exit 139, signal 11 at 0x1400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca __libc_start_main
+  A.main.p8.1: exn (6.0 s, 105 MB; rounds 5, bad rounds 1, first bad: length 291; max reads/round 262722152) | exit 1, unhandled exception: Fail: Sequence.length
+  A.main.p16.1: wrong (11.5 s, 165 MB; rounds 10, bad rounds 1, first bad: a[0] = 221 <> a[0] = 31; max reads/round 271785868) | exit 0
+  A.main.p32.1: exn (10.2 s, 202 MB; rounds 8, bad rounds 0; max reads/round 222309753) | exit 1, unhandled exception: Fail: Sequence.length
+  A.main.dbg.p2.1: assertion (24.1 s, 20 MB; rounds 2, bad rounds 0; max reads/round 37421511) | srcacq.main.dbg: gc/chunk.c:512: HM_getLevelHead: Assertion `chunk->magic == CHUNK_MAGIC' failed. | frames: HM_getLevelHead make_entangled manage_entangled Assignable_readBarrier Chunk_7 MLton_trampoline MLton_threadFunc libc.so.6+0x9cb64
+  A.main.dbg.p4.1: assertion (21.8 s, 21 MB; rounds 2, bad rounds 0; max reads/round 36335856) | srcacq.main.dbg: gc/chunk.c:512: HM_getLevelHead: Assertion `chunk->magic == CHUNK_MAGIC' failed. | frames: HM_getLevelHead make_entangled manage_entangled Assignable_readBarrier Chunk_7 MLton_trampoline MLton_threadFunc Assertion
+  A.main.dbg.p8.1: assertion (19.2 s, 13 MB; rounds 1, bad rounds 0; max reads/round 40962118) | srcacq.main.dbg: gc/chunk.c:512: HM_getLevelHead: Assertion `chunk->magic == CHUNK_MAGIC' failed. | frames: HM_getLevelHead make_entangled manage_entangled Assignable_readBarrier Chunk_7 MLton_trampoline MLton_main libc.so.6+0x2a1ca
+  K.main.p4.1: right (8.3 s, 85 MB; rounds 10, bad rounds 0; max reads/round 218450539)
+  K.main.p8.1: right (8.4 s, 106 MB; rounds 10, bad rounds 0; max reads/round 235537312)
+  K.main.p16.1: right (8.5 s, 190 MB; rounds 10, bad rounds 0; max reads/round 235594496)
+  K.main.p32.1: right (10.4 s, 151 MB; rounds 10, bad rounds 0; max reads/round 201603973)
+  P.probe.p4.1: crash (10.3 s, 82 MB; rounds 8, bad rounds 2, first bad: length 291; max reads/round 83161671) | exit 139, signal 11 at (nil) | frames: LGC_markAndScan HM_foreachPublic HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_7 Parallel_run MLton_threadFunc | hit: srcacq: proc 0 read: chunk freed between decheck and the end of manage_entangled: object 0x00007d0e91787a00 chunk 0x7d0e91787000 magic 0xfacefade first word 0x7d0e91788000 header now 0x40000031
+  P.probe.p8.1: crash (8.9 s, 140 MB; rounds 8, bad rounds 1, first bad: length 291; max reads/round 77535254) | exit 139, signal 11 at 0x1400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Assignable_readBarrier Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca | hit: srcacq: proc 1 read: chunk freed between decheck and the end of manage_entangled: object 0x00007e30ab263a48 chunk 0x7e30ab263000 magic 0xfacefade first word 0x7e30ab264000 header now 0x70200031
+  C.probe.p4.1: exn (0.1 s, 0 MB; rounds 0, bad rounds 0; max reads/round 0) | exit 1, unhandled exception: Fail: Sequence.length | hit: srcacq: proc 2 read: chunk freed and reused between load and decheck: object 0x000074f52fdc1a00 chunk 0x74f52fdc1000 magic 0xcafeface first word 0x74f52fd801e0 header now 0x74f52fdc19d8 | totals: reads 4 entangled 3 delayed 3 (delay 1000 us every 1) | freed-at-load 0 freed-before-decheck 1 (of which reused 1) freed-before-pin-done 0 forwarded-in-window 0 delayed-and-survived-an-LGC 2 freed-bef
+  A.main.p2.2: crash (2.6 s, 35 MB; rounds 1, bad rounds 1, first bad: length 291; max reads/round 277527880) | exit 139, signal 11 at 0x1000 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca __libc_start_main
+  A.main.p4.2: crash (1.1 s, 24 MB; rounds 1, bad rounds 0; max reads/round 187601942) | exit 139, signal 11 at 0x400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca __libc_start_main
+  A.main.p8.2: crash (7.5 s, 103 MB; rounds 6, bad rounds 1, first bad: length 291; max reads/round 258208749) | exit 139, signal 11 at 0x1400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca __libc_start_main
+  A.main.p16.2: crash (0.4 s, 5 MB; rounds 0, bad rounds 0; max reads/round 0) | exit 139, signal 11 at 0x400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  A.main.p32.2: crash (8.5 s, 129 MB; rounds 6, bad rounds 0; max reads/round 199320317) | exit 139, signal 11 at 0x400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  A.main.dbg.p2.2: assertion (26.6 s, 20 MB; rounds 3, bad rounds 0; max reads/round 40110398) | srcacq.main.dbg: gc/chunk.c:189: HM_freeChunkWithInfo: Assertion `0 == chunk->numSuspects' failed. | frames: HM_freeChunkWithInfo HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_7 MLton_trampoline MLton_threadFunc libc.so.6+0x9cb64
+  A.main.dbg.p4.2: assertion (15.7 s, 3 MB; rounds 0, bad rounds 0; max reads/round 0) | srcacq.main.dbg: gc/chunk.c:512: HM_getLevelHead: Assertion `chunk->magic == CHUNK_MAGIC' failed. | frames: HM_getLevelHead make_entangled manage_entangled Assignable_readBarrier Chunk_7 MLton_trampoline MLton_threadFunc libc.so.6+0x9cb64
+  A.main.dbg.p8.2: right (12.6 s, 38 MB; rounds 5, bad rounds 0; max reads/round 32906417)
+  K.main.p4.2: right (8.3 s, 85 MB; rounds 10, bad rounds 0; max reads/round 232424212)
+  K.main.p8.2: right (8.3 s, 167 MB; rounds 10, bad rounds 0; max reads/round 241213073)
+  K.main.p16.2: right (8.6 s, 188 MB; rounds 10, bad rounds 0; max reads/round 231101257)
+  K.main.p32.2: right (10.6 s, 151 MB; rounds 10, bad rounds 0; max reads/round 213644866)
+  P.probe.p4.2: crash (1.6 s, 24 MB; rounds 1, bad rounds 0; max reads/round 58998949) | exit 139, signal 11 at 0x400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Assignable_readBarrier Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca | hit: srcacq: proc 0 read: chunk freed and reused between load and decheck: object 0x000075e923b90a00 chunk 0x75e923b90000 magic 0xcafeface first word 0x75e923b780c0 header now 0x75e923b909d8
+  P.probe.p8.2: exn (7.8 s, 122 MB; rounds 7, bad rounds 1, first bad: length 291; max reads/round 81990175) | exit 1, unhandled exception: Fail: Sequence.length | hit: srcacq: proc 1 read: chunk freed between decheck and the end of manage_entangled: object 0x00007205c2ba3a00 chunk 0x7205c2ba3000 magic 0xcafeface first word 0x7205c2b680c0 header now 0x7205c2ba39d8 | totals: reads 472511682 entangled 3085473 delayed 0 (delay 0 us every 1) | freed-at-load 0 freed-before-decheck 0 (of which reused 0) freed-before-pin-done 3 forwarded-in-window 0 delayed-and-survived-an-LGC
+  C.probe.p4.2: crash (0.1 s, 0 MB; rounds 0, bad rounds 0; max reads/round 0) | exit 139, signal 11 at 0x9800000088 | frames: make_entangled foreachObjptrInObject.constprop.0.isra.0 make_entangled manage_entangled Assignable_readBarrier Chunk_7 Parallel_run MLton_threadFunc | hit: srcacq: proc 1 read: chunk freed and reused between load and decheck: object 0x00007a03e53c2a00 chunk 0x7a03e53c2000 magic 0xcafeface first word 0x7a03e53801e0 header now 0x7a03e53c29d8
+  A.main.p2.3: crash (5.1 s, 42 MB; rounds 4, bad rounds 1, first bad: length 291; max reads/round 283057075) | exit 139, signal 11 at 0x32000001ac | frames: make_entangled foreachObjptrInObject.constprop.0.isra.0 make_entangled manage_entangled Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca
+  A.main.p4.3: crash (1.4 s, 25 MB; rounds 1, bad rounds 0; max reads/round 222517994) | exit 139, signal 11 at 0x269000001ac | frames: make_entangled foreachObjptrInObject.constprop.0.isra.0 make_entangled manage_entangled Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca
+  A.main.p8.3: crash (5.1 s, 83 MB; rounds 5, bad rounds 1, first bad: length 291; max reads/round 226902051) | exit 139, signal 11 at 0x6157ffd0e670 | frames: pinObjectInfo make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  A.main.p16.3: exn (11.4 s, 144 MB; rounds 9, bad rounds 2, first bad: length 290; max reads/round 298130307) | exit 1, unhandled exception: Fail: Sequence.length
+  A.main.p32.3: exn (7.7 s, 125 MB; rounds 7, bad rounds 0; max reads/round 170233968) | exit 1, unhandled exception: Fail: Sequence.length
+  A.main.dbg.p2.3: assertion (25.2 s, 20 MB; rounds 3, bad rounds 0; max reads/round 43700069) | srcacq.main.dbg: gc/chunk.c:189: HM_freeChunkWithInfo: Assertion `0 == chunk->numSuspects' failed. | frames: HM_freeChunkWithInfo HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_7 MLton_trampoline MLton_threadFunc libc.so.6+0x9cb64
+  A.main.dbg.p4.3: right (13.1 s, 29 MB; rounds 5, bad rounds 0; max reads/round 34331429)
+  A.main.dbg.p8.3: right (14.0 s, 30 MB; rounds 5, bad rounds 0; max reads/round 44097145)
+  K.main.p4.3: right (8.4 s, 85 MB; rounds 10, bad rounds 0; max reads/round 244952303)
+  K.main.p8.3: right (8.3 s, 106 MB; rounds 10, bad rounds 0; max reads/round 231567306)
+  K.main.p16.3: right (8.4 s, 128 MB; rounds 10, bad rounds 0; max reads/round 239227256)
+  K.main.p32.3: right (10.8 s, 212 MB; rounds 10, bad rounds 0; max reads/round 230397529)
+  P.probe.p4.3: crash (1.5 s, 23 MB; rounds 1, bad rounds 0; max reads/round 81918099) | exit 139, signal 11 at 0x754bc61a79e0 | frames: Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c | hit: srcacq: proc 0 read: chunk freed between decheck and the end of manage_entangled: object 0x0000754b861c9a00 chunk 0x754b861c9000 magic 0xcafeface first word 0x754b861700c0 header now 0x754bc61c99d8
+  P.probe.p8.3: crash (7.1 s, 104 MB; rounds 7, bad rounds 1, first bad: length 2; max reads/round 80077064) | exit 139,  | hit: srcacq: proc 0 read: chunk freed between decheck and the end of manage_entangled: object 0x00007187bf460a00 chunk 0x7187bf460000 magic 0xfacefade first word 0x7187bf458000 header now 0x7187ff4609d8
+  A.main.p2.4: exn (5.7 s, 42 MB; rounds 4, bad rounds 0; max reads/round 293088579) | exit 1, unhandled exception: Fail: Sequence.length
+  A.main.p4.4: crash (5.8 s, 63 MB; rounds 4, bad rounds 1, first bad: length 291; max reads/round 251910712) | exit 139, signal 11 at 0x1400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  A.main.p8.4: wrong (12.5 s, 141 MB; rounds 10, bad rounds 3, first bad: length 291; max reads/round 257427668) | exit 0
+  A.main.p16.4: crash (5.2 s, 65 MB; rounds 3, bad rounds 0; max reads/round 262763531) | exit 139, signal 11 at 0x1400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  A.main.p32.4: crash (3.8 s, 47 MB; rounds 2, bad rounds 0; max reads/round 196659067) | exit 139, signal 11 at 0x400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  A.main.dbg.p2.4: assertion (29.5 s, 20 MB; rounds 4, bad rounds 0; max reads/round 40316883) | srcacq.main.dbg: gc/chunk.c:189: HM_freeChunkWithInfo: Assertion `0 == chunk->numSuspects' failed. | frames: HM_freeChunkWithInfo HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_7 MLton_trampoline MLton_main libc.so.6+0x2a1ca
+  A.main.dbg.p4.4: right (15.0 s, 29 MB; rounds 5, bad rounds 0; max reads/round 45963101)
+  A.main.dbg.p8.4: right (14.0 s, 37 MB; rounds 5, bad rounds 0; max reads/round 41916994)
+  K.main.p4.4: right (8.6 s, 65 MB; rounds 10, bad rounds 0; max reads/round 247528388)
+  K.main.p8.4: right (8.3 s, 127 MB; rounds 10, bad rounds 0; max reads/round 236761798)
+  K.main.p16.4: right (8.6 s, 189 MB; rounds 10, bad rounds 0; max reads/round 259772826)
+  K.main.p32.4: right (11.1 s, 192 MB; rounds 10, bad rounds 0; max reads/round 213773475)
+  A.main.p2.5: crash (6.9 s, 42 MB; rounds 5, bad rounds 0; max reads/round 262823067) | exit 139, signal 11 at 0xdd | frames: forwardHHObjptr foreachObjptrInObject.constprop.0.isra.0 HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_7 Parallel_run MLton_threadFunc
+  A.main.p4.5: wrong (13.0 s, 83 MB; rounds 10, bad rounds 3, first bad: length 291; max reads/round 286909944) | exit 0
+  A.main.p8.5: wrong (12.5 s, 123 MB; rounds 10, bad rounds 1, first bad: length 221; max reads/round 276563436) | exit 0
+  A.main.p16.5: crash (10.5 s, 164 MB; rounds 8, bad rounds 0; max reads/round 318687025) | exit 139, signal 11 at 0x90e0000008c | frames: make_entangled foreachObjptrInObject.constprop.0.isra.0 make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64
+  A.main.p32.5: crash (7.2 s, 85 MB; rounds 5, bad rounds 0; max reads/round 211661921) | exit 139, signal 11 at 0x1400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  K.main.p4.5: right (8.3 s, 85 MB; rounds 10, bad rounds 0; max reads/round 222945290)
+  K.main.p8.5: right (8.3 s, 107 MB; rounds 10, bad rounds 0; max reads/round 224662694)
+  K.main.p16.5: right (9.0 s, 149 MB; rounds 10, bad rounds 0; max reads/round 265069459)
+  K.main.p32.5: right (11.1 s, 171 MB; rounds 10, bad rounds 0; max reads/round 211153442)
+  A.main.p2.6: crash (8.5 s, 42 MB; rounds 7, bad rounds 2, first bad: length 582; max reads/round 303327525) | exit 139, signal 11 at 0x1400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca __libc_start_main
+  A.main.p4.6: crash (3.5 s, 65 MB; rounds 3, bad rounds 0; max reads/round 210962272) | exit 139, signal 11 at 0x400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca __libc_start_main
+  A.main.p8.6: exn (7.1 s, 83 MB; rounds 7, bad rounds 2, first bad: length 291; max reads/round 209779939) | exit 1, unhandled exception: Fail: Sequence.length
+  A.main.p16.6: wrong (12.2 s, 144 MB; rounds 10, bad rounds 2, first bad: length 291; max reads/round 265452302) | exit 0
+  A.main.p32.6: exn (3.0 s, 90 MB; rounds 2, bad rounds 0; max reads/round 190262360) | exit 1, unhandled exception: Fail: Sequence.length
+  A.main.p2.7: exn (2.4 s, 37 MB; rounds 1, bad rounds 0; max reads/round 297033505) | exit 1, unhandled exception: Fail: Sequence.length
+  A.main.p4.7: crash (6.0 s, 63 MB; rounds 4, bad rounds 0; max reads/round 262428321) | exit 139, signal 11 at 0x1400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  A.main.p8.7: exn (4.9 s, 67 MB; rounds 4, bad rounds 0; max reads/round 268305966) | exit 1, unhandled exception: Fail: Sequence.length
+  A.main.p16.7: right (11.4 s, 164 MB; rounds 10, bad rounds 0; max reads/round 245090799)
+  A.main.p32.7: exn (1.2 s, 80 MB; rounds 1, bad rounds 0; max reads/round 148552876) | exit 1, unhandled exception: Fail: Sequence.length
+  A.main.p2.8: crash (5.5 s, 42 MB; rounds 4, bad rounds 1, first bad: length 291; max reads/round 260613469) | exit 139, signal 11 at 0xdd
+  A.main.p4.8: crash (1.5 s, 21 MB; rounds 0, bad rounds 0; max reads/round 0) | exit 139, signal 11 at 0x1400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  A.main.p8.8: crash (3.4 s, 63 MB; rounds 3, bad rounds 0; max reads/round 244602099) | exit 139, signal 11 at 0x400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  A.main.p16.8: exn (1.9 s, 25 MB; rounds 1, bad rounds 0; max reads/round 306852072) | exit 1, unhandled exception: Fail: Sequence.length
+  A.main.p32.8: wrong (12.2 s, 164 MB; rounds 10, bad rounds 1, first bad: length 291; max reads/round 203863883) | exit 0
+  A.main.p2.9: crash (2.6 s, 23 MB; rounds 1, bad rounds 0; max reads/round 291576160) | exit 139, signal 11 at 0x400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 MLton_threadFunc MLton_main libc.so.6+0x2a1ca __libc_start_main
+  A.main.p4.9: crash (0.2 s, 4 MB; rounds 0, bad rounds 0; max reads/round 0) | exit 139, signal 11 at 0x400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  A.main.p8.9: wrong (11.6 s, 124 MB; rounds 10, bad rounds 1, first bad: length 291; max reads/round 255390088) | exit 0
+  A.main.p16.9: wrong (10.7 s, 183 MB; rounds 10, bad rounds 1, first bad: length 291; max reads/round 236573671) | exit 0
+  A.main.p32.9: crash (7.3 s, 87 MB; rounds 5, bad rounds 0; max reads/round 182913079) | exit 139, signal 11 at 0x8 | frames: forwardHHObjptr foreachObjptrInObject.constprop.0.isra.0 HM_HHC_collectLocal HM_ensureHierarchicalHeapAssurances GC_collect Chunk_1 Parallel_run MLton_threadFunc
+  A.main.p2.10: timeout (120.1 s, 42 MB; rounds 4, bad rounds 0; max reads/round 286067777)
+  A.main.p4.10: crash (2.5 s, 42 MB; rounds 2, bad rounds 1, first bad: length 291; max reads/round 209969362) | exit 139, signal 11 at 0x706800000244
+  A.main.p8.10: crash (1.0 s, 25 MB; rounds 1, bad rounds 0; max reads/round 148891172) | exit 139, signal 11 at 0x400 | frames: HM_HH_rememberAtLevel make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+  A.main.p16.10: right (12.7 s, 143 MB; rounds 10, bad rounds 0; max reads/round 312116073)
+  A.main.p32.10: crash (6.4 s, 66 MB; rounds 4, bad rounds 0; max reads/round 205634272) | exit 139, signal 11 at 0x400 | frames: make_entangled manage_entangled Chunk_7 Parallel_run MLton_threadFunc libc.so.6+0x9cb64 libc.so.6+0x129e8c
+== table: per cell (A = group A, the issue's runs; K = the control, DOWN 1; P = probe, no delay; C = probe, 1 ms)
+  A main procs 2 (arr 10 5000 700 1000 1 8 0 0): 10 runs (164 s): 10 failed (1 timeout, 2 exn, 7 crash), 0 right; a malformed payload seen in 5
+  A main procs 4 (arr 10 5000 700 1000 1 8 0 0): 10 runs (43 s): 10 failed (1 wrong, 9 crash), 0 right; a malformed payload seen in 4
+  A main procs 8 (arr 10 5000 700 1000 1 8 0 0): 10 runs (72 s): 10 failed (3 wrong, 3 exn, 4 crash), 0 right; a malformed payload seen in 7
+  A main procs 16 (arr 10 5000 700 1000 1 8 0 0): 10 runs (88 s): 8 failed (2 exn, 3 wrong, 3 crash), 2 right; a malformed payload seen in 4
+  A main procs 32 (arr 10 5000 700 1000 1 8 0 0): 10 runs (68 s): 10 failed (1 wrong, 4 exn, 5 crash), 0 right; a malformed payload seen in 1
+  A main.dbg procs 2 (arr 5 2000 700 1000 1 8 0 0): 4 runs (105 s): 4 failed (4 assertion), 0 right; a malformed payload seen in 0
+  A main.dbg procs 4 (arr 5 2000 700 1000 1 8 0 0): 4 runs (66 s): 2 failed (2 assertion), 2 right; a malformed payload seen in 0
+  A main.dbg procs 8 (arr 5 2000 700 1000 1 8 0 0): 4 runs (60 s): 1 failed (1 assertion), 3 right; a malformed payload seen in 0
+  K main procs 4 (arr 10 5000 700 1000 1 8 0 1): 5 runs (42 s): 0 failed, 5 right; a malformed payload seen in 0
+  K main procs 8 (arr 10 5000 700 1000 1 8 0 1): 5 runs (42 s): 0 failed, 5 right; a malformed payload seen in 0
+  K main procs 16 (arr 10 5000 700 1000 1 8 0 1): 5 runs (43 s): 0 failed, 5 right; a malformed payload seen in 0
+  K main procs 32 (arr 10 5000 700 1000 1 8 0 1): 5 runs (54 s): 0 failed, 5 right; a malformed payload seen in 0
+  P probe procs 4 (arr 10 5000 700 1000 1 8 0 0): 3 runs (13 s): 3 failed (3 crash), 0 right; a malformed payload seen in 1; probe hit in 3
+  P probe procs 8 (arr 10 5000 700 1000 1 8 0 0): 3 runs (24 s): 3 failed (1 exn, 2 crash), 0 right; a malformed payload seen in 3; probe hit in 3
+  C probe procs 4 (arr 5 2000 700 1000 1 8 0 0): 2 runs (0 s): 2 failed (1 exn, 1 crash), 0 right; a malformed payload seen in 0; probe hit in 2
+== frames of the crashes and assertions, grouped by their first 4 frames (count: cells)
+  19 x crash: HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7  (A main p2, A main p4, A main p8, A main p16, A main p32)
+  4 x crash: make_entangled < foreachObjptrInObject.constprop.0.isra.0 < make_entangled < manage_entangled  (C probe p4, A main p2, A main p4, A main p16)
+  4 x assertion: HM_getLevelHead < make_entangled < manage_entangled < Assignable_readBarrier  (A main.dbg p2, A main.dbg p4, A main.dbg p8)
+  3 x crash: (no frames printed)  (P probe p8, A main p2, A main p4)
+  3 x assertion: HM_freeChunkWithInfo < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect  (A main.dbg p2)
+  2 x crash: forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances  (A main p2, A main p32)
+  2 x crash: HM_HH_rememberAtLevel < make_entangled < manage_entangled < Assignable_readBarrier  (P probe p8, P probe p4)
+  1 x crash: pinObjectInfo < make_entangled < manage_entangled < Chunk_7  (A main p8)
+  1 x crash: make_entangled < manage_entangled < Chunk_7 < Parallel_run  (A main p32)
+  1 x crash: LGC_markAndScan < HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances  (P probe p4)
+  1 x crash: Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0x9cb64  (P probe p4)
+done: ~/mpl-gc/repro/out/srcacq-linux/20261201-081420

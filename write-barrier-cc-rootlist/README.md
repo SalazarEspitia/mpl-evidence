@@ -1,6 +1,6 @@
 # The write barrier and a freed concurrent collection's root list
 
-**Upstream (MPLLang/mpl):** [issue 281](https://github.com/MPLLang/mpl/issues/281); upstream PR: none yet. **Fork PR
+**Upstream (MPLLang/mpl):** [issue 281](https://github.com/MPLLang/mpl/issues/281); upstream PR [292](https://github.com/MPLLang/mpl/pull/292), a draft until its timing is in. **Fork PR
 (SalazarEspitia/mpl):** [PR 44](https://github.com/SalazarEspitia/mpl/pull/44) (branch
 `fix-maybe-request-cc-merge-depth`).
 
@@ -25,6 +25,8 @@ leaf as an ancestor. Fork PR 44 merges only when the leaf is at the thread's cur
 write into their parents' heaps (`w`: write; `e`, `r`: entangled reads and reads of what was written). The six
 runtime options make local and concurrent collections frequent; `max-cc-depth 5` is needed (with 2 or 3, none of
 100 runs crashed in the barrier). The right output ends in `bad 0`.
+
+On upstream `main` ad125186b (2026-12-01, CI, 20 runs per cell at procs 8): x86-64 no barrier crash on either build, aarch64 `main` 7 in 60 runs and the fix none.
 
 **Expected** ([records/](records/)):
 

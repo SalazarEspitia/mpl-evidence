@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # The local collector frees PIN_ANY objects after make_entangled lowers their unpin depth (issue 282): t269s's
-# wide-list payloads on upstream main 300aaf276 against fork PR 45 ("convert": tryUnpinOrKeepPinned marks and
+# wide-list payloads on upstream main 8fc581924 against fork PR 45 ("convert": tryUnpinOrKeepPinned marks and
 # scans a PIN_ANY object whose down-pointer entry it drops), the two builds alternating.
 # Usage: ./run.sh    Settings: SIDES ("main fix"; "main" alone is the watch's), RUNS (5 per row), PROCS ("8"),
-# MODES ("vvec1 vtup2 vlist"), MAIN_BUILD (up-300a; the watch sets main), MPL_UP_300A, MPL_PIN, MPL_MAIN (existing
+# MODES ("vvec1 vtup2 vlist"), MAIN_BUILD (m8fc; the watch sets main), MPL_M8FC, MPL_PIN, MPL_MAIN (existing
 # compilers), and those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -12,10 +12,10 @@ SIDES=${SIDES:-main fix}
 RUNS=${RUNS:-5}
 PROCS=${PROCS:-8}
 MODES=${MODES:-vvec1 vtup2 vlist}
-MAIN_BUILD=${MAIN_BUILD:-up-300a}
+MAIN_BUILD=${MAIN_BUILD:-m8fc}
 EV_TLIMIT=${PIN_TLIMIT:-120}
 
-ev_init lgc-pin-any "The local collector and PIN_ANY objects make_entangled re-pinned (issue 282): upstream main 300aaf276 against fork PR 45"
+ev_init lgc-pin-any "The local collector and PIN_ANY objects make_entangled re-pinned (issue 282): upstream main 8fc581924 against fork PR 45"
 for b in $SIDES; do
   case $b in main) M=$(ev_mpl "$MAIN_BUILD") || exit 1 ;; fix) M=$(ev_mpl pin) || exit 1 ;; *) ev_say "unknown side $b (main, fix)"; exit 2 ;; esac
   ev_compile "$M" "t269s.$b" "$HERE/t269s.mlb" || exit 1
