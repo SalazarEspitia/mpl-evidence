@@ -1,33 +1,33 @@
 ### The GC statistics of issue 106: fork PRs 24-29, each against upstream main
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-11-30 01:36 UTC, 96 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-01 23:53 UTC, 92 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| PR 24 currentHeapSize: check1, procs 1 | 1 right of 1 | 2.96 s | runs right | yes |
-| PR 24 currentHeapSize: check1, procs 1, the figure | current 412.0 MiB after the build; peak memory 605 MB; between the tree's 305.2 MiB and the peak: yes | - | macOS: 412-420 MiB, between 305 and the peak (607-759) | yes |
-| PR 24 currentHeapSize: check1, procs 3 | 1 right of 1 | 0.91 s | runs right | yes |
-| PR 24 currentHeapSize: check1, procs 3, the figure | current 423.9 MiB after the build; peak memory 710 MB; between the tree's 305.2 MiB and the peak: yes | - | macOS: 412-420 MiB, between 305 and the peak (607-759) | yes |
-| PR 25 maxHeapSize: heapsize, procs 1 | 1 right of 1 | 2.38 s | runs right | yes |
-| PR 25 maxHeapSize: heapsize, procs 1, the figures | maxHeapSize 774.0 MiB, peak memory 783 MB: at most it and within 20%: yes; the reader's min 412.4 MiB, not below the tree (412.4): yes | - | macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size | yes |
-| PR 25 maxHeapSize: heapsize, procs 3 | 1 right of 1 | 0.69 s | runs right | yes |
-| PR 25 maxHeapSize: heapsize, procs 3, the figures | maxHeapSize 622.0 MiB, peak memory 635 MB: at most it and within 20%: yes; the reader's min 419.2 MiB, not below the tree (419.2): yes | - | macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size | yes |
-| PR 26 gc-summary heap lines: heapsize, procs 1 | 1 right of 1 | 2.78 s | runs right | yes |
-| PR 26 gc-summary heap lines: heapsize, procs 1, the figures | maxHeapSize 774.5 MiB, peak memory 784 MB: at most it and within 20%: yes; the reader's min 412.4 MiB, not below the tree (412.4): yes; gc-summary's Heap section, peak 812122112 bytes, within 20% of the peak memory: yes | - | macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size | yes |
-| PR 26 gc-summary heap lines: heapsize, procs 3 | 1 right of 1 | 0.93 s | runs right | yes |
-| PR 26 gc-summary heap lines: heapsize, procs 3, the figures | maxHeapSize 654.5 MiB, peak memory 669 MB: at most it and within 20%: yes; the reader's min 421.2 MiB, not below the tree (421.2): yes; gc-summary's Heap section, peak 686292992 bytes, within 20% of the peak memory: yes | - | macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size | yes |
-| check5, main, procs 1 | 1 right of 1 | 3.09 s | runs right, the tree's two sums agree | yes |
-| check5, pr27, procs 1 | 1 right of 1 | 3.36 s | runs right, the tree's two sums agree | yes |
-| check5, pr29, procs 1 | 1 right of 1 | 4.58 s | runs right, the tree's two sums agree | yes |
-| PR 27 CPU time: check5, procs 1 | 1 local and 1 concurrent CPU-time lines for 1 processors: yes; largest GC share 78.8%, at most 100%: yes | - | one of each per processor; GC share at most 100% (one processor's total time can read 'not recorded', by design) | yes |
-| PR 29 bytes in scope: check5, procs 1 | summed over the local collections: main 568.37 GB, PR 29 1.01 GB; smaller: yes | - | macOS: main 615 GB at procs 1 and 54 GB at procs 4, PR 29 about 1.2 GB (about 2.9 GB allocated) | yes |
-| check5, main, procs 3 | 1 right of 1 | 1.63 s | runs right, the tree's two sums agree | yes |
-| check5, pr27, procs 3 | 1 right of 1 | 1.53 s | runs right, the tree's two sums agree | yes |
-| check5, pr29, procs 3 | 1 right of 1 | 1.42 s | runs right, the tree's two sums agree | yes |
-| PR 27 CPU time: check5, procs 3 | 3 local and 3 concurrent CPU-time lines for 3 processors: yes; largest GC share 45.7%, at most 100%: yes | - | one of each per processor; GC share at most 100% (one processor's total time can read 'not recorded', by design) | yes |
-| PR 29 bytes in scope: check5, procs 3 | summed over the local collections: main 24.71 GB, PR 29 1.11 GB; smaller: yes | - | macOS: main 615 GB at procs 1 and 54 GB at procs 4, PR 29 about 1.2 GB (about 2.9 GB allocated) | yes |
+| PR 24 currentHeapSize: check1, procs 1 | 1 right of 1 | 2.53 s | runs right | yes |
+| PR 24 currentHeapSize: check1, procs 1, the figure | current 412.2 MiB after the build; peak memory 603 MB; between the tree's 305.2 MiB and the peak: yes | - | macOS: 412-420 MiB, between 305 and the peak (607-759) | yes |
+| PR 24 currentHeapSize: check1, procs 3 | 1 right of 1 | 0.90 s | runs right | yes |
+| PR 24 currentHeapSize: check1, procs 3, the figure | current 419.6 MiB after the build; peak memory 644 MB; between the tree's 305.2 MiB and the peak: yes | - | macOS: 412-420 MiB, between 305 and the peak (607-759) | yes |
+| PR 25 maxHeapSize: heapsize, procs 1 | 1 right of 1 | 3.33 s | runs right | yes |
+| PR 25 maxHeapSize: heapsize, procs 1, the figures | maxHeapSize 777.0 MiB, peak memory 786 MB: at most it and within 20%: yes; the reader's min 412.2 MiB, not below the tree (412.2): yes | - | macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size | yes |
+| PR 25 maxHeapSize: heapsize, procs 3 | 1 right of 1 | 1.44 s | runs right | yes |
+| PR 25 maxHeapSize: heapsize, procs 3, the figures | maxHeapSize 663.5 MiB, peak memory 678 MB: at most it and within 20%: yes; the reader's min 417.6 MiB, not below the tree (417.6): yes | - | macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size | yes |
+| PR 26 gc-summary heap lines: heapsize, procs 1 | 1 right of 1 | 2.94 s | runs right | yes |
+| PR 26 gc-summary heap lines: heapsize, procs 1, the figures | maxHeapSize 777.5 MiB, peak memory 786 MB: at most it and within 20%: yes; the reader's min 412.3 MiB, not below the tree (412.3): yes; gc-summary's Heap section, peak 815267840 bytes, within 20% of the peak memory: yes | - | macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size | yes |
+| PR 26 gc-summary heap lines: heapsize, procs 3 | 1 right of 1 | 0.98 s | runs right | yes |
+| PR 26 gc-summary heap lines: heapsize, procs 3, the figures | maxHeapSize 631.0 MiB, peak memory 643 MB: at most it and within 20%: yes; the reader's min 418.8 MiB, not below the tree (418.8): yes; gc-summary's Heap section, peak 661651456 bytes, within 20% of the peak memory: yes | - | macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size | yes |
+| check5, main, procs 1 | 1 right of 1 | 3.33 s | runs right, the tree's two sums agree | yes |
+| check5, pr27, procs 1 | 1 right of 1 | 4.09 s | runs right, the tree's two sums agree | yes |
+| check5, pr29, procs 1 | 1 right of 1 | 3.39 s | runs right, the tree's two sums agree | yes |
+| PR 27 CPU time: check5, procs 1 | 1 local and 1 concurrent CPU-time lines for 1 processors: yes; largest GC share 76.3%, at most 100%: yes | - | one of each per processor; GC share at most 100% (one processor's total time can read 'not recorded', by design) | yes |
+| PR 29 bytes in scope: check5, procs 1 | summed over the local collections: main 619.07 GB, PR 29 1.01 GB; smaller: yes | - | macOS: main 615 GB at procs 1 and 54 GB at procs 4, PR 29 about 1.2 GB (about 2.9 GB allocated) | yes |
+| check5, main, procs 3 | 1 right of 1 | 1.03 s | runs right, the tree's two sums agree | yes |
+| check5, pr27, procs 3 | 1 right of 1 | 0.94 s | runs right, the tree's two sums agree | yes |
+| check5, pr29, procs 3 | 1 right of 1 | 1.32 s | runs right, the tree's two sums agree | yes |
+| PR 27 CPU time: check5, procs 3 | 3 local and 3 concurrent CPU-time lines for 3 processors: yes; largest GC share 47.6%, at most 100%: yes | - | one of each per processor; GC share at most 100% (one processor's total time can read 'not recorded', by design) | yes |
+| PR 29 bytes in scope: check5, procs 3 | summed over the local collections: main 44.45 GB, PR 29 1.11 GB; smaller: yes | - | macOS: main 615 GB at procs 1 and 54 GB at procs 4, PR 29 about 1.2 GB (about 2.9 GB allocated) | yes |
 | PR 28 removed statistics: check4-removed | with PR 28: does not compile; with main: compiles | - | with PR 28: does not compile (bytesPromoted is gone); with main: compiles | yes |
-| check4, main, JSON summary | 1 right of 1 | 0.19 s | runs right, 8 of 8 statistics printed | yes |
+| check4, main, JSON summary | 1 right of 1 | 0.10 s | runs right, 8 of 8 statistics printed | yes |
 | check4, pr28, JSON summary | 1 right of 1 | 0.11 s | runs right, 8 of 8 statistics printed | yes |
 | PR 28 removed statistics: check4's JSON | fields per thread: main 17, PR 28 4; the JSON parses and has fewer: yes | - | main 17, PR 28 4 | yes |
 

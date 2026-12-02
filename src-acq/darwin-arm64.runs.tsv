@@ -1,0 +1,24 @@
+group A, release: main, procs 2	crashed	9907	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < MLton_threadFunc	160	139
+group A, release: main, procs 4	crashed	2042	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	74	139
+group A, release: main, procs 8	crashed	353	SIGBUS in foreachObjptrInObject < make_entangled < manage_entangled < Chunk_7	20	138
+group A, release: main, procs 2	crashed	6161	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < MLton_threadFunc	156	139
+group A, release: main, procs 4	crashed	203	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	14	139
+group A, release: main, procs 8	crashed	3269	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	47	139
+group A, release: main, procs 2	crashed	5136	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	150	139
+group A, release: main, procs 4	crashed	1720	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	33	139
+group A, release: main, procs 8	crashed	3421	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < MLton_threadFunc	50	139
+group A, release: main, procs 2	crashed	8119	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < MLton_threadFunc	152	139
+group A, release: main, procs 4	wrong	19834	entanglements 4593785 local-gcs 1431282 pinned-bytes 1329520	276	0
+group A, release: main, procs 8	crashed	15748	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	146	139
+group A, release: main, procs 2	crashed	1635	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < MLton_threadFunc	81	139
+group A, release: main, procs 4	crashed	86	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	11	139
+group A, release: main, procs 8	crashed	49	SIGSEGV in Chunk_7 < MLton_threadFunc < MLton_main < start	6	139
+control (r in the parent's heap): main, procs 4	right	31648		325	0
+control (r in the parent's heap): main, procs 8	right	90230		328	0
+control (r in the parent's heap): main, procs 4	right	35048		246	0
+control (r in the parent's heap): main, procs 8	hung	120000	killed at 120 s	469	137
+control (r in the parent's heap): main, procs 4	right	86088		250	0
+control (r in the parent's heap): main, procs 8	hung	120000	killed at 120 s	482	137
+group A, debug runtime: main, procs 2	crashed	131	SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC)	7	134
+group A, debug runtime: main, procs 2	crashed	225	SIGABRT: Assertion failed: (0 == chunk->numSuspects)	7	134
+group A, debug runtime: main, procs 2	crashed	9026	SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC)	30	134

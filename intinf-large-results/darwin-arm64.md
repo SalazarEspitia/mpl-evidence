@@ -1,22 +1,22 @@
 ### IntInf results larger than a block (upstream PR 247, issue 126): before and after the merge, and main
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-11-30 01:43 UTC, 117 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-01 23:59 UTC, 86 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | intinf-store, before, procs 1 | 0 right of 3; 3 crashed (SIGBUS in Chunk_5 x3) | - | crashes (macOS: bus error, 0 of 3; Linux: segfault) | yes |
-| intinf-par, before, procs 3 | 0 right of 3; 3 crashed (SIGBUS in Chunk_4 x3) | - | crashes (macOS: bus error, 0 of 3; Linux: segfault) | yes |
-| intinf-bitops, before, procs 1 | 3 right of 3 | 0.03 s | right (macOS 3 of 3): it checks that the fix keeps the bitwise operations right (fork PR 3's first version broke them) | - |
-| top-shift, before, procs 1 | 3 right of 3 | 0.03 s | right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation | - |
-| top-shift, before, procs 3 | 3 right of 3 | 0.03 s | right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation | - |
-| intinf-store, after, procs 1 | 3 right of 3 | 0.17 s | right in every run | yes |
-| intinf-par, after, procs 3 | 3 right of 3 | 0.15 s | right in every run | yes |
-| intinf-bitops, after, procs 1 | 3 right of 3 | 0.05 s | right in every run | yes |
-| top-shift, after, procs 1 | 3 right of 3 | 0.05 s | right in every run (Linux: 1 of 1 at procs 1 and 4) | yes |
-| top-shift, after, procs 3 | 3 right of 3 | 0.06 s | right in every run (Linux: 1 of 1 at procs 1 and 4) | yes |
-| intinf-store, main, procs 1 | 3 right of 3 | 0.24 s | right in every run | yes |
-| intinf-par, main, procs 3 | 3 right of 3 | 0.14 s | right in every run | yes |
-| intinf-bitops, main, procs 1 | 3 right of 3 | 0.04 s | right in every run | yes |
+| intinf-par, before, procs 3 | 0 right of 3; 3 crashed (SIGBUS in Chunk_4 x2, SIGSEGV in forwardHHObjptr) | - | crashes (macOS: bus error, 0 of 3; Linux: segfault) | yes |
+| intinf-bitops, before, procs 1 | 3 right of 3 | 0.04 s | right (macOS 3 of 3): it checks that the fix keeps the bitwise operations right (fork PR 3's first version broke them) | - |
+| top-shift, before, procs 1 | 3 right of 3 | 0.04 s | right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation | - |
+| top-shift, before, procs 3 | 3 right of 3 | 0.04 s | right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation | - |
+| intinf-store, after, procs 1 | 3 right of 3 | 0.20 s | right in every run | yes |
+| intinf-par, after, procs 3 | 3 right of 3 | 0.11 s | right in every run | yes |
+| intinf-bitops, after, procs 1 | 3 right of 3 | 0.04 s | right in every run | yes |
+| top-shift, after, procs 1 | 3 right of 3 | 0.04 s | right in every run (Linux: 1 of 1 at procs 1 and 4) | yes |
+| top-shift, after, procs 3 | 3 right of 3 | 0.04 s | right in every run (Linux: 1 of 1 at procs 1 and 4) | yes |
+| intinf-store, main, procs 1 | 3 right of 3 | 0.19 s | right in every run | yes |
+| intinf-par, main, procs 3 | 3 right of 3 | 0.11 s | right in every run | yes |
+| intinf-bitops, main, procs 1 | 3 right of 3 | 0.08 s | right in every run | yes |
 | top-shift, main, procs 1 | 3 right of 3 | 0.04 s | right in every run (Linux: 1 of 1 at procs 1 and 4) | yes |
 | top-shift, main, procs 3 | 3 right of 3 | 0.04 s | right in every run (Linux: 1 of 1 at procs 1 and 4) | yes |
 | bigvec-seq, debug runtime, before, procs 1 | 0 right of 1; 1 crashed (SIGABRT: Assertion failed: (bytesRequested + sizeof(struct HM_chunk) <= s->controls->blockSize)) | - | stops on GC_collect's assertion (a request larger than a block) | yes |
@@ -41,9 +41,9 @@ Peak memory per run (MB, from /usr/bin/time -l): largest 36; each run's in runs.
 intinf-store, before, procs 1 run 1: SIGBUS, fault address 0xa44454c1662255fb, frames: Chunk_5 < Chunk_5 < MLton_threadFunc < MLton_main
 intinf-store, before, procs 1 run 2: SIGBUS, fault address 0xa44454c1662255fb, frames: Chunk_5 < Chunk_5 < MLton_threadFunc < MLton_main
 intinf-store, before, procs 1 run 3: SIGBUS, fault address 0xa44454c1662255fb, frames: Chunk_5 < Chunk_5 < MLton_threadFunc < MLton_main
-intinf-par, before, procs 3 run 1: SIGBUS, fault address 0xa44454c1662255fb, frames: Chunk_4 < Chunk_4 < MLton_threadFunc < MLton_main
+intinf-par, before, procs 3 run 1: SIGBUS, fault address 0xa44454c1662255fb, frames: Chunk_4 < Chunk_4 < Parallel_run < MLton_threadFunc
 intinf-par, before, procs 3 run 2: SIGBUS, fault address 0xa44454c1662255fb, frames: Chunk_4 < Chunk_4 < Parallel_run < MLton_threadFunc
-intinf-par, before, procs 3 run 3: SIGBUS, fault address 0xa44454c1662255fb, frames: Chunk_4 < Chunk_4 < MLton_threadFunc < MLton_main
+intinf-par, before, procs 3 run 3: SIGSEGV, fault address 0x0, frames: forwardHHObjptr < foreachObjptrInObject < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
 ```
 </details>
 
