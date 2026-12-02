@@ -35,9 +35,12 @@ made on quiet machines and are kept as records, with the commands that made them
 | How the tooling works: the driver, manifests, builds, the results branch | "common/" below, and [`docs/common-v2.md`](docs/common-v2.md) |
 | The discussion of each finding | the upstream issue and PRs, and the fork PRs, named in the table |
 | Mechanized proofs (Rocq): the weak-cells design for stale suspect entries, under C11 | [`proofs/weakcells-gpfsl/`](proofs/weakcells-gpfsl/) (its `README.md`: what is proved and not, the findings, how to build it); not run by the CI |
+| Mechanized proofs (Rocq): suspect lists and local collections, the forwarding case of the weak-cells proof (an entry is never retargeted through a stale forwarding pointer, given a bound on the write barrier's unpin depth that the depth cap for issue 270 provides) | [`proofs/weakcells-forward/`](proofs/weakcells-forward/) (its `README.md`: what is proved and assumed, the counterexample, the gaps, how to build it); not run by the CI |
 | Mechanized proofs (Rocq): design E for the root heap before the boot (issue 115), the model, its invariants and the collection | [`proofs/depth0-optE-rocq/`](proofs/depth0-optE-rocq/) (its `README.md`, as above); not run by the CI |
 | Mechanized proofs (Rocq): design E, weak pointers and the heap records' reclamation | [`proofs/depth0-optE-ext/`](proofs/depth0-optE-ext/), on the model above (its `README.md`); not run by the CI |
 | Mechanized proofs (Rocq): design E, the work and space bounds | [`proofs/depth0-optE-cost/`](proofs/depth0-optE-cost/), on the model above (its `README.md`); not run by the CI |
+| Models and proofs (a Python model checker, TLA+, Rocq): the parallel join clear's window, upstream PR 278's per-chunk counts and the maintainer's proposal on issue 261 | [`proofs/parclear-route/`](proofs/parclear-route/) (its `README.md`: what each model shows, the bounds and assumptions, the gaps, how to run); sequentially consistent memory only; not run by the CI |
+| Model checking (GenMC): EBR's epoch and announcement accesses under RC11, TSO and ARMv8, the early free they allow and the orders that remove it | [`proofs/ebr-genmc/`](proofs/ebr-genmc/) (its `README.md`: what is modelled, the verdicts, the limits, how to run it); a bounded model check, not a proof; not run by the CI |
 
 ## The findings
 
