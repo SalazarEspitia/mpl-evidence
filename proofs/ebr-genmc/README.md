@@ -9,7 +9,8 @@ words, the epoch and the per-processor announcements:
 2. can the reorderings that x86-64 and AArch64 allow for them make EBR free an object that a processor is still
    using?
 
-In short: **yes** to the first, and for the second **yes in the model, not seen in any run**. The orders that
+In short: **yes** to the first, and for the second **yes in the model, and on hardware in a stress test of `ebr.c`
+alone; not seen in an MPL program**. The orders that
 remove the early free are a few lines in `ebr.c`. This is a bounded model check, not a proof, and its limits are
 listed below.
 
@@ -350,11 +351,23 @@ at a cost), **outside** (not with this approach), or **filled here** (done in th
 | 7 | One quiescent period, one collector | Two processors in a CC at once, repeated quiescent periods, a processor that both retires and reads. No new shape is expected. | More roles per processor in the model; larger runs. | deferred |
 | 8 | GenMC's models | The verdicts are GenMC's ARMv8, TSO and RC11, with the choices found in "Calibration". ARMv8 here tracks dependencies; a compiler can remove a control dependency but not, in practice, the address dependency of a dereference. | The reduced shapes in another tool (herd7 with the official ARMv8 model). | deferred |
 | 9 | The compiler | `asm-probe.c` was compiled with Apple clang at -O2 only. Whether another compiler re-loads `epoch` between `:113` and `:133`, which C allows for a plain variable, wasn't checked. | The same probe with `gcc` on Linux, x86-64 and AArch64. | deferred |
-| 10 | Real hardware | Whether a processor ever keeps a store or a load pending that long. A model says what is allowed, not how likely it is. | A litmus test on hardware could only show the reduced shapes, which are known to be allowed. | outside |
+| 10 | Real hardware | Whether a processor ever keeps a store or a load pending that long. A model says what is allowed, not how likely it is. | A stress test of `ebr.c` itself on hardware (below, "How likely it is"): done, and it fails on `main`. Whether an MPL program meets the window is still open. | filled for `ebr.c` alone (2026-12-02); MPL programs open |
 
-## Why it is practically remote
+## How likely it is
 
-No crash, wrong result or failed assertion has been tied to this. Every failure in the model needs one processor's
+**In a stress test, it happens.** A small C program links `ebr.c` unchanged (upstream `main`'s, fork PR 51's, and
+controls made from `main`'s): writers publish an object, retire the old one and leave; readers leave, load the link
+and use the object; the free poisons the object, so a use after the free is detected. On `main` it detects one in
+both shapes on arm64 (macOS on Apple M5 Pro; Linux aarch64), and in the store-buffering shape (`hhEBR`'s) on x86-64
+(Linux; and under Rosetta's TSO mode), never in the message-passing shape there, as the model says. With fork PR 51's
+orders it never does (210 runs on the three platforms), and a control with every access seq_cst and fenced never does
+either. The test runs EBR much faster than MPL does (a retirement at every leave, leaves tens of nanoseconds apart),
+and on x86-64 it has no `CC_DONE` store after the leave, so it shows that the window exists on real processors, not
+that MPL programs hit it. (Its `ebr.c` unit is built without auto-vectorization: `EBR_new` allocates the
+`aligned(128)` `EBR_local` array with `malloc`, and GCC 15 at `-O2` on x86-64 initializes it with 32-byte aligned
+stores for the test's stub layout, which fault; MPL's own build uses 16-byte stores there.)
+
+**In MPL, unlikely.** No crash, wrong result or failed assertion has been tied to this. Every failure in the model needs one processor's
 single pending store (TSO), early load or late store (ARMv8) to stay pending while the other processors advance the
 epoch two or three times. Each advance needs one processor to look at every processor, one per leave, and every
 processor that isn't quiescent to leave in that epoch. In the two-processor counterexamples the retirer makes about
@@ -362,9 +375,9 @@ nine leaves while the one access waits. A store buffer drains and a reorder wind
 microsecond, and runtime entries are at least hundreds of instructions apart. For `hhEBR` on x86-64 the code as
 compiled also has a full barrier in the way.
 
-So this is a defect of the source, not a bug that was observed: the code uses plain accesses where the protocol's
-argument needs an order, C11 calls that a data race, and both architectures allow the executions that break it.
-What the model can't say is whether a real processor ever produces one.
+So this is a defect of the source, seen in `ebr.c` under stress but not in an MPL program: the code uses plain
+accesses where the protocol's argument needs an order, C11 calls that a data race, both architectures allow the
+executions that break it, and real processors produce them when the protocol runs fast enough.
 
 ## What it led to
 
@@ -373,7 +386,7 @@ What the model can't say is whether a real processor ever produces one.
   [follow-up comment](https://github.com/MPLLang/mpl/issues/274#issuecomment-7317123341) of 2026-12-01 says that
   this also needs ordering in `ebr.c` on AArch64, with the `hmEBR` result above.
 - **The `hhEBR` result** has not been reported upstream as an issue.
-- **A fix on the fork, in preparation:** one change to `ebr.c`, which both instances share. It is the
+- **A fix on the fork, fork PR 51:** one change to `ebr.c`, which both instances share. It is the
   hardware-minimal set (the `patch-*` rows). The C11-clean set is the `c11clean-*` rows.
 - **Upstream issue 271** (false sharing of EBR's per-processor data, because of `malloc`'s alignment) is a
   different problem in the same file. Its fix changes how `EBR_new` allocates, not what a leave does. The model has
