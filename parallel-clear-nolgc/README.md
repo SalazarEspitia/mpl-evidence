@@ -5,6 +5,9 @@ in its 2026-11-30 comment; our results are in the reply there); upstream PR: non
 (SalazarEspitia/mpl):** `try-parclear-no-lgc` (the proposal as tested) and `probe-parclear-count` (a probe, test
 only); no fork PR. The rest of issue 260/261's story is [`stale-suspects/`](../stale-suspects/).
 
+**Models:** [`proofs/parclear-route/`](../proofs/parclear-route/) has three models of this window, of PR 278's
+counts and of the proposal (a word-level model checker, TLA+, Rocq), with what they assume and don't cover.
+
 **Run:** `./ev run parallel-clear-nolgc` (or `./run.sh` here). It builds upstream `main` 8fc581924 with the probe
 (`pcmain`) and the same with the proposal (`pcnolgc`), then runs `t3` on both, release and debug.
 

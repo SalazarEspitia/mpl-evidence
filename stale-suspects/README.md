@@ -56,6 +56,10 @@ issue 260's fix nor keeping suspects' chunks alive during a concurrent collectio
 than 10,000 suspects to clear, the scheduler clears them in parallel, and a local collection can run between
 taking the list and clearing it. The clear then writes into forwarding pointers and freed chunks.
 
+After upstream PR 278 the maintainer proposed closing this window by keeping local collections off the list's
+depth during the clear: the runs are in [`parallel-clear-nolgc/`](../parallel-clear-nolgc/), and models of the
+window, of PR 278's counts and of that proposal in [`proofs/parclear-route/`](../proofs/parclear-route/).
+
 **How it happens** (lines on `cc261-base`, 5336a5cc4).
 
 - `maybeParClearSuspectsAtDepth` (`basis-library/schedulers/spork/Scheduler.sml:988`) takes the list out of

@@ -39,6 +39,7 @@ made on quiet machines and are kept as records, with the commands that made them
 | Mechanized proofs (Rocq): design E for the root heap before the boot (issue 115), the model, its invariants and the collection | [`proofs/depth0-optE-rocq/`](proofs/depth0-optE-rocq/) (its `README.md`, as above); not run by the CI |
 | Mechanized proofs (Rocq): design E, weak pointers and the heap records' reclamation | [`proofs/depth0-optE-ext/`](proofs/depth0-optE-ext/), on the model above (its `README.md`); not run by the CI |
 | Mechanized proofs (Rocq): design E, the work and space bounds | [`proofs/depth0-optE-cost/`](proofs/depth0-optE-cost/), on the model above (its `README.md`); not run by the CI |
+| Models and proofs (a Python model checker, TLA+, Rocq): the parallel join clear's window, upstream PR 278's per-chunk counts and the maintainer's proposal on issue 261 | [`proofs/parclear-route/`](proofs/parclear-route/) (its `README.md`: what each model shows, the bounds and assumptions, the gaps, how to run); sequentially consistent memory only; not run by the CI |
 
 ## The findings
 
