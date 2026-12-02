@@ -172,12 +172,14 @@ chunk's heap and depth (`hhEBR`).
   a retired chunk. So A1 for entangled adds, and every step that asks for an object's depth, assume EBR.
 - **The result of 2026-12-01.** A GenMC model of `ebr.c` with two processors (`proofs/ebr-genmc/`, published
   beside this folder) finds that EBR can free too early: `hmEBR` under ARMv8 (not under x86-64's TSO), and `hhEBR`
-  under both, after a concurrent collection leaves its quiescent state. The window is a single pending store or
-  early load that must outlast three epoch advances, so it is remote in practice, and no crash has been tied to it.
-  A fix (ordering on a few loads and stores in `ebr.c`) is being prepared; it isn't built into any runtime yet.
+  under both in the model, after a concurrent collection leaves its quiescent state. On x86-64 as compiled (clang),
+  the collector's later seq_cst `CC_DONE` store is a full barrier that hides the `hhEBR` case, so there it is latent;
+  on AArch64 that store orders nothing after it. The window is a single pending store or early load that must
+  outlast two or three epoch advances, so it is remote in practice, and no crash has been tied to it. A fix
+  (ordering on a few loads and stores in `ebr.c`) is on the fork as fork PR 51; it isn't in upstream's runtime.
 - **Bearing on this folder.** Until that fix is in, the entangled-reader steps of these models (E's read in
   `check.py`; `SAdd` by another thread in Rocq, through A1) stand on a property of EBR that a model contradicts on
-  ARMv8 for chunks and on both architectures for the union-find records. The verdicts for the clearing thread's own
+  ARMv8 for chunks and for the union-find records (on x86-64, for the records, only latently). The verdicts for the clearing thread's own
   steps (the window, the counts, the floor) don't change. This tag was added by the 2026-12-01 review; the sources'
   comments don't carry it.
 
