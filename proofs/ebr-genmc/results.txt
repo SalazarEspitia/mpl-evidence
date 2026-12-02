@@ -1,0 +1,241 @@
+# EBR models under GenMC v0.20.0 (commit fab5bba, LLVM 22.1.8), the review's pass of 2026-12-01. Written by summarize.sh from out/*.out.txt.
+# Columns: model, configuration, expected (ok/err/?), result, complete executions, GenMC's wall time, the error and the events GenMC names.
+# Times are from a shared machine (not timed runs). Under rc11 the object words are plain; under tso and arm8, relaxed atomics.
+# The np3-* rows: -nthreads=4 under tso and rc11, one thread under arm8; caps: hm-current 3 min (rc11, tso) and 30 min (arm8), hh-current 15 min (tso).
+rc11  exist-epoch                    expect=err ERROR    execs=0           0.09s Non-atomic race! (2, 3) exist.c:68 (1, 2) exist.c:52 
+rc11  exist-ann                      expect=err ERROR    execs=0           0.05s Non-atomic race! (2, 3) exist.c:45 (1, 3) exist.c:46 
+rc11  exist-qbit                     expect=err ERROR    execs=0           0.05s Non-atomic race! (2, 3) exist.c:45 (1, 6) exist.c:46 
+rc11  exist-epoch-cas                expect=ok  no-error execs=2           0.04s  
+rc11  calib-sb-rlx                   expect=err ERROR    execs=0           0.05s Safety violation! (0, 7) sb-calibration.c:50 assert(!(r0 == 0 && r1 == 0)) 
+tso   calib-sb-rlx                   expect=err ERROR    execs=0           0.11s Safety violation! (0, 7) sb-calibration.c:50 assert(!(r0 == 0 && r1 == 0)) 
+arm8  calib-sb-rlx                   expect=err ERROR    execs=0           0.14s Safety violation! (0, 7) sb-calibration.c:50 assert(!(r0 == 0 && r1 == 0)) 
+rc11  calib-sb-scstore               expect=?   ERROR    execs=0           0.05s Safety violation! (0, 7) sb-calibration.c:50 assert(!(r0 == 0 && r1 == 0)) 
+tso   calib-sb-scstore               expect=?   ERROR    execs=0           0.04s Safety violation! (0, 7) sb-calibration.c:50 assert(!(r0 == 0 && r1 == 0)) 
+arm8  calib-sb-scstore               expect=?   ERROR    execs=0           0.04s Safety violation! (0, 7) sb-calibration.c:50 assert(!(r0 == 0 && r1 == 0)) 
+rc11  calib-sb-fence                 expect=ok  no-error execs=3           0.05s  
+tso   calib-sb-fence                 expect=ok  no-error execs=3           0.04s  
+arm8  calib-sb-fence                 expect=ok  no-error execs=3           0.04s  
+rc11  calib-sb-fence-cas             expect=?   ERROR    execs=0           0.05s Safety violation! (0, 7) sb-calibration.c:50 assert(!(r0 == 0 && r1 == 0)) 
+tso   calib-sb-fence-cas             expect=?   no-error execs=3           0.04s  
+arm8  calib-sb-fence-cas             expect=?   no-error execs=3           0.04s  
+rc11  calib-mp-plain                 expect=?   ERROR    execs=1           0.04s Non-atomic race! (2, 2) mp-calibration.c:54 (1, 1) mp-calibration.c:40 
+tso   calib-mp-plain                 expect=?   ERROR    execs=1           0.05s Non-atomic race! (2, 2) mp-calibration.c:54 (1, 1) mp-calibration.c:40 
+arm8  calib-mp-plain                 expect=?   no-error execs=2           0.05s  
+rc11  calib-mp-atomic                expect=?   ERROR    execs=1           0.04s Safety violation! (2, 3) mp-calibration.c:54 assert(RD(f) == 1) 
+tso   calib-mp-atomic                expect=?   no-error execs=2           0.05s  
+arm8  calib-mp-atomic                expect=?   ERROR    execs=1           0.05s Safety violation! (2, 3) mp-calibration.c:54 assert(RD(f) == 1) 
+rc11  calib-mp-wrel-dep              expect=?   ERROR    execs=1           0.04s Safety violation! (2, 3) mp-calibration.c:54 assert(RD(f) == 1) 
+tso   calib-mp-wrel-dep              expect=?   no-error execs=2           0.05s  
+arm8  calib-mp-wrel-dep              expect=?   no-error execs=2           0.05s  
+rc11  calib-mp-wrel-nodep            expect=?   ERROR    execs=2           0.04s Safety violation! (2, 3) mp-calibration.c:51 assert(!(f == 1 && d == 0)) 
+tso   calib-mp-wrel-nodep            expect=?   no-error execs=3           0.05s  
+arm8  calib-mp-wrel-nodep            expect=?   ERROR    execs=2           0.05s Safety violation! (2, 3) mp-calibration.c:51 assert(!(f == 1 && d == 0)) 
+rc11  calib-mp-wrel-nodep-racq       expect=ok  no-error execs=3           0.04s  
+tso   calib-mp-wrel-nodep-racq       expect=ok  no-error execs=3           0.04s  
+arm8  calib-mp-wrel-nodep-racq       expect=ok  no-error execs=3           0.05s  
+rc11  lit-hm-wit                     expect=err ERROR    execs=19          0.11s Safety violation! (0, 19) checker-litmus.c:125 assert(e != 3) 
+tso   lit-hm-wit                     expect=err ERROR    execs=19          0.06s Safety violation! (0, 19) checker-litmus.c:125 assert(e != 3) 
+arm8  lit-hm-wit                     expect=err ERROR    execs=19          0.05s Safety violation! (0, 19) checker-litmus.c:125 assert(e != 3) 
+rc11  lit-hm-current                 expect=?   ERROR    execs=24          0.05s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+tso   lit-hm-current                 expect=?   no-error execs=24          0.05s  
+arm8  lit-hm-current                 expect=?   ERROR    execs=24          0.05s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+rc11  lit-hm-annrel                  expect=?   ERROR    execs=24          0.06s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+tso   lit-hm-annrel                  expect=?   no-error execs=24          0.05s  
+arm8  lit-hm-annrel                  expect=?   ERROR    execs=24          0.05s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+rc11  lit-hm-epochacq                expect=?   ERROR    execs=24          0.06s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+tso   lit-hm-epochacq                expect=?   no-error execs=24          0.05s  
+arm8  lit-hm-epochacq                expect=?   ERROR    execs=24          0.05s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+rc11  lit-patch-hm                   expect=?   ERROR    execs=24          0.06s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+tso   lit-patch-hm                   expect=?   no-error execs=24          0.05s  
+arm8  lit-patch-hm                   expect=?   no-error execs=24          0.05s  
+rc11  lit-hm-c11                     expect=?   no-error execs=24          0.05s  
+tso   lit-hm-c11                     expect=?   no-error execs=24          0.05s  
+arm8  lit-hm-c11                     expect=?   no-error execs=24          0.05s  
+rc11  lit-hh-wit                     expect=err ERROR    execs=15          0.06s Safety violation! (0, 19) checker-litmus.c:125 assert(e != 3) 
+tso   lit-hh-wit                     expect=err ERROR    execs=15          0.06s Safety violation! (0, 19) checker-litmus.c:125 assert(e != 3) 
+arm8  lit-hh-wit                     expect=err ERROR    execs=15          0.06s Safety violation! (0, 19) checker-litmus.c:125 assert(e != 3) 
+rc11  lit-hh-current                 expect=?   ERROR    execs=18          0.06s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+tso   lit-hh-current                 expect=?   ERROR    execs=15          0.05s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+arm8  lit-hh-current                 expect=?   ERROR    execs=18          0.06s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+rc11  lit-hh-fenceq                  expect=?   ERROR    execs=18          0.06s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+tso   lit-hh-fenceq                  expect=?   no-error execs=24          0.06s  
+arm8  lit-hh-fenceq                  expect=?   ERROR    execs=18          0.06s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+rc11  lit-hh-annrel-epochacq         expect=?   ERROR    execs=18          0.06s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+tso   lit-hh-annrel-epochacq         expect=?   ERROR    execs=15          0.05s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+arm8  lit-hh-annrel-epochacq         expect=?   ERROR    execs=15          0.05s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+rc11  lit-patch-hh                   expect=?   ERROR    execs=18          0.06s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+tso   lit-patch-hh                   expect=?   no-error execs=24          0.05s  
+arm8  lit-patch-hh                   expect=?   no-error execs=24          0.05s  
+rc11  lit-hh-c11-fenceq              expect=?   ERROR    execs=15          0.06s Safety violation! (0, 20) checker-litmus.c:127 assert(!(e == 3 && got == 1)) 
+tso   lit-hh-c11-fenceq              expect=?   no-error execs=24          0.05s  
+arm8  lit-hh-c11-fenceq              expect=?   no-error execs=24          0.06s  
+rc11  lit-hh-all                     expect=ok  no-error execs=24          0.06s  
+tso   lit-hh-all                     expect=ok  no-error execs=24          0.05s  
+arm8  lit-hh-all                     expect=ok  no-error execs=24          0.06s  
+rc11  hm-current                     expect=?   ERROR    execs=6217        1.40s Non-atomic race! (1, 95) ebr-model.c:183 (2, 33) ebr-model.c:271 
+tso   hm-current                     expect=?   no-error execs=29091       8.14s  (warning: unordered writes)
+arm8  hm-current                     expect=?   ERROR    execs=6217        5.35s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hm-annrel                      expect=?   ERROR    execs=6217        1.79s Non-atomic race! (1, 95) ebr-model.c:183 (2, 33) ebr-model.c:271 
+tso   hm-annrel                      expect=?   no-error execs=29091      10.44s  (warning: unordered writes)
+arm8  hm-annrel                      expect=?   ERROR    execs=6217        5.45s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hm-epochacq                    expect=?   ERROR    execs=2466        0.59s Non-atomic race! (1, 95) ebr-model.c:183 (2, 16) ebr-model.c:271 
+tso   hm-epochacq                    expect=?   no-error execs=29091      21.67s  (warning: unordered writes)
+arm8  hm-epochacq                    expect=?   ERROR    execs=2467        3.33s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hm-annrel-epochacq             expect=?   ERROR    execs=2466        0.59s Non-atomic race! (1, 95) ebr-model.c:183 (2, 16) ebr-model.c:271 
+tso   hm-annrel-epochacq             expect=?   no-error execs=29091      25.79s  (warning: unordered writes)
+arm8  hm-annrel-epochacq             expect=?   no-error execs=20572      52.87s  (warning: unordered writes)
+rc11  hm-c11                         expect=?   no-error execs=32341      12.16s  
+tso   hm-c11                         expect=?   no-error execs=29091      14.92s  
+arm8  hm-c11                         expect=?   no-error execs=18491      27.42s  
+rc11  hm-all                         expect=ok  no-error execs=17457      11.57s  
+tso   hm-all                         expect=ok  no-error execs=15869       6.92s  
+arm8  hm-all                         expect=ok  no-error execs=17457      21.17s  
+rc11  hm-all-wit-free                expect=err ERROR    execs=728         1.25s Safety violation! (0, 25) ebr-model.c:376 assert(!freed[1]) 
+tso   hm-all-wit-free                expect=err ERROR    execs=713         0.27s Safety violation! (0, 25) ebr-model.c:376 assert(!freed[1]) 
+arm8  hm-all-wit-free                expect=err ERROR    execs=728         1.28s Safety violation! (0, 25) ebr-model.c:376 assert(!freed[1]) 
+rc11  hm-all-wit-use-free            expect=err ERROR    execs=728         0.92s Safety violation! (0, 25) ebr-model.c:379 assert(!(freed[1] && anyUse)) 
+tso   hm-all-wit-use-free            expect=err ERROR    execs=713         0.25s Safety violation! (0, 25) ebr-model.c:379 assert(!(freed[1] && anyUse)) 
+arm8  hm-all-wit-use-free            expect=err ERROR    execs=728         1.17s Safety violation! (0, 25) ebr-model.c:379 assert(!(freed[1] && anyUse)) 
+rc11  hm-all-wit-late-use-free       expect=err ERROR    execs=728         0.90s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+tso   hm-all-wit-late-use-free       expect=err ERROR    execs=713         0.29s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+arm8  hm-all-wit-late-use-free       expect=err ERROR    execs=728         1.17s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+rc11  hm-all-ctl-skip-check          expect=err ERROR    execs=0           0.10s Non-atomic race! (2, 2) ebr-model.c:271 (1, 87) ebr-model.c:183 
+tso   hm-all-ctl-skip-check          expect=err ERROR    execs=0           0.10s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  hm-all-ctl-skip-check          expect=err ERROR    execs=0           0.09s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hm-all-ctl-two-bags            expect=err ERROR    execs=298         0.34s Non-atomic race! (2, 53) ebr-model.c:271 (1, 57) ebr-model.c:183 
+tso   hm-all-ctl-two-bags            expect=err ERROR    execs=290         0.16s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  hm-all-ctl-two-bags            expect=err ERROR    execs=298         0.54s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hm-all-ctl-no-unlink           expect=err ERROR    execs=541         0.73s Non-atomic race! (2, 53) ebr-model.c:271 (1, 102) ebr-model.c:183 
+tso   hm-all-ctl-no-unlink           expect=err ERROR    execs=541         0.23s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  hm-all-ctl-no-unlink           expect=err ERROR    execs=541         0.95s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hh-current                     expect=?   ERROR    execs=4672        3.94s Non-atomic race! (1, 95) ebr-model.c:183 (2, 2) ebr-model.c:271 
+tso   hh-current                     expect=?   ERROR    execs=685         0.20s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  hh-current                     expect=?   ERROR    execs=4672        2.89s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hh-fence                       expect=?   ERROR    execs=4           0.08s Non-atomic race! (1, 103) ebr-model.c:183 (2, 2) ebr-model.c:271 
+tso   hh-fence                       expect=?   no-error execs=123996     33.05s  (warning: unordered writes)
+arm8  hh-fence                       expect=?   ERROR    execs=3325        6.15s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hh-annsc                       expect=?   ERROR    execs=4672        3.70s Non-atomic race! (1, 95) ebr-model.c:183 (2, 2) ebr-model.c:271 
+tso   hh-annsc                       expect=?   ERROR    execs=685         0.20s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  hh-annsc                       expect=?   ERROR    execs=4672        2.98s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hh-annrel-epochacq             expect=?   ERROR    execs=2984        2.37s Non-atomic race! (1, 95) ebr-model.c:183 (2, 2) ebr-model.c:271 
+tso   hh-annrel-epochacq             expect=?   ERROR    execs=685         0.22s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  hh-annrel-epochacq             expect=?   ERROR    execs=4           0.10s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hh-annrel-epochacq-fence       expect=?   no-error execs=124351     66.49s  
+tso   hh-annrel-epochacq-fence       expect=?   no-error execs=123996     40.49s  (warning: unordered writes)
+arm8  hh-annrel-epochacq-fence       expect=?   no-error execs=124351    184.97s  
+rc11  hh-c11                         expect=?   ERROR    execs=685         0.26s Non-atomic race! (2, 18) ebr-model.c:271 (1, 95) ebr-model.c:183 
+tso   hh-c11                         expect=?   ERROR    execs=685         0.24s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  hh-c11                         expect=?   ERROR    execs=4           0.09s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hh-c11-annsc                   expect=?   ERROR    execs=685         0.20s Non-atomic race! (2, 18) ebr-model.c:271 (1, 95) ebr-model.c:183 
+tso   hh-c11-annsc                   expect=?   ERROR    execs=685         0.24s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  hh-c11-annsc                   expect=?   ERROR    execs=4           0.09s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hh-fenceq                      expect=?   ERROR    execs=3920        0.78s Non-atomic race! (1, 95) ebr-model.c:183 (2, 2) ebr-model.c:271 
+tso   hh-fenceq                      expect=?   no-error execs=322098     89.67s  (warning: unordered writes)
+arm8  hh-fenceq                      expect=?   ERROR    execs=96106      79.53s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hh-annrel-epochacq-fenceq      expect=?   ERROR    execs=685         0.23s Non-atomic race! (1, 95) ebr-model.c:183 (2, 2) ebr-model.c:271 
+tso   hh-annrel-epochacq-fenceq      expect=?   no-error execs=322098     82.12s  (warning: unordered writes)
+arm8  hh-annrel-epochacq-fenceq      expect=?   no-error execs=141216    129.16s  (warning: unordered writes)
+rc11  hh-c11-fenceq                  expect=?   ERROR    execs=685         0.24s Non-atomic race! (2, 19) ebr-model.c:271 (1, 95) ebr-model.c:183 
+tso   hh-c11-fenceq                  expect=?   no-error execs=322098     79.34s  
+arm8  hh-c11-fenceq                  expect=?   no-error execs=137577    117.31s  
+rc11  hh-all                         expect=ok  no-error execs=124351     43.84s  
+tso   hh-all                         expect=ok  no-error execs=123996     34.17s  
+arm8  hh-all                         expect=ok  no-error execs=124351    219.85s  
+rc11  hh-all-wit-use-free            expect=err ERROR    execs=4           0.14s Safety violation! (0, 25) ebr-model.c:379 assert(!(freed[1] && anyUse)) 
+tso   hh-all-wit-use-free            expect=err ERROR    execs=4           0.09s Safety violation! (0, 25) ebr-model.c:379 assert(!(freed[1] && anyUse)) 
+arm8  hh-all-wit-use-free            expect=err ERROR    execs=4           0.08s Safety violation! (0, 25) ebr-model.c:379 assert(!(freed[1] && anyUse)) 
+rc11  hh-all-wit-late-use-free       expect=err ERROR    execs=2766        1.26s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+tso   hh-all-wit-late-use-free       expect=err ERROR    execs=2557        0.78s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+arm8  hh-all-wit-late-use-free       expect=err ERROR    execs=2766        3.46s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+rc11  hh-all-ctl-skip-check          expect=err ERROR    execs=0           0.10s Non-atomic race! (2, 2) ebr-model.c:271 (1, 87) ebr-model.c:183 
+tso   hh-all-ctl-skip-check          expect=err ERROR    execs=0           0.09s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  hh-all-ctl-skip-check          expect=err ERROR    execs=0           0.07s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hm-current-big                 expect=?   ERROR    execs=168850     54.95s Non-atomic race! (1, 105) ebr-model.c:183 (2, 50) ebr-model.c:271 
+tso   hm-current-big                 expect=?   no-error execs=727464    162.58s  (warning: unordered writes)
+arm8  hm-current-big                 expect=?   ERROR    execs=168850    123.20s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  hm-all-big                     expect=ok  no-error execs=307866    104.16s  
+tso   hm-all-big                     expect=ok  no-error execs=278443    116.66s  
+arm8  hm-all-big                     expect=ok  no-error execs=307866    445.65s  
+rc11  hm-all-big-wit-late-use-free   expect=err ERROR    execs=5807        2.07s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+tso   hm-all-big-wit-late-use-free   expect=err ERROR    execs=5403        2.92s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+arm8  hm-all-big-wit-late-use-free   expect=err ERROR    execs=5807        8.02s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+rc11  patch-hm                       expect=?   ERROR    execs=2466        0.64s Non-atomic race! (1, 95) ebr-model.c:183 (2, 16) ebr-model.c:271 
+tso   patch-hm                       expect=?   no-error execs=29091      11.26s  (warning: unordered writes)
+arm8  patch-hm                       expect=?   no-error execs=20572      11.97s  (warning: unordered writes)
+rc11  patch-hm-wit-late-use-free     expect=err ERROR    execs=2466        0.65s Non-atomic race! (1, 95) ebr-model.c:183 (2, 16) ebr-model.c:271 
+tso   patch-hm-wit-late-use-free     expect=err ERROR    execs=1794        1.17s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+arm8  patch-hm-wit-late-use-free     expect=err ERROR    execs=1142        0.72s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+rc11  patch-hm-ctl-two-bags          expect=err ERROR    execs=983         0.29s Non-atomic race! (1, 81) ebr-model.c:183 (2, 33) ebr-model.c:271 
+tso   patch-hm-ctl-two-bags          expect=err ERROR    execs=717         0.35s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  patch-hm-ctl-two-bags          expect=err ERROR    execs=540         0.40s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) (warning: unordered writes)
+rc11  patch-hh                       expect=?   ERROR    execs=685         0.23s Non-atomic race! (1, 95) ebr-model.c:183 (2, 2) ebr-model.c:271 
+tso   patch-hh                       expect=?   no-error execs=322098     82.02s  (warning: unordered writes)
+arm8  patch-hh                       expect=?   no-error execs=141216     98.72s  (warning: unordered writes)
+rc11  patch-hh-wit-late-use-free     expect=err ERROR    execs=685         0.23s Non-atomic race! (1, 95) ebr-model.c:183 (2, 2) ebr-model.c:271 
+tso   patch-hh-wit-late-use-free     expect=err ERROR    execs=9327        2.32s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+arm8  patch-hh-wit-late-use-free     expect=err ERROR    execs=4528        3.03s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+rc11  patch-hh-ctl-skip-check        expect=err ERROR    execs=0           0.08s Non-atomic race! (2, 2) ebr-model.c:271 (1, 81) ebr-model.c:183 
+tso   patch-hh-ctl-skip-check        expect=err ERROR    execs=0           0.08s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  patch-hh-ctl-skip-check        expect=err ERROR    execs=0           0.06s Safety violation! (0, 24) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  patch-hm-big                   expect=?   ERROR    execs=29547       8.62s Non-atomic race! (1, 105) ebr-model.c:183 (2, 50) ebr-model.c:271 
+tso   patch-hm-big                   expect=?   no-error execs=727464    159.81s  (warning: unordered writes)
+arm8  patch-hm-big                   expect=?   no-error execs=360691    256.65s  (warning: unordered writes)
+rc11  c11clean-hm                    expect=ok  no-error execs=17457       5.10s  
+tso   c11clean-hm                    expect=ok  no-error execs=15869       4.44s  
+arm8  c11clean-hm                    expect=ok  no-error execs=17457      16.66s  
+rc11  c11clean-hh                    expect=ok  no-error execs=166440     49.17s  
+tso   c11clean-hh                    expect=ok  no-error execs=151847     41.11s  
+arm8  c11clean-hh                    expect=ok  no-error execs=124351    119.34s  
+rc11  c11clean-hh-wit-late-use-free  expect=err ERROR    execs=2815        0.94s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+tso   c11clean-hh-wit-late-use-free  expect=err ERROR    execs=2606        0.82s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+arm8  c11clean-hh-wit-late-use-free  expect=err ERROR    execs=2766        3.02s Safety violation! (0, 25) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+rc11  reuse-hm-current               expect=?   ERROR    execs=6217        1.53s Non-atomic race! (1, 102) ebr-model.c:180 (2, 33) ebr-model.c:271 
+tso   reuse-hm-current               expect=?   no-error execs=29091       6.27s  (warning: unordered writes)
+arm8  reuse-hm-current               expect=?   ERROR    execs=6217        3.68s Safety violation! (0, 24) ebr-model.c:359 assert(LDF(objdata[id][i]) == NEWV) 
+rc11  reuse-hm-all                   expect=ok  no-error execs=17457       5.36s  
+tso   reuse-hm-all                   expect=ok  no-error execs=15869       4.01s  
+arm8  reuse-hm-all                   expect=ok  no-error execs=17457      17.49s  
+rc11  reuse-hm-all-wit-reuse         expect=err ERROR    execs=728         0.34s Safety violation! (0, 26) ebr-model.c:373 assert(!(reused[1] && anyLateUse)) 
+tso   reuse-hm-all-wit-reuse         expect=err ERROR    execs=713         0.27s Safety violation! (0, 26) ebr-model.c:373 assert(!(reused[1] && anyLateUse)) 
+arm8  reuse-hm-all-wit-reuse         expect=err ERROR    execs=728         0.90s Safety violation! (0, 26) ebr-model.c:373 assert(!(reused[1] && anyLateUse)) 
+rc11  reuse-hh-current               expect=?   ERROR    execs=4672        0.98s Non-atomic race! (1, 102) ebr-model.c:180 (2, 2) ebr-model.c:271 
+tso   reuse-hh-current               expect=?   ERROR    execs=685         0.21s Safety violation! (0, 24) ebr-model.c:359 assert(LDF(objdata[id][i]) == NEWV) 
+arm8  reuse-hh-current               expect=?   ERROR    execs=4672        2.08s Safety violation! (0, 24) ebr-model.c:359 assert(LDF(objdata[id][i]) == NEWV) 
+rc11  reuse-hh-all                   expect=ok  no-error execs=124351     43.40s  
+tso   reuse-hh-all                   expect=ok  no-error execs=123996     31.06s  
+arm8  reuse-hh-all                   expect=ok  no-error execs=124351    114.39s  
+rc11  reuse-patch-hm                 expect=?   ERROR    execs=2466        0.72s Non-atomic race! (1, 102) ebr-model.c:180 (2, 16) ebr-model.c:271 
+tso   reuse-patch-hm                 expect=?   no-error execs=29091       5.14s  (warning: unordered writes)
+arm8  reuse-patch-hm                 expect=?   no-error execs=20572       9.32s  (warning: unordered writes)
+rc11  reuse-patch-hh                 expect=?   ERROR    execs=685         0.23s Non-atomic race! (1, 102) ebr-model.c:180 (2, 2) ebr-model.c:271 
+tso   reuse-patch-hh                 expect=?   no-error execs=322098     64.97s  (warning: unordered writes)
+arm8  reuse-patch-hh                 expect=?   no-error execs=141216     80.89s  (warning: unordered writes)
+rc11  retire2-hm-current             expect=?   ERROR    execs=12641       2.98s Non-atomic race! (1, 106) ebr-model.c:183 (2, 34) ebr-model.c:271 
+tso   retire2-hm-current             expect=?   no-error execs=56590      11.16s  (warning: unordered writes)
+arm8  retire2-hm-current             expect=?   ERROR    execs=12641       4.74s Safety violation! (0, 27) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  retire2-hm-all                 expect=ok  no-error execs=31392       9.33s  
+tso   retire2-hm-all                 expect=ok  no-error execs=23518       5.26s  
+arm8  retire2-hm-all                 expect=ok  no-error execs=31392      26.53s  
+rc11  retire2-hm-all-wit-free2       expect=err ERROR    execs=1014        0.40s Safety violation! (0, 31) ebr-model.c:370 assert(!(freed[1] && freed[2])) 
+tso   retire2-hm-all-wit-free2       expect=err ERROR    execs=948         0.30s Safety violation! (0, 31) ebr-model.c:370 assert(!(freed[1] && freed[2])) 
+arm8  retire2-hm-all-wit-free2       expect=err ERROR    execs=1014        1.15s Safety violation! (0, 31) ebr-model.c:370 assert(!(freed[1] && freed[2])) 
+rc11  retire2-hh-current             expect=?   ERROR    execs=15549       3.22s Non-atomic race! (1, 106) ebr-model.c:183 (2, 2) ebr-model.c:271 
+tso   retire2-hh-current             expect=?   ERROR    execs=1374        0.33s Safety violation! (0, 27) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+arm8  retire2-hh-current             expect=?   ERROR    execs=15549       5.22s Safety violation! (0, 27) ebr-model.c:362 assert(LDF(objdata[1][i]) == FREED) 
+rc11  retire2-hh-all                 expect=ok  no-error execs=213852     69.22s  
+tso   retire2-hh-all                 expect=ok  no-error execs=196862     51.52s  
+arm8  retire2-hh-all                 expect=ok  no-error execs=213852    196.00s  
+rc11  retire2-patch-hm               expect=?   ERROR    execs=5177        1.25s Non-atomic race! (1, 106) ebr-model.c:183 (2, 16) ebr-model.c:271 
+tso   retire2-patch-hm               expect=?   no-error execs=56590      12.16s  (warning: unordered writes)
+arm8  retire2-patch-hm               expect=?   no-error execs=51749      23.09s  (warning: unordered writes)
+rc11  retire2-patch-hh               expect=?   ERROR    execs=2571        0.55s Non-atomic race! (1, 106) ebr-model.c:183 (2, 2) ebr-model.c:271 
+tso   retire2-patch-hh               expect=?   no-error execs=655925    172.33s  (warning: unordered writes)
+arm8  retire2-patch-hh               expect=?   no-error execs=327535    190.88s  (warning: unordered writes)
+rc11  np3-hm-current                 expect=?   TIMEOUT  execs=?               ?  
+tso   np3-hm-current                 expect=?   TIMEOUT  execs=?               ?  
+arm8  np3-hm-current                 expect=?   TIMEOUT  execs=?               ?  
+rc11  np3-hm-all-wit-late-use-free   expect=err ERROR    execs=482829     51.73s Safety violation! (0, 36) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+tso   np3-hm-all-wit-late-use-free   expect=err ERROR    execs=404486     32.97s Safety violation! (0, 36) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+arm8  np3-hm-all-wit-late-use-free   expect=err ERROR    execs=523217    589.55s Safety violation! (0, 36) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
+tso   np3-patch-hm                   expect=?   no-error execs=1621876   110.75s  (warning: unordered writes)
+tso   np3-hh-current                 expect=?   TIMEOUT  execs=?               ?  
