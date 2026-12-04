@@ -46,8 +46,8 @@ for the space bounds).
   size(H) = S + a + U exactly. **U isn't bounded by S or by A**, and while S + U > 3a the trigger says "don't
   collect" (`hierarchical-heap.c:1395-1403`), so grown stacks delay collections. A test on E's build
   ([`stackgrow/`](stackgrow/), 2026-12-03, macOS arm64): a program that recursed 1M frames deep and
-  then allocated a 1M-element list, in rounds, levelled off at 304 MB peak RSS from 20 to 50 rounds, against
-  157 MB without the recursion; `main`, which collects nothing before the boot, reached 1.0 GB at 50 rounds. Before
+  then allocated a 1M-element list, in rounds, levelled off at 304 MiB peak RSS from 20 to 50 rounds, against
+  157 MiB without the recursion; `main`, which collects nothing before the boot, reached 1.0 GiB at 50 rounds. Before
   the boot a program can't make threads of its own (`MLton.Thread.switch` is unsupported), and calls from C reused
   one stack in the test, so U stays within a small multiple of the deepest stack [inferred from the code and the
   test]. The same rule applies to local collections after the boot, on `main` too.
