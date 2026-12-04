@@ -1,0 +1,163 @@
+== preset solo-walk, variant route-early: 12434 states, 31942 transitions, depth 20, 0.2 s, exhaustive
+   config: G=True, addwin=False, blocks=5, ccA=False, ccE=False, ccJ=False, ccT=False, early=True, ebr=True, exn=False, exnmode=none, exnset=False, floor0=1, keep=True, nestpar=False, objs=3, preset_init=solo, route=True, setafter=False, slots=2, solo=True, stop=True, walk=True, wbe=False, wbepin=2
+   budgets: drop=1, lgc=2, pclear=1, sclear=1, walk=1, walkpin=1
+-- FAILS CountLow (15 steps): block 0: count -1 < 0 entries into it
+      1. T: entangled read, the walk reaches o0 at depth 1: pinned PIN_ANY at 2, entry at depth 2 (decheck.c:412, :448-451)
+      2. T: a second walk (root pinned at 1) reaches o0, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)
+      3. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 3 entries
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 1) (es.c:278)
+      6. T: grain: o0 not ready, into output[1] (es.c:282-285)
+      7. T: grain reads the header of o1 at block 1 slot 0: ('H', 1, True, 0) (es.c:278)
+      8. T: grain CAS clears o1's suspect bit, uncount block 1 (es.c:289-291)
+      9. T: grain reads the header of o2 at block 1 slot 1: ('H', 2, True, 0) (es.c:278)
+     10. T: grain CAS clears o2's suspect bit, uncount block 1 (es.c:289-291)
+     11. T: (mutant early) floor 3 -> 1 before the commit
+     12. T: local collection 1 of depths 1..2 (floor 1): o0 copy, o1 copy, o2 copy; frees [0, 1]
+     13. T: commitLoop: 1 outputs into the lists at their unpin depths (es.c:344-361, S.sml:1027)
+     14. H: EBR frees retired block 0 (count 1)
+     15. T: local collection 2 of depths 1..2 (floor 1): o0 copy, o1 copy, o2 copy; frees [2, 3]
+-- FAILS CountNeg (15 steps): copySuspect drop: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+      1. T: entangled read, the walk reaches o0 at depth 1: pinned PIN_ANY at 2, entry at depth 2 (decheck.c:412, :448-451)
+      2. T: a second walk (root pinned at 1) reaches o0, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)
+      3. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 3 entries
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 1) (es.c:278)
+      6. T: grain: o0 not ready, into output[1] (es.c:282-285)
+      7. T: grain reads the header of o1 at block 1 slot 0: ('H', 1, True, 0) (es.c:278)
+      8. T: grain CAS clears o1's suspect bit, uncount block 1 (es.c:289-291)
+      9. T: grain reads the header of o2 at block 1 slot 1: ('H', 2, True, 0) (es.c:278)
+     10. T: grain CAS clears o2's suspect bit, uncount block 1 (es.c:289-291)
+     11. T: (mutant early) floor 3 -> 1 before the commit
+     12. T: local collection 1 of depths 1..2 (floor 1): o0 copy, o1 copy, o2 copy; frees [0, 1]
+     13. T: commitLoop: 1 outputs into the lists at their unpin depths (es.c:344-361, S.sml:1027)
+     14. H: EBR frees retired block 0 (count 1)
+     15. T: local collection 2 of depths 1..2 (floor 1): o0 copy, o1 copy, o2 copy; frees [2, 3]
+-- FAILS F1 (14 steps): entry (0, 0, 1, 0) follows a forwarding pointer of collection 1 in collection 2
+      1. T: entangled read, the walk reaches o0 at depth 1: pinned PIN_ANY at 2, entry at depth 2 (decheck.c:412, :448-451)
+      2. T: a second walk (root pinned at 1) reaches o0, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)
+      3. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 3 entries
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 1) (es.c:278)
+      6. T: grain: o0 not ready, into output[1] (es.c:282-285)
+      7. T: grain reads the header of o1 at block 1 slot 0: ('H', 1, True, 0) (es.c:278)
+      8. T: grain CAS clears o1's suspect bit, uncount block 1 (es.c:289-291)
+      9. T: grain reads the header of o2 at block 1 slot 1: ('H', 2, True, 0) (es.c:278)
+     10. T: grain CAS clears o2's suspect bit, uncount block 1 (es.c:289-291)
+     11. T: (mutant early) floor 3 -> 1 before the commit
+     12. T: local collection 1 of depths 1..2 (floor 1): o0 copy, o1 copy, o2 copy; frees [0, 1]
+     13. T: commitLoop: 1 outputs into the lists at their unpin depths (es.c:344-361, S.sml:1027)
+     14. T: local collection 2 of depths 1..2 (floor 1): o0 copy, o1 copy, o2 copy; frees [2, 3]
+-- FAILS FreeLive@EBR (13 steps): block 0 freed while entries point into it: [(0, 0, 1, 0)]
+      1. T: entangled read, the walk reaches o0 at depth 1: pinned PIN_ANY at 2, entry at depth 2 (decheck.c:412, :448-451)
+      2. T: a second walk (root pinned at 1) reaches o0, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)
+      3. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 3 entries
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 1) (es.c:278)
+      6. T: grain: o0 not ready, into output[1] (es.c:282-285)
+      7. T: grain reads the header of o1 at block 1 slot 0: ('H', 1, True, 0) (es.c:278)
+      8. T: grain CAS clears o1's suspect bit, uncount block 1 (es.c:289-291)
+      9. T: grain reads the header of o2 at block 1 slot 1: ('H', 2, True, 0) (es.c:278)
+     10. T: grain CAS clears o2's suspect bit, uncount block 1 (es.c:289-291)
+     11. T: (mutant early) floor 3 -> 1 before the commit
+     12. T: local collection 1 of depths 1..2 (floor 1): o0 copy, o1 copy, o2 copy; frees [0, 1]
+     13. H: EBR frees retired block 0 (count 1)
+-- FAILS FreeLive@LGC (13 steps): block 0 freed while entries point into it: [(0, 0, 1, 0)]
+      1. T: entangled read, the walk reaches o0 at depth 1: pinned PIN_ANY at 2, entry at depth 2 (decheck.c:412, :448-451)
+      2. T: a second walk (root pinned at 1) reaches o0, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)
+      3. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 3 entries
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 1) (es.c:278)
+      6. T: grain: o0 not ready, into output[1] (es.c:282-285)
+      7. T: grain reads the header of o1 at block 1 slot 0: ('H', 1, True, 0) (es.c:278)
+      8. T: grain CAS clears o1's suspect bit, uncount block 1 (es.c:289-291)
+      9. T: grain reads the header of o2 at block 1 slot 1: ('H', 2, True, 0) (es.c:278)
+     10. T: grain CAS clears o2's suspect bit, uncount block 1 (es.c:289-291)
+     11. T: (mutant early) floor 3 -> 1 before the commit
+     12. o0 becomes unreachable
+     13. T: local collection 1 of depths 1..2 (floor 1): o0 garbage, o1 copy, o2 copy; frees [0, 1]
+-- FAILS FreeZero@EBR (13 steps): block 0 freed with count 1 (chunk.c:189)
+      1. T: entangled read, the walk reaches o0 at depth 1: pinned PIN_ANY at 2, entry at depth 2 (decheck.c:412, :448-451)
+      2. T: a second walk (root pinned at 1) reaches o0, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)
+      3. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 3 entries
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 1) (es.c:278)
+      6. T: grain: o0 not ready, into output[1] (es.c:282-285)
+      7. T: grain reads the header of o1 at block 1 slot 0: ('H', 1, True, 0) (es.c:278)
+      8. T: grain CAS clears o1's suspect bit, uncount block 1 (es.c:289-291)
+      9. T: grain reads the header of o2 at block 1 slot 1: ('H', 2, True, 0) (es.c:278)
+     10. T: grain CAS clears o2's suspect bit, uncount block 1 (es.c:289-291)
+     11. T: (mutant early) floor 3 -> 1 before the commit
+     12. T: local collection 1 of depths 1..2 (floor 1): o0 copy, o1 copy, o2 copy; frees [0, 1]
+     13. H: EBR frees retired block 0 (count 1)
+-- FAILS FreeZero@LGC (13 steps): block 0 freed with count 1 (chunk.c:189)
+      1. T: entangled read, the walk reaches o0 at depth 1: pinned PIN_ANY at 2, entry at depth 2 (decheck.c:412, :448-451)
+      2. T: a second walk (root pinned at 1) reaches o0, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)
+      3. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 3 entries
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 1) (es.c:278)
+      6. T: grain: o0 not ready, into output[1] (es.c:282-285)
+      7. T: grain reads the header of o1 at block 1 slot 0: ('H', 1, True, 0) (es.c:278)
+      8. T: grain CAS clears o1's suspect bit, uncount block 1 (es.c:289-291)
+      9. T: grain reads the header of o2 at block 1 slot 1: ('H', 2, True, 0) (es.c:278)
+     10. T: grain CAS clears o2's suspect bit, uncount block 1 (es.c:289-291)
+     11. T: (mutant early) floor 3 -> 1 before the commit
+     12. o0 becomes unreachable
+     13. T: local collection 1 of depths 1..2 (floor 1): o0 garbage, o1 copy, o2 copy; frees [0, 1]
+-- FAILS P1@copySuspect (15 steps): entry (0, 0, 1, 0): block 0 reused (gen 2)
+      1. T: entangled read, the walk reaches o0 at depth 1: pinned PIN_ANY at 2, entry at depth 2 (decheck.c:412, :448-451)
+      2. T: a second walk (root pinned at 1) reaches o0, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)
+      3. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 3 entries
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 1) (es.c:278)
+      6. T: grain: o0 not ready, into output[1] (es.c:282-285)
+      7. T: grain reads the header of o1 at block 1 slot 0: ('H', 1, True, 0) (es.c:278)
+      8. T: grain CAS clears o1's suspect bit, uncount block 1 (es.c:289-291)
+      9. T: grain reads the header of o2 at block 1 slot 1: ('H', 2, True, 0) (es.c:278)
+     10. T: grain CAS clears o2's suspect bit, uncount block 1 (es.c:289-291)
+     11. T: (mutant early) floor 3 -> 1 before the commit
+     12. T: local collection 1 of depths 1..2 (floor 1): o0 copy, o1 copy, o2 copy; frees [0, 1]
+     13. T: commitLoop: 1 outputs into the lists at their unpin depths (es.c:344-361, S.sml:1027)
+     14. H: EBR frees retired block 0 (count 1)
+     15. T: local collection 2 of depths 1..2 (floor 1): o0 copy, o1 copy, o2 copy; frees [2, 3]
+-- FAILS P2@copySuspect (15 steps): entry (0, 0, 1, 0): the header of o1
+      1. T: entangled read, the walk reaches o0 at depth 1: pinned PIN_ANY at 2, entry at depth 2 (decheck.c:412, :448-451)
+      2. T: a second walk (root pinned at 1) reaches o0, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)
+      3. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 3 entries
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 1) (es.c:278)
+      6. T: grain: o0 not ready, into output[1] (es.c:282-285)
+      7. T: grain reads the header of o1 at block 1 slot 0: ('H', 1, True, 0) (es.c:278)
+      8. T: grain CAS clears o1's suspect bit, uncount block 1 (es.c:289-291)
+      9. T: grain reads the header of o2 at block 1 slot 1: ('H', 2, True, 0) (es.c:278)
+     10. T: grain CAS clears o2's suspect bit, uncount block 1 (es.c:289-291)
+     11. T: (mutant early) floor 3 -> 1 before the commit
+     12. o0 becomes unreachable
+     13. T: local collection 1 of depths 1..2 (floor 1): o0 garbage, o1 copy, o2 copy; frees [0, 1]
+     14. T: commitLoop: 1 outputs into the lists at their unpin depths (es.c:344-361, S.sml:1027)
+     15. T: local collection 2 of depths 1..2 (floor 1): o1 copy, o2 copy; frees [2]
+-- FAILS Stale (12 steps): entry (0, 0, 1, 0): the word is ('F', 0, 2, 0, 1, 1, False)
+      1. T: entangled read, the walk reaches o0 at depth 1: pinned PIN_ANY at 2, entry at depth 2 (decheck.c:412, :448-451)
+      2. T: a second walk (root pinned at 1) reaches o0, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)
+      3. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 3 entries
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 1) (es.c:278)
+      6. T: grain: o0 not ready, into output[1] (es.c:282-285)
+      7. T: grain reads the header of o1 at block 1 slot 0: ('H', 1, True, 0) (es.c:278)
+      8. T: grain CAS clears o1's suspect bit, uncount block 1 (es.c:289-291)
+      9. T: grain reads the header of o2 at block 1 slot 1: ('H', 2, True, 0) (es.c:278)
+     10. T: grain CAS clears o2's suspect bit, uncount block 1 (es.c:289-291)
+     11. T: (mutant early) floor 3 -> 1 before the commit
+     12. T: local collection 1 of depths 1..2 (floor 1): o0 copy, o1 copy, o2 copy; frees [0, 1]
+-- FAILS WindowFloor (11 steps): clear set of depth 2 out, floor 1
+      1. T: entangled read, the walk reaches o0 at depth 1: pinned PIN_ANY at 2, entry at depth 2 (decheck.c:412, :448-451)
+      2. T: a second walk (root pinned at 1) reaches o0, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)
+      3. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 3 entries
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 1) (es.c:278)
+      6. T: grain: o0 not ready, into output[1] (es.c:282-285)
+      7. T: grain reads the header of o1 at block 1 slot 0: ('H', 1, True, 0) (es.c:278)
+      8. T: grain CAS clears o1's suspect bit, uncount block 1 (es.c:289-291)
+      9. T: grain reads the header of o2 at block 1 slot 1: ('H', 2, True, 0) (es.c:278)
+     10. T: grain CAS clears o2's suspect bit, uncount block 1 (es.c:289-291)
+     11. T: (mutant early) floor 3 -> 1 before the commit
