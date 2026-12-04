@@ -1,0 +1,27 @@
+== preset d3hb, variant route: 66098 states, 179449 transitions, depth 21, 1.6 s, exhaustive
+   config: G=True, addwin=True, allocup=True, allocwin=True, blocks=7, ccA=False, ccE=False, ccJ=False, ccT=False, ccsplit=False, early=False, ebr=True, exn=False, exnmode=none, exnset=False, floor0=1, keep=True, maxd=3, nestpar=False, noa1=False, objs=4, overdeep=, preset_init=d3, route=True, setafter=False, slots=2, solo=False, stop=True, wbe=False, wbepin=2
+   budgets: drop=1, hb=1, lgc=2, pclear=1, sclear=1, tadd=1, talloc=1
+   steps offered: lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=8414, lgc_outside=4154; peak memory 51 MB
+   every property holds
+-- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+      1. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      2. T: a heartbeat promotes an older frame (heartbeatHandler -> doSpawn): its right side on the deque at depth 2, T at depth 3 (S.sml:637)
+      3. T: allocates o3 in block 2 (heap U, depth 3; T at depth 3)
+      4. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      5. T: local collection 1 of depths 3..3 (floor 3): o3 copy; frees [2]
+-- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+      1. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      2. T: a heartbeat promotes an older frame (heartbeatHandler -> doSpawn): its right side on the deque at depth 2, T at depth 3 (S.sml:637)
+      3. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      4. T: grain reads the header of o0 at block 0 slot 0: ('H', 0, True, 0) (es.c:278)
+      5. T: grain CAS clears o0's suspect bit, uncount block 0 (es.c:289-291)
+      6. T: grain reads the header of o1 at block 0 slot 1: ('H', 1, True, 0) (es.c:278)
+      7. T: grain CAS clears o1's suspect bit, uncount block 0 (es.c:289-291)
+      8. T: write barrier adds o0 (assign.c:208-210, es.c:100-107)
+      9. T: commitLoop: 0 outputs into the lists at their unpin depths (es.c:344-361, S.sml:1027)
+     10. T: ES_deleteClearSet (es.c:364-376, S.sml:1028); floor 3 -> 1 (S.sml:1029)
+     11. T: the retry (S.sml:1030) at depth 2, T at depth 3: serial clear at depth 2, 1 entries (S.sml:989-990, ES_clear es.c:160-161)
+-- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+      1. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      2. T: a heartbeat promotes an older frame (heartbeatHandler -> doSpawn): its right side on the deque at depth 2, T at depth 3 (S.sml:637)
+      3. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries

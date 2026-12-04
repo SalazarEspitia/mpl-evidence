@@ -1,0 +1,11 @@
+== preset d3window, variant route: 93864 states, 279411 transitions, depth 20, 2.4 s, exhaustive
+   config: G=True, addwin=True, allocup=True, allocwin=True, blocks=7, ccA=False, ccE=False, ccJ=False, ccT=False, ccsplit=False, early=False, ebr=True, exn=False, exnmode=none, exnset=False, floor0=1, keep=True, maxd=3, nestpar=False, noa1=False, objs=4, overdeep=, preset_init=d3, route=True, setafter=False, slots=2, solo=False, stop=True, wbe=False, wbepin=2
+   budgets: drop=1, fork=1, lgc=2, pclear=1, sclear=1, tadd=1, talloc=1
+   steps offered: lgc_beside_entries_out=5718, lgc_in_window=7066, lgc_outside=1772; peak memory 71 MB
+   every property holds
+-- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+      1. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: processLoop forks at depth 2 (simpleParFork S.sml:1012-1016 -> doSpawnFunc): the right half on the deque, T at depth 3 (S.sml:737)
+      4. T: allocates o3 in block 2 (heap U, depth 3; T at depth 3)
+      5. T: local collection 1 of depths 3..3 (floor 3): o3 copy; frees [2]

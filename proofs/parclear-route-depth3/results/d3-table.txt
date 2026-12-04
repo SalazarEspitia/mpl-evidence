@@ -1,0 +1,964 @@
+== preset d3window, variant base: 302410 states, 853350 transitions, depth 20, 8.0 s, exhaustive
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3window, variant main: 373134 states, 1017984 transitions, depth 20, 10.0 s, exhaustive
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3window, variant route: 93864 states, 279411 transitions, depth 20, 2.4 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3window, variant route-nokeep: 93864 states, 279411 transitions, depth 20, 2.4 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3window, variant route-setafter: 210434 states, 594302 transitions, depth 22, 6.1 s, exhaustive
+    -- FAILS CountLow (7 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (8 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- FAILS WindowFloor (2 steps): clear set of depth 2 taken before the floor is raised
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3window, variant route-early: 105424 states, 309755 transitions, depth 21, 2.8 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3window, variant route-exn: 113700 states, 324445 transitions, depth 20, 2.8 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FloorRestored (3 steps): no clear in progress, floor 3 (was 1)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3window, variant route-exnh: 115916 states, 329759 transitions, depth 20, 3.0 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3window, variant route-exnr: 112444 states, 330537 transitions, depth 19, 3.0 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FreeZero@LGC (4 steps): block 0 freed with count 2 (chunk.c:189)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3window, variant route-noG: 93864 states, 279411 transitions, depth 20, 2.3 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3window, variant route-nostop: 93864 states, 279411 transitions, depth 20, 2.5 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3window, variant main-t270: 4673855 states, 14099174 transitions, depth 23, 184.1 s, exhaustive
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@EBR (5 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@EBR (5 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P2@parclear (5 steps): entry (2, 0, 1, 3): the word is ('F', 3, 4, 1, 1, 1, False), not the header of o3
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off ('F', 3, 4, 1, 1, 1, False) at block 2 slot 0 (entry (2, 0, 1, 3))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3window, variant route-t270: 736725 states, 2453151 transitions, depth 23, 27.1 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+    every property holds
+== preset d3window, variant route-t270-noG: 751641 states, 2493681 transitions, depth 23, 25.1 s, exhaustive
+    -- FAILS CountLow (8 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@LGC (5 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (5 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (6 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS Stale (5 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3window, variant route-t1raw: 387711 states, 1211211 transitions, depth 23, 11.8 s, exhaustive
+    -- FAILS CountLow (7 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@LGC (4 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (4 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS Stale (4 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (4 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3window, variant route-ccsplit: 93864 states, 279411 transitions, depth 20, 2.4 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3window, variant route-noa1: 93864 states, 281925 transitions, depth 20, 2.5 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3window, variant route-ccsplit-noa1: 93864 states, 281925 transitions, depth 20, 2.6 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3hb, variant base: 181750 states, 486082 transitions, depth 21, 4.4 s, exhaustive
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3hb, variant main: 229624 states, 586372 transitions, depth 21, 5.8 s, exhaustive
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3hb, variant route: 66098 states, 179449 transitions, depth 21, 1.6 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3hb, variant route-nokeep: 66098 states, 179449 transitions, depth 21, 1.5 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3hb, variant route-setafter: 165722 states, 422935 transitions, depth 23, 3.9 s, exhaustive
+    -- FAILS CountLow (7 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (8 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- FAILS WindowFloor (2 steps): clear set of depth 2 taken before the floor is raised
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (12 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3hb, variant route-early: 77490 states, 213661 transitions, depth 21, 1.9 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3hb, variant route-exn: 118220 states, 300345 transitions, depth 21, 2.6 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FloorRestored (3 steps): no clear in progress, floor 3 (was 1)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3hb, variant route-exnh: 142976 states, 357187 transitions, depth 20, 3.1 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3hb, variant route-exnr: 141698 states, 364189 transitions, depth 20, 3.3 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FreeZero@LGC (4 steps): block 0 freed with count 2 (chunk.c:189)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3hb, variant route-noG: 66098 states, 179449 transitions, depth 21, 1.7 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3hb, variant route-nostop: 66098 states, 179449 transitions, depth 21, 1.7 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3hb, variant main-t270: 2402651 states, 7141650 transitions, depth 24, 87.3 s, exhaustive
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@EBR (5 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@EBR (5 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P2@parclear (5 steps): entry (2, 0, 1, 3): the word is ('F', 3, 4, 1, 1, 1, False), not the header of o3
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off ('F', 3, 4, 1, 1, 1, False) at block 2 slot 0 (entry (2, 0, 1, 3))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (13 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3hb, variant route-t270: 460585 states, 1465829 transitions, depth 24, 14.6 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (13 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+    every property holds
+== preset d3hb, variant route-t270-noG: 467711 states, 1484998 transitions, depth 24, 14.9 s, exhaustive
+    -- FAILS CountLow (8 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@LGC (4 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (4 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (6 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS Stale (4 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (13 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3hb, variant route-t1raw: 252162 states, 732368 transitions, depth 24, 7.4 s, exhaustive
+    -- FAILS CountLow (7 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (3 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS Stale (3 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (4 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3hb, variant route-ccsplit: 66098 states, 179449 transitions, depth 21, 1.8 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3hb, variant route-noa1: 66098 states, 181343 transitions, depth 21, 1.9 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3hb, variant route-ccsplit-noa1: 66098 states, 181343 transitions, depth 21, 1.9 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-retry-below (11 steps): the retry clears a non-empty list of depth 2 with T at depth 3
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3thief, variant base: 745691 states, 2071238 transitions, depth 27, 23.8 s, exhaustive
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3thief, variant main: 841273 states, 2282785 transitions, depth 27, 26.2 s, exhaustive
+    -- FAILS CountLow (7 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3thief, variant route: 386616 states, 1145300 transitions, depth 27, 10.1 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3thief, variant route-nokeep: 386616 states, 1145300 transitions, depth 27, 10.5 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3thief, variant route-setafter: 582326 states, 1661082 transitions, depth 28, 17.5 s, exhaustive
+    -- FAILS CountLow (8 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (8 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- FAILS WindowFloor (2 steps): clear set of depth 2 taken before the floor is raised
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (7 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3thief, variant route-early: 481143 states, 1363217 transitions, depth 27, 14.1 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3thief, variant route-exn: 415686 states, 1208043 transitions, depth 27, 14.9 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FloorRestored (3 steps): no clear in progress, floor 3 (was 1)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3thief, variant route-exnh: 416074 states, 1208879 transitions, depth 27, 14.7 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3thief, variant route-exnr: 402934 states, 1198448 transitions, depth 26, 14.0 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FreeZero@LGC (4 steps): block 0 freed with count 2 (chunk.c:189)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3thief, variant route-noG: 395144 states, 1164378 transitions, depth 27, 13.0 s, exhaustive
+    -- FAILS CountLow (13 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (13 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (13 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (8 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (8 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@clear (11 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS Stale (8 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3thief, variant route-nostop: 386642 states, 1145313 transitions, depth 27, 12.8 s, exhaustive
+    -- FAILS FreeLive@LGC (18 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (18 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS Stale (18 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3thief, variant main-t270: 6060594 states, 18965216 transitions, depth 30, 208.3 s, exhaustive
+    -- FAILS CountLow (7 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@EBR (5 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@EBR (5 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P2@parclear (5 steps): entry (2, 0, 1, 3): the word is ('F', 3, 4, 1, 1, 1, False), not the header of o3
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off ('F', 3, 4, 1, 1, 1, False) at block 2 slot 0 (entry (2, 0, 1, 3))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3thief, variant route-t270: 2174178 states, 7322919 transitions, depth 30, 72.5 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+    every property holds
+== preset d3thief, variant route-t270-noG: 2310542 states, 7674757 transitions, depth 30, 80.1 s, exhaustive
+    -- FAILS CountLow (8 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@LGC (5 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (5 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@clear (12 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS P1@parclear (6 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS Stale (5 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3thief, variant route-t1raw: 2328354 states, 7572494 transitions, depth 29, 98.4 s, exhaustive
+    -- FAILS CountLow (8 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap W, count 0)
+    -- FAILS FreeLive@LGC (4 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (4 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS P2@parclear (8 steps): entry (2, 0, 1, 3): the word is ('F', 3, 3, 0, 1, 1, False), not the header of o3
+    -- FAILS Stale (4 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- FAILS StrayWrite (9 steps): T: the clear CASes bit 30 off ('F', 3, 3, 0, 1, 1, False) at block 2 slot 0 (entry (2, 0, 1, 3))
+    -- SEEN SEEN-lgc-beside-clear-set (4 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3thief, variant route-ccsplit: 386616 states, 1145300 transitions, depth 27, 10.1 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3thief, variant route-noa1: 386616 states, 1145300 transitions, depth 27, 10.5 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3thief, variant route-ccsplit-noa1: 386616 states, 1145300 transitions, depth 27, 11.2 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3tread, variant base: 32009 states, 79815 transitions, depth 28, 0.6 s, exhaustive
+    -- FAILS FreeLive@EBR (20 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P2@parclear (20 steps): entry (2, 0, 1, 3): the word is ('F', 3, 4, 1, 1, 1, False), not the header of o3
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (8 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3tread, variant main: 37861 states, 91703 transitions, depth 28, 0.8 s, exhaustive
+    -- FAILS CountLow (8 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap W, count 0)
+    -- FAILS FreeLive@EBR (20 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@EBR (20 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P2@parclear (20 steps): entry (2, 0, 1, 3): the word is ('F', 3, 4, 1, 1, 1, False), not the header of o3
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (8 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3tread, variant route: 17176 states, 45151 transitions, depth 28, 0.4 s, exhaustive
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3tread, variant route-nokeep: 17176 states, 45151 transitions, depth 28, 0.4 s, exhaustive
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3tread, variant route-setafter: 31462 states, 77765 transitions, depth 30, 0.7 s, exhaustive
+    -- FAILS CountLow (9 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (9 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (9 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap W, count 0)
+    -- FAILS FreeLive@EBR (21 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@EBR (21 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P2@parclear (22 steps): entry (2, 0, 1, 3): the word is ('F', 3, 4, 1, 1, 1, False), not the header of o3
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (9 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- FAILS WindowFloor (2 steps): clear set of depth 2 taken before the floor is raised
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3tread, variant route-early: 21472 states, 58257 transitions, depth 28, 0.6 s, exhaustive
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3tread, variant route-exn: 75589 states, 193384 transitions, depth 28, 1.9 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FloorRestored (3 steps): no clear in progress, floor 3 (was 1)
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3tread, variant route-exnh: 126602 states, 329807 transitions, depth 25, 2.8 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3tread, variant route-exnr: 117422 states, 312645 transitions, depth 25, 2.4 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FreeZero@EBR (13 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (4 steps): block 0 freed with count 2 (chunk.c:189)
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3tread, variant route-noG: 17266 states, 45269 transitions, depth 28, 0.3 s, exhaustive
+    -- FAILS CountLow (19 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (19 steps): copySuspect drop: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS FreeLive@LGC (16 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (16 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@copySuspect (19 steps): entry (2, 0, 1, 3): block 2 reused (gen 2)
+    -- FAILS P1@parclear (21 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS P2@copySuspect (19 steps): entry (2, 0, 1, 3): the header of o0
+    -- FAILS Stale (16 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3tread, variant route-nostop: 17200 states, 45178 transitions, depth 28, 0.4 s, exhaustive
+    -- FAILS FreeLive@LGC (18 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (18 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (21 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS Stale (18 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+== preset d3tread, variant main-t270: 140267 states, 400132 transitions, depth 31, 3.6 s, exhaustive
+    -- FAILS CountLow (8 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap W, count 0)
+    -- FAILS FreeLive@EBR (5 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@EBR (5 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P2@parclear (5 steps): entry (2, 0, 1, 3): the word is ('F', 3, 4, 1, 1, 1, False), not the header of o3
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off ('F', 3, 4, 1, 1, 1, False) at block 2 slot 0 (entry (2, 0, 1, 3))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3tread, variant route-t270: 49781 states, 150552 transitions, depth 31, 1.2 s, exhaustive
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+    every property holds
+== preset d3tread, variant route-t270-noG: 51993 states, 155360 transitions, depth 31, 1.3 s, exhaustive
+    -- FAILS CountLow (9 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (9 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (9 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap W, count 0)
+    -- FAILS FreeLive@LGC (4 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (4 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@copySuspect (21 steps): entry (3, 0, 1, 4): block 3 reused (gen 2)
+    -- FAILS P1@parclear (6 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS P2@copySuspect (21 steps): entry (3, 0, 1, 4): the header of o0
+    -- FAILS Stale (4 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3tread, variant route-t1raw: 54010 states, 148844 transitions, depth 30, 1.3 s, exhaustive
+    -- FAILS CountLow (8 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap W, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (3 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS Stale (3 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (4 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3tread, variant route-ccsplit: 17176 states, 45151 transitions, depth 28, 0.4 s, exhaustive
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3tread, variant route-noa1: 17176 states, 45151 transitions, depth 28, 0.4 s, exhaustive
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3tread, variant route-ccsplit-noa1: 17176 states, 45151 transitions, depth 28, 0.3 s, exhaustive
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- SEEN SEEN-thief-lgc-beside-clear-set (6 steps): the thief's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3deep, variant base: 1445300 states, 4284690 transitions, depth 27, 42.4 s, exhaustive
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3deep, variant main: 1875648 states, 5352412 transitions, depth 27, 60.1 s, exhaustive
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3deep, variant route: 415984 states, 1284819 transitions, depth 27, 13.1 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3deep, variant route-nokeep: 415984 states, 1284819 transitions, depth 27, 13.0 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3deep, variant route-setafter: 1190232 states, 3433941 transitions, depth 29, 38.7 s, exhaustive
+    -- FAILS CountLow (7 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (8 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- FAILS WindowFloor (2 steps): clear set of depth 2 taken before the floor is raised
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3deep, variant route-early: 553406 states, 1740541 transitions, depth 27, 17.6 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3deep, variant route-exn: 1107559 states, 3120972 transitions, depth 27, 36.9 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FloorRestored (3 steps): no clear in progress, floor 3 (was 1)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3deep, variant route-exnh: 1446915 states, 4214208 transitions, depth 25, 52.0 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3deep, variant route-exnr: 1324204 states, 3962666 transitions, depth 25, 40.0 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FreeZero@LGC (4 steps): block 0 freed with count 2 (chunk.c:189)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+== preset d3deep, variant route-noG: 415984 states, 1284819 transitions, depth 27, 11.1 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3deep, variant route-nostop: 415984 states, 1284819 transitions, depth 27, 10.8 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3deep, variant route-t270: 2566690 states, 8658936 transitions, depth 30, 92.7 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+    every property holds
+== preset d3deep, variant route-t270-noG: 2628357 states, 8829074 transitions, depth 30, 93.3 s, exhaustive
+    -- FAILS CountLow (8 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@LGC (4 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (4 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@copySuspect (24 steps): entry (2, 0, 1, 3): block 2 reused (gen 2)
+    -- FAILS P1@parclear (6 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS P2@copySuspect (24 steps): entry (2, 0, 1, 3): the header of o0
+    -- FAILS Stale (4 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3deep, variant route-t1raw: 1728515 states, 5474763 transitions, depth 30, 52.6 s, exhaustive
+    -- FAILS CountLow (7 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (3 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS Stale (3 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (4 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3deep, variant route-ccsplit: 415984 states, 1284819 transitions, depth 27, 11.8 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3deep, variant route-noa1: 415984 states, 1287179 transitions, depth 27, 14.4 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3deep, variant route-ccsplit-noa1: 415984 states, 1287179 transitions, depth 27, 14.1 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    every property holds
+== preset d3nest, variant base: 1990363 states, 5971906 transitions, depth 25, 69.5 s, exhaustive
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3nest, variant main: 2479269 states, 7244063 transitions, depth 25, 74.8 s, exhaustive
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3nest, variant route: 538354 states, 1700820 transitions, depth 25, 16.0 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3nest, variant route-nokeep: 538354 states, 1700820 transitions, depth 25, 12.8 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3nest, variant route-setafter: 1285298 states, 3843680 transitions, depth 28, 38.3 s, exhaustive
+    -- FAILS CountLow (7 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (8 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- FAILS WindowFloor (2 steps): clear set of depth 2 taken before the floor is raised
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3nest, variant route-early: 780380 states, 2439561 transitions, depth 26, 23.5 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3nest, variant route-exn: 843338 states, 2568878 transitions, depth 25, 25.2 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FloorRestored (3 steps): no clear in progress, floor 3 (was 1)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3nest, variant route-exnh: 969116 states, 3026867 transitions, depth 25, 26.8 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3nest, variant route-exnr: 893243 states, 2848473 transitions, depth 24, 25.0 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 0 entries into it
+    -- FAILS FreeZero@LGC (4 steps): block 0 freed with count 2 (chunk.c:189)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3nest, variant route-noG: 538354 states, 1700820 transitions, depth 25, 14.4 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3nest, variant route-nostop: 538354 states, 1700820 transitions, depth 25, 14.7 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3nest, variant route-t270: 3950644 states, 13595795 transitions, depth 28, 153.1 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+    every property holds
+== preset d3nest, variant route-t270-noG: 4030189 states, 13812752 transitions, depth 28, 120.8 s, exhaustive
+    -- FAILS CountLow (8 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@LGC (5 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (5 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (6 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS Stale (5 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3nest, variant route-t1raw: 2490520 states, 8148207 transitions, depth 28, 84.4 s, exhaustive
+    -- FAILS CountLow (7 steps): block 2: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (2, 0, 1, 3) lands on block 2 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@LGC (4 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@LGC (4 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS Stale (4 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (4 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3nest, variant route-ccsplit: 538354 states, 1700820 transitions, depth 25, 17.4 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3nest, variant route-noa1: 538354 states, 1714342 transitions, depth 25, 17.1 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3nest, variant route-ccsplit-noa1: 538354 states, 1714342 transitions, depth 25, 17.5 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3ccd, variant base: 1318466 states, 4316237 transitions, depth 24, 38.7 s, exhaustive
+    -- FAILS FreeLive@CC (4 steps): block 1 freed while entries point into it: [(1, 0, 1, 2)]
+    -- FAILS FreeLive@EBR (5 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeLive@LGC (5 steps): block 1 freed while entries point into it: [(1, 1, 1, 1), (1, 0, 1, 0)]
+    -- FAILS P1@clear (6 steps): entry (1, 0, 1, 2): block 1 is free
+    -- FAILS P1@copySuspect (6 steps): entry (1, 0, 1, 2): block 1 reused (gen 2)
+    -- FAILS P1@parclear (6 steps): entry (1, 0, 1, 0): block 1 is free
+    -- FAILS P2@copySuspect (6 steps): entry (1, 0, 1, 2): the header of o0
+    -- FAILS P2@parclear (5 steps): entry (0, 0, 1, 0): the word is ('F', 0, 1, 0, 1, 1, False), not the header of o0
+    -- FAILS Stale (4 steps): entry (1, 0, 1, 2): its chunk is freed or reused
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off ('F', 0, 1, 0, 1, 1, False) at block 0 slot 0 (entry (0, 0, 1, 0))
+    -- SEEN SEEN-lgc-beside-clear-set (4 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3ccd, variant main: 1378091 states, 4457446 transitions, depth 25, 41.8 s, exhaustive
+    -- FAILS CountLow (8 steps): block 1: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 1 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (1, 0, 1, 0) lands on block 1 (gen 2, heap J, count 0)
+    -- FAILS FreeLive@EBR (5 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeLive@LGC (5 steps): block 1 freed while entries point into it: [(1, 1, 1, 1), (1, 0, 1, 0)]
+    -- FAILS FreeZero@EBR (5 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS FreeZero@LGC (5 steps): block 1 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (6 steps): entry (1, 0, 1, 0): block 1 is free
+    -- FAILS P2@parclear (5 steps): entry (0, 0, 1, 0): the word is ('F', 0, 1, 0, 1, 1, False), not the header of o0
+    -- FAILS Stale (4 steps): entry (0, 0, 1, 0): the word is ('F', 0, 1, 0, 1, 1, False)
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off ('F', 0, 1, 0, 1, 1, False) at block 0 slot 0 (entry (0, 0, 1, 0))
+    -- SEEN SEEN-lgc-beside-clear-set (4 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3ccd, variant route: 314925 states, 1058618 transitions, depth 25, 8.7 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3ccd, variant route-nokeep: 321974 states, 1080421 transitions, depth 24, 9.1 s, exhaustive
+    -- FAILS FreeLive@CC (4 steps): block 1 freed while entries point into it: [(1, 0, 1, 2)]
+    -- FAILS P1@clear (6 steps): entry (1, 0, 1, 2): block 1 is free
+    -- FAILS P1@copySuspect (6 steps): entry (1, 0, 1, 2): block 1 reused (gen 2)
+    -- FAILS P1@parclear (7 steps): entry (1, 0, 1, 2): block 1 is free
+    -- FAILS P2@copySuspect (6 steps): entry (1, 0, 1, 2): the header of o0
+    -- FAILS Stale (4 steps): entry (1, 0, 1, 2): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3ccd, variant route-setafter: 998930 states, 3244225 transitions, depth 28, 29.3 s, exhaustive
+    -- FAILS CountLow (9 steps): block 1: count -1 < 0 entries into it
+    -- FAILS CountNeg (9 steps): uncount at the clear: block 1 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (9 steps): uncount through a stale entry (1, 0, 1, 0) lands on block 1 (gen 2, heap J, count 0)
+    -- FAILS FreeLive@EBR (5 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeLive@LGC (5 steps): block 1 freed while entries point into it: [(1, 1, 1, 1), (1, 0, 1, 0)]
+    -- FAILS FreeZero@EBR (5 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS FreeZero@LGC (5 steps): block 1 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (7 steps): entry (1, 0, 1, 0): block 1 is free
+    -- FAILS P2@parclear (6 steps): entry (0, 0, 1, 0): the word is ('F', 0, 1, 0, 1, 1, False), not the header of o0
+    -- FAILS Stale (4 steps): entry (0, 0, 1, 0): the word is ('F', 0, 1, 0, 1, 1, False)
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off ('F', 0, 1, 0, 1, 1, False) at block 0 slot 0 (entry (0, 0, 1, 0))
+    -- FAILS WindowFloor (2 steps): clear set of depth 2 taken before the floor is raised
+    -- SEEN SEEN-lgc-beside-clear-set (4 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3ccd, variant route-early: 342606 states, 1142972 transitions, depth 25, 8.7 s, exhaustive
+    -- FAILS WindowFloor (6 steps): clear set of depth 2 out, floor 1
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3ccd, variant route-exn: 385390 states, 1247444 transitions, depth 25, 9.7 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 1 entries into it
+    -- FAILS FloorRestored (3 steps): no clear in progress, floor 3 (was 1)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3ccd, variant route-exnh: 389949 states, 1269243 transitions, depth 25, 10.7 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 1 entries into it
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3ccd, variant route-exnr: 422714 states, 1370555 transitions, depth 24, 11.6 s, exhaustive
+    -- FAILS CountHigh (3 steps): block 0: count 2 > 1 entries into it
+    -- FAILS FreeZero@EBR (6 steps): block 0 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (6 steps): block 0 freed with count 1 (chunk.c:189)
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3ccd, variant route-noG: 315203 states, 1059214 transitions, depth 25, 8.9 s, exhaustive
+    -- FAILS CountLow (15 steps): block 1: count 0 < 1 entries into it
+    -- FAILS CountNeg (16 steps): copySuspect drop: block 1 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS FreeLive@LGC (7 steps): block 1 freed while entries point into it: [(1, 0, 1, 2)]
+    -- FAILS FreeZero@LGC (7 steps): block 1 freed with count 1 (chunk.c:189)
+    -- FAILS P1@copySuspect (15 steps): entry (1, 0, 1, 2): block 1 reused (gen 2)
+    -- FAILS P2@copySuspect (15 steps): entry (1, 0, 1, 2): the header of o0
+    -- FAILS Stale (7 steps): entry (1, 0, 1, 2): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3ccd, variant route-nostop: 362273 states, 1197269 transitions, depth 25, 10.6 s, exhaustive
+    -- FAILS CountHigh (7 steps): block 1: count 2 > 1 entries into it
+    -- FAILS CountLow (4 steps): block 0: count 0 < 1 entries into it
+    -- FAILS CountNeg (4 steps): copySuspect drop: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap J, count 0)
+    -- FAILS FreeLive@EBR (5 steps): block 0 freed while entries point into it: [(0, 0, 1, 0)]
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0)]
+    -- FAILS FreeZero@EBR (5 steps): block 0 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 1 (chunk.c:189)
+    -- FAILS P1@clear (5 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P1@copySuspect (4 steps): entry (0, 0, 1, 0): block 0 reused (gen 2)
+    -- FAILS P1@parclear (6 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P2@copySuspect (4 steps): entry (0, 0, 1, 0): the header of o1
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (9 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+== preset d3ccd, variant route-t270: 3228037 states, 12373580 transitions, depth 28, 98.9 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (1, 0, 1, 2) into block 1 of heap U at depth 3
+    every property holds
+== preset d3ccd, variant route-t270-noG: 3250840 states, 12446834 transitions, depth 28, 81.7 s, exhaustive
+    -- FAILS CountHigh (17 steps): block 3: count 2 > 1 entries into it
+    -- FAILS CountLow (8 steps): block 1: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 1 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (1, 0, 1, 2) lands on block 1 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@CC (17 steps): block 1 freed while entries point into it: [(1, 0, 2, 3)]
+    -- FAILS FreeLive@LGC (5 steps): block 1 freed while entries point into it: [(1, 0, 1, 2)]
+    -- FAILS FreeZero@EBR (18 steps): block 1 freed with count -1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (5 steps): block 1 freed with count 1 (chunk.c:189)
+    -- FAILS P1@copySuspect (16 steps): entry (1, 0, 1, 2): block 1 reused (gen 2)
+    -- FAILS P1@parclear (6 steps): entry (1, 0, 1, 2): block 1 is free
+    -- FAILS P2@copySuspect (16 steps): entry (1, 0, 1, 2): the header of o0
+    -- FAILS Stale (5 steps): entry (1, 0, 1, 2): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (6 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (1, 0, 1, 2) into block 1 of heap U at depth 3
+== preset d3ccd, variant route-t1raw: 2154732 states, 8052071 transitions, depth 28, 54.0 s, exhaustive
+    -- FAILS CountHigh (17 steps): block 3: count 2 > 1 entries into it
+    -- FAILS CountLow (7 steps): block 1: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 1 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (1, 0, 1, 2) lands on block 1 (gen 2, heap U, count 0)
+    -- FAILS FreeLive@CC (16 steps): block 1 freed while entries point into it: [(1, 0, 2, 2)]
+    -- FAILS FreeLive@LGC (4 steps): block 1 freed while entries point into it: [(1, 0, 1, 2)]
+    -- FAILS FreeZero@EBR (18 steps): block 1 freed with count -1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (4 steps): block 1 freed with count 1 (chunk.c:189)
+    -- FAILS P1@copySuspect (17 steps): entry (1, 0, 1, 2): block 1 reused (gen 2)
+    -- FAILS P1@parclear (5 steps): entry (1, 0, 1, 2): block 1 is free
+    -- FAILS P2@copySuspect (17 steps): entry (1, 0, 1, 2) meets the forwarding pointer of o3
+    -- FAILS P2@parclear (7 steps): entry (1, 0, 1, 2): the word is ('F', 2, 2, 0, 1, 1, False), not the header of o2
+    -- FAILS Stale (4 steps): entry (1, 0, 1, 2): its chunk is freed or reused
+    -- FAILS StrayWrite (8 steps): T: the clear CASes bit 30 off ('F', 2, 2, 0, 1, 1, False) at block 1 slot 0 (entry (1, 0, 1, 2))
+    -- SEEN SEEN-lgc-beside-clear-set (4 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (1, 0, 1, 2) into block 1 of heap U at depth 3
+== preset d3ccd, variant route-ccsplit: 327372 states, 1099910 transitions, depth 26, 6.3 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE SplitOdd (6 steps): a block the sweep decided on was freed by another collector (harness)
+    every property holds
+== preset d3ccd, variant route-noa1: 314925 states, 1066888 transitions, depth 25, 5.9 s, exhaustive
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    every property holds
+== preset d3ccd, variant route-ccsplit-noa1: 350623 states, 1184456 transitions, depth 25, 6.7 s, exhaustive
+    -- FAILS CountLow (7 steps): block 1: count 1 < 2 entries into it
+    -- FAILS CountNeg (8 steps): copySuspect uncount(old): block 1 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS FreeLive@CC (5 steps): block 1 freed while entries point into it: [(1, 0, 1, 2)]
+    -- FAILS FreeZero@CC (5 steps): block 1 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (8 steps): block 1 freed with count -1 (chunk.c:189)
+    -- FAILS P1@clear (7 steps): entry (1, 0, 1, 2): block 1 is free
+    -- FAILS P1@copySuspect (7 steps): entry (1, 0, 1, 2): block 1 reused (gen 2)
+    -- FAILS P1@parclear (8 steps): entry (1, 0, 1, 2): block 1 is free
+    -- FAILS P2@copySuspect (7 steps): entry (1, 0, 1, 2): the header of o0
+    -- FAILS Stale (5 steps): entry (1, 0, 1, 2): its chunk is freed or reused
+    -- SEEN SEEN-lgc-beside-clear-set (5 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE SplitOdd (6 steps): a block the sweep decided on was freed by another collector (harness)
+== preset d3deep, variant main-t270: 20000000 states, 61464484 transitions, depth 23, 774.2 s, CAPPED (not exhaustive)
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@EBR (5 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@EBR (5 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P2@parclear (5 steps): entry (2, 0, 1, 3): the word is ('F', 3, 4, 1, 1, 1, False), not the header of o3
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off ('F', 3, 4, 1, 1, 1, False) at block 2 slot 0 (entry (2, 0, 1, 3))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- SEEN SEEN-take-below (3 steps): the take at depth 2 with T at depth 3
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3nest, variant main-t270: 20000000 states, 57245950 transitions, depth 16, 756.3 s, CAPPED (not exhaustive)
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@EBR (5 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@EBR (5 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P2@parclear (5 steps): entry (2, 0, 1, 3): the word is ('F', 3, 4, 1, 1, 1, False), not the header of o3
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off ('F', 3, 4, 1, 1, 1, False) at block 2 slot 0 (entry (2, 0, 1, 3))
+    -- SEEN SEEN-lgc-beside-clear-set (3 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (2, 0, 1, 3) into block 2 of heap U at depth 3
+== preset d3ccd, variant main-t270: 20000000 states, 68093624 transitions, depth 19, 515.9 s, CAPPED (not exhaustive)
+    -- FAILS CountLow (8 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (8 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (8 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap J, count 0)
+    -- FAILS FreeLive@EBR (5 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeLive@LGC (5 steps): block 2 freed while entries point into it: [(2, 1, 1, 1), (2, 0, 1, 0)]
+    -- FAILS FreeZero@EBR (5 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS FreeZero@LGC (5 steps): block 2 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (6 steps): entry (2, 0, 1, 0): block 2 is free
+    -- FAILS P2@parclear (5 steps): entry (0, 0, 1, 0): the word is ('F', 0, 2, 0, 1, 1, False), not the header of o0
+    -- FAILS Stale (4 steps): entry (1, 0, 1, 2): the word is ('F', 2, 3, 0, 1, 1, False)
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off ('F', 0, 2, 0, 1, 1, False) at block 0 slot 0 (entry (0, 0, 1, 0))
+    -- SEEN SEEN-lgc-beside-clear-set (4 steps): T's collection copies an object and frees a chunk while entries are out of their list
+    -- NOTE T1 (2 steps): the clear set of depth 2 has entry (1, 0, 1, 2) into block 1 of heap U at depth 3
+== preset window, variant route-ccsplit: 2505 states, 6259 transitions, depth 15, 0.0 s, exhaustive
+    every property holds
+== preset window, variant route-noa1: 2505 states, 6259 transitions, depth 15, 0.0 s, exhaustive
+    every property holds
+== preset window, variant route-ccsplit-noa1: 2505 states, 6259 transitions, depth 15, 0.0 s, exhaustive
+    every property holds
+== preset drift, variant route-ccsplit: 2266 states, 5676 transitions, depth 16, 0.0 s, exhaustive
+    -- NOTE SplitOdd (6 steps): a block the sweep decided on was freed by another collector (harness)
+    every property holds
+== preset drift, variant route-noa1: 2140 states, 5440 transitions, depth 16, 0.0 s, exhaustive
+    every property holds
+== preset drift, variant route-ccsplit-noa1: 2786 states, 6919 transitions, depth 18, 0.1 s, exhaustive
+    -- FAILS CountLow (7 steps): block 1: count 1 < 2 entries into it
+    -- FAILS CountNeg (13 steps): uncount at the clear: block 1 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (11 steps): uncount through a stale entry (1, 0, 1, 2) lands on block 1 (gen 2, heap J, count 2)
+    -- FAILS FreeLive@CC (5 steps): block 1 freed while entries point into it: [(1, 0, 1, 2)]
+    -- FAILS FreeZero@CC (5 steps): block 1 freed with count 1 (chunk.c:189)
+    -- FAILS P1@copySuspect (7 steps): entry (1, 0, 1, 2): block 1 reused (gen 2)
+    -- FAILS P1@parclear (9 steps): entry (1, 0, 1, 2): block 1 is free
+    -- FAILS P2@copySuspect (7 steps): entry (1, 0, 1, 2): the header of o0
+    -- FAILS Stale (5 steps): entry (1, 0, 1, 2): its chunk is freed or reused
+    -- NOTE SplitOdd (6 steps): a block the sweep decided on was freed by another collector (harness)
+== preset drift2, variant route-ccsplit: 108 states, 182 transitions, depth 12, 0.0 s, exhaustive
+    every property holds
+== preset drift2, variant route-noa1: 108 states, 182 transitions, depth 12, 0.0 s, exhaustive
+    every property holds
+== preset drift2, variant route-ccsplit-noa1: 108 states, 182 transitions, depth 12, 0.0 s, exhaustive
+    every property holds
+== preset pinned, variant route-ccsplit: 71295 states, 214565 transitions, depth 25, 1.6 s, exhaustive
+    every property holds
+== preset pinned, variant route-noa1: 72033 states, 216961 transitions, depth 25, 1.6 s, exhaustive
+    every property holds
+== preset pinned, variant route-ccsplit-noa1: 72033 states, 216961 transitions, depth 25, 1.6 s, exhaustive
+    every property holds
+== preset mixed, variant route-ccsplit: 240076 states, 629878 transitions, depth 26, 5.7 s, exhaustive
+    every property holds
+== preset mixed, variant route-noa1: 241156 states, 635496 transitions, depth 26, 6.5 s, exhaustive
+    every property holds
+== preset mixed, variant route-ccsplit-noa1: 241156 states, 635496 transitions, depth 26, 7.0 s, exhaustive
+    every property holds
+== preset ccd, variant route-ccsplit: 27825 states, 86964 transitions, depth 23, 0.8 s, exhaustive
+    -- NOTE SplitOdd (5 steps): a block the sweep decided on was freed by another collector (harness)
+    every property holds
+== preset ccd, variant route-noa1: 24211 states, 75980 transitions, depth 22, 0.8 s, exhaustive
+    every property holds
+== preset ccd, variant route-ccsplit-noa1: 30525 states, 95205 transitions, depth 22, 0.9 s, exhaustive
+    -- FAILS CountLow (6 steps): block 2: count 1 < 2 entries into it
+    -- FAILS CountNeg (11 steps): uncount at the clear: block 2 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS FreeLive@CC (4 steps): block 2 freed while entries point into it: [(2, 0, 1, 3)]
+    -- FAILS FreeZero@CC (4 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@clear (7 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS P1@copySuspect (6 steps): entry (2, 0, 1, 3): block 2 reused (gen 2)
+    -- FAILS P1@parclear (8 steps): entry (2, 0, 1, 3): block 2 is free
+    -- FAILS P2@copySuspect (6 steps): entry (2, 0, 1, 3): the header of o0
+    -- FAILS Stale (4 steps): entry (2, 0, 1, 3): its chunk is freed or reused
+    -- NOTE SplitOdd (5 steps): a block the sweep decided on was freed by another collector (harness)
+== preset ccj, variant route-ccsplit: 1231 states, 2822 transitions, depth 20, 0.0 s, exhaustive
+    every property holds
+== preset ccj, variant route-noa1: 1182 states, 2731 transitions, depth 19, 0.0 s, exhaustive
+    every property holds
+== preset ccj, variant route-ccsplit-noa1: 1231 states, 2822 transitions, depth 20, 0.0 s, exhaustive
+    every property holds
+== preset nest, variant route-ccsplit: 11036 states, 26507 transitions, depth 22, 0.3 s, exhaustive
+    every property holds
+== preset nest, variant route-noa1: 11036 states, 26891 transitions, depth 22, 0.4 s, exhaustive
+    every property holds
+== preset nest, variant route-ccsplit-noa1: 11036 states, 26891 transitions, depth 22, 0.3 s, exhaustive
+    every property holds
+== preset solo, variant route-ccsplit: 4620 states, 11114 transitions, depth 18, 0.1 s, exhaustive
+    every property holds
+== preset solo, variant route-noa1: 4620 states, 11126 transitions, depth 18, 0.1 s, exhaustive
+    every property holds
+== preset solo, variant route-ccsplit-noa1: 4620 states, 11126 transitions, depth 18, 0.1 s, exhaustive
+    every property holds
+ran 153 checks
