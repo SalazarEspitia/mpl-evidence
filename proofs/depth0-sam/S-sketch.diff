@@ -1,0 +1,419 @@
+diff --git a/runtime/gc/copy-thread.c b/runtime/gc/copy-thread.c
+index 12db708..a713135 100644
+--- a/runtime/gc/copy-thread.c
++++ b/runtime/gc/copy-thread.c
+@@ -49,6 +49,13 @@ GC_thread copyThreadWithHeap (GC_state s, GC_thread from, size_t used) {
+    */
+   assert (s->savedThread == BOGUS_OBJPTR);
+   s->savedThread = pointerToObjptr((pointer)from - offsetofThread (s), NULL);
++  /* The copy gets a depth-0 heap of its own, and its stack points into the
++   * root heap. A collection of the root heap alone wouldn't trace or update
++   * those pointers, so root-heap collections end here, for good (see
++   * HM_HH_canCollectRootHeap). After the boot the flag is set, and this costs
++   * one load. */
++  if (!HM_HH_rootHeapCollectionsEnded())
++    HM_HH_endRootHeapCollections();
+   to = newThreadWithHeap (s, alignStackReserved(s, used), 0);
+   from = (GC_thread)(objptrToPointer(s->savedThread, NULL) + offsetofThread (s));
+   s->savedThread = BOGUS_OBJPTR;
+diff --git a/runtime/gc/hierarchical-heap-collection.c b/runtime/gc/hierarchical-heap-collection.c
+index 7d0ba5d..22ac93a 100644
+--- a/runtime/gc/hierarchical-heap-collection.c
++++ b/runtime/gc/hierarchical-heap-collection.c
+@@ -220,15 +220,28 @@ void HM_HHC_collectLocal(GC_state s, uint32_t desiredScope)
+   //   return;
+   // }
+ 
+-  if (s->wsQueueTop == BOGUS_OBJPTR || s->wsQueueBot == BOGUS_OBJPTR)
++  /* Before the scheduler boots, only this thread runs SML code and nothing
++   * is registered in a deque, so the root heap can be collected like a leaf
++   * heap (HM_HH_canCollectRootHeap). Depth 0 then needs the full root set:
++   * the globals, which hold the statics copied in by initWorld, and the
++   * threads in GC_state. No other heap points into this one: the first
++   * thread made with a heap of its own ends these collections. */
++  bool rootHeap = HM_HH_canCollectRootHeap(s, thread);
++
++  if (!rootHeap &&
++      (s->wsQueueTop == BOGUS_OBJPTR || s->wsQueueBot == BOGUS_OBJPTR))
+   {
+     LOG(LM_HH_COLLECTION, LL_DEBUG, "Skipping collection, deque not registered yet");
+     return;
+   }
+ 
+-  uint64_t topval = *(uint64_t *)objptrToPointer(s->wsQueueTop, NULL);
+-  uint32_t potentialLocalScope = UNPACK_IDX(topval);
+-  uint32_t originalLocalScope = pollCurrentLocalScope(s);
++  uint32_t potentialLocalScope = 0;
++  uint32_t originalLocalScope = 0;
++  if (!rootHeap) {
++    uint64_t topval = *(uint64_t *)objptrToPointer(s->wsQueueTop, NULL);
++    potentialLocalScope = UNPACK_IDX(topval);
++    originalLocalScope = pollCurrentLocalScope(s);
++  }
+ 
+   if (thread->currentDepth != originalLocalScope)
+   {
+@@ -253,17 +266,21 @@ void HM_HHC_collectLocal(GC_state s, uint32_t desiredScope)
+    */
+   uint32_t minNoCC = minDepthWithoutCC(thread);
+   uint32_t minOkay = desiredScope;
+-  minOkay = max(minOkay, thread->minLocalCollectionDepth);
++  /* the scheduler's limit; before it boots, nothing has set it */
++  if (!rootHeap)
++    minOkay = max(minOkay, thread->minLocalCollectionDepth);
+   minOkay = max(minOkay, minNoCC);
+   uint32_t minDepth = originalLocalScope;
+-  while (minDepth > minOkay && tryClaimLocalScope(s))
+-  {
+-    minDepth--;
++  if (!rootHeap) {
++    while (minDepth > minOkay && tryClaimLocalScope(s))
++    {
++      minDepth--;
++      assert(minDepth == pollCurrentLocalScope(s));
++    }
+     assert(minDepth == pollCurrentLocalScope(s));
+   }
+-  assert(minDepth == pollCurrentLocalScope(s));
+ 
+-  if (minDepth == 0 ||
++  if ((minDepth == 0 && !rootHeap) ||
+       minOkay > minDepth ||
+       minDepth > thread->currentDepth)
+   {
+@@ -280,7 +297,8 @@ void HM_HHC_collectLocal(GC_state s, uint32_t desiredScope)
+         desiredScope,
+         potentialLocalScope);
+ 
+-    releaseLocalScope(s, originalLocalScope);
++    if (!rootHeap)
++      releaseLocalScope(s, originalLocalScope);
+     return;
+   }
+ 
+@@ -304,6 +322,11 @@ void HM_HHC_collectLocal(GC_state s, uint32_t desiredScope)
+     minDepth = maxDepth;
+   }
+ 
++  /* Before the boot nothing remembers at depth 0: the write barrier makes
++   * no pin between depth-0 heaps then, and nothing else runs (no CC, no
++   * entanglement). */
++  assert(!rootHeap || 0 == HM_numRemembered(HM_HH_getRemSet(hh)));
++
+   /* copy roots */
+   struct ForwardHHObjptrArgs forwardHHObjptrArgs = {
+       .hh = hh,
+@@ -587,22 +610,39 @@ void HM_HHC_collectLocal(GC_state s, uint32_t desiredScope)
+ 
+   /* ======================================================================= */
+ 
+-  /* forward contents of deque, only for the range of the deque that is
+-   * in-scope of this collection. */
+-  oldObjectCopied = forwardHHObjptrArgs.objectsCopied;
+-  foreachObjptrInSequenceSlice(
+-    s,
+-    objptrToPointer(s->wsQueue, NULL),
+-    &forwardHHObjptrClosure,
+-    minDepth,
+-    originalLocalScope
+-  );
+-  LOG(LM_HH_COLLECTION, LL_DEBUG,
+-      "Copied %" PRIu64 " objects from deque",
+-      forwardHHObjptrArgs.objectsCopied - oldObjectCopied);
++  if (rootHeap) {
++    /* The globals (and with them the statics), the root static heap, and
++     * the threads that GC_state holds for every processor: the signal
++     * handler and C-call threads point into this heap. There is no deque. */
++    oldObjectCopied = forwardHHObjptrArgs.objectsCopied;
++    foreachGlobalObjptr(s, &forwardHHObjptrClosure);
++    LOG(LM_HH_COLLECTION, LL_DEBUG,
++        "Copied %" PRIu64 " objects from globals",
++        forwardHHObjptrArgs.objectsCopied - oldObjectCopied);
++  } else {
++    /* forward contents of deque, only for the range of the deque that is
++     * in-scope of this collection. */
++    oldObjectCopied = forwardHHObjptrArgs.objectsCopied;
++    foreachObjptrInSequenceSlice(
++      s,
++      objptrToPointer(s->wsQueue, NULL),
++      &forwardHHObjptrClosure,
++      minDepth,
++      originalLocalScope
++    );
++    LOG(LM_HH_COLLECTION, LL_DEBUG,
++        "Copied %" PRIu64 " objects from deque",
++        forwardHHObjptrArgs.objectsCopied - oldObjectCopied);
++  }
+ 
+   LOG(LM_HH_COLLECTION, LL_DEBUG, "END root copy");
+ 
++  /* The current thread object is a root. When its chunk is in scope, the
++   * root copy above has copied it and updated s->currentThread, and the
++   * from-space copy is freed below. The rest of the collection sets the
++   * thread's heap, chunk and counters, so it has to use the new copy. */
++  thread = getThreadCurrent(s);
++
+   /* do copy-collection */
+   oldObjectCopied = forwardHHObjptrArgs.objectsCopied;
+   /*
+@@ -1026,7 +1066,8 @@ void HM_HHC_collectLocal(GC_state s, uint32_t desiredScope)
+   LOG(LM_HH_COLLECTION, LL_DEBUG,
+       "END");
+ 
+-  releaseLocalScope(s, originalLocalScope);
++  if (!rootHeap)
++    releaseLocalScope(s, originalLocalScope);
+   return;
+ }
+ 
+@@ -1084,6 +1125,9 @@ objptr relocateObject(
+       &copyBytes,
+       &metaDataBytes
+     );
++  if (WEAK_TAG == tag && 0 != args->minDepth)
++    die(__FILE__ ":%d: relocateObject() does not support WEAK_TAG objects!",
++        __LINE__);
+ 
+   if (!HM_getChunkOf(p)->mightContainMultipleObjects)
+   {
+@@ -1379,12 +1423,16 @@ void addEntangledToRemSet(
+     size_t copyBytes;
+ 
+     /* compute object size and bytes to be copied */
+-    computeObjectCopyParameters(s,
+-                                header,
+-                                p,
+-                                &objectBytes,
+-                                &copyBytes,
+-                                &metaDataBytes);
++    GC_objectTypeTag tag =
++      computeObjectCopyParameters(s,
++                                  header,
++                                  p,
++                                  &objectBytes,
++                                  &copyBytes,
++                                  &metaDataBytes);
++    if (WEAK_TAG == tag && 0 != args->minDepth)
++      die(__FILE__ ":%d: addEntangledToRemSet() does not support WEAK_TAG objects!",
++          __LINE__);
+     args->entangledBytes += copyBytes;
+   }
+ }
+@@ -1697,7 +1745,9 @@ void forwardHHObjptr(
+       op,
+       (uintptr_t)p);
+ 
+-  if (!isObjptr(op) || isObjptrInRootHeap(s, op))
++  /* Depth 0 is in scope only in a collection of a root heap, before the
++   * scheduler boots (minDepth is never 0 otherwise). */
++  if (!isObjptr(op) || (args->minDepth > 0 && isObjptrInRootHeap(s, op)))
+   {
+     /* does not point to an HH objptr, so not in scope for collection */
+     LOG(LM_HH_COLLECTION, LL_DEBUGMORE,
+@@ -1828,6 +1878,11 @@ void forwardHHObjptr(
+       args->stacksCopied++;
+       break;
+     case WEAK_TAG:
++      /* Weak pointers are unsupported. Before the scheduler boots, keep
++       * them as strong pointers, as they behaved when nothing collected
++       * depth 0. */
++      if (0 == args->minDepth)
++        break;
+       die(__FILE__ ":%d: "
+                    "forwardHHObjptr() does not support WEAK_TAG objects!",
+           __LINE__);
+@@ -1985,14 +2040,11 @@ GC_objectTypeTag computeObjectCopyParameters(GC_state s,
+ 
+   /* Compute the space taken by the metadata and object body. */
+   if ((NORMAL_TAG == tag) or (WEAK_TAG == tag))
+-  { /* Fixed size object. */
+-    if (WEAK_TAG == tag)
+-    {
+-      die(__FILE__ ":%d: "
+-                   "computeObjectSizeAndCopySize() #define does not support"
+-                   " WEAK_TAG objects!",
+-          __LINE__);
+-    }
++  { /* Fixed size object. A weak one is sized like a normal one: weak
++     * pointers are unsupported, except in a collection of the root heap
++     * before the scheduler boots, where they are kept as strong ones. The
++     * callers (forwardHHObjptr, relocateObject, addEntangledToRemSet) die on a
++     * weak object anywhere else. */
+     *metaDataSize = GC_NORMAL_METADATA_SIZE;
+     *objectSize = bytesNonObjptrs + (numObjptrs * OBJPTR_SIZE);
+     *copySize = *objectSize;
+diff --git a/runtime/gc/hierarchical-heap.c b/runtime/gc/hierarchical-heap.c
+index a6259d9..a92def7 100644
+--- a/runtime/gc/hierarchical-heap.c
++++ b/runtime/gc/hierarchical-heap.c
+@@ -1319,11 +1319,45 @@ size_t HM_HH_addRecentBytesAllocated(GC_thread thread, size_t bytes) {
+   return thread->bytesAllocatedSinceLastCollection;
+ }
+ 
++/* Set once a thread whose heap is at depth 0 is moved to a deeper depth
++ * (GC_HH_setDepth): the scheduler's boot, which moves the original thread to
++ * depth 1 just before Parallel_init. From then on that thread's new objects
++ * go to depth 1, which a root-heap collection doesn't trace, so no root heap
++ * is collected again, even on a signal handler's thread that is still at
++ * depth 0 before Parallel_init returns. Only one processor runs SML code
++ * until then, so a plain flag is enough. */
++static bool rootHeapCollectionsEnded = FALSE;
++
++void HM_HH_endRootHeapCollections(void) {
++  rootHeapCollectionsEnded = TRUE;
++}
++
++bool HM_HH_rootHeapCollectionsEnded(void) {
++  return rootHeapCollectionsEnded;
++}
++
++/* Before a scheduler boots, this processor is the only one running SML
++ * code: the others wait in Proc_waitForInitialization until
++ * MLton.Parallel.initializeProcessors (Parallel_init), and no deque is
++ * registered yet. A program that never loads the scheduler stays in this
++ * state. The thread's root heap can then be collected like a leaf heap,
++ * with the full root set (see HM_HHC_collectLocal). Once the boot has moved
++ * the original thread to depth 1, and so once Parallel_init has run, depth 0
++ * is never collected, as before. */
++bool HM_HH_canCollectRootHeap(GC_state s, GC_thread thread) {
++  return s->wsQueueTop == BOGUS_OBJPTR
++         && !rootHeapCollectionsEnded
++         && !Proc_isInitialized(s)
++         && 0 == thread->currentDepth
++         && 0 == HM_HH_getDepth(thread->hierarchicalHeap);
++}
++
+ uint32_t HM_HH_desiredCollectionScope(GC_state s, GC_thread thread)
+ {
+   struct HM_HierarchicalHeap* hh = thread->hierarchicalHeap;
++  bool rootHeap = HM_HH_canCollectRootHeap(s, thread);
+ 
+-  if (s->wsQueueTop == BOGUS_OBJPTR)
++  if (s->wsQueueTop == BOGUS_OBJPTR && !rootHeap)
+     return thread->currentDepth+1; /* don't collect */
+ 
+   if (thread->bytesAllocatedSinceLastCollection <
+@@ -1332,8 +1366,11 @@ uint32_t HM_HH_desiredCollectionScope(GC_state s, GC_thread thread)
+     return thread->currentDepth+1; /* don't collect */
+   }
+ 
+-  uint64_t topval = *(uint64_t*)objptrToPointer(s->wsQueueTop, NULL);
+-  uint32_t potentialLocalScope = UNPACK_IDX(topval);
++  uint32_t potentialLocalScope = 0;
++  if (!rootHeap) {
++    uint64_t topval = *(uint64_t*)objptrToPointer(s->wsQueueTop, NULL);
++    potentialLocalScope = UNPACK_IDX(topval);
++  }
+ 
+   size_t budget = 4 * thread->bytesAllocatedSinceLastCollection;
+ 
+diff --git a/runtime/gc/hierarchical-heap.h b/runtime/gc/hierarchical-heap.h
+index 2e041d9..4239628 100644
+--- a/runtime/gc/hierarchical-heap.h
++++ b/runtime/gc/hierarchical-heap.h
+@@ -154,6 +154,15 @@ size_t HM_HH_addRecentBytesAllocated(GC_thread thread, size_t bytes);
+ 
+ uint32_t HM_HH_desiredCollectionScope(GC_state s, GC_thread thread);
+ 
++/* TRUE while no scheduler is running and the thread runs at depth 0. Its
++ * root heap can then be collected locally (see HM_HHC_collectLocal). */
++bool HM_HH_canCollectRootHeap(GC_state s, GC_thread thread);
++
++/* Root-heap collections end for good once a thread whose heap is at depth 0
++ * is moved deeper (the scheduler's boot); see GC_HH_setDepth. */
++void HM_HH_endRootHeapCollections(void);
++bool HM_HH_rootHeapCollectionsEnded(void);
++
+ void HM_HH_forceLeftHeap(GC_state s, uint32_t processor, pointer threadp);
+ void HM_HH_forceNewChunk(GC_state s);
+ pointer HM_HH_getRoot(GC_state s, pointer threadp);
+diff --git a/runtime/gc/local-heap.c b/runtime/gc/local-heap.c
+index f1fcd75..f984b13 100644
+--- a/runtime/gc/local-heap.c
++++ b/runtime/gc/local-heap.c
+@@ -84,9 +84,10 @@ void HM_ensureHierarchicalHeapAssurances(
+    * a desired scope based on number of allocations performed. If we
+    * haven't allocated too much, then the computed desired scope will
+    * be larger than thread->currentDepth, indicating that we should
+-   * NOT collect right now.
++   * NOT collect right now. Before the scheduler boots, a forced
++   * collection collects the root heap (scope 0).
+    */
+-  uint32_t desiredScope = 1;
++  uint32_t desiredScope = HM_HH_canCollectRootHeap(s, thread) ? 0 : 1;
+   if (!forceGC) desiredScope = HM_HH_desiredCollectionScope(s, thread);
+ 
+   if (desiredScope <= thread->currentDepth)
+diff --git a/runtime/gc/parallel.c b/runtime/gc/parallel.c
+index c37acb6..66f9108 100644
+--- a/runtime/gc/parallel.c
++++ b/runtime/gc/parallel.c
+@@ -4,6 +4,12 @@
+ 
+ void Parallel_init (GC_state s) {
+   if (!Proc_isInitialized (s)) {
++    /* From here on, depth 0 is not collected (HM_HH_canCollectRootHeap).
++     * What the last collection of the root heap kept stays there, so it
++     * should not set the threshold of this thread's later collections,
++     * which collect deeper heaps only. */
++    getThreadCurrent(s)->bytesSurvivedLastCollection = 0;
++
+     /* Now wake them up! */
+     Proc_signalInitialization (s);
+   }
+diff --git a/runtime/gc/processor.c b/runtime/gc/processor.c
+index 87b38ca..c52b413 100644
+--- a/runtime/gc/processor.c
++++ b/runtime/gc/processor.c
+@@ -18,6 +18,14 @@ int32_t Proc_processorNumber (GC_state s) {
+ }
+ 
+ void Proc_waitForInitialization (GC_state s) {
++  /* A processor that waits here holds no pointer to a heap record, so it is
++   * quiescent for the reclamation of heap records (hhEBR). Without this its
++   * announcement would stay at epoch 0, the epoch could not advance, and
++   * the heap records that the collections before the scheduler's boot
++   * retire (one for each collection of the root heap) would not be freed
++   * until the boot; never, in a program without the scheduler. */
++  HH_EBR_enterQuiescentState(s);
++
+   size_t pcounter = 0;
+   while (!Proc_beginInit) {
+     GC_MayTerminateThreadRarely(s, &pcounter);
+@@ -28,6 +36,12 @@ void Proc_waitForInitialization (GC_state s) {
+   while (!Proc_isInitialized (s)) {
+     GC_MayTerminateThreadRarely(s, &pcounter);
+   }
++
++  /* Announce the current epoch before running any SML code. The fence
++   * makes the announcement visible to the other processors before this one
++   * reads its first pointer to a heap record. */
++  HH_EBR_leaveQuiescentState(s);
++  __atomic_thread_fence(__ATOMIC_SEQ_CST);
+ }
+ 
+ void Proc_signalInitialization (GC_state s) {
+diff --git a/runtime/gc/thread.c b/runtime/gc/thread.c
+index 8f80ff8..7b34f85 100644
+--- a/runtime/gc/thread.c
++++ b/runtime/gc/thread.c
+@@ -62,6 +62,19 @@ void GC_HH_setDepth(GC_state s, pointer threadp, Word32 depth) {
+   GC_thread thread = threadObjptrToStruct(s, pointerToObjptr(threadp, NULL));
+ 
+   assert(thread != NULL);
++  /* The scheduler's boot moves the original thread, whose heap is at depth 0,
++   * to depth 1 before Parallel_init. Until Parallel_init returns, a signal
++   * handler's thread is still at depth 0 and could collect its own root heap,
++   * which wouldn't trace the original thread's depth-1 objects. So root-heap
++   * collections end here. After the boot the flag is set, and this costs one
++   * load. */
++  if (!HM_HH_rootHeapCollectionsEnded()
++      && depth > 0
++      && NULL != thread->hierarchicalHeap
++      && 0 == HM_HH_getDepth(thread->hierarchicalHeap))
++  {
++    HM_HH_endRootHeapCollections();
++  }
+   thread->currentDepth = depth;
+   // printf("%s %d\n", "setting thread depth to ", depth);
+   // printf("%s %d\n", "HH depth = ", thread->hierarchicalHeap->depth);
