@@ -1,0 +1,72 @@
+rc11  main-287               expect=err ERROR    as-expected execs=0     blocked=0    genmc=0.12s    wall=0.19s Error: Non-atomic race!  (2,2)@a1word.c:193 (1,5)@a1word.c:179
+tso   main-287               expect=err ERROR    as-expected execs=1     blocked=0    genmc=0.04s    wall=0.06s Error: Safety violation!  (2,12)@a1word.c:214
+arm8  main-287               expect=err ERROR    as-expected execs=1     blocked=0    genmc=0.04s    wall=0.06s Error: Safety violation!  (2,12)@a1word.c:214
+imm   main-287               expect=err ERROR    as-expected execs=1     blocked=0    genmc=0.04s    wall=0.06s Error: Safety violation!  (2,12)@a1word.c:214
+rc11  main-root              expect=err ERROR    as-expected execs=0     blocked=0    genmc=0.04s    wall=0.06s Error: Non-atomic race!  (2,2)@a1word.c:193 (1,11)@a1word.c:179
+tso   main-root              expect=err ERROR    as-expected execs=1     blocked=0    genmc=0.04s    wall=0.06s Error: Safety violation!  (2,12)@a1word.c:214
+arm8  main-root              expect=err ERROR    as-expected execs=1     blocked=0    genmc=0.04s    wall=0.06s Error: Safety violation!  (2,12)@a1word.c:214
+imm   main-root              expect=err ERROR    as-expected execs=1     blocked=0    genmc=0.04s    wall=0.07s Error: Safety violation!  (2,12)@a1word.c:214
+rc11  main-keep              expect=ok  no-error as-expected execs=20    blocked=0    genmc=0.04s    wall=0.06s  
+tso   main-keep              expect=ok  no-error as-expected execs=14    blocked=0    genmc=0.04s    wall=0.06s  
+arm8  main-keep              expect=ok  no-error as-expected execs=20    blocked=0    genmc=0.04s    wall=0.06s  
+imm   main-keep              expect=ok  no-error as-expected execs=20    blocked=0    genmc=0.04s    wall=0.06s  
+rc11  fix-287                expect=ok  no-error as-expected execs=5     blocked=0    genmc=0.04s    wall=0.06s  
+tso   fix-287                expect=ok  no-error as-expected execs=5     blocked=0    genmc=0.04s    wall=0.06s  
+arm8  fix-287                expect=ok  no-error as-expected execs=5     blocked=2    genmc=0.04s    wall=0.06s  
+imm   fix-287                expect=ok  no-error as-expected execs=5     blocked=2    genmc=0.04s    wall=0.07s  
+rc11  fix-root               expect=ok  no-error as-expected execs=5     blocked=0    genmc=0.04s    wall=0.07s  
+tso   fix-root               expect=ok  no-error as-expected execs=5     blocked=0    genmc=0.04s    wall=0.06s  
+arm8  fix-root               expect=ok  no-error as-expected execs=5     blocked=2    genmc=0.04s    wall=0.06s  
+imm   fix-root               expect=ok  no-error as-expected execs=5     blocked=2    genmc=0.04s    wall=0.06s  
+rc11  fix-keep               expect=ok  no-error as-expected execs=22    blocked=0    genmc=0.05s    wall=0.07s  
+tso   fix-keep               expect=ok  no-error as-expected execs=16    blocked=0    genmc=0.04s    wall=0.06s  
+arm8  fix-keep               expect=ok  no-error as-expected execs=22    blocked=1    genmc=0.04s    wall=0.06s  
+imm   fix-keep               expect=ok  no-error as-expected execs=22    blocked=1    genmc=0.05s    wall=0.07s  
+rc11  fix-keep-noroot        expect=ok  no-error as-expected execs=17    blocked=0    genmc=0.04s    wall=0.07s  
+tso   fix-keep-noroot        expect=ok  no-error as-expected execs=13    blocked=0    genmc=0.04s    wall=0.06s  
+arm8  fix-keep-noroot        expect=ok  no-error as-expected execs=17    blocked=1    genmc=0.04s    wall=0.06s  
+imm   fix-keep-noroot        expect=ok  no-error as-expected execs=17    blocked=1    genmc=0.04s    wall=0.07s  
+rc11  fix-asis-287           expect=ok  no-error as-expected execs=5     blocked=0    genmc=0.04s    wall=0.07s  
+tso   fix-asis-287           expect=ok  no-error as-expected execs=5     blocked=0    genmc=0.05s    wall=0.07s  
+arm8  fix-asis-287           expect=ok  no-error as-expected execs=5     blocked=2    genmc=0.05s    wall=0.07s  
+imm   fix-asis-287           expect=ok  no-error as-expected execs=5     blocked=2    genmc=0.04s    wall=0.07s  
+rc11  fix-asis-root          expect=ok  no-error as-expected execs=5     blocked=0    genmc=0.04s    wall=0.07s  
+tso   fix-asis-root          expect=ok  no-error as-expected execs=5     blocked=0    genmc=0.04s    wall=0.07s  
+arm8  fix-asis-root          expect=ok  no-error as-expected execs=5     blocked=2    genmc=0.05s    wall=0.07s  
+imm   fix-asis-root          expect=ok  no-error as-expected execs=5     blocked=2    genmc=0.04s    wall=0.07s  
+rc11  fix-asis-keep          expect=err ERROR    as-expected execs=0     blocked=0    genmc=0.04s    wall=0.07s Error: Non-atomic race!  (2,3)@a1word.c:191 (1,11)@a1word.c:149
+tso   fix-asis-keep          expect=ok  no-error as-expected execs=16    blocked=0    genmc=0.04s    wall=0.07s  
+arm8  fix-asis-keep          expect=ok  no-error as-expected execs=22    blocked=1    genmc=0.04s    wall=0.07s  
+imm   fix-asis-keep          expect=err ERROR    as-expected execs=19    blocked=0    genmc=0.05s    wall=0.07s Error: Safety violation!  (2,18)@a1word.c:214
+rc11  main-asis-keep         expect=err ERROR    as-expected execs=0     blocked=0    genmc=0.04s    wall=0.07s Error: Non-atomic race!  (2,1)@a1word.c:191 (1,9)@a1word.c:149
+tso   main-asis-keep         expect=ok  no-error as-expected execs=14    blocked=0    genmc=0.04s    wall=0.07s  
+arm8  main-asis-keep         expect=ok  no-error as-expected execs=20    blocked=0    genmc=0.04s    wall=0.07s  
+imm   main-asis-keep         expect=err ERROR    as-expected execs=19    blocked=0    genmc=0.05s    wall=0.07s Error: Safety violation!  (2,16)@a1word.c:214
+rc11  fix-rh-plain           expect=err ERROR    as-expected execs=0     blocked=0    genmc=0.05s    wall=0.07s Error: Non-atomic race!  (2,5)@a1word.c:194 (1,10)@a1word.c:146
+tso   fix-rh-plain           expect=ok  no-error as-expected execs=13    blocked=0    genmc=0.04s    wall=0.06s  
+arm8  fix-rh-plain           expect=ok  no-error as-expected execs=17    blocked=1    genmc=0.05s    wall=0.07s  
+imm   fix-rh-plain           expect=err ERROR    as-expected execs=14    blocked=0    genmc=0.05s    wall=0.07s Error: Safety violation!  (2,18)@a1word.c:214
+rc11  fix-rh-rlx             expect=err ERROR    as-expected execs=12    blocked=0    genmc=0.05s    wall=0.07s Error: Non-atomic race!  (2,7)@a1word.c:201 (1,8)@a1word.c:113
+tso   fix-rh-rlx             expect=ok  no-error as-expected execs=13    blocked=0    genmc=0.04s    wall=0.06s  
+arm8  fix-rh-rlx             expect=ok  no-error as-expected execs=17    blocked=1    genmc=0.04s    wall=0.07s  
+imm   fix-rh-rlx             expect=err ERROR    as-expected execs=14    blocked=0    genmc=0.05s    wall=0.07s Error: Safety violation!  (2,18)@a1word.c:214
+rc11  fix-rh-rlx-cp-rlx      expect=err ERROR    as-expected execs=14    blocked=0    genmc=0.04s    wall=0.07s Error: Safety violation!  (2,18)@a1word.c:214
+tso   fix-rh-rlx-cp-rlx      expect=ok  no-error as-expected execs=13    blocked=0    genmc=0.05s    wall=0.07s  
+arm8  fix-rh-rlx-cp-rlx      expect=ok  no-error as-expected execs=17    blocked=1    genmc=0.04s    wall=0.07s  
+imm   fix-rh-rlx-cp-rlx      expect=err ERROR    as-expected execs=14    blocked=0    genmc=0.05s    wall=0.07s Error: Safety violation!  (2,18)@a1word.c:214
+rc11  fix-ch-plain           expect=err ERROR    as-expected execs=0     blocked=0    genmc=0.04s    wall=0.07s Error: Non-atomic race!  (2,12)@a1word.c:212 (1,5)@a1word.c:141
+tso   fix-ch-plain           expect=ok  no-error as-expected execs=13    blocked=0    genmc=0.04s    wall=0.07s  
+arm8  fix-ch-plain           expect=ok  no-error as-expected execs=17    blocked=1    genmc=0.05s    wall=0.07s  
+imm   fix-ch-plain           expect=ok  no-error as-expected execs=17    blocked=1    genmc=0.05s    wall=0.07s  
+rc11  fix-fs-rlx             expect=err ERROR    as-expected execs=14    blocked=0    genmc=0.05s    wall=0.07s Error: Non-atomic race!  (2,4)@a1word.c:193 (1,7)@a1word.c:112
+tso   fix-fs-rlx             expect=ok  no-error as-expected execs=13    blocked=0    genmc=0.04s    wall=0.07s  
+arm8  fix-fs-rlx             expect=ok  no-error as-expected execs=17    blocked=1    genmc=0.05s    wall=0.07s  
+imm   fix-fs-rlx             expect=err ERROR    as-expected execs=14    blocked=0    genmc=0.05s    wall=0.07s Error: Safety violation!  (2,14)@a1word.c:214
+rc11  fix-fs-plain           expect=err ERROR    as-expected execs=0     blocked=0    genmc=0.05s    wall=0.07s Error: Non-atomic race!  (2,3)@a1word.c:191 (1,11)@a1word.c:149
+tso   fix-fs-plain           expect=ok  no-error as-expected execs=13    blocked=0    genmc=0.04s    wall=0.07s  
+arm8  fix-fs-plain           expect=ok  no-error as-expected execs=17    blocked=1    genmc=0.04s    wall=0.06s  
+imm   fix-fs-plain           expect=err ERROR    as-expected execs=14    blocked=0    genmc=0.05s    wall=0.07s Error: Safety violation!  (2,14)@a1word.c:214
+rc11  fix-keep-rh-rlx-root   expect=err ERROR    as-expected execs=17    blocked=0    genmc=0.04s    wall=0.06s Error: Non-atomic race!  (2,7)@a1word.c:201 (1,8)@a1word.c:113
+tso   fix-keep-rh-rlx-root   expect=ok  no-error as-expected execs=16    blocked=0    genmc=0.04s    wall=0.06s  
+arm8  fix-keep-rh-rlx-root   expect=ok  no-error as-expected execs=22    blocked=1    genmc=0.04s    wall=0.07s  
+imm   fix-keep-rh-rlx-root   expect=err ERROR    as-expected execs=19    blocked=0    genmc=0.04s    wall=0.07s Error: Safety violation!  (2,18)@a1word.c:214
