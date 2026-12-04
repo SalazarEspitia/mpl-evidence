@@ -140,7 +140,7 @@ issue 269). Issue [287](https://github.com/MPLLang/mpl/issues/287) has no PR.
 | **C4** | Only the clearing thread's own collections free or move chunks of its heaps; thieves and the clear's own forks collect depth d+1 and deeper | Built in: the only local collections in all three models are T's | Holds by code reading (deque, scopes, heap ownership, the signal handler's copy of the floor); needs "no heap deeper than its thread" | PR 293 removes the known exception (issue 270) |
 | **Collectors are otherwise right** | No collector frees a reachable object; a concurrent collection's bookkeeping is sound | `check.py`: reachability is a ghost the program can only drop. Rocq: a concurrent collection frees only at count 0 (and may free anything else, which is more than the code does) | Assumed. Known faults in the concurrent collection's bookkeeping: issue 281 (the write barrier pushes into a freed root list), and the stale read PR 288 fixed | PR 292 fixes issue 281. Still an assumption |
 | **Atomic, sequentially consistent steps** | All three | Not given by the C: see [Weak memory](#beyond-sequential-consistency) | **Unchanged** by the open PRs |
-| **EBR protects readers** | `check.py`: E's entangled read is atomic, on the object's current copy | **Not established**: see [EBR](#ebr) | **Unchanged**; a fix is being prepared, not yet a PR |
+| **EBR protects readers** | `check.py`: E's entangled read is atomic, on the object's current copy | **Not established**: see [EBR](#ebr) | **Unchanged**; the fix is on the fork (fork PR 51), not in upstream's runtime |
 | **X1 to X4** (exceptions) | Premises in `Exn.v` | Read from the scheduler at a4e8dce65; no model of the scheduler | n/a (the route and its handler aren't on main) |
 
 PRs 276 and 290 change no assumption. PR 276 replaces the recursion in the walk an entangled read does (the models
@@ -175,8 +175,11 @@ chunk's heap and depth (`hhEBR`).
   under both in the model, after a concurrent collection leaves its quiescent state. On x86-64 as compiled (clang),
   the collector's later seq_cst `CC_DONE` store is a full barrier that hides the `hhEBR` case, so there it is latent;
   on AArch64 that store orders nothing after it. The window is a single pending store or early load that must
-  outlast two or three epoch advances, so it is remote in practice, and no crash has been tied to it. A fix
-  (ordering on a few loads and stores in `ebr.c`) is on the fork as fork PR 51; it isn't in upstream's runtime.
+  outlast two or three epoch advances. It hasn't been seen in an MPL program, and no crash has been tied to it, but
+  it does happen on hardware: a stress test of `ebr.c` alone (2026-12-02; `proofs/ebr-genmc/`, "How likely it is")
+  detects an early free on arm64 in both shapes, and on x86-64 in the store-buffering shape (`hhEBR`'s; the test
+  has no `CC_DONE` store after the leave). A fix (ordering on a few loads and stores in `ebr.c`) is on the fork as
+  fork PR 51; with it the stress test never detects one. It isn't in upstream's runtime.
 - **Bearing on this folder.** Until that fix is in, the entangled-reader steps of these models (E's read in
   `check.py`; `SAdd` by another thread in Rocq, through A1) stand on a property of EBR that a model contradicts on
   ARMv8 for chunks and for the union-find records (on x86-64, for the records, only latently). The verdicts for the clearing thread's own

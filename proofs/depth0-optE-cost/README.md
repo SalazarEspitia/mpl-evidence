@@ -16,7 +16,8 @@ leaf heap, at the usual threshold. The code is SalazarEspitia/mpl
 [PR 34](https://github.com/SalazarEspitia/mpl/pull/34) (branch `gc-depth0-one-heap`), a prototype. The model
 follows E at 7ecbbee07; the PR's current tip (561d10e69) is the same commits rebased onto MPLLang/mpl main
 5677a3830, and in the files cited here only the `GC_state s` arguments that upstream's PRs 263 and 264 added differ (265 and 266 were already in b15d33857),
-with line numbers moved by up to seven lines. The line numbers below are 7ecbbee07's.
+with line numbers moved by up to seven lines. The line numbers below are 7ecbbee07's. Checked against upstream `main` ad125186b on 2026-12-03: see
+[`../depth0-optE-rocq/`](../depth0-optE-rocq/), "Which commit".
 
 The written proof cited is design E's (`depth0-optE-proof.md`, sections 4.4, 4.5 and 7.2), which isn't in this
 repository.

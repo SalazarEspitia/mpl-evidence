@@ -12,6 +12,13 @@ freeing a chunk marks its cell dead, and every use of an entry first takes a lea
 if the cell is dead. The model follows the C at c08f29257. The PR's current tip (a10b92dc1, on MPLLang/mpl main
 300aaf276) has the same weak-cells code; its rebases changed only the `GC_state s` arguments and comments.
 
+**Status (2026-12-03).** Upstream `main` didn't take weak cells. It has per-chunk counts of suspect entries
+instead (a concurrent collection keeps any chunk whose count isn't zero), and fork PR 36 now conflicts with it.
+What this folder proves is about the weak cells, so it doesn't carry over to `main`. Its findings about `main`'s
+own code (the first one, the plain header load) don't depend on weak cells. Two later results bear on the
+assumption HH-A1 below: issue [287](https://github.com/MPLLang/mpl/issues/287) and
+[`../ebr-genmc/`](../ebr-genmc/).
+
 ## What is proved
 
 - **P1, memory safety of the entries.** No access through a suspect entry reaches a chunk's memory after the chunk
@@ -63,7 +70,13 @@ if the cell is dead. The model follows the C at c08f29257. The PR's current tip 
   chunk, that the free needs all of it, and that lending a part across a fork and getting it back at the join is
   sound. That each collector frees a chunk only after every add to it, in C11's happens-before sense, is stated as
   an assumption (HH-A1), with the reasons per call site. Proving it needs a model of the collectors' scopes, the
-  CC's marking and EBR.
+  CC's marking and EBR. Two later results bear on it:
+  - Issue [287](https://github.com/MPLLang/mpl/issues/287) shows that it fails: an entangled read can add an entry
+    for an object whose chunk the owner's local collection has freed. The read barrier is upstream's; PR 36 only
+    adds a statistics counter to it (`decheck.c`).
+  - [`../ebr-genmc/`](../ebr-genmc/): EBR, which the entangled readers' adds rely on, can free too early (in a
+    model, and on hardware in a stress test of `ebr.c` alone; not seen in an MPL program). PR 36 doesn't have the
+    fix, which is on the fork as fork PR 51 (its `ebr.c` change is the blocks' alignment, fork PR 39's).
 - **Steals:** entries handed over through the deque aren't modelled; the join is.
 - **The wait's first condition in MPL:** whether the clears that lease a dying chunk's cell begin only finitely
   many leases during the wait. Also assumed there: loads eventually read the newest value, which ORC11 doesn't

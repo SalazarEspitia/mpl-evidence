@@ -17,6 +17,18 @@ only the `GC_state s` arguments that upstream's PRs 263 and 264 added (265 and 2
 line numbers by up to seven lines. The
 line numbers below are 7ecbbee07's.
 
+**Checked against upstream `main` ad125186b (2026-12-03).** The PR's tip still merges onto it without conflict
+(`git merge-tree`). Since 5677a3830, three of the files these folders cite have changed, none in a step of the
+model:
+- `chunk.c` and `hierarchical-heap-collection.c` gained per-chunk counts of suspect entries (set to 0 when a chunk
+  is made, asserted 0 when it's freed, kept up to date by `copySuspect`), and `copySuspect` gained a test for an
+  object pinned in a chunk the collection frees. Before the boot there is no suspect entry (J3), so the counts stay
+  0 and `copySuspect` never runs.
+- `hierarchical-heap.c`: `mergeCompletedCCs` reads a concurrent collection's state with an acquire load. There is
+  no concurrent collection before the boot.
+
+Line numbers in those three files have moved by up to 39 lines after the changes.
+
 **The written proof.** The model mechanizes a written proof of design E made by reading the code
 (`depth0-optE-proof.md`, which the sources cite by section; it isn't in this repository). Its claims are named S1
 to S9, its invariants J1 to J5 and its assumptions A1 to A8; this README says what each one is where it's used.
