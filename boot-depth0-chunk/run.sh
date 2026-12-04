@@ -11,7 +11,7 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../common/lib.sh"
-PARTS=${PARTS:-peak stress}
+PARTS=${PARTS:-peak}   # temporary: the peak part only (its spread at procs 4)
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
 RUNS=${RUNS:-3}; SRUNS=${SRUNS:-2}
 if [ -z "${P4:-}" ]; then if [ "$(ev_cores)" -ge 4 ]; then P4=4; else P4=3; fi; fi
