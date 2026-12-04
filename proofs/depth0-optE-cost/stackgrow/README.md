@@ -65,9 +65,58 @@ MiB, 1 collection.
   100. With more allocation (M = 1M) it levels off at 238 MiB. `main` never collects before the boot and is worse
   in every row, about 50 MiB per thread. So U is bounded by a small multiple of the deepest stack only for one
   thread and for calls from C, not in general.
-- [Inferred] The trigger skips a collection while the heap is over 4x the counted allocation, and the counter is
-  kept per thread, so neither the grown stacks nor the dead threads' allocation reach it. Not tested: signal
-  handlers before the boot.
+- [Inferred] The trigger skips a collection while the heap is over 4x the counted allocation, and
+  `growStackCurrent` doesn't count a new stack chunk, so the grown stacks never reach it. (E does pass the
+  allocation count on with the one heap at each switch before the boot, so the dead threads' counted allocation is
+  not lost; the fix below relies on that.) Not tested: signal handlers before the boot.
 
-<!-- FIX-TEST: add the growStackCurrent fix's results here once its test is done (tests/depth0-stackgrow NOTE,
-"2026-12-04: the fix"). -->
+## The fix: count a grown stack's new chunk (2026-12-04)
+
+E's branch (SalazarEspitia/mpl PR 34) now has a fix, f23a42fda (with a comment-only follow-up, 21f186164): in
+`growStackCurrent`, a stack that grows into a new chunk counts that chunk towards the next collection, through
+`HM_HH_addRecentBytesAllocated`, as other new chunks are counted. A probe without E's hand-over of the count at a
+switch (each thread keeps its own count; e2907c826, measurement only, not in the PR) tells the two parts apart.
+Builds: E 561d10e69, the fix ("sc") and the probe ("nc"), runtime-only rebuilds; settings and machine as above;
+single runs.
+
+- `threadslive.sml`, `threadslive.mlb` (added): `threads.sml` plus a list of L elements made first and kept live to
+  the end (about 96 MB at L = 4,000,000). With that much live data, four times one thread's grown stack is less
+  than the heap, so a thread's own count can't start a collection; only counts that add up over threads can.
+  Arguments `K D M MODE L`.
+
+`threads`, D = 1,000,000, max RSS and local collections:
+
+| K | M | E | the fix | the probe (no carry) |
+|---|---|---|---|---|
+| 5 | 100,000 | 108.0 MiB, 0 | 27.4 MiB, 6 | 32.7 MiB, 10 |
+| 20 | 100,000 | 425.0 MiB, 0 | 27.4 MiB, 21 | 34.9 MiB, 33 |
+| 50 | 100,000 | 1059.4 MiB, 0 | 27.4 MiB, 51 | 39.7 MiB, 79 |
+| 100 | 100,000 | 2116.6 MiB, 0 | 27.4 MiB, 101 | 42.4 MiB, 162 |
+| 50 | 10,000 | 915.8 MiB, 0 | 24.1 MiB, 51 | 30.2 MiB, 55 |
+| 20 / 50 / 100 | 1,000,000 | 237.8 MiB (6 / 19 / 34) | 99.1 MiB (29 / 71 / 141) | 199.7 / 225.5 / 225.5 MiB |
+
+The heap controls (no recursion) are the same on all three builds.
+
+`threadslive`, D = 1,000,000, M = 100,000, L = 4,000,000, peak memory footprint and local collections:
+
+| K | E | the fix | the probe (no carry) |
+|---|---|---|---|
+| 20 | 544.9 MiB, 3 | 460.8 MiB, 4 | 544.9 MiB, 3 |
+| 50 | 1178.3 MiB, 3 | 526.5 MiB, 6 | 1178.3 MiB, 3 |
+| 100 | 2235.9 MiB, 3 | 527.3 MiB, 9 | 2235.8 MiB, 3 |
+| 100, heap (control) | 436.8 MiB, 3 | 436.8 MiB, 3 | 436.8 MiB, 3 |
+
+**Reading.**
+- With the fix, memory no longer grows with the number of threads: 27.4 MiB from 5 to 100 threads at M = 100,000,
+  99.1 MiB at M = 1,000,000 (238 MiB on E), and 527 MiB with 96 MB live (437 MiB for the control).
+- Counting the stacks is needed, and so is the hand-over of the count at a switch, which E already has: without it
+  (the probe) `threadslive` grows exactly as E does.
+- Where E already collected (M = 1,000,000), the fix collects about four times as often (141 against 34 at K = 100),
+  in small collections (bytes in scope 5% higher); the run took up to 1.3 times E's time on this shared machine
+  (single runs, indicative only). Where E never collected, the fix was faster (290 against 379 ms at K = 100, M =
+  100,000).
+- `stack` (one thread) and `cb`: memory within a few MiB of E in every cell; `cb` now makes 1 or 2 collections
+  instead of 0. Every run gave the right output.
+- With the fix, U (uncounted chunks) is empty before the boot: grown stacks become part of the counted allocation.
+  The Rocq model in this folder still has `SGrowStack` uncounted; it is not updated here.
+- Not measured: after the boot.
