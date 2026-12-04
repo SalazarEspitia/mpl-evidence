@@ -1,0 +1,58 @@
+== preset drift, variant main: 5406 states, 12871 transitions, depth 16, 0.1 s, exhaustive
+   config: G=True, addwin=False, blocks=4, ccA=False, ccE=True, ccJ=False, ccT=False, early=False, ebr=True, exn=False, exnmode=none, exnset=False, floor0=1, keep=True, nestpar=False, objs=4, preset_init=small, route=False, setafter=False, slots=2, solo=False, stop=True, wbe=False, wbepin=2
+   budgets: drop=1, eadd=1, ealloc=1, lgc=1, pclear=1
+-- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+      1. T: parallel clear at depth 2 (S.sml:988-993)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: local collection 1 of depths 2..2 (floor 1): o0 copy, o1 copy; frees [0]
+      4. E: allocates o2 in block 0
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 2, False, 0) (es.c:278)
+      6. T: grain CAS clears o0's suspect bit, uncount block 0 (es.c:289-291)
+-- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+      1. T: parallel clear at depth 2 (S.sml:988-993)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: local collection 1 of depths 2..2 (floor 1): o0 copy, o1 copy; frees [0]
+      4. E: allocates o2 in block 0
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 2, False, 0) (es.c:278)
+      6. T: grain CAS clears o0's suspect bit, uncount block 0 (es.c:289-291)
+-- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap E, count 0)
+      1. T: parallel clear at depth 2 (S.sml:988-993)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: local collection 1 of depths 2..2 (floor 1): o0 copy, o1 copy; frees [0]
+      4. E: allocates o2 in block 0
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 2, False, 0) (es.c:278)
+      6. T: grain CAS clears o0's suspect bit, uncount block 0 (es.c:289-291)
+-- FAILS FreeLive@CC (9 steps): block 0 freed while entries point into it: [(0, 0, 2, 2)]
+      1. T: parallel clear at depth 2 (S.sml:988-993)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: local collection 1 of depths 2..2 (floor 1): o0 copy, o1 copy; frees [0]
+      4. E: allocates o2 in block 0
+      5. T: grain reads the header of o0 at block 0 slot 0: ('H', 2, False, 0) (es.c:278)
+      6. T: grain CAS clears o0's suspect bit, uncount block 0 (es.c:289-291)
+      7. E: write barrier adds o2 to E's list at depth 2
+      8. o2 becomes unreachable
+      9. H: CC sweep frees block 0 (heap E, count 0) (cc.c:1027-1033, :1071)
+-- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+      1. T: parallel clear at depth 2 (S.sml:988-993)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: local collection 1 of depths 2..2 (floor 1): o0 copy, o1 copy; frees [0]
+-- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+      1. T: parallel clear at depth 2 (S.sml:988-993)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: local collection 1 of depths 2..2 (floor 1): o0 copy, o1 copy; frees [0]
+-- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+      1. T: parallel clear at depth 2 (S.sml:988-993)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: local collection 1 of depths 2..2 (floor 1): o0 copy, o1 copy; frees [0]
+      4. T: grain reads the header of o0 at block 0 slot 0: 'FREE' (es.c:278)
+-- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+      1. T: parallel clear at depth 2 (S.sml:988-993)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: local collection 1 of depths 2..2 (floor 1): o0 copy, o1 copy; frees [0]
+-- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+      1. T: parallel clear at depth 2 (S.sml:988-993)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: local collection 1 of depths 2..2 (floor 1): o0 copy, o1 copy; frees [0]
+      4. E: allocates o2 in block 0
+      5. T: grain reads the header of o1 at block 0 slot 1: None (es.c:278)
+      6. T: grain CAS clears o1's suspect bit, uncount block 0 (es.c:289-291)
