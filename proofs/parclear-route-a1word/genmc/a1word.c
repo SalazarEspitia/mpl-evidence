@@ -35,7 +35,7 @@
  *       failed: delete q, keep                                               :1139-1145
  *   ROOT: the owner's root holds o (forwardHHObjptr :1712-1888): h = CLOAD(o):
  *     forwarded: root = q; pinned: nothing; else h = CLOAD(o) again (:1059): pinned: nothing; else
- *     copy to q2, o.hdr = FWD(2) (a plain store, :1136)
+ *     copy to q2, o.hdr = FWD(2) (a plain store, :1134)
  *   free o's chunk unless kept or moved (moved: retired to EBR, not freed here)        :735-747
  *     the free writes FREED into o.hdr and o.meta
  * After the joins, main checks that no reader write landed on o after its free (o.hdr is FREED if freed).
@@ -167,7 +167,7 @@ void *owner(void *arg)
       long h2 = CHLOAD(objs[0].hdr);              /* relocateObject's own read */
       if ((h2 & VALID) && !(h2 & PIN)) {
         copy_to(2, h2);
-        NA_STORE(objs[0].hdr, FWD(2));            /* the plain store, hierarchical-heap-collection.c:1136 */
+        NA_STORE(objs[0].hdr, FWD(2));            /* the plain store, hierarchical-heap-collection.c:1134 */
         root = 2;
       }
     }

@@ -33,7 +33,7 @@ Code: upstream main ad125186b; PR 52 = 26ac51fac. Files under `runtime/gc/`: `as
    - `main_add_on_forwarded` (`Runs.v:42`): the owner clears r's field and collects; the
      root relocation (`forwardHHObjptr`, not concurrent) reads o's header unpinned
      (hhc.c:1059), the reader pins o and reaches the add, and the relocation's plain store
-     (hhc.c:1136) puts a forwarding pointer over the pinned header: the `fetch_or` lands on a
+     (hhc.c:1134) puts a forwarding pointer over the pinned header: the `fetch_or` lands on a
      forwarding pointer. `main_add_not_SAdd` (`Connect.v:69`): no P2 `SAdd` matches it.
    - `main_decheck_on_freed`, `main_add_on_freed` (`Runs.v:71`, `:87`): issue 287's shape. The
      reader loads o, the owner clears r's field and collects; nothing keeps o's chunk, it is
@@ -89,7 +89,7 @@ a suspect at depth > 0, pinned and remembered, as after an earlier entangled rea
 | `G_ccopy`, `G_ccas_ok`, `G_ccas_fail` (262) | relocateObject: copy, CAS of the forwarding pointer (hhc.c:1138); failed: delLastObj, keep (:1139-1145) |
 | `G_storefld` (273) | `*opp = op_new` into r's field (hhc.c:1302), retireChunk (:1301) |
 | `G_root_*`, `G_rrel_*` (276) | forwardHHObjptr on the owner's root, not concurrent (hhc.c:1712-1888; pinned: skip, :1808-1815); relocateObject's read (:1059) |
-| `G_rcopy`, `G_rstore` (295) | copy, then the plain store of the forwarding pointer over the header (hhc.c:1136) |
+| `G_rcopy`, `G_rstore` (295) | copy, then the plain store of the forwarding pointer over the header (hhc.c:1134) |
 | `G_free` (302) | from-space chunks: not kept and not relocated-out are freed; relocated-out are retired to EBR (hhc.c:735-747; PR 52 :748) |
 | `E_free` (306) | EBR frees a retired chunk once the reader has passed a quiescent point |
 

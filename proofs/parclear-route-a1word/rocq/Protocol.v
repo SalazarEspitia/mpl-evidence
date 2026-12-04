@@ -73,7 +73,7 @@ Inductive gpc :=
 | GRoots                         (* forwardHHObjptr on the owner's root (hhc.c:1712-1888) *)
 | GRRel (p : addr)               (* relocateObject, not concurrent: header read (hhc.c:1059) *)
 | GRCopy (p : addr) (h : word)   (* copy (hhc.c:1108-1126) *)
-| GRStore (p q : addr)           (* the forwarding pointer's plain store (hhc.c:1136) *)
+| GRStore (p q : addr)           (* the forwarding pointer's plain store (hhc.c:1134) *)
 | GFree.                         (* the from-space chunks: retired or freed (hhc.c:735-747) *)
 
 (** - [live c]: chunk c is allocated (a freed chunk may be reused for a copy).
@@ -295,7 +295,7 @@ Inductive step (fx : bool) : st -> st -> Prop :=
 | G_rcopy s p h q :
     gp s = GRCopy p h -> live s q = false ->
     step fx s (set_gp (alloc_st s q h) (GRStore p q))
-(** The plain store over the header (hhc.c:1136), whatever the header now is. *)
+(** The plain store over the header (hhc.c:1134), whatever the header now is. *)
 | G_rstore s p q :
     gp s = GRStore p q ->
     step fx s (set_gp (set_root (set_cur (set_wd s (upd (wd s) p (WFwd q 0))) q) (Some q)) GFree)
