@@ -24,7 +24,7 @@ assumptions.log: Assumptions.v PinsRuns.vo
 
 # NTHM theorems are printed: all must be closed under the global context; no source file may
 # contain Admitted, admit, Axiom or Parameter.
-NTHM = 60
+NTHM = 62
 check: assumptions.log
 	@n=$$(grep -c '^Closed under the global context' assumptions.log); \
 	 echo "closed under the global context: $$n of $(NTHM) (expected $(NTHM))"; \

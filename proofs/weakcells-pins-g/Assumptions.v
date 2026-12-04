@@ -72,3 +72,6 @@ Print Assumptions issue282.
 Print Assumptions pr45_keeps.
 Print Assumptions root_no_entry.
 Print Assumptions literal_completeness_fails.
+(* the guarded root rule RGuard (fix-root-entry-rfixed after its review, added on 2026-12-04) *)
+Print Assumptions guard_root_heap.
+Print Assumptions guard_adds_b.

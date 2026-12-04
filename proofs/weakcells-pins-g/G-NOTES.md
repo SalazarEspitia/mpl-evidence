@@ -3,6 +3,12 @@
 This folder is a copy of `weakcells-forward-walk/`. Everything there is unchanged. Two files are new: `Pins.v` (the
 model and the proof) and `PinsRuns.v` (the runs). `Makefile` and `Assumptions.v` list them.
 
+**2026-12-04: a third root rule, `RGuard`** (section "RGuard" at the end): the rule of the fork branch
+`fix-root-entry-rfixed` after its review ([fork PR 56](https://github.com/SalazarEspitia/mpl/pull/56)). G and every
+theorem below that held for `RFixed` now hold for any root rule but `RCode`, so for both `RFixed` and `RGuard`; two
+theorems are new (62 in all). Run (b)'s missing entry has since been reproduced in an MPL program ("Is (b) a real
+bug?").
+
 Tags: **[V]** means checked by Rocq in this folder. **[I]** means it comes from reading the code or is an inference,
 and no machine has checked it.
 
@@ -14,7 +20,7 @@ Code references are to MaPLe main at 8fc581924. `hhc.c` is `runtime/gc/hierarchi
 **G, as stated here.** An object is *pinned below its depth* (`pb`) when its unpin depth is less than the depth of
 its heap; this is `hhc.c:1818`'s test.
 
-- `G_collect` **[V]**: under PR 45's rule and the root rule `RFixed` (below), a local collection never copies such an
+- `G_collect` **[V]**: under PR 45's rule and the root rule `RFixed` or `RGuard` (below), a local collection never copies such an
   object, never unpins it, and never frees its chunk. This holds whether the object is in the collection's scope or
   not.
 - `G_pinned_live` **[V]**: in every reachable state, such an object's chunk is Live. No free of any kind frees it.
@@ -35,12 +41,14 @@ its heap; this is `hhc.c:1818`'s test.
 **The rule matters.**
 
 - `issue282` **[V]**: with main's rule (`FMain`, `hhc.c:1615`), G fails, whatever the root rule. This is issue 282.
-- `root_no_entry` **[V]**: with PR 45's rule and the code's root rule (`RCode`), G also fails. This is a new
-  candidate bug (below).
+- `root_no_entry` **[V]**: with PR 45's rule and the code's root rule (`RCode`), G also fails. This was a new
+  candidate bug when written; an MPL program has since reproduced it (below).
 - The proof uses PR 45's rule in one case only: the walk reaching an object through a down pointer.
-- It uses `RFixed` in one case only: a walk root that is already `PIN_ANY` and whose unpin depth is lowered.
+- It uses `RFixed` (or `RGuard`) in one case only: a walk root that is already `PIN_ANY` and whose unpin depth is
+  lowered. Both rules give that root an entry when it ends pinned below its depth (`root_adds_below`), which is all
+  the proof needs.
 
-All 60 printed theorems are closed under the global context. `rocqchk -o` on `WCF.Pins WCF.PinsRuns` reports
+All 62 printed theorems are closed under the global context. `rocqchk -o` on `WCF.Pins WCF.PinsRuns` reports
 `Axioms: <none>`. No source file contains `Admitted`, `admit`, `Axiom` or `Parameter`, and nothing uses functional
 extensionality.
 
@@ -62,8 +70,11 @@ The steps:
 - **`X_root`**: the walk's root, pinned `PIN_ANY` at `min(old, u)`. The walk handles an object unless it is `PIN_ANY`
   at or below `u` (`managed`, `decheck.c:490`). An entry is added per the rule:
   - `RCode`: only when the pin kind changes, and not for `PIN_DOWN` at 1 (`decheck.c:410`, `:425`, `:505`);
-  - `RFixed`: whenever the root is managed, except `PIN_DOWN` at 1. `RFixed` is a candidate change; it is not
-    implemented anywhere.
+  - `RFixed`: whenever the root is managed, except `PIN_DOWN` at 1. The first commit of the fork branch
+    `fix-root-entry-rfixed` (463c63335, fork PR 56) implements it.
+  - `RGuard` (2026-12-04): `RCode`'s entry, and also one when the root's new unpin depth is below the depth of its
+    heap, except `PIN_DOWN` at 1. The branch after its review (its second commit, 076b8f6c2,
+    `if (addToRemSet && (pinChange || unpinDepth < HM_HH_getDepth(HM_getLevelHead(chunk))))`) implements it.
 - **`X_child`**: an object the walk reaches through a field of `p`. `p` was handled by the walk (pinned `PIN_ANY` at or
   below `v`). The step makes the object `PIN_ANY` at `min(old, v)`, records the edge, and adds no entry. The pointer is
   either up or internal (`AC`), or down, and then premise D below applies.
@@ -111,7 +122,7 @@ collection, "given that the remembered set has an entry for every such object, w
     the unpin depth. A case where D fails would need an object pinned lower first by a walk, with no entry.
 - **The walk's shape.** The walk covers pointers that are up, internal, or down with premise D. A pointer into a third
   thread's heap is not covered, the same gap as in Walk.v.
-- **Rules.** `FPR45` and `RFixed`.
+- **Rules.** `FPR45`, and `RFixed` or `RGuard`.
 
 What G needs from the remembered set is `kp`, not "every pinned object has an entry".
 
@@ -142,20 +153,26 @@ the entry is forgotten, and the object is freed.
    (`hhc.c:1569`/`:1602`) and frees Y's chunk while Y is pinned at 1 < 2.
 
 **(c) `literal_completeness_fails`.** After step (b)2, Y is pinned below its depth and has no entry, under
-`FPR45`/`RFixed`.
+`FPR45` and any root rule (stated for `RFixed` only before 2026-12-04).
 
-### Is (b) a real bug? [I]
+### Is (b) a real bug?
 
-Not confirmed. The model has no pointers. In the code, Y also survives if a kept object reaches it. So the code-level
+**Yes (2026-12-03/04)**, by runs of MPL programs, not by Rocq (the programs are not in this repository): a test
+program reproduces it on main ad125186b and with fork PR 45 (reads of a freed chunk, crashes, the debug runtime's
+`chunk.c:189` assertion), and runs right with `RFixed` and with `RGuard`. The program, the commands and the counts are
+in [fork PR 56](https://github.com/SalazarEspitia/mpl/pull/56) ("How to reproduce", "Testing"). What follows is the
+reading from before those runs. The model has no pointers. In the code, Y also survives if a kept object reaches it. So the code-level
 run needs two more conditions:
 
 - the object through which thread 0 reached Y no longer points to Y;
 - Y shares no chunk with a kept object.
 
-The model allows both. No MPL program was run.
+The model allows both. (Before 2026-12-03 no MPL program had been run; see above.)
 
-**A candidate fix** is `RFixed`: in `make_entangled`, add the root's entangled entry whenever the root is managed, not
-only when `pinChange` (`decheck.c:425`). It is not implemented, and it would need its own review and test.
+**The fix** was first `RFixed`: in `make_entangled`, add the root's entangled entry whenever the root is managed, not
+only when `pinChange` (`decheck.c:425`). Its review (2026-12-04) found that the wider test also runs the debug
+assertion after the entry for a stale `PIN_ANY` source in the root heap, so the branch now has `RGuard` (section
+"RGuard"). The branch is [fork PR 56](https://github.com/SalazarEspitia/mpl/pull/56).
 
 ## What this gives parclear-route's free premise
 
@@ -172,7 +189,7 @@ This is the "lists it does not walk" half of `SGcFree`'s premise in `parclear-ro
 pinned objects. The other part of that half is lemma S: an object the collection copies has no entry there. Lemma S is
 proved in weakcells-forward and weakcells-forward-walk, and holds here through `xreach_base`.
 
-**Under what conditions.** It holds under `FPR45` and `RFixed`, with premises A, C and D. With main's rule it does
+**Under what conditions.** It holds under `FPR45` and `RFixed` or `RGuard`, with premises A, C and D. With main's rule it does
 not hold (issue 282).
 
 **What it does not cover:**
@@ -195,8 +212,8 @@ not hold (issue 282).
 3. **Make the remaining premises explicit.** Keep or discharge C (concurrent collection) and D. Discharging C needs a
    model of `CC_tryUnpinOrKeepPinned`; estimate 1-2 days. D needs a closer reading of `assign.c:182-201` against
    walk-lowered objects; estimate half a day, possibly with a further run.
-4. **Decide `RFixed`.** On main the root's rule is `RCode`, so G fails there (run (b)). The merge should either carry
-   `RFixed` as a stated assumption or wait for a fix.
+4. **The root rule.** On main the root's rule is `RCode`, so G fails there (run (b)). The merge should either carry
+   `RGuard` (fork PR 56's rule) as a stated assumption or wait for the fix to land.
 
 ## How to check
 
@@ -206,7 +223,37 @@ make            # ROCQ="opam exec --switch=S -- rocq compile" picks a switch
 rocqchk -silent -o -Q . WCF WCF.Pins WCF.PinsRuns
 ```
 
-- `make` prints "closed under the global context: 60 of 60" and "check: OK".
+- `make` prints "closed under the global context: 62 of 62" and "check: OK" (60 of 60 before 2026-12-04).
 - `rocqchk` prints `Axioms: <none>`.
 
-Both ran on 2026-12-03 as shared light jobs, each under a minute, with Rocq 9.3.0 (switch `nml93`).
+Both ran on 2026-12-03 as shared light jobs, each under a minute, with Rocq 9.3.0 (switch `nml93`), and again on
+2026-12-04 after the RGuard change (shared, each under a minute).
+
+## RGuard (2026-12-04)
+
+**Why.** An independent review of the fork branch `fix-root-entry-rfixed` (fork PR 56) found that `RFixed`'s test,
+`if (addToRemSet)`, also runs the debug assertion after the entry (`assert (HM_HH_getDepth(...) != 1)`) for the
+write barrier's entangled branch when its source is already `PIN_ANY` with a stale unpin depth in the root heap
+(depth 1): the debug runtime stopped a correct program in each of the review's 3 runs with `RFixed`, where main
+stopped in none of 3. (Larger batches later showed that main's debug runtime also stops that program, in about 3% of
+runs, by another order of events; with `RGuard` the branch stops about as often as main.) The branch now adds the
+root's entry only on a pin-type change or when the walk leaves the root pinned below its heap's depth.
+
+**The model change** [V]:
+
+- `rrule` has a third rule, `RGuard`; `root_adds` takes the root's new unpin depth `nu` (`newpin pin u`) and its
+  heap's depth `d`, and `RGuard` adds the entry when `first_call` allows it and `pin_change || nu < d`. `X_root`
+  passes them. `RCode` and `RFixed` are unchanged.
+- `root_adds_below`: with any rule but `RCode`, a root whose new unpin depth is below its depth gets the entry that
+  `first_call` allows. `xinv_root` uses only this, so it now holds for `rr <> RCode`; `xinv_step`, `xinv_reach`,
+  `G_pinned_live`, `G_other_half`, `G_kept`, `G_collect`, `G_retired` and `free_unwalked` take the rule `rr` and the
+  premise `rr <> RCode` (before: `RFixed` only). `literal_completeness_fails` holds for every rule.
+- New: `guard_adds_b` (run (b)'s second walk: `RGuard` adds Y's entry, `RCode` doesn't) and `guard_root_heap` (with
+  `RGuard`, a root in a heap at depth 1 gets an entry exactly where `RCode` gives one, for unpin depths of at least
+  1: the assertion runs in main's cases only).
+- `issue282`, `pr45_keeps` and `root_no_entry` are unchanged.
+
+**What it does not model** [I]: the guard's racy read of the heap's depth (the model's step is atomic; a join only
+makes the depth shallower, so a root skipped by the guard stays at or above its depth until a later walk lowers it,
+and that walk's own test answers for it); the write barrier's entangled branch as such (its source is managed by the
+same `make_entangled` code, which `X_root` models as a walk root).

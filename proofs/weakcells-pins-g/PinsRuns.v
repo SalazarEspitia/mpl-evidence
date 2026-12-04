@@ -12,8 +12,8 @@
         has Y as its root and lowers it to 1: Y is already [PIN_ANY], so [pinChange] is
         false and no entry is added ([decheck.c:425]).  The join of P's and Y's heap into
         depth 2 makes P unpinnable (2 >= 2); the collection drops P's entry ([:1569]) and
-        frees Y's chunk while Y is pinned at 1 < 2.  With [RFixed] the second walk adds Y's
-        entry and G holds (Pins.v).
+        frees Y's chunk while Y is pinned at 1 < 2.  With [RFixed] or [RGuard] the second walk
+        adds Y's entry ([guard_adds_b] for [RGuard]) and G holds (Pins.v).
     (c) The literal form of G's other half ("every object pinned below its depth has an
         entry") is false even with both fixes: after the first walk of (b), Y is pinned
         below its depth and has no entry ([literal_completeness_fails]).
@@ -104,7 +104,7 @@ Proof.
   { eapply xr_step; [exact H5|].
     assert (Hs : xstep rl rr a5 (mkx (pin_post (bs a5) 0 0 (Some (newpin None 1))
                                         ((mkloc KHeldE 0 1, mkent 0 0) :: ents (bs a5)))
-                                     (if root_adds rr (pk a5) 0 None then (0, None) :: rs a5 else rs a5)
+                                     (if root_adds rr (pk a5) 0 None (newpin None 1) (dep (bs a5) 0) then (0, None) :: rs a5 else rs a5)
                                      (kupd (pk a5) 0 true) (ed a5))).
     { refine (X_root rl rr a5 0 0 None 1 _ _ _ _ _ _).
       - apply (W_walk sched_sf (bs a5) 0 0 0 0 None 1).
@@ -219,7 +219,7 @@ Proof.
   { eapply xr_step; [exact H4|].
     assert (Hs : xstep rl rr b4 (mkx (pin_post (bs b4) 0 0 (Some (newpin None 2))
                                         ((mkloc KHeldE 1 2, mkent 0 0) :: ents (bs b4)))
-                                     (if root_adds rr (pk b4) 0 None then (0, None) :: rs b4 else rs b4)
+                                     (if root_adds rr (pk b4) 0 None (newpin None 2) (dep (bs b4) 0) then (0, None) :: rs b4 else rs b4)
                                      (kupd (pk b4) 0 true) (ed b4))).
     { refine (X_root rl rr b4 0 0 None 2 _ _ _ _ _ _).
       - apply (W_walk sched_sf (bs b4) 1 0 0 0 None 2).
@@ -295,12 +295,20 @@ Proof.
   exists 1. split; [cmp | ltc].
 Qed.
 
+(** With [RGuard] (added 2026-12-04), the second walk of (b) adds Y's entry: Y is already
+    [PIN_ANY] (no pin-type change, so [RCode] adds none), and its new unpin depth 1 is below
+    its depth. *)
+Theorem guard_adds_b :
+  root_adds RGuard (pk b6) 1 (Some 2) (newpin (Some 2) 1) (dep (bs b6) 1) = true /\
+  root_adds RCode (pk b6) 1 (Some 2) (newpin (Some 2) 1) (dep (bs b6) 1) = false.
+Proof. split; cmp. Qed.
+
 (** ** (c) The literal other half of G is false, with both fixes *)
 
-Theorem literal_completeness_fails :
-  xreachable FPR45 RFixed b6 /\ pb (bs b6) 1 /\ ~ (exists f, In (1, f) (rs b6)).
+Theorem literal_completeness_fails rr :
+  xreachable FPR45 rr b6 /\ pb (bs b6) 1 /\ ~ (exists f, In (1, f) (rs b6)).
 Proof.
-  split; [exact (rb6 FPR45 RFixed)|]. split.
+  split; [exact (rb6 FPR45 rr)|]. split.
   - exists 2. split; [cmp | ltc].
   - intros [f Hin]. vm_compute in Hin. destruct Hin as [Hin|[]]. discriminate.
 Qed.
