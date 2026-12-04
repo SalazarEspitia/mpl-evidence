@@ -198,6 +198,14 @@ ev_def pcnolgc 70cec550bc07b3462a7fdde415a2d3384b5d0124 \
   "fork:a4e8dce6586f2fa3c41b67c239ab237e2ee38ff8 + fork:12ed1188725bc9bfb20a0ed032fd45576a124fdd" \
   "try-parclear-no-lgc + probe-parclear-count"
 
+# --- boot-depth0-chunk/ on upstream main ad125186b (TEMPORARY, branch tmp-f5-ad12 only, not for merging): main and
+#     f5 redefined (the last definition counts), so the folder compares upstream main ad125186b with fork PR 5's
+#     head a0d46dd85 merged onto it
+ev_def main 967196310853d5c1e1a0c3e31143f5326137f405 "up:ad125186b0d759956577a3525c307dd9509d529d" "upstream main ad125186b (PR 280's merge)"
+ev_def f5 504b3a1aae3c9520ec70a4da70ff0f7507b48443 \
+  "up:ad125186b0d759956577a3525c307dd9509d529d + fork:a0d46dd851aadc753be2c3f4f5156582930eec5c" \
+  "upstream main ad125186b + fix-boot-depth0-chunk (fork PR 5)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
