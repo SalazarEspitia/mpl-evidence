@@ -333,3 +333,5 @@ it, the MaPLe maintainers included, and the model was checked against the C only
 ## Remembered sets, pin kinds and assumption G (2026-12-03)
 
 `Pins.v` and `PinsRuns.v` add remembered sets and both pin kinds, prove G with fork PR 45's rule and a fixed root rule, and give the runs where it fails (issue 282; the walk root's missing entry). See `G-NOTES.md`.
+
+**Update, 2026-12-04.** The walk root's missing entry has been reproduced in an MPL program, and the fixed root rule is now a fork branch, [fork PR 56](https://github.com/SalazarEspitia/mpl/pull/56) (`fix-root-entry-rfixed`). Its first commit is the rule `RFixed`; its review led to a guard, modelled as a third rule `RGuard`. G holds for any root rule but the code's (`RCode`), so for both; two theorems are new (`guard_adds_b`, `guard_root_heap`), 62 in all, closed under the global context. See `G-NOTES.md`, section "RGuard".

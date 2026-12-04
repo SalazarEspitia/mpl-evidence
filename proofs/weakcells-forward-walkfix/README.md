@@ -25,7 +25,10 @@ changes to the runtime that would remove the walk's dependence on the steal orde
 `min(u, its depth)` (`Fix.v`), and (b) have the grain's "not ready" test look at the object's depth, in two
 readings (`InvB.v`, `PreserveB.v`, `FixB.v`, `FixB2.v`). The check is now 77 theorems.
 [`FIX-NOTES.md`](FIX-NOTES.md) has the result, the code reading, the cost and the recommendation (a);
-[`SKETCH.diff`](SKETCH.diff) is (a) against `fork/fix-entangled-unpin-depth`.
+[`SKETCH.diff`](SKETCH.diff) is (a) against `fork/fix-entangled-unpin-depth`. *Update, 2026-12-04:* (a) is now
+[fork PR 55](https://github.com/SalazarEspitia/mpl/pull/55) (branch `fix-walk-list-depth`, on main ad125186b), and
+the hazard it removes was reproduced in an MPL program on main and is gone with the branch (FIX-NOTES.md, the update
+at its top).
 
 **Status (2026-12-03).** Upstream `main` didn't take weak cells. It has per-chunk counts of suspect entries
 instead (a concurrent collection keeps any chunk whose count isn't zero), and fork PR 36 now conflicts with it.

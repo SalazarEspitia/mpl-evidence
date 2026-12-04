@@ -8,6 +8,15 @@ D the depth being cleared.
 Code read: `fork/fix-entangled-unpin-depth` 358949955 (fork PR 50) for `decheck.c`, `entanglement-suspects.c`,
 `chunk.c` and `Scheduler.sml`. Nothing was built or run in MPL.
 
+**Update, 2026-12-04.** The hazard below was then reproduced in MPL, by a test program that is not in this
+repository: on main ad125186b the reader's write was lost in 200 of 200 rounds per run (a probe counted each step).
+Change (a) is now the fork branch `fix-walk-list-depth` (c9184d549),
+[fork PR 55](https://github.com/SalazarEspitia/mpl/pull/55), and removes it: 0 of 3,200 rounds; a variant with a gap
+of two depths, 0 of 1,000. The program, the commands and the counts are in that PR ("How to reproduce", "Testing").
+An independent review of the branch corrected two points of these notes and added one, each marked below in italics:
+why X stays in place during the walk, the depth-0 exception, and the space the longer entry keeps. This model is of
+main at 300aaf276 with fork PR 36's weak cells: it has no per-chunk suspect counts, which ad125186b has.
+
 ## Result
 
 1. **Change (a) works in the model, with no premise on the scheduler.** (a): `make_entangled` lists a reached
@@ -47,7 +56,7 @@ moved by a local collection while a concurrent reader holds it. It is unpinnable
 collection that includes depth dX. [V: code] Such a collection needs no stolen fork at dX or below on the
 collector's path, which is what the route's floor protects. [I, as in WALK-NOTES.md]
 
-**The hazard in the code today** [I: code reading, not run]. In the code today the walk lists X (dX = 1) at
+**The hazard in the code today** [I: code reading when written; reproduced 2026-12-04, see the update above]. In the code today the walk lists X (dX = 1) at
 u = 2. The entry is then cleared at the join of depth 2. `clear_suspect` sees `ud = 2`, which is not `< 2`, so it
 CASes the suspect bit off. That happens while the fork at depth 1 may still be open. Meanwhile, the down-pointer
 write barrier adds X only if X is not already a suspect (`assign.c`, `if (dd > 0 && !ES_contains(NULL, dst))`).
@@ -62,8 +71,8 @@ A concrete case:
 - R reads `!X = Y` with no check, then `Y.f = Z` with no check. A local collection by the owner may then move Z
   under R.
 
-Under (a) the walk lists X at depth 1, so the bit stays set until the join at depth 1. This is a reading of the
-code, not a run. A probe (below) would show whether it happens.
+Under (a) the walk lists X at depth 1, so the bit stays set until the join at depth 1. This was a reading of the
+code; a probe and a test program later showed every step (update above).
 
 **(a) is right for the runtime** [I]:
 - The entry goes to `HM_HH_getHeapAtDepth(thread, min(u, dX))`. That depth is at most the thread's current depth,
@@ -73,12 +82,22 @@ code, not a run. A probe (below) would show whether it happens.
     waits for the reader.
   - If dX > u, the min is u and nothing changes.
 - X is pinned at that point (`assert(isPinned(new_ptr))`, `:439`), so `HM_getObjptrDepth(new_ptr)` reads the
-  chunk the object stays in.
+  chunk the object stays in. *Corrected 2026-12-04 (the branch's review): the pin is not the reason, since it is at u >= dX,
+  which a collection of dX treats as unpinnable (`tryUnpinWithDepth`; "vacuous" above). X stays in place during the
+  walk because no local collection includes depth dX while the stolen fork at u is open, and the concurrent
+  collector doesn't move objects. The entry goes to the reader's own chain at dX (for a thief, a fresh heap merged
+  into X's chain at the joins), and the joins carry it to the dX-join. "X's heap is a common ancestor" holds for an
+  object reached without an earlier entanglement; one reached through an earlier entanglement may be on another
+  branch, its depth read while that branch joins, but the list depth is still at most u, so its bit is never
+  cleared earlier than without (a).*
 - The pin is left unchanged, at `min(old, u)`. Lowering it to dX would change nothing for a mutable object: both
   values are `>= dX`, so both are unpinnable, and the clear's test gives the same answer at D = dX. It would
   matter only if applied to immutable objects. There it feeds `:420`'s depth for the recursion and could keep
   objects of a third thread pinned longer.
-- For depth 0 (the global heap) the sketch keeps u, as PR 50 does for the root (`:489-491`).
+- For depth 0 (the global heap) the sketch keeps u, as PR 50 does for the root (`:489-491`). *Added 2026-12-04
+  (the branch's review): in the C code the suspect bit of a depth-0 object has no effect, since the barriers never manage a
+  read through a depth-0 holder (`assign.c:18`, `:47`, `:208` at ad125186b), so the early clear there loses
+  nothing; the depth-0 hazard is that exemption, with or without a walk.*
 
 **(b) as stated is wrong for the runtime** [I]. The grain's test is `pinType == PIN_ANY && ud < lenOutput`
 (`entanglement-suspects.c:282`). Comparing also with dX leaves two choices:
@@ -164,13 +183,16 @@ pairs × 4 settings, and `results-fix.txt` has all 36 results. All runs are exha
     `Assignable_readBarrier` take the `decheck` path. That is the cost of correctness, not overhead.
   - A collection that includes depth dX walks one more entry, as it would for the write barrier's entry.
   - The chunk's suspect count (upstream main's PR 278) stays above zero longer. A chunk holding a pinned or live
-    suspect is not freed in either case.
+    suspect is not freed in either case. *Added 2026-12-04 (the branch's review): if X dies before the dX-join, its chunk is
+    still kept from a concurrent collection until then (`concurrent-collection.c:1030` at ad125186b), where without
+    (a) it was released at the u-join: at most one chunk per listed object, as for the write barrier's entries.*
 - **Under MaPLe's cost model**: (a) adds O(1) work per entangled object listed and no span. That cost is charged
   to the reading task's entanglement management, which is already outside the disentangled bounds. [I]
 
 ## What remains
 
-- **A test.** No MPL program was run. The hazard in the code today and the effect of (a) were both found by
+- **A test.** *Done 2026-12-04 (update at the top): reproduced on main, removed by (a).* When written: no MPL
+  program was run. The hazard in the code today and the effect of (a) were both found by
   reading the code. A probe would test them:
   - In `make_entangled`, count entries with `unpinDepth > HM_getObjptrDepth(new_ptr)`.
   - In `clear_suspect`/`clear_suspect_par_safe`, count bits cleared for objects whose depth is below D.

@@ -39,11 +39,14 @@
 
     The root of [make_entangled]'s walk gets an entangled entry when its pin kind changes,
     unless it was [PIN_DOWN] at 1 ([decheck.c:410], [:425], [:505]).  A [PIN_ANY] root whose
-    unpin depth is lowered gets none.  [rrule] picks that rule ([RCode]) or one that adds the
-    entry whenever the root is managed ([RFixed]); [RFixed] is a candidate change, not
-    implemented.  The walk's other objects get no entry ([decheck.c:410], [:416]).
+    unpin depth is lowered gets none.  [rrule] picks that rule ([RCode]), one that adds the
+    entry whenever the root is managed ([RFixed], the first commit of the fork branch
+    [fix-root-entry-rfixed]), or [RCode]'s entry and also one whenever the walk leaves the
+    root pinned below its depth ([RGuard], that branch after its review of 2026-12-04).
+    The walk's other objects get no entry ([decheck.c:410], [:416]).
 
-    G, as proved here ([G_collect], [G_pinned_live]): with PR 45's rule and [RFixed], a
+    G, as proved here ([G_collect], [G_pinned_live]): with PR 45's rule and [RFixed] or
+    [RGuard] (any root rule but [RCode]), a
     local collection never moves, unpins or frees an object in its scope that is pinned
     below its depth (unpin depth < the depth of its heap); and no free of any kind frees
     such an object's chunk.  G's other half ([G_other_half], [kp_kept]): every object pinned
@@ -61,8 +64,10 @@ From WCF Require Import Model Invariant Preserve Theorems Runs Cap Walk.
 (** [FMain]: [hierarchical-heap-collection.c:1615] on main 8fc581924.  [FPR45]: fork PR 45. *)
 Inductive frule := FMain | FPR45.
 (** [RCode]: the root's entry as at [decheck.c:425].  [RFixed]: an entry whenever the root
-    is managed and isn't [PIN_DOWN] at 1. *)
-Inductive rrule := RCode | RFixed.
+    is managed and isn't [PIN_DOWN] at 1.  [RGuard] (added 2026-12-04): [RCode]'s entry, and
+    also one when the root's new unpin depth is below its depth, unless it was [PIN_DOWN]
+    at 1 (fix-root-entry-rfixed 076b8f6c2: [pinChange || unpinDepth < depth]). *)
+Inductive rrule := RCode | RFixed | RGuard.
 
 Record xst := mkx {
   bs : state;
@@ -152,8 +157,14 @@ Definition first_call (K : nat -> bool) (a : nat) (pin : option nat) : bool :=
 Definition pin_change (K : nat -> bool) (a : nat) (pin : option nat) : bool :=
   match pin with None => true | Some _ => negb (K a) end.
 
-Definition root_adds (rr : rrule) (K : nat -> bool) (a : nat) (pin : option nat) : bool :=
-  first_call K a pin && match rr with RCode => pin_change K a pin | RFixed => true end.
+(** [nu]: the root's new unpin depth; [d]: the depth of its heap. *)
+Definition root_adds (rr : rrule) (K : nat -> bool) (a : nat) (pin : option nat) (nu d : nat) : bool :=
+  first_call K a pin &&
+  match rr with
+  | RCode => pin_change K a pin
+  | RFixed => true
+  | RGuard => pin_change K a pin || (nu <? d)
+  end.
 
 Definition free_post (s : state) (c : nat) : state :=
   set_chk s (upd (chk s) c (mkchunk (cown (chk s c)) (cdep (chk s c)) Dead (clab (chk s c)))).
@@ -197,7 +208,8 @@ Inductive xstep (rl : frule) (rr : rrule) : xst -> xst -> Prop :=
     stepw sched_sf (bs x) (pin_post (bs x) a o (Some (newpin pin u)) E) ->
     wd (bs x) a = WObj o pin -> cst (chunk_of (bs x) a) = Live -> 1 <= u -> managed (pk x) a pin u ->
     xstep rl rr x (mkx (pin_post (bs x) a o (Some (newpin pin u)) E)
-                       (if root_adds rr (pk x) a pin then (a, None) :: rs x else rs x)
+                       (if root_adds rr (pk x) a pin (newpin pin u) (dep (bs x) a)
+                        then (a, None) :: rs x else rs x)
                        (kupd (pk x) a true) (ed x))
 | X_child x p y o pin v E :
     (** an object the walk at depth [v] reaches through a field of [p], which the walk
@@ -678,8 +690,25 @@ Proof.
 Qed.
 
 
-Lemma root_adds_fixed K a pin : root_adds RFixed K a pin = first_call K a pin.
-Proof. unfold root_adds. apply andb_true_r. Qed.
+(** With [RFixed] or [RGuard], a root left pinned below its depth gets the entry that
+    [first_call] allows. *)
+Lemma root_adds_below rr K a pin nu d :
+  rr <> RCode -> nu < d -> root_adds rr K a pin nu d = first_call K a pin.
+Proof.
+  intros Hr Hl. unfold root_adds. destruct rr; [congruence | apply andb_true_r |].
+  apply Nat.ltb_lt in Hl. rewrite Hl, orb_true_r. apply andb_true_r.
+Qed.
+
+(** With [RGuard], a root in a heap at depth 1 gets an entry only where [RCode] gives one (on
+    a pin-type change): no unpin depth (at least 1) is below depth 1.  So the debug assertion
+    after the entry ([decheck.c:429] on main) runs in [RCode]'s cases only. *)
+Theorem guard_root_heap K a pin nu :
+  1 <= nu -> root_adds RGuard K a pin nu 1 = root_adds RCode K a pin nu 1.
+Proof.
+  intros H. unfold root_adds.
+  assert (E : (nu <? 1) = false) by (apply Nat.ltb_ge; exact H).
+  rewrite E, orb_false_r. reflexivity.
+Qed.
 
 (** The write barrier's down pointer.  Holds for either rule. *)
 Lemma xinv_pindown rl x a o pin f E :
@@ -723,22 +752,29 @@ Proof.
     + intros e H. exact H.
 Qed.
 
-(** The root of the walk, with the root rule [RFixed].  Holds for either collection rule. *)
-Lemma xinv_root rl x a o pin u E :
+(** The root of the walk, with the root rule [RFixed] or [RGuard].  Holds for either
+    collection rule. *)
+Lemma xinv_root rl rr x a o pin u E :
+  rr <> RCode ->
   XInv rl x -> stepw sched_sf (bs x) (pin_post (bs x) a o (Some (newpin pin u)) E) ->
   wd (bs x) a = WObj o pin -> cst (chunk_of (bs x) a) = Live -> 1 <= u -> managed (pk x) a pin u ->
   XInv rl (mkx (pin_post (bs x) a o (Some (newpin pin u)) E)
-               (if root_adds RFixed (pk x) a pin then (a, None) :: rs x else rs x)
+               (if root_adds rr (pk x) a pin (newpin pin u) (dep (bs x) a) then (a, None) :: rs x else rs x)
                (kupd (pk x) a true) (ed x)).
 Proof.
-  intros HX Hs Hw Hl Hu Hm. pose proof (x_inv rl x HX) as HI.
-  rewrite root_adds_fixed.
+  intros Hrr HX Hs Hw Hl Hu Hm. pose proof (x_inv rl x HX) as HI.
   apply (xinv_pin rl x a o pin); auto.
   - exact (inv_stepw _ _ HI Hs).
   - intros ud ->. exists (Nat.min ud u). simpl. split; [reflexivity | lia].
-  - intros y g H. destruct (first_call (pk x) a pin); [right|]; exact H.
+  - intros y g H. destruct (root_adds rr (pk x) a pin (newpin pin u) (dep (bs x) a)); [right|]; exact H.
   - intros z Hz Hk. unfold kupd. apply Nat.eqb_neq in Hz. rewrite Hz. exact Hk.
-  - intros Hpa. destruct (first_call (pk x) a pin) eqn:Ef.
+  - intros Hpa.
+    (* the root is pinned below its depth after the step, so the rule adds the entry *)
+    assert (Hlt : newpin pin u < dep (bs x) a).
+    { destruct Hpa as [ud [E1 H1]]. rewrite pin_pinof, Nat.eqb_refl in E1. injection E1 as <-.
+      unfold dep, chunk_of, pin_post in *. simpl in H1. exact H1. }
+    rewrite (root_adds_below rr (pk x) a pin _ _ Hrr Hlt).
+    destruct (first_call (pk x) a pin) eqn:Ef.
     + apply kp_ent; simpl; [left; reflexivity | unfold kupd; rewrite Nat.eqb_refl; reflexivity].
     + (* [PIN_DOWN] at 1: no entry ([decheck.c:505]); its down-pointer entry stays *)
       unfold first_call in Ef. destruct pin as [[|[|k]]|]; try discriminate.
@@ -1035,11 +1071,11 @@ Qed.
 
 End XCollect.
 
-(** ** The invariant holds, with PR 45's rule and [RFixed] *)
+(** ** The invariant holds, with PR 45's rule and [RFixed] or [RGuard] *)
 
-Theorem xinv_step x x' : XInv FPR45 x -> xstep FPR45 RFixed x x' -> XInv FPR45 x'.
+Theorem xinv_step rr x x' : rr <> RCode -> XInv FPR45 x -> xstep FPR45 rr x x' -> XInv FPR45 x'.
 Proof.
-  intros HX H.
+  intros Hrr HX H.
   destruct H as [x L Hs | x t Ht | x t c Ht Hc Ho | x t p b Ht | x t t' p Ht Ht'
                 | x t p b Ht Hn Hout | x p c q Hp Hc Hout | x a o pin f E Hs Hw Hl
                 | x a o pin u E Hs Hw Hl Hu Hm | x p y o pin v E Hs Hw Hl Hne Hp Hkp Hm Hcase
@@ -1059,52 +1095,52 @@ Proof.
   - apply xinv_free; auto.
 Qed.
 
-Theorem xinv_reach x : xreachable FPR45 RFixed x -> XInv FPR45 x.
-Proof. intros H. induction H; [apply xinv_init | eapply xinv_step; eauto]. Qed.
+Theorem xinv_reach rr x : rr <> RCode -> xreachable FPR45 rr x -> XInv FPR45 x.
+Proof. intros Hrr H. induction H; [apply xinv_init | eapply xinv_step; eauto]. Qed.
 
 (** ** G *)
 
 (** No free of any kind frees the chunk of an object pinned below its depth. *)
-Theorem G_pinned_live x y :
-  xreachable FPR45 RFixed x -> pb (bs x) y -> cst (chunk_of (bs x) y) = Live.
-Proof. intros Hr Hp. exact (proj1 (x_G _ _ (xinv_reach x Hr) y Hp)). Qed.
+Theorem G_pinned_live rr x y :
+  rr <> RCode -> xreachable FPR45 rr x -> pb (bs x) y -> cst (chunk_of (bs x) y) = Live.
+Proof. intros Hrr Hr Hp. exact (proj1 (x_G _ _ (xinv_reach rr x Hrr Hr) y Hp)). Qed.
 
 (** G's other half: every object pinned below its depth is reached from the remembered set,
     by an entry or through walk edges from one. *)
-Theorem G_other_half x y : xreachable FPR45 RFixed x -> pb (bs x) y -> kp FPR45 x y.
-Proof. intros Hr Hp. exact (proj2 (x_G _ _ (xinv_reach x Hr) y Hp)). Qed.
+Theorem G_other_half rr x y : rr <> RCode -> xreachable FPR45 rr x -> pb (bs x) y -> kp FPR45 x y.
+Proof. intros Hrr Hr Hp. exact (proj2 (x_G _ _ (xinv_reach rr x Hrr Hr) y Hp)). Qed.
 
 (** ... and so every collection whose scope holds it keeps it. *)
-Theorem G_kept x T m cp up y :
-  xreachable FPR45 RFixed x -> collect_pre (bs x) T m cp up -> pb (bs x) y ->
+Theorem G_kept rr x T m cp up y :
+  rr <> RCode -> xreachable FPR45 rr x -> collect_pre (bs x) T m cp up -> pb (bs x) y ->
   infrom (bs x) T m y = true -> kept FPR45 x T m y.
 Proof.
-  intros Hr Hpre Hp Hif. pose proof (xinv_reach x Hr) as HX.
-  exact (kp_kept _ x T m cp up y HX Hpre (G_other_half x y Hr Hp) Hp Hif).
+  intros Hrr Hr Hpre Hp Hif. pose proof (xinv_reach rr x Hrr Hr) as HX.
+  exact (kp_kept _ x T m cp up y HX Hpre (G_other_half rr x y Hrr Hr Hp) Hp Hif).
 Qed.
 
 (** G: a local collection neither moves, nor unpins, nor frees an object pinned below its
     depth, in its scope or not. *)
-Theorem G_collect x T m cp up fate y :
-  xreachable FPR45 RFixed x -> collect_pre (bs x) T m cp up ->
+Theorem G_collect rr x T m cp up fate y :
+  rr <> RCode -> xreachable FPR45 rr x -> collect_pre (bs x) T m cp up ->
   (forall z, kept FPR45 x T m z -> fate (ach (bs x) z) = Live) ->
   pb (bs x) y ->
   ~ In y cp /\ ~ In y up /\ wd (collect_post (bs x) T m cp up fate) y = wd (bs x) y /\
   cst (chunk_of (collect_post (bs x) T m cp up fate) y) = Live.
 Proof.
-  intros Hr Hpre Hkeep Hp. pose proof (xinv_reach x Hr) as HX.
+  intros Hrr Hr Hpre Hkeep Hp. pose proof (xinv_reach rr x Hrr Hr) as HX.
   destruct (xc_pinned _ x T m cp up HX Hpre y Hp) as [Y1 [Y2 [Y3 Y4]]].
   destruct (xc_old x T m cp up fate y Y1 Y2 Y3 Y4) as [Ew [_ [_ Ec]]].
   split; [exact Y3|]. split; [exact Y4|]. split; [exact Ew|]. rewrite Ec.
-  destruct (infrom (bs x) T m y) eqn:Hif; [|exact (G_pinned_live x y Hr Hp)].
-  apply Hkeep. exact (G_kept x T m cp up y Hr Hpre Hp Hif).
+  destruct (infrom (bs x) T m y) eqn:Hif; [|exact (G_pinned_live rr x y Hrr Hr Hp)].
+  apply Hkeep. exact (G_kept rr x T m cp up y Hrr Hr Hpre Hp Hif).
 Qed.
 
 (** EBR's frees meet premise C: a retired chunk holds no object pinned below its depth. *)
-Corollary G_retired x c y :
-  xreachable FPR45 RFixed x -> cst (chk (bs x) c) = Retired -> ach (bs x) y = c -> ~ pb (bs x) y.
+Corollary G_retired rr x c y :
+  rr <> RCode -> xreachable FPR45 rr x -> cst (chk (bs x) c) = Retired -> ach (bs x) y = c -> ~ pb (bs x) y.
 Proof.
-  intros Hr Hc Ha Hp. pose proof (G_pinned_live x y Hr Hp) as Hl.
+  intros Hrr Hr Hc Ha Hp. pose proof (G_pinned_live rr x y Hrr Hr Hp) as Hl.
   unfold chunk_of in Hl. rewrite Ha, Hc in Hl. discriminate.
 Qed.
 
@@ -1113,15 +1149,15 @@ Qed.
     An entry of a suspect list (not a taken clear set's input) whose object is in the
     collection's scope, in a list the collection doesn't walk: its object is pinned below
     its depth ([good], Invariant.v, with C4), so its chunk stays. *)
-Theorem free_unwalked x T m cp up fate l e :
-  xreachable FPR45 RFixed x -> collect_pre (bs x) T m cp up ->
+Theorem free_unwalked rr x T m cp up fate l e :
+  rr <> RCode -> xreachable FPR45 rr x -> collect_pre (bs x) T m cp up ->
   (forall z, kept FPR45 x T m z -> fate (ach (bs x) z) = Live) ->
   In (l, e) (ents (bs x)) -> lk l <> KCS -> walkedb T m l = false ->
   infrom (bs x) T m (ea e) = true ->
   pb (bs x) (ea e) /\ cst (chunk_of (collect_post (bs x) T m cp up fate) (ea e)) = Live.
 Proof.
-  intros Hr Hpre Hkeep Hin Hk Hw Hif.
-  pose proof (xinv_reach x Hr) as HX. pose proof (x_inv _ _ HX) as HI.
+  intros Hrr Hr Hpre Hkeep Hin Hk Hw Hif.
+  pose proof (xinv_reach rr x Hrr Hr) as HX. pose proof (x_inv _ _ HX) as HI.
   set (s := bs x) in *.
   assert (Hif' := Hif). unfold infrom, in_from in Hif'.
   apply andb_true_iff in Hif' as [Hif' H4]. apply andb_true_iff in Hif' as [Hif' H3].
@@ -1151,5 +1187,5 @@ Proof.
   assert (Hpb : pb s (ea e)).
   { exists ud. split; [unfold pinof; rewrite Hwd; reflexivity | unfold dep; lia]. }
   split; [exact Hpb|].
-  exact (proj2 (proj2 (proj2 (G_collect x T m cp up fate (ea e) Hr (conj AT (conj Hnb (conj Hsc Hcp))) Hkeep Hpb)))).
+  exact (proj2 (proj2 (proj2 (G_collect rr x T m cp up fate (ea e) Hrr Hr (conj AT (conj Hnb (conj Hsc Hcp))) Hkeep Hpb)))).
 Qed.
