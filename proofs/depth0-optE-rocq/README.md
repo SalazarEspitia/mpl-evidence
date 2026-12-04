@@ -22,8 +22,10 @@ line numbers below are 7ecbbee07's.
 model:
 - `chunk.c` and `hierarchical-heap-collection.c` gained per-chunk counts of suspect entries (set to 0 when a chunk
   is made, asserted 0 when it's freed, kept up to date by `copySuspect`), and `copySuspect` gained a test for an
-  object pinned in a chunk the collection frees. Before the boot there is no suspect entry (J3), so the counts stay
-  0 and `copySuspect` never runs.
+  object pinned in a chunk the collection frees. Before the boot there is no suspect entry (A4; the write barrier's
+  `ES_add` is in the cross-heap branch that J2 excludes), so the counts stay 0 and `copySuspect` never runs. The new
+  debug assertion that a freed chunk has no suspect entry (`chunk.c:189` on main) now checks this on every chunk a
+  collection of H frees.
 - `hierarchical-heap.c`: `mergeCompletedCCs` reads a concurrent collection's state with an acquire load. There is
   no concurrent collection before the boot.
 
@@ -148,7 +150,10 @@ runtime state can't derive.
   ordered processor (arm64) a waiting processor could see the flag first; its `__sync_add_and_fetch` (`:34`, `:26`
   on main) would then be overwritten by the store of 1, and start-up would hang. This is `main`'s code, not E's.
   SalazarEspitia/mpl [PR 40](https://github.com/SalazarEspitia/mpl/pull/40) makes the flag a release store and an
-  acquire load. It is a robustness fix: no run has shown the hang, and a stress test of the sequence lost no
+  acquire load, and also reads the count with acquire in `Proc_isInitialized`: that second load is the one the
+  model's `bb_view` relies on (a processor that runs has seen the full count). With PR 40 the plain `bootStarted`
+  flag also gets a happens-before edge from processor 0's write to the others' reads; the model covers it with
+  `view_ok` instead. It is a robustness fix: no run has shown the hang, and a stress test of the sequence lost no
   increment in 800,000 trials.
 
 ## How the model relates to the C

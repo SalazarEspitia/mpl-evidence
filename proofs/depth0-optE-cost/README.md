@@ -3,7 +3,7 @@
 A cost and space layer on the level-1 model of **design E** for MPLLang/mpl issue
 [115](https://github.com/MPLLang/mpl/issues/115), in [`../depth0-optE-rocq/`](../depth0-optE-rocq/) (read its README
 first). It proves the written proof's claim **S8**: the collections the policy starts before the boot cost
-O(A + G·A/m) together, A the bytes allocated, and size(H) stays within (1 + r)·S + (4/3)·U + m + C, S the size of H
+O(A + G·A/m) together, A the counted allocation (whole chunks, so at least the bytes the program asked for), and size(H) stays within (1 + r)·S + (4/3)·U + m + C, S the size of H
 after the last collection. It also
 proves that every run of level 1 lifts to these layers, adds the IntInf chunk free, and bounds what one runtime
 call adds. The level-1 model isn't changed: these files import its modules and use its J5,
@@ -43,10 +43,19 @@ for the space bounds).
     counter, so they never weaken the bound for the others; they aren't bounded themselves (limit L3).
 - **The space (r ≥ 1).** In every state, size(H) ≤ (1 + r)·S + (4/3)·U + m + C. During a collection, from-space
   plus to-space ≤ that bound + S′, S′ the survivors of that collection. Between collections,
-  size(H) = S + a + U exactly.
+  size(H) = S + a + U exactly. **U isn't bounded by S or by A**, and while S + U > 3a the trigger says "don't
+  collect" (`hierarchical-heap.c:1395-1403`), so grown stacks delay collections. A test on E's build
+  ([`stackgrow/`](stackgrow/), 2026-12-03, macOS arm64): a program that recursed 1M frames deep and
+  then allocated a 1M-element list, in rounds, levelled off at 304 MB peak RSS from 20 to 50 rounds, against
+  157 MB without the recursion; `main`, which collects nothing before the boot, reached 1.0 GB at 50 rounds. Before
+  the boot a program can't make threads of its own (`MLton.Thread.switch` is unsupported), and calls from C reused
+  one stack in the test, so U stays within a small multiple of the deepest stack [inferred from the code and the
+  test]. The same rule applies to local collections after the boot, on `main` too.
 - **Completeness against level 1.** Every run of level 1 before the boot with sizes given to its chunks lifts to a
   run of the cost layer, and of the space layer, with the same state and the counters as these layers define them,
-  under the named hypotheses below. So the bounds hold for those runs. The hypotheses aren't contradictory: a start
+  under the named hypotheses below. So the bounds hold for those runs: the work bound in full; the space bound with
+  C counting every chunk added since the last collection, since the lifted run has no checks (the bound
+  C ≤ cs + 3·ca is proved for the call layer, which no level-1 run is lifted into yet). The hypotheses aren't contradictory: a start
   satisfies them (one processor, `init_state 1`, every chunk a block).
 - **The IntInf chunk free.** With the free of an oversized IntInf chunk as a step: J1 to J5 hold after it, and the
   work and space bounds hold with A taken net of the frees.
@@ -234,3 +243,4 @@ level 1's build.
 | `IntInf.v` | the IntInf free on level 1's state (`ifree`), J1 to J5 after it, the layers with the free (`ixstep`, `iystep`), their bounds, the equality without frees, and the counterexample with them |
 | `Calls.v` | the runtime calls as steps over the space layer with the free (`zstep`), C as the call's additions, its bound, the space bound with it, the equality, and a run |
 | `AssumptionsExt.v` | `Print Assumptions` for the 31 theorems of the extensions |
+| `stackgrow/` | the stack-growth test on E's build and `main`: two SML programs, a C file, the results (2026-12-03) |
