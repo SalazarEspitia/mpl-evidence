@@ -7,27 +7,27 @@ duplicated here: E's level-1 model is used as it is published.
 
 ## In short
 
-- Sam's words fix a mechanism (the local collector, run sequentially, at depth 0, only while no scheduler runs,
+- The maintainer's words on issue 115 fix a mechanism (the local collector, run sequentially, at depth 0, only while no scheduler runs,
   with a small change to the local GC code) and a target (sequential code before the scheduler is initialized).
 - The **smallest design that meets the mechanism literally is S**: fork PR 23 (design A) without its scan of the
   other depth-0 heaps, plus one flag write in `copyThreadWithHeap` that ends root-heap collections at the first
   thread copy. Sketch: +184 −45 in 8 runtime files, uncompiled [I]; A is +334 −81, E +492 −110 [V].
 - **S is proved** at the level of `depth0-optE-rocq` (a Rocq model of the design): safety, the phase, and E's work
   and space bounds, all inside the collecting phase. 37 theorems, all closed under the global context [V].
-- **S doesn't reach Sam's target.** A program that links the scheduler makes its C-call and signal handler
+- **S doesn't reach that target.** A program that links the scheduler makes its C-call and signal handler
   threads at basis initialization, each with a depth-0 heap whose stack points into the root heap. S's phase ends
   there, before the first line of user code, so S never collects in such a program. S helps only programs with
   no scheduler, no `_export`, no signal handler and no `MLton.Thread`.
-- So the idea Sam answered ("the full root set and `minDepth == 0`") isn't sound on its own in his own target
-  case: something must handle the other depth-0 heaps. A scans them (work not bounded by live data), D scans
+- So the idea in our 2026-11-21 comment ("the full root set and `minDepth == 0`") isn't enough on its own for that
+  target case: something must handle the other depth-0 heaps. A scans them (work not bounded by live data), D scans
   them and stops at the first callback (a cliff; not built, not proved), B registers them (basis change), E
   removes them (thread switching changes).
 - **E against the constraints:** it meets sequential, reuse, "only before the boot", and its change to the local
   GC code is about S's size and half of A's. It departs in changing thread switching, thread creation and the
   signal handler's enter and leave (243 of its 492 added lines), and after the boot a thread made before it gets
-  its heap at its first run. That is the question asked on 2026-11-26, still unanswered.
+  its heap at its first run. Whether that is acceptable is the question in our 2026-11-26 comment.
 
-## 1. Sam's constraints, from his words
+## 1. The constraints, from the maintainer's words
 
 Sources [V, `gh issue view 115 -R MPLLang/mpl --comments`, read 2026-12-03]:
 
@@ -37,7 +37,7 @@ Sources [V, `gh issue view 115 -R MPLLang/mpl --comments`, read 2026-12-03]:
 - 2026-11-21, after upstream PR 258: "the only remaining issue is sequential code that runs prior to initializing the
   scheduler. I think the idea of reusing the local collector at depth 0 could work! Hopefully it would only
   require a small change to the local GC code."
-- The idea he answered (our comment, 2026-11-21): "run the existing local collector at depth 0, but only while no
+- The idea the reply answered (our comment, 2026-11-21): "run the existing local collector at depth 0, but only while no
   scheduler is running (no deque registered) ... It would need the full root set (the globals) and
   `minDepth == 0` in that state only. Once the scheduler has booted, depth 0 would stay as it is now."
 
@@ -46,12 +46,12 @@ Sources [V, `gh issue view 115 -R MPLLang/mpl --comments`, read 2026-12-03]:
 | C1 | The collection is sequential: one thread, no concurrent phase | "a simple sequential algorithm" (2020) |
 | C2 | It is the existing local collector, not a new one | "reusing the local collector at depth 0" |
 | C3 | The change to the local GC code is small (a hope, not a condition) | "Hopefully it would only require a small change to the local GC code" |
-| C4 | Depth 0 is collected only while no scheduler runs | "only while no scheduler is running (no deque registered)", "in that state only" (the idea he agreed to) |
+| C4 | Depth 0 is collected only while no scheduler runs | "only while no scheduler is running (no deque registered)", "in that state only" (the idea the reply answered) |
 | C5 | After the boot, depth 0 is as on `main` | "Once the scheduler has booted, depth 0 would stay as it is now" (same) |
 | C6 | The target: sequential code that runs before the scheduler is initialized, in a program that then initializes it | "the only remaining issue is sequential code that runs prior to initializing the scheduler" |
 
-What his words don't say: anything about callbacks from C, signal handlers or thread copies before the boot;
-whether thread switching may change; whether the basis may change. The idea he answered didn't mention the other
+What the words don't say: anything about callbacks from C, signal handlers or thread copies before the boot;
+whether thread switching may change; whether the basis may change. Our comment's idea didn't mention the other
 depth-0 heaps either (`depth0-lgc.md` 2.4 calls it "the assumption the comment missed").
 
 ## 2. The designs against the constraints
@@ -149,7 +149,7 @@ whitespace); `hierarchical-heap-collection.c` +92 −40. Without the two optiona
   run before the boot reach 11 other heaps (4 signal handler, 4 C-call handler, 3 initial threads). In `loop` and
   `live`, which don't link the scheduler, no other heap exists.
 
-So S misses C6, the one case Sam's 2026-11-21 reply names. It covers the wider sentence of 2020 only for programs
+So S misses C6, the one case the 2026-11-21 reply names. It covers the wider sentence of 2020 only for programs
 that never load `fork-join.mlb` and use no `_export`, signal handler or thread.
 
 **By how much** [I: after its phase S is `main`; `main`'s and E's figures are V in `issue-115-depth0-size.md`,
@@ -256,19 +256,19 @@ happen. Collection: E's `collect_keeps_reachable`, `collect_frees`, `col_objs_Q`
 its Stdlib. Last run [V]: 26 s wall on a shared machine (10 s user), "closed under the
 global context: 37 of 37 (expected 37)", "check: OK".
 
-## 6. E against Sam's constraints
+## 6. E against the constraints
 
 - **C1, C2, C4: met.** E collects with `HM_HHC_collectLocal`, on the one thread that runs, only before the boot
   [V `S4_collect_only_before_boot`, `S5_no_root_collection_after_boot`].
 - **C3: met as well as by any design.** E's change to the collector files is +130 −48, against S's +95 −42 and
   A's +241 −78 [V]. E's collector path is S's: one heap, the full root set, no other heap scanned.
 - **C6: met, and more.** E also collects what callbacks, signal handlers and copied threads allocate before the
-  boot, which Sam's words don't ask for.
+  boot, which the constraints don't ask for.
 - **Where E departs:**
   1. It changes code outside the local GC: thread switching hands the heap over (`switch-thread.c` +120 −2),
      threads made before the boot get no heap (`new-object.c` +91 −3, `copy-thread.c` +7 −1), and the signal
      handler's enter and leave lose their heap swap before the boot (`handler.c` +25 −51). That is 243 of its 492
-     added lines [V]. Sam's words neither ask for this nor exclude it; the comment of 2026-11-26 asks him.
+     added lines [V]. The constraints neither ask for this nor exclude it; our comment of 2026-11-26 asks about it.
   2. **C5 isn't met literally.** Depth 0 isn't collected after the boot, as now. But a thread made before the
      boot gets its heap, with a copy of its stack, at its first run after it instead of at creation, and the
      switches, the copy and `GC_HH_setDepth` each load a flag [V, the review of E (private notes); heaps in use after the boot
@@ -276,9 +276,9 @@ global context: 37 of 37 (expected 37)", "check: OK".
   3. Before the boot an object whose address C keeps across a callback can move. Under S it can't, since no
      callback runs while S collects.
 - **Read plainly:** E isn't what the sentence "reuse the local collector at depth 0 ... `minDepth == 0` in that
-  state only" describes; S is, and S is useless for the case Sam cares about. E is the design that makes that
-  sentence true where it matters, by making the state it assumes (one heap) hold. Whether the price, thread
-  switching before the boot, is acceptable is his call.
+  state only" describes; S is, and S doesn't cover the case C6 names. E makes that sentence hold in that case by
+  making the state it assumes (one heap) hold. Whether the price, thread switching before the boot, is acceptable
+  is for the maintainers to decide.
 
 ## Files
 
