@@ -1,0 +1,45 @@
+(** * Which axioms the theorems rest on.  `make` prints this into assumptions.log and fails
+    unless every theorem below is closed under the global context. *)
+
+From PCR Require Import Model Invariant Theorems Runs Exn.
+
+(* the invariant *)
+Print Assumptions inv_step.
+Print Assumptions inv_reach.
+Print Assumptions inv_init.
+(* what it gives, with the route and PR 278 *)
+Print Assumptions P1_reach.
+Print Assumptions count_exact.
+Print Assumptions no_underflow.
+Print Assumptions window_out_of_scope.
+Print Assumptions lgc_free_zero.
+Print Assumptions cc_free_no_entry.
+Print Assumptions floor_nested.
+Print Assumptions floor_lifo.
+Print Assumptions floor_restored.
+(* runs *)
+Print Assumptions main_window_P1.
+Print Assumptions main_free_nonzero.
+Print Assumptions main_drift_cc.
+Print Assumptions nokeep_cc.
+Print Assumptions route_run.
+Print Assumptions route_window_floor.
+(* exceptions between the floor's set and its restore (Exn.v) *)
+Print Assumptions exn_reach.
+Print Assumptions exn_inv.
+Print Assumptions exn_P1.
+Print Assumptions exn_count_exact.
+Print Assumptions exn_no_underflow.
+Print Assumptions exn_window_out_of_scope.
+Print Assumptions exn_lgc_free_zero.
+Print Assumptions exn_cc_free_no_entry.
+Print Assumptions exn_floor_nested.
+Print Assumptions exn_abandoned_stay.
+Print Assumptions exn_floor_stays.
+Print Assumptions exn_abandon_floor.
+Print Assumptions exn_handler_abandon.
+Print Assumptions exn_handler_restore.
+Print Assumptions exn_handler_base.
+Print Assumptions exn_restore_run.
+Print Assumptions exn_keep_run.
+Print Assumptions exn_early_restore_free_nonzero.
