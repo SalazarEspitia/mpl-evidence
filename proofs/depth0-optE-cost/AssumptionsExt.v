@@ -1,7 +1,7 @@
-(** * Which axioms the extensions rest on (Complete.v, IntInf.v, Calls.v).  `make` prints this
+(** * Which axioms the extensions rest on (Complete.v, IntInf.v, Calls.v, CallLift.v).  `make` prints this
     into assumptions-ext.log and fails unless every theorem is closed under the global context. *)
 
-From D0C Require Import Complete IntInf Calls.
+From D0C Require Import Complete IntInf Calls CallLift.
 
 (* Goal 1: the layers are complete against level 1 *)
 Print Assumptions chunks_monotone.
@@ -37,3 +37,14 @@ Print Assumptions S8_space_calls.
 Print Assumptions S8_space_calls_caps.
 Print Assumptions calls_space_equality.
 Print Assumptions calls_intinf_run.
+(* Goal 4: the call-labelled lift, and the bound on C for level-1 runs *)
+Print Assumptions zstep_ystep.
+Print Assumptions zreach_C_exact.
+Print Assumptions lcrun_srun.
+Print Assumptions lift_calls.
+Print Assumptions lift_calls_C.
+Print Assumptions lift_calls_space.
+Print Assumptions lift_calls_space_caps.
+Print Assumptions lcrun_adds_in_H.
+Print Assumptions lift_calls_space_caps_now.
+Print Assumptions calls_lift_run.
