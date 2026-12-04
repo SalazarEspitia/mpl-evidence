@@ -1,0 +1,86 @@
+--- check-orig.py	2026-12-03 19:05:50
++++ check.py	2026-12-03 19:07:10
+@@ -49,7 +49,7 @@
+ # state = (phase, blocks, reach, lists, frames, sc, held, floor, ccJ, bud, lgcseq, restored)
+ PH, BL, RE, LS, FR, SC, HE, FL, CJ, BU, LQ, RS = range(12)
+ BUDN = ['lgc', 'tadd', 'wbe', 'drop', 'eread', 'ealloc', 'eadd',
+-        'pclear', 'sclear', 'nest', 'ccj']
++        'pclear', 'sclear', 'nest', 'ccj', 'walk', 'walkpin']
+ BI = {n: i for i, n in enumerate(BUDN)}
+ PT, PH_ = 0, 1   # processors T, H
+ 
+@@ -244,6 +244,8 @@
+                 out.extend(self.tadd(st))
+                 if c['wbe'] and ph == 0 and budget(st, 'wbe') > 0:
+                     out.extend(self.wbe(st))
++                if c['walk'] and ph == 0:
++                    out.extend(self.walk(st))
+                 out.extend(self.start_clear(st, d, nested=False))
+                 if ph == 0 and not c['solo']:
+                     out.append(self.join(st))
+@@ -334,6 +336,40 @@
+                                    pin=pin))
+         return out
+ 
++    def walk(self, st):
++        """make_entangled's walk (decheck.c:417-421 on fork/fix-entangled-unpin-depth),
++        added for WALK-NOTES.md.  T, before the join this model starts after,
++        read an immutable object of a stolen sibling at depth 3; the fork that
++        separates them is at depth 2, so the capped depth is u = 2.  The walk
++        reaches an ancestor object Y at depth 1 through an up pointer:
++        'walk': Y not a suspect: pinned PIN_ANY at min(old, 2) (:413), entry in
++                T's list at depth 2 (:448-451), deeper than Y.
++        'walkpin': a second walk, from a root pinned at 1 (PIN_DOWN from the
++                depth-1 heap, :509), reaches Y again: Y is a suspect, so only
++                its unpin depth goes down to 1 (:413, pin.c:99-104)."""
++        out = []
++        for oid, r in enumerate(st[RE]):
++            if not r:
++                continue
++            loc = find_header(st[BL], oid)
++            if loc is None:
++                continue
++            b, s = loc
++            bl = st[BL][b]
++            if bl[1] != 'A':
++                continue
++            w = bl[4][s]
++            if not w[2] and budget(st, 'walk') > 0:
++                pin = 2 if (w[3] == 0 or w[3] > 2) else w[3]
++                out.append(self.es_add(spend(st, 'walk'), b, s, oid, LI['T2'],
++                                       'T: entangled read, the walk reaches o%d at depth 1: pinned PIN_ANY at %d, entry at depth 2 (decheck.c:412, :448-451)' % (oid, pin),
++                                       pin=pin))
++            if w[2] and (w[3] == 0 or w[3] > 1) and budget(st, 'walkpin') > 0:
++                s1 = spend(st, 'walkpin')
++                s2 = rep(s1, BL, set_word(s1[BL], b, s, ('H', oid, True, 1)))
++                out.append(('T: a second walk (root pinned at 1) reaches o%d, a suspect already: unpin depth -> 1, no new entry (decheck.c:412, :448)' % oid, s2, []))
++        return out
++
+     # ---- E
+     def e_actions(self, st):
+         out = []
+@@ -867,7 +903,7 @@
+ BASECFG = dict(slots=2, blocks=5, objs=4, floor0=1, route=False, keep=True, stop=True, ebr=True,
+                solo=False, wbepin=2,
+                G=True, setafter=False, early=False, exn=False, exnmode='none', exnset=False, addwin=False, nestpar=False,
+-               ccA=False, ccE=False, ccT=False, ccJ=False, wbe=False, preset_init='std', bud={})
++               ccA=False, ccE=False, ccT=False, ccJ=False, wbe=False, walk=False, preset_init='std', bud={})
+ 
+ PRESETS = {
+     # the window: T's parallel clear at depth 2, T's collections, a thief
+@@ -899,6 +935,15 @@
+     # before the commit if the floor comes down early
+     'solo': dict(preset_init='solo', blocks=5, objs=3, solo=True, wbe=True, wbepin=1,
+                  bud=dict(lgc=2, pclear=1, sclear=1, drop=1, wbe=1)),
++    # WALK-NOTES.md: solo with the walk in place of assign.c:217 (wbe off)
++    'solo-walk': dict(preset_init='solo', blocks=5, objs=3, solo=True, wbe=False, walk=True,
++                      bud=dict(lgc=2, pclear=1, sclear=1, drop=1, walk=1, walkpin=1)),
++    # the same with E present (T's fork at depth 1 stolen: T cannot collect depth 1)
++    'e-walk': dict(preset_init='solo', blocks=8, objs=3, solo=False, wbe=False, walk=True,
++                   bud=dict(lgc=2, pclear=1, sclear=1, drop=1, walk=1, walkpin=1, eread=1)),
++    # solo with neither source
++    'solo-none': dict(preset_init='solo', blocks=5, objs=3, solo=True, wbe=False, walk=False,
++                      bud=dict(lgc=2, pclear=1, sclear=1, drop=1)),
+     # nesting: the processLoop join clears depth d again, serial or parallel
+     'nest': dict(preset_init='small', blocks=4, objs=2, nestpar=True, addwin=True,
+                  bud=dict(lgc=2, pclear=2, sclear=1, nest=2, tadd=1, drop=1)),
