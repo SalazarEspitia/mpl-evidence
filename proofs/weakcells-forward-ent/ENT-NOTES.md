@@ -17,7 +17,7 @@ fork PR 50); the lines below are the same on both unless said. `assign.c`, `dech
 |---|---|
 | Is ENT a theorem? | **ENT follows from a pointer invariant** (`ent_of_inv`), and so does "no collection copies what another thread holds" (`no_copy_of_inv`). [V: Rocq] **That the invariant holds in every run is not proved**, and with the code **it does not**: |
 | Is ENT true of the code? | **No.** A run of the code reaches a walk whose reached object is pinned deeper than the fork (`ent_false_code`). The same step lets a thread hold an object of a concurrent heap pinned too deep, which a collection then copies while the thread holds it (`hole_root`, `hole_copy`, `hole_dangling`). [V: Rocq, in the model] **Hole 1**, below. |
-| Does one fix close it? | The fix of hole 1 blocks that run (`fix_blocks`). [V: Rocq] **A second hole** breaks the same invariant with the fix in: a `PIN_DOWN` pin downgrades a `PIN_ANY` object, the clear drops its suspect bit, and a concurrent thread reads its field with no barrier (`hole2_root`, `hole2_copy`, `hole2_dangling`, `hole2_breaks_inv_R`). [V: Rocq, in the model] With a second fix the clear keeps the bit in that run (`fix2_keeps_suspect`). [V: Rocq] |
+| Does one fix close it? | The fix of hole 1 blocks that run (`fix_blocks`). [V: Rocq] **A second hole** breaks the same invariant with the fix in: a `PIN_DOWN` pin downgrades a `PIN_ANY` object, the clear drops its suspect bit, and a concurrent thread reads its field with no barrier (`hole2_root`, `hole2_copy`, `hole2_dangling`, `hole2_breaks_inv_R`). [V: Rocq, in the model] With a second fix the clear keeps the bit in that run (`fix2_keeps_suspect`). [V: Rocq] **Correction (2026-12-04): the second fix as first stated is unsound.** It closes hole 2's run but opens another, 13 steps long, which main's code does not have (`fix2-check/`). [V: bounded checker] A sound fix walks the closure again at the lower depth, or keeps two depths (under hole 2). |
 | Do the holes happen in MPL? | Not tested: no MPL program was run. Each step of the two runs was read at the lines given below [V: code]; that real programs can schedule them is [I]. The holes need entanglement through a mutable object and a local collection while the reader still holds the old address. |
 
 `make check`: **86 of 86** theorems closed under the global context (the 71 of `weakcells-forward-lazy` and 15
@@ -136,13 +136,65 @@ depth 2 and holds h' (depth 2); R steals the fork of depth 3 and holds g (depth 
 The run has no write of the last branch, so it is a run with fix 1 too (`hole2_breaks_inv_R`: for any `fx_lb`,
 `INV_R` fails). [V: Rocq]
 
-**Fix 2 (`fx_pk`):** the pin type only goes up (a `PIN_DOWN` request on a `PIN_ANY` object keeps `PIN_ANY` and
-lowers the depth). In the run, at the clear x is `PIN_ANY` at 1 < 3, so the clear moves it to the list of depth 1
-(`entanglement-suspects.c:59-66`) and V's read of its field goes through the barrier (`fix2_keeps_suspect`: the
-guard of `P_unsus` is true for that entry). [V: Rocq] Why `pin.c:103` downgrades at all is not documented in the
-code; the down pointer's own need (`PIN_DOWN` at 1: x may not move while h points to it) is met by `PIN_ANY` at 1
-too, which is the stronger pin. [I] Whether anything relies on the downgrade (for example, a collection that
-unpins `PIN_DOWN` objects differently from `PIN_ANY` ones) was not checked. [I]
+**Fix 2 (`fx_pk`), as first stated:** the pin type only goes up (a `PIN_DOWN` request on a `PIN_ANY` object keeps
+`PIN_ANY` and lowers the depth). In the run, at the clear x is `PIN_ANY` at 1 < 3, so the clear moves it to the list
+of depth 1 (`entanglement-suspects.c:59-66`) and V's read of its field goes through the barrier
+(`fix2_keeps_suspect`: the guard of `P_unsus` is true for that entry). [V: Rocq] That theorem stays true: it is
+about this run only. ~~Why `pin.c:103` downgrades at all is not documented in the code; the down pointer's own need
+(`PIN_DOWN` at 1: x may not move while h points to it) is met by `PIN_ANY` at 1 too, which is the stronger pin.
+[I]~~ Whether anything relies on the downgrade (for example, a collection that unpins `PIN_DOWN` objects
+differently from `PIN_ANY` ones) was not checked. [I]
+
+**Correction (2026-12-04): fix 2 as first stated is unsound, and the struck sentence above is wrong.** `PIN_ANY` at
+1 is not only a stronger pin of x: it also says that what is read from x with no barrier is pinned at 1, and
+`manage_entangled` trusts that and skips the walk. A down-pointer store lowers the depth without walking anything,
+so keeping `PIN_ANY` claims a closure at the lower depth that no walk pinned there. The run below breaks the
+collection's safety with fix 2 as first stated, on `main` with fix 1 (the run has no write of the last branch, so
+fix 1 changes nothing in it); `main` itself passes it. The run is replayed in a bounded checker of a smaller model
+than `Ptr.v` (one pointer field per object, one pin per object as in the header), now in
+[`fix2-check/`](fix2-check/) with the command and its output. [V: bounded checker, replay; V:
+code for each step] It is not a Rocq theorem: `Ptr.v` has no run of it.
+
+The run, 13 steps of the checker (scenario `fix2`). Depths as in hole 2 (MPL's: the main task's heap is 1; the run
+makes nothing at depth 0). The main task M forks A and B (depth 2); A forks T and Z (depth 3); each fork's two sides
+run as separate tasks, as after a steal.
+
+1. M allocates r = `ref _` (depth 1); B holds r. A allocates h = `ref _` (depth 2); Z holds h.
+2. T allocates y, an immutable object, and c = (y) (depth 3), and writes c into h: a down pointer, c pinned
+   `PIN_DOWN` at 2, h a suspect (`assign.c:189-190`, `:208-211`).
+3. Z reads h: entangled at fd(Z, T) = 2 (`assign.c:47`, `:52`, `:66`; `decheck.c:484`). c is not `PIN_ANY`, so
+   the walk runs (`decheck.c:490-492`, `:499-508`): y is pinned `PIN_ANY` at 2, then c (`:414-422`). Z holds c,
+   correctly pinned with its closure.
+4. **T writes c into r** (depth 1): a down pointer, `pinObject(c, 1, PIN_DOWN)` (`assign.c:189-190`). On `main`
+   the depth goes down (2 to 1), so c becomes `PIN_DOWN` at 1 (`pin.c:103`). **With fix 2 as first stated, c stays
+   `PIN_ANY`, now at 1, and y is untouched: `PIN_ANY` at 2.** r becomes a suspect (`assign.c:208-211`).
+5. B reads r: entangled at fd(B, T) = 1. With fix 2, c is `PIN_ANY` at 1, so `manage` is false
+   (`decheck.c:490-492`): no walk, and `ES_add` does nothing for an immutable object (`:515-519`). B holds c.
+6. **B reads c's field with no barrier** (c is immutable) and holds y: T's heap, pinned at 2 > fd(B, T) = 1.
+7. T and Z join; y is now at depth 2 with unpin depth 2, not pinned below its depth, so A's local collection may
+   copy it (as in hole 1, step 5) while B holds the old address. The checker reports the violation here.
+
+On `main`, step 5 finds c `PIN_DOWN` and walks at 1: y is pinned `PIN_ANY` at 1 (`decheck.c:420-422`) and survives
+the join pinned below its depth. [V: bounded checker: `main` and `fix-lb` pass `fix2`, `fix-lb-pk` fails it after
+step 13]
+
+**Why `pin.c:103` downgrades.** With one depth and one type in the header, `PIN_ANY` at u means "the object and
+its barrier-free closure stay until depth u", which only a walk at u makes true (`decheck.c:414-423`). When a
+`PIN_DOWN` request lowers the depth, only the object is pinned at the new depth; the downgrade makes the header
+claim just that, and the next entangled reader, finding `PIN_DOWN`, walks again (`decheck.c:490-492`). [V: checker,
+the effect: `main` passes `fix2`] That this is why the line was written is [I]: the comment at `pin.c:101-102` says
+what the line does, not why. The price is hole 2: the clear reads `PIN_DOWN` as ready and drops the suspect bit
+while a concurrent thread still needs the barrier. With one depth and one type, neither choice at `pin.c:103` is
+right.
+
+**Sound forms of fix 2.**
+
+| form | what | status |
+|---|---|---|
+| (a) one depth, a walk at the lower depth | a `PIN_DOWN` request that would lower the depth of a `PIN_ANY` object is done as a `PIN_ANY` request at the lower depth: `make_entangled` from that object (at `pin.c:103` and the down-pointer branch, `assign.c:189-206`). The type never goes down, and the depth never claims a closure no walk pinned. | [V: bounded checker] with fix 1 on `main`'s rules (`fix-lb-walk`) it passes hole 1, hole 2 and the run above; with the depth-0 special cases off too (`all-fixes`), the exhaustive searches in `fix2-check/` find no violation. Those bounds are small and don't reach 13 steps (fix 2 as first stated passes the smallest of them too), so they only say no short run breaks it. Not in Rocq. Cost [I]: a closure walk at such a store, where `main` changes one header. |
+| (b) two depths | the header keeps "pinned alone until d" (`PIN_DOWN`'s meaning) and "pinned with its closure until a" (`PIN_ANY`'s); each only goes down; the unpin depth is min(d, a). A down-pointer store lowers d only; an entangled read lowers a, by a walk; the clear keeps the suspect bit while a is below the object's depth. | [V: Rocq, in a model not in this repository] the invariant of a redesign with two depths is inductive, and a leaf's collection moves nothing another task holds (12 theorems, no axioms). That model is of a design whose barriers differ from `main`'s elsewhere too, not of MPL's code. Whether the header has room for a second depth was not checked. [I] |
+
+Neither form has been written as MPL code or run in MPL.
 
 ## Premises, before and after
 
@@ -160,9 +212,9 @@ unpins `PIN_DOWN` objects differently from `PIN_ANY` ones) was not checked. [I]
 
 | item | estimate |
 |---|---|
-| **`INV_O` and `INV_R` hold in every run of the layer with both fixes** (then ENT and the collection's safety are theorems). The invariant needs more clauses to be inductive: a `PIN_ANY` closure (what a `PIN_ANY` object at ud reaches with no barrier is at or above ud: the walk pins the immutable part, the suspect bit guards the mutable part), "a suspect stays a suspect while some thread concurrent for it can read it" (ties the suspect bit to the entries and to the clear's depth), and the facts of `Inv`/`LQ` jointly; each of the 21 step cases then needs its proof, the walk by induction on `mkE`. | 3 to 5 days, +/- 2 |
+| **`INV_O` and `INV_R` hold in every run of the layer with both fixes** (correction, 2026-12-04: with fix 2 in a sound form, (a) or (b) under hole 2; as first stated it breaks them) (then ENT and the collection's safety are theorems). The invariant needs more clauses to be inductive: a `PIN_ANY` closure (what a `PIN_ANY` object at ud reaches with no barrier is at or above ud: the walk pins the immutable part, the suspect bit guards the mutable part), "a suspect stays a suspect while some thread concurrent for it can read it" (ties the suspect bit to the entries and to the clear's depth), and the facts of `Inv`/`LQ` jointly; each of the 21 step cases then needs its proof, the walk by induction on `mkE`. | 3 to 5 days, +/- 2 |
 | **A projection of `pstep` onto `Lazy.v`'s steps**, so that the 71 theorems apply to runs of this layer (each pin and entry of the layer is a base step, the walk an `L_walk3` with ENT discharged). | 1 day, +/- 0.5 |
-| **More holes.** The search here was by hand, for runs of a few steps. An exhaustive search (`checkpy/`, or a small model checker over the layer) for runs that break `INV_O`/`INV_R` with both fixes would say whether two fixes are enough before the 3 to 5 days are spent. | 1 day, +/- 0.5 |
+| **More holes.** The search here was by hand, for runs of a few steps. An exhaustive search (`checkpy/`, or a small model checker over the layer) for runs that break `INV_O`/`INV_R` with both fixes would say whether two fixes are enough before the 3 to 5 days are spent. (2026-12-04: the run that breaks fix 2 as first stated was found by hand and replayed in a smaller checker, `fix2-check/`, whose searches are too small to reach it.) | 1 day, +/- 0.5 |
 | **Tests in MPL** for holes 1 and 2 (a program that schedules the runs, with a debug check for a forwarding pointer at a read) and the fixes as code. Not written; no MPL program was run. | 1 to 2 days, +/- 1 |
 | Depth 0 (finding 1b), issue 287, weak memory, the concurrent collection: outside this layer. | unchanged |
 
@@ -192,6 +244,7 @@ by lazy conversion with no sharing, which was exponential in the run's length: t
 | `Ptr.v` | new: the pointer layer, the invariant, `ent_of_inv`, `no_copy_of_inv`, the runs of holes 1 and 2 and of the fixes |
 | `Assumptions.v`, `Makefile` | 86 theorems; `Ptr.v` in the build |
 | `Model.v` ... `Lazy.v`, `README.md`, `LAZY-NOTES.md`, `WALK-NOTES.md`, `checkpy/` | as copied from `weakcells-forward-lazy` (README has a pointer to this file) |
+| `fix2-check/` | added 2026-12-04: the bounded checker that finds fix 2 as first stated unsound, its run script, output and `README.md` |
 
 The 15 new theorems, as `Assumptions.v` lists them: `ent_of_inv`, `no_copy_of_inv`; `hole_depths`, `hole_root`,
 `hole_copy`, `hole_dangling`, `code_breaks_inv_O`, `code_breaks_inv_R`, `ent_false_code`; `fix_blocks`;
