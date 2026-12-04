@@ -1,0 +1,7 @@
+fix (PR 52)  A=3 CMAX=6: 55152 states; property HOLDS
+main         A=3 CMAX=6: 873690 states; property FAILS
+  first violation: pin CAS enabled at 0: live False, cur 0
+  run: enter load decheck hdr racy-pin own-clear gc-begin gc-walk gc-trace-skip gc-root-skip gc-free pin-read
+  add on a forwarding pointer: enter load decheck hdr racy-pin pin-read own-clear gc-begin gc-walk gc-trace-skip gc-root-read gc-rrel-read pin-cas remember test gc-rcopy gc-rstore
+  add on a freed chunk: enter load decheck hdr racy-pin pin-read pin-cas own-clear gc-begin gc-walk remember test gc-trace-skip gc-root-skip gc-free
+invariant on 55152 fix states: OK

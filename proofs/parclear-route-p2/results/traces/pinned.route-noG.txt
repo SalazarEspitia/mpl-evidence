@@ -1,0 +1,54 @@
+== preset pinned, variant route-noG: 81387 states, 237818 transitions, depth 25, 2.2 s, exhaustive
+   config: G=False, addwin=False, blocks=5, ccA=True, ccE=False, ccJ=False, ccT=False, early=False, ebr=True, exn=False, exnmode=none, exnset=False, floor0=1, keep=True, nestpar=False, objs=3, preset_init=pinned, route=True, setafter=False, slots=2, solo=False, stop=True, wbe=False, wbepin=2
+   budgets: drop=2, eread=1, lgc=2, pclear=2, sclear=1
+-- FAILS CountLow (4 steps): block 1: count 1 < 2 entries into it
+      1. o1 becomes unreachable
+      2. T: local collection 1 of depths 2..2 (floor 1): o1 garbage, o2 copy; frees [1]
+      3. T: joins E: heaps A, T, E merge into J at depth 1; lists merge (ES_move); T at depth 1
+      4. T: local collection 2 of depths 1..1 (floor 1): o0 copy, o2 copy; frees [0, 2]
+-- FAILS CountNeg (5 steps): copySuspect drop: block 1 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+      1. o0 becomes unreachable
+      2. o1 becomes unreachable
+      3. T: local collection 1 of depths 2..2 (floor 1): o1 garbage, o2 copy; frees [1]
+      4. T: joins E: heaps A, T, E merge into J at depth 1; lists merge (ES_move); T at depth 1
+      5. T: local collection 2 of depths 1..1 (floor 1): o0 garbage, o2 copy; frees [0, 2]
+-- FAILS Drift (7 steps): uncount through a stale entry (1, 0, 1, 1) lands on block 1 (gen 2, heap J, count 1)
+      1. o1 becomes unreachable
+      2. T: local collection 1 of depths 2..2 (floor 1): o1 garbage, o2 copy; frees [1]
+      3. T: local collection 2 of depths 2..2 (floor 1): o2 copy; frees [2]
+      4. T: joins E: heaps A, T, E merge into J at depth 1; lists merge (ES_move); T at depth 1
+      5. T: serial clear at depth 1, 3 entries (S.sml:989-990, ES_clear es.c:160-161)
+      6. T: serial clear reads the header of o1 at block 1 slot 0: ('H', 2, True, 0) (es.c:56)
+      7. T: serial clear CAS clears o1's suspect bit, uncount block 1 (es.c:68-70)
+-- FAILS FreeLive@LGC (2 steps): block 1 freed while entries point into it: [(1, 0, 1, 1)]
+      1. o1 becomes unreachable
+      2. T: local collection 1 of depths 2..2 (floor 1): o1 garbage, o2 copy; frees [1]
+-- FAILS FreeZero@LGC (2 steps): block 1 freed with count 1 (chunk.c:189)
+      1. o1 becomes unreachable
+      2. T: local collection 1 of depths 2..2 (floor 1): o1 garbage, o2 copy; frees [1]
+-- FAILS P1@clear (5 steps): entry (1, 0, 1, 1): block 1 is free
+      1. o1 becomes unreachable
+      2. T: local collection 1 of depths 2..2 (floor 1): o1 garbage, o2 copy; frees [1]
+      3. T: joins E: heaps A, T, E merge into J at depth 1; lists merge (ES_move); T at depth 1
+      4. T: serial clear at depth 1, 3 entries (S.sml:989-990, ES_clear es.c:160-161)
+      5. T: serial clear reads the header of o1 at block 1 slot 0: 'FREE' (es.c:56)
+-- FAILS P1@copySuspect (4 steps): entry (1, 0, 1, 1): block 1 reused (gen 2)
+      1. o1 becomes unreachable
+      2. T: local collection 1 of depths 2..2 (floor 1): o1 garbage, o2 copy; frees [1]
+      3. T: joins E: heaps A, T, E merge into J at depth 1; lists merge (ES_move); T at depth 1
+      4. T: local collection 2 of depths 1..1 (floor 1): o0 copy, o2 copy; frees [0, 2]
+-- FAILS P1@parclear (6 steps): entry (1, 0, 1, 1): block 1 is free
+      1. o1 becomes unreachable
+      2. T: local collection 1 of depths 2..2 (floor 1): o1 garbage, o2 copy; frees [1]
+      3. T: joins E: heaps A, T, E merge into J at depth 1; lists merge (ES_move); T at depth 1
+      4. T: parallel clear at depth 1: floor 1 -> 2 (S.sml:997-998)
+      5. T: ES_takeClearSet depth 1 (es.c:229-231, S.sml:999), 3 entries
+      6. T: grain reads the header of o1 at block 1 slot 0: 'FREE' (es.c:278)
+-- FAILS P2@copySuspect (4 steps): entry (1, 0, 1, 1): the header of o0
+      1. o1 becomes unreachable
+      2. T: local collection 1 of depths 2..2 (floor 1): o1 garbage, o2 copy; frees [1]
+      3. T: joins E: heaps A, T, E merge into J at depth 1; lists merge (ES_move); T at depth 1
+      4. T: local collection 2 of depths 1..1 (floor 1): o0 copy, o2 copy; frees [0, 2]
+-- FAILS Stale (2 steps): entry (1, 0, 1, 1): its chunk is freed or reused
+      1. o1 becomes unreachable
+      2. T: local collection 1 of depths 2..2 (floor 1): o1 garbage, o2 copy; frees [1]

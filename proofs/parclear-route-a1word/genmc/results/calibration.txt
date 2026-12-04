@@ -1,0 +1,16 @@
+rc11  relaxed        Error: Safety violation! Assertion violation: !(x == 1 && v == 0) Number of complete executions explored: 1 
+tso   relaxed        No errors were detected. Number of complete executions explored: 2 
+arm8  relaxed        No errors were detected. Number of complete executions explored: 2 
+imm   relaxed        Error: Safety violation! Assertion violation: !(x == 1 && v == 0) Number of complete executions explored: 1 
+rc11  -DACQ          No errors were detected. Number of complete executions explored: 2 
+tso   -DACQ          No errors were detected. Number of complete executions explored: 2 
+arm8  -DACQ          No errors were detected. Number of complete executions explored: 2 
+imm   -DACQ          No errors were detected. Number of complete executions explored: 2 
+rc11  -DSTORE        Error: Safety violation! Assertion violation: !(x == 1 && v == 0) Number of complete executions explored: 1 
+tso   -DSTORE        No errors were detected. Number of complete executions explored: 2 
+arm8  -DSTORE        No errors were detected. Number of complete executions explored: 2 
+imm   -DSTORE        Error: Safety violation! Assertion violation: !(x == 1 && v == 0) Number of complete executions explored: 1 
+rc11  -DSTORE -DACQ  Error: Safety violation! Assertion violation: !(x == 1 && v == 0) Number of complete executions explored: 1 
+tso   -DSTORE -DACQ  No errors were detected. Number of complete executions explored: 2 
+arm8  -DSTORE -DACQ  No errors were detected. Number of complete executions explored: 2 
+imm   -DSTORE -DACQ  Error: Safety violation! Assertion violation: !(x == 1 && v == 0) Number of complete executions explored: 1 

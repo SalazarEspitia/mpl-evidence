@@ -1,0 +1,68 @@
+--- check-walk.py (parclear-route/check.py + check-walk.diff)
++++ check.py	2026-12-03 20:31:54
+@@ -361,8 +361,11 @@
+             w = bl[4][s]
+             if not w[2] and budget(st, 'walk') > 0:
+                 pin = 2 if (w[3] == 0 or w[3] > 2) else w[3]
+-                out.append(self.es_add(spend(st, 'walk'), b, s, oid, LI['T2'],
+-                                       'T: entangled read, the walk reaches o%d at depth 1: pinned PIN_ANY at %d, entry at depth 2 (decheck.c:412, :448-451)' % (oid, pin),
++                # FIX-NOTES.md change (a): the entry at min(u, the object's depth)
++                ld = min(2, HD[bl[1]]) if self.c['fix'] == 'a' else 2
++                out.append(self.es_add(spend(st, 'walk'), b, s, oid, tlist(st, ld),
++                                       'T: entangled read, the walk reaches o%d (heap %s): pinned PIN_ANY at %d, entry at depth %d (decheck.c:412, :448-451%s)' % (
++                                           oid, bl[1], pin, ld, '; change (a)' if self.c['fix'] == 'a' else ''),
+                                        pin=pin))
+             if w[2] and (w[3] == 0 or w[3] > 1) and budget(st, 'walkpin') > 0:
+                 s1 = spend(st, 'walkpin')
+@@ -485,8 +488,20 @@
+         cur = word_at(st[BL], b, s)
+         s2 = rep(st, HE, rep(st[HE], p, None))
+         # not ready: PIN_ANY with unpin depth below the clear's depth
+-        if isinstance(rw, tuple) and rw[0] == 'H' and rw[3] > 0 and rw[3] < d:
+-            u = rw[3]
++        notready = isinstance(rw, tuple) and rw[0] == 'H' and rw[3] > 0 and rw[3] < d
++        u = rw[3] if notready else None
++        # FIX-NOTES.md change (b), the grain only: compare with the object's own depth
++        # (the heap of the block the header is in, read at this step)
++        if kind == 'g' and c['fix'] in ('b1', 'b2') and isinstance(rw, tuple) and rw[0] == 'H' \
++                and st[BL][b][0] == 1:
++            od = HD[st[BL][b][1]]
++            if c['fix'] == 'b1':     # not ready only if the pin is also above the object
++                notready = notready and rw[3] < od
++            else:                    # b2: also hold back an object above the clear; output at min(ud, dX)
++                notready = notready or od < d
++                if notready:
++                    u = min(rw[3], od) if rw[3] > 0 else od
++        if notready:
+             if kind == 'g':
+                 f = s2[FR][fi]
+                 s2 = rep(s2, FR, rep(s2[FR], fi, (f[0], f[1], f[2], f[3], f[4] | {(u, e)})))
+@@ -903,7 +918,7 @@
+ BASECFG = dict(slots=2, blocks=5, objs=4, floor0=1, route=False, keep=True, stop=True, ebr=True,
+                solo=False, wbepin=2,
+                G=True, setafter=False, early=False, exn=False, exnmode='none', exnset=False, addwin=False, nestpar=False,
+-               ccA=False, ccE=False, ccT=False, ccJ=False, wbe=False, walk=False, preset_init='std', bud={})
++               ccA=False, ccE=False, ccT=False, ccJ=False, wbe=False, walk=False, fix='none', preset_init='std', bud={})
+ 
+ PRESETS = {
+     # the window: T's parallel clear at depth 2, T's collections, a thief
+@@ -1044,14 +1059,17 @@
+     ap.add_argument('--variant', default='route', choices=sorted(VARIANTS))
+     ap.add_argument('--cap', type=int, default=8000000)
+     ap.add_argument('--brief', action='store_true', help='no traces')
++    ap.add_argument('--fix', default='none', choices=['none', 'a', 'b1', 'b2'],
++                    help='FIX-NOTES.md: a = walk entry at min(u, object depth); b1/b2 = the grain compares with the object depth')
+     a = ap.parse_args()
+     cfg = dict(BASECFG)
+     cfg.update(PRESETS[a.preset])
+     cfg['bud'] = dict(PRESETS[a.preset]['bud'])
+     cfg.update(VARIANTS[a.variant])
++    cfg['fix'] = a.fix
+     r = run(cfg, a.cap, False)
+-    print('== preset %s, variant %s: %d states, %d transitions, depth %d, %.1f s%s' % (
+-        a.preset, a.variant, r['states'], r['trans'], r['depth'], r['secs'],
++    print('== preset %s, variant %s, fix %s: %d states, %d transitions, depth %d, %.1f s%s' % (
++        a.preset, a.variant, a.fix, r['states'], r['trans'], r['depth'], r['secs'],
+         ', CAPPED (not exhaustive)' if r['capped'] else ', exhaustive'))
+     print('   config: ' + ', '.join('%s=%s' % (k, cfg[k]) for k in sorted(cfg) if k != 'bud'))
+     print('   budgets: ' + ', '.join('%s=%d' % (k, v) for k, v in sorted(cfg['bud'].items())))

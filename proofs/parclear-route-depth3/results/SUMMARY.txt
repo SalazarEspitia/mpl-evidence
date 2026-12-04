@@ -1,0 +1,111 @@
+ccd.base                     74295 exhaustive       FreeLive@CC FreeLive@EBR FreeLive@LGC P1@clear P1@copySuspect P1@parclear P2@copySuspect P2@parclear Stale StrayWrite 
+ccd.main                     72888 exhaustive       FreeLive@EBR FreeLive@LGC FreeZero@EBR FreeZero@LGC P1@parclear P2@parclear Stale StrayWrite 
+ccd.route-early              25463 exhaustive       WindowFloor 
+ccd.route-exn                31878 exhaustive       CountHigh FloorRestored 
+ccd.route-exnh               35558 exhaustive       CountHigh 
+ccd.route-exnr               39296 exhaustive       CountHigh FreeZero@EBR FreeZero@LGC 
+ccd.route-noG                24211 exhaustive       holds
+ccd.route-nokeep             24596 exhaustive       FreeLive@CC P1@clear P1@copySuspect P1@parclear P2@copySuspect Stale 
+ccd.route-nostop             25732 exhaustive       FreeLive@LGC FreeZero@LGC P1@clear P1@parclear Stale 
+ccd.route-setafter           43565 exhaustive       FreeLive@EBR FreeLive@LGC FreeZero@EBR FreeZero@LGC P1@parclear P2@parclear Stale StrayWrite WindowFloor 
+ccd.route                    24211 exhaustive       holds
+ccj.base                     3309 exhaustive        FreeLive@CC FreeLive@LGC P1@parclear Stale StrayWrite 
+ccj.main                     3882 exhaustive        CountLow CountNeg Drift FreeLive@LGC FreeZero@LGC P1@parclear Stale StrayWrite 
+ccj.route-early              1470 exhaustive        holds
+ccj.route-exn                2887 exhaustive        CountHigh FloorRestored 
+ccj.route-exnh               3744 exhaustive        CountHigh 
+ccj.route-exnr               3042 exhaustive        CountHigh FreeZero@LGC 
+ccj.route-noG                1182 exhaustive        holds
+ccj.route-nokeep             1261 exhaustive        FreeLive@CC P1@parclear Stale 
+ccj.route-nostop             1182 exhaustive        holds
+ccj.route-setafter           2665 exhaustive        CountLow CountNeg Drift FreeLive@LGC FreeZero@LGC P1@parclear Stale StrayWrite WindowFloor 
+ccj.route                    1182 exhaustive        holds
+drift.base                   5549 exhaustive        FreeLive@CC FreeLive@LGC P1@copySuspect P1@parclear P2@copySuspect Stale StrayWrite 
+drift.main                   5406 exhaustive        CountLow CountNeg Drift FreeLive@CC FreeLive@LGC FreeZero@LGC P1@parclear Stale StrayWrite 
+drift.route-early            2342 exhaustive        holds
+drift.route-exn              2728 exhaustive        CountHigh FloorRestored 
+drift.route-exnh             2829 exhaustive        CountHigh 
+drift.route-exnr             2829 exhaustive        CountHigh FreeZero@LGC 
+drift.route-noG              2140 exhaustive        holds
+drift.route-nokeep           2416 exhaustive        FreeLive@CC P1@copySuspect P1@parclear P2@copySuspect Stale 
+drift.route-nostop           2140 exhaustive        holds
+drift.route-setafter         3901 exhaustive        CountLow CountNeg Drift FreeLive@CC FreeLive@LGC FreeZero@LGC P1@parclear Stale StrayWrite WindowFloor 
+drift.route                  2140 exhaustive        holds
+drift2.base                  306 exhaustive         FreeLive@LGC P1@parclear Stale 
+drift2.main                  346 exhaustive         CountLow CountNeg Drift FreeLive@LGC FreeZero@LGC P1@parclear Stale 
+drift2.route-early           120 exhaustive         holds
+drift2.route-exn             144 exhaustive         CountHigh FloorRestored 
+drift2.route-exnh            150 exhaustive         CountHigh 
+drift2.route-exnr            144 exhaustive         CountHigh FreeZero@LGC 
+drift2.route-noG             108 exhaustive         holds
+drift2.route-nokeep          108 exhaustive         holds
+drift2.route-nostop          108 exhaustive         holds
+drift2.route-setafter        216 exhaustive         CountLow CountNeg Drift FreeLive@LGC FreeZero@LGC P1@parclear Stale WindowFloor 
+drift2.route                 108 exhaustive         holds
+mixed.base                   1122438 exhaustive     FreeLive@CC FreeLive@EBR FreeLive@LGC P1@clear P1@copySuspect P1@parclear P2@copySuspect P2@parclear Stale StrayWrite 
+mixed.main                   1126454 exhaustive     CountLow CountNeg Drift FreeLive@EBR FreeLive@LGC FreeZero@EBR FreeZero@LGC P1@clear P1@parclear P2@parclear Stale StrayWrite 
+mixed.route-early            250642 exhaustive      WindowFloor 
+mixed.route-exn              585040 exhaustive      CountHigh FloorRestored 
+mixed.route-exnh             650876 exhaustive      CountHigh 
+mixed.route-exnr             814426 exhaustive      CountHigh FreeZero@EBR FreeZero@LGC 
+mixed.route-noG              249879 exhaustive      CountLow CountNeg Drift FreeLive@LGC FreeZero@LGC P1@clear P1@copySuspect P1@parclear P2@copySuspect Stale 
+mixed.route-nokeep           296800 exhaustive      FreeLive@CC P1@clear P1@copySuspect P1@parclear P2@copySuspect Stale StrayWrite 
+mixed.route-nostop           244568 exhaustive      CountLow CountNeg FreeLive@LGC FreeZero@LGC P1@clear P1@copySuspect P1@parclear P2@copySuspect Stale 
+mixed.route-setafter         600561 exhaustive      CountLow CountNeg Drift FreeLive@EBR FreeLive@LGC FreeZero@EBR FreeZero@LGC P1@clear P1@parclear P2@parclear Stale StrayWrite WindowFloor 
+mixed.route                  240076 exhaustive      holds
+nest.base                    36298 exhaustive       FreeLive@LGC P1@parclear Stale StrayWrite 
+nest.main                    44494 exhaustive       CountLow CountNeg Drift FreeLive@LGC FreeZero@LGC P1@parclear Stale StrayWrite 
+nest.route-early             17536 exhaustive       holds
+nest.route-exn               20216 exhaustive       CountHigh FloorRestored 
+nest.route-exnh              22148 exhaustive       CountHigh 
+nest.route-exnr              18456 exhaustive       CountHigh FreeZero@LGC 
+nest.route-noG               11036 exhaustive       holds
+nest.route-nokeep            11036 exhaustive       holds
+nest.route-nostop            11036 exhaustive       holds
+nest.route-setafter          22758 exhaustive       CountLow CountNeg Drift FreeLive@LGC FreeZero@LGC P1@parclear Stale StrayWrite WindowFloor 
+nest.route                   11036 exhaustive       holds
+pinned.base                  352044 exhaustive      FreeLive@CC FreeLive@EBR FreeLive@LGC P1@clear P1@copySuspect P1@parclear P2@copySuspect P2@parclear Stale StrayWrite 
+pinned.main                  287534 exhaustive      CountLow CountNeg Drift FreeLive@EBR FreeLive@LGC FreeZero@EBR FreeZero@LGC P1@parclear P2@parclear Stale StrayWrite 
+pinned.route-early           76801 exhaustive       WindowFloor 
+pinned.route-exn             122040 exhaustive      CountHigh FloorRestored 
+pinned.route-exnh            128648 exhaustive      CountHigh 
+pinned.route-exnr            154706 exhaustive      CountHigh FreeZero@EBR FreeZero@LGC 
+pinned.route-noG             81387 exhaustive       CountLow CountNeg Drift FreeLive@LGC FreeZero@LGC P1@clear P1@copySuspect P1@parclear P2@copySuspect Stale 
+pinned.route-nokeep          97004 exhaustive       FreeLive@CC P1@clear P1@copySuspect P1@parclear P2@copySuspect Stale 
+pinned.route-nostop          82149 exhaustive       FreeLive@EBR FreeLive@LGC FreeZero@EBR FreeZero@LGC P1@clear P1@copySuspect P1@parclear Stale 
+pinned.route-setafter        179566 exhaustive      CountLow CountNeg Drift FreeLive@EBR FreeLive@LGC FreeZero@EBR FreeZero@LGC P1@parclear P2@parclear Stale StrayWrite WindowFloor 
+pinned.route                 71295 exhaustive       holds
+solo.base                    16637 exhaustive       F1 FreeLive@EBR FreeLive@LGC P1@copySuspect P1@parclear P2@copySuspect P2@parclear Stale StrayWrite 
+solo.main                    18780 exhaustive       CountLow CountNeg Drift F1 FreeLive@EBR FreeLive@LGC FreeZero@EBR FreeZero@LGC P1@copySuspect P1@parclear P2@copySuspect P2@parclear Stale StrayWrite 
+solo.route-early             5494 exhaustive        CountLow CountNeg F1 FreeLive@EBR FreeLive@LGC FreeZero@EBR FreeZero@LGC P1@copySuspect P2@copySuspect Stale WindowFloor 
+solo.route-exn               6160 exhaustive        CountHigh FloorRestored 
+solo.route-exnh              7060 exhaustive        CountHigh 
+solo.route-exnr              8134 exhaustive        CountHigh FreeZero@EBR FreeZero@LGC 
+solo.route-noG               4620 exhaustive        holds
+solo.route-nokeep            4620 exhaustive        holds
+solo.route-nostop            4745 exhaustive        CountLow CountNeg FreeLive@LGC FreeZero@LGC P1@clear P1@copySuspect P1@parclear P2@copySuspect Stale 
+solo.route-setafter          9184 exhaustive        CountLow CountNeg Drift FreeLive@EBR FreeLive@LGC FreeZero@EBR FreeZero@LGC P1@parclear P2@parclear Stale StrayWrite WindowFloor 
+solo.route                   4620 exhaustive        holds
+window.base                  9212 exhaustive        FreeLive@LGC P1@parclear Stale StrayWrite 
+window.main                  10612 exhaustive       CountLow CountNeg Drift FreeLive@LGC FreeZero@LGC P1@parclear Stale StrayWrite 
+window.route-early           2661 exhaustive        holds
+window.route-exn             3037 exhaustive        CountHigh FloorRestored 
+window.route-exnh            3115 exhaustive        CountHigh 
+window.route-exnr            3334 exhaustive        CountHigh FreeZero@LGC 
+window.route-noG             2505 exhaustive        holds
+window.route-nokeep          2505 exhaustive        holds
+window.route-nostop          2505 exhaustive        holds
+window.route-setafter        4913 exhaustive        CountLow CountNeg Drift FreeLive@LGC FreeZero@LGC P1@parclear Stale StrayWrite WindowFloor 
+window.route                 2505 exhaustive        holds
+
+== main-cc: Error: Invariant NoFreeLiveCC is violated. 32248 states generated, 15647 distinct states found, 8684 states left on queue. 
+== main-countneg: Error: Invariant NoCountNeg is violated. 1486 states generated, 936 distinct states found, 672 states left on queue. 
+== main-freezero: Error: Invariant NoFreeZero is violated. 34 states generated, 33 distinct states found, 26 states left on queue. 
+== main-p1: Error: Invariant NoP1 is violated. 106 states generated, 87 distinct states found, 66 states left on queue. 
+== nokeep-cc: Error: Invariant NoFreeLiveCC is violated. 333 states generated, 210 distinct states found, 136 states left on queue. 
+== nokeep-p1: Model checking completed. No error has been found. 100085 states generated, 42656 distinct states found, 0 states left on queue. 
+== route-all: Model checking completed. No error has been found. 86974 states generated, 36290 distinct states found, 0 states left on queue. 
+== setafter-p1: Error: Invariant NoP1 is violated. 398 states generated, 275 distinct states found, 201 states left on queue. 
+
+closed under the global context: 36 of 36 (expected 36)
+check: OK

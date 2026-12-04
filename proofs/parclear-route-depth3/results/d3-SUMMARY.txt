@@ -1,0 +1,308 @@
+check                             states       seconds     MB  verdict (steps of the shortest trace)
+d3window.base                     302410           8.0    179  FreeLive@LGC(3) P1@parclear(4) Stale(3) StrayWrite(7)  SEEN lgc-beside-clear-set(3)
+                                 lgc_beside_entries_out=36050, lgc_frame_set=440, lgc_in_window=44292, lgc_outside=3800
+d3window.main                     373134          10.0    229  CountLow(6) CountNeg(6) Drift(6) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(4) Stale(3) StrayWrite(7)  SEEN lgc-beside-clear-set(3)
+                                 lgc_beside_entries_out=38750, lgc_frame_set=440, lgc_in_window=48338, lgc_outside=4318
+d3window.route                     93864           2.4     71  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=5718, lgc_in_window=7066, lgc_outside=1772
+d3window.route-nokeep              93864           2.4     71  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=5718, lgc_in_window=7066, lgc_outside=1772
+d3window.route-setafter           210434           6.1    125  CountLow(7) CountNeg(7) Drift(7) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(5) Stale(3) StrayWrite(8) WindowFloor(2)  SEEN lgc-beside-clear-set(3)
+                                 lgc_beside_entries_out=10334, lgc_frame_set=440, lgc_in_window=12414, lgc_outside=2884
+d3window.route-early              105424           2.8     74  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=5718, lgc_in_window=10938, lgc_outside=1832
+d3window.route-exn                113700           2.8     78  CountHigh(3) FloorRestored(3)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=5718, lgc_in_window=7066, lgc_outside=1772
+d3window.route-exnh               115916           3.0     79  CountHigh(3)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=5718, lgc_in_window=7066, lgc_outside=1918
+d3window.route-exnr               112444           3.0     79  CountHigh(3) FreeZero@LGC(4)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=5718, lgc_in_window=7066, lgc_outside=7416
+d3window.route-noG                 93864           2.3     71  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=5718, lgc_in_window=7066, lgc_outside=1772
+d3window.route-nostop              93864           2.5     71  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=5718, lgc_in_window=7066, lgc_outside=1772
+d3window.main-t270               4673855         184.1   1892  CountLow(6) CountNeg(6) Drift(6) FreeLive@EBR(5) FreeLive@LGC(3) FreeZero@EBR(5) FreeZero@LGC(3) P1@parclear(4) P2@parclear(5) Stale(3) StrayWrite(6)  NOTE T1(2)  SEEN lgc-beside-clear-set(3)
+                                 lgc_beside_entries_out=258354, lgc_frame_set=1159, lgc_in_window=297306, lgc_outside=23127
+d3window.route-t270               736725          27.1    322  holds  NOTE T1(2)  SEEN lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=27422, lgc_in_window=30350, lgc_outside=5225
+d3window.route-t270-noG           751641          25.1    351  CountLow(8) CountNeg(8) Drift(8) FreeLive@LGC(5) FreeZero@LGC(5) P1@parclear(6) Stale(5)  NOTE T1(2)  SEEN lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=29447, lgc_in_window=32562, lgc_outside=5285
+d3window.route-t1raw              387711          11.8    199  CountLow(7) CountNeg(7) Drift(7) FreeLive@LGC(4) FreeZero@LGC(4) P1@parclear(5) Stale(4)  NOTE T1(2)  SEEN lgc-beside-clear-set(4)
+                                 lgc_beside_entries_out=20147, lgc_in_window=22994, lgc_outside=5258
+d3window.route-ccsplit             93864           2.4     71  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=5718, lgc_in_window=7066, lgc_outside=1772
+d3window.route-noa1                93864           2.5     71  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=5718, lgc_in_window=7066, lgc_outside=1772
+d3window.route-ccsplit-noa1        93864           2.6     71  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=5718, lgc_in_window=7066, lgc_outside=1772
+d3hb.base                         181750           4.4    121  FreeLive@LGC(3) P1@parclear(4) Stale(3) StrayWrite(7)  SEEN lgc-beside-clear-set(3) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=23244, lgc_frame_set=1176, lgc_in_window=30344, lgc_outside=7516
+d3hb.main                         229624           5.8    134  CountLow(6) CountNeg(6) Drift(6) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(4) Stale(3) StrayWrite(7)  SEEN lgc-beside-clear-set(3) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=24932, lgc_frame_set=1176, lgc_in_window=33192, lgc_outside=8924
+d3hb.route                         66098           1.6     51  holds  SEEN lgc-beside-clear-set(5) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=8414, lgc_outside=4154
+d3hb.route-nokeep                  66098           1.5     52  holds  SEEN lgc-beside-clear-set(5) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=8414, lgc_outside=4154
+d3hb.route-setafter               165722           3.9     88  CountLow(7) CountNeg(7) Drift(7) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(5) Stale(3) StrayWrite(8) WindowFloor(2)  SEEN lgc-beside-clear-set(3) retry-below(12) take-below(3)
+                                 lgc_beside_entries_out=12778, lgc_frame_set=1176, lgc_in_window=17658, lgc_outside=6922
+d3hb.route-early                   77490           1.9     56  holds  SEEN lgc-beside-clear-set(5) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=12686, lgc_outside=4154
+d3hb.route-exn                    118220           2.6     74  CountHigh(3) FloorRestored(3)  SEEN lgc-beside-clear-set(5) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=8414, lgc_outside=7892
+d3hb.route-exnh                   142976           3.1     83  CountHigh(3)  SEEN lgc-beside-clear-set(5) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=8414, lgc_outside=10404
+d3hb.route-exnr                   141698           3.3     75  CountHigh(3) FreeZero@LGC(4)  SEEN lgc-beside-clear-set(5) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=8414, lgc_outside=19144
+d3hb.route-noG                     66098           1.7     52  holds  SEEN lgc-beside-clear-set(5) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=8414, lgc_outside=4154
+d3hb.route-nostop                  66098           1.7     46  holds  SEEN lgc-beside-clear-set(5) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=8414, lgc_outside=4154
+d3hb.main-t270                   2402651          87.3    895  CountLow(6) CountNeg(6) Drift(6) FreeLive@EBR(5) FreeLive@LGC(3) FreeZero@EBR(5) FreeZero@LGC(3) P1@parclear(4) P2@parclear(5) Stale(3) StrayWrite(6)  NOTE T1(2)  SEEN lgc-beside-clear-set(3) retry-below(13) take-below(3)
+                                 lgc_beside_entries_out=146996, lgc_frame_set=2927, lgc_in_window=175224, lgc_outside=33707
+d3hb.route-t270                   460585          14.6    209  holds  NOTE T1(2)  SEEN lgc-beside-clear-set(6) retry-below(13) take-below(3)
+                                 lgc_beside_entries_out=27422, lgc_frame_set=1938, lgc_in_window=33278, lgc_outside=10378
+d3hb.route-t270-noG               467711          14.9    204  CountLow(8) CountNeg(8) Drift(8) FreeLive@LGC(4) FreeZero@LGC(4) P1@parclear(6) Stale(4)  NOTE T1(2)  SEEN lgc-beside-clear-set(6) retry-below(13) take-below(3)
+                                 lgc_beside_entries_out=29447, lgc_frame_set=2054, lgc_in_window=35677, lgc_outside=10818
+d3hb.route-t1raw                  252162           7.4    114  CountLow(7) CountNeg(7) Drift(7) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(5) Stale(3)  NOTE T1(2)  SEEN lgc-beside-clear-set(4) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=20147, lgc_frame_set=1966, lgc_in_window=25841, lgc_outside=10822
+d3hb.route-ccsplit                 66098           1.8     52  holds  SEEN lgc-beside-clear-set(5) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=8414, lgc_outside=4154
+d3hb.route-noa1                    66098           1.9     52  holds  SEEN lgc-beside-clear-set(5) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=8414, lgc_outside=4154
+d3hb.route-ccsplit-noa1            66098           1.9     51  holds  SEEN lgc-beside-clear-set(5) retry-below(11) take-below(3)
+                                 lgc_beside_entries_out=5718, lgc_frame_set=916, lgc_in_window=8414, lgc_outside=4154
+d3thief.base                      745691          23.8    368  FreeLive@LGC(3) P1@parclear(4) Stale(3) StrayWrite(7)  SEEN lgc-beside-clear-set(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=23758, lgc_frame_set=36, lgc_in_window=35666, lgc_outside=2657, thief_lgc_in_window=31644
+d3thief.main                      841273          26.2    423  CountLow(7) CountNeg(7) Drift(7) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(4) Stale(3) StrayWrite(7)  SEEN lgc-beside-clear-set(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=23758, lgc_frame_set=36, lgc_in_window=35666, lgc_outside=2657, thief_lgc_in_window=37440
+d3thief.route                     386616          10.1    212  holds  SEEN lgc-beside-clear-set(5) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=18676, lgc_in_window=26092, lgc_outside=2657, thief_lgc_in_window=17178
+d3thief.route-nokeep              386616          10.5    213  holds  SEEN lgc-beside-clear-set(5) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=18676, lgc_in_window=26092, lgc_outside=2657, thief_lgc_in_window=17178
+d3thief.route-setafter            582326          17.5    274  CountLow(8) CountNeg(8) Drift(8) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(5) Stale(3) StrayWrite(8) WindowFloor(2)  SEEN lgc-beside-clear-set(3) thief-lgc-beside-clear-set(7)
+                                 lgc_beside_entries_out=18694, lgc_frame_set=36, lgc_in_window=26128, lgc_outside=2657, thief_lgc_in_window=26464
+d3thief.route-early               481143          14.1    227  holds  SEEN lgc-beside-clear-set(5) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=18676, lgc_in_window=38000, lgc_outside=2657, thief_lgc_in_window=22914
+d3thief.route-exn                 415686          14.9    190  CountHigh(3) FloorRestored(3)  SEEN lgc-beside-clear-set(5) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=18676, lgc_in_window=26092, lgc_outside=2657, thief_lgc_in_window=17178
+d3thief.route-exnh                416074          14.7    205  CountHigh(3)  SEEN lgc-beside-clear-set(5) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=18676, lgc_in_window=26092, lgc_outside=2675, thief_lgc_in_window=17178
+d3thief.route-exnr                402934          14.0    199  CountHigh(3) FreeZero@LGC(4)  SEEN lgc-beside-clear-set(5) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=18676, lgc_in_window=26092, lgc_outside=5237, thief_lgc_in_window=17178
+d3thief.route-noG                 395144          13.0    206  CountLow(13) CountNeg(13) Drift(13) FreeLive@LGC(8) FreeZero@LGC(8) P1@clear(11) Stale(8)  SEEN lgc-beside-clear-set(5) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=19520, lgc_in_window=27280, lgc_outside=2657, thief_lgc_in_window=17440
+d3thief.route-nostop              386642          12.8    203  FreeLive@LGC(18) FreeZero@LGC(18) Stale(18)  SEEN lgc-beside-clear-set(5) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=18676, lgc_in_window=26092, lgc_outside=2657, thief_lgc_in_window=17178
+d3thief.main-t270                6060594         208.3   2604  CountLow(7) CountNeg(7) Drift(7) FreeLive@EBR(5) FreeLive@LGC(3) FreeZero@EBR(5) FreeZero@LGC(3) P1@parclear(4) P2@parclear(5) Stale(3) StrayWrite(6)  NOTE T1(2)  SEEN lgc-beside-clear-set(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=112294, lgc_frame_set=44, lgc_in_window=133466, lgc_outside=5566, thief_lgc_in_window=250676
+d3thief.route-t270               2174178          72.5    943  holds  NOTE T1(2)  SEEN lgc-beside-clear-set(6) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=90824, lgc_in_window=104386, lgc_outside=5566, thief_lgc_in_window=90058
+d3thief.route-t270-noG           2310542          80.1    932  CountLow(8) CountNeg(8) Drift(8) FreeLive@LGC(5) FreeZero@LGC(5) P1@clear(12) P1@parclear(6) Stale(5)  NOTE T1(2)  SEEN lgc-beside-clear-set(6) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=101523, lgc_in_window=116673, lgc_outside=5566, thief_lgc_in_window=95153
+d3thief.route-t1raw              2328354          98.4    952  CountLow(8) CountNeg(8) Drift(8) FreeLive@LGC(4) FreeZero@LGC(4) P1@parclear(5) P2@parclear(8) Stale(4) StrayWrite(9)  NOTE T1(2)  SEEN lgc-beside-clear-set(4) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=90824, lgc_in_window=104386, lgc_outside=5566, thief_lgc_in_window=93156
+d3thief.route-ccsplit             386616          10.1    212  holds  SEEN lgc-beside-clear-set(5) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=18676, lgc_in_window=26092, lgc_outside=2657, thief_lgc_in_window=17178
+d3thief.route-noa1                386616          10.5    212  holds  SEEN lgc-beside-clear-set(5) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=18676, lgc_in_window=26092, lgc_outside=2657, thief_lgc_in_window=17178
+d3thief.route-ccsplit-noa1        386616          11.2    204  holds  SEEN lgc-beside-clear-set(5) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=18676, lgc_in_window=26092, lgc_outside=2657, thief_lgc_in_window=17178
+d3deep.base                      1445300          42.4    663  FreeLive@LGC(3) P1@parclear(4) Stale(3) StrayWrite(7)  SEEN lgc-beside-clear-set(3) take-below(3)
+                                 lgc_beside_entries_out=226112, lgc_frame_set=10836, lgc_in_window=271630, lgc_outside=25580
+d3deep.main                      1875648          60.1    737  CountLow(6) CountNeg(6) Drift(6) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(4) Stale(3) StrayWrite(7)  SEEN lgc-beside-clear-set(3) take-below(3)
+                                 lgc_beside_entries_out=245232, lgc_frame_set=12516, lgc_in_window=300146, lgc_outside=30860
+d3deep.route                      415984          13.1    163  holds  SEEN lgc-beside-clear-set(5) take-below(3)
+                                 lgc_beside_entries_out=45560, lgc_frame_set=3244, lgc_in_window=54452, lgc_outside=11208
+d3deep.route-nokeep               415984          13.0    166  holds  SEEN lgc-beside-clear-set(5) take-below(3)
+                                 lgc_beside_entries_out=45560, lgc_frame_set=3244, lgc_in_window=54452, lgc_outside=11208
+d3deep.route-setafter            1190232          38.7    359  CountLow(7) CountNeg(7) Drift(7) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(5) Stale(3) StrayWrite(8) WindowFloor(2)  SEEN lgc-beside-clear-set(3) take-below(3)
+                                 lgc_beside_entries_out=114008, lgc_frame_set=8022, lgc_in_window=141118, lgc_outside=20394
+d3deep.route-early                553406          17.6    202  holds  SEEN lgc-beside-clear-set(5) take-below(3)
+                                 lgc_beside_entries_out=64280, lgc_frame_set=3304, lgc_in_window=92260, lgc_outside=11508
+d3deep.route-exn                 1107559          36.9    389  CountHigh(3) FloorRestored(3)  SEEN lgc-beside-clear-set(5) take-below(3)
+                                 lgc_beside_entries_out=70640, lgc_frame_set=11716, lgc_in_window=102236, lgc_outside=36784
+d3deep.route-exnh                1446915          52.0    572  CountHigh(3)  SEEN lgc-beside-clear-set(5) take-below(3)
+                                 lgc_beside_entries_out=87908, lgc_frame_set=12004, lgc_in_window=119884, lgc_outside=45624
+d3deep.route-exnr                1324204          40.0    551  CountHigh(3) FreeZero@LGC(4)  SEEN lgc-beside-clear-set(5) take-below(3)
+                                 lgc_beside_entries_out=82752, lgc_frame_set=12236, lgc_in_window=116472, lgc_outside=88502
+d3deep.route-noG                  415984          11.1    176  holds  SEEN lgc-beside-clear-set(5) take-below(3)
+                                 lgc_beside_entries_out=45560, lgc_frame_set=3244, lgc_in_window=54452, lgc_outside=11208
+d3deep.route-nostop               415984          10.8    166  holds  SEEN lgc-beside-clear-set(5) take-below(3)
+                                 lgc_beside_entries_out=45560, lgc_frame_set=3244, lgc_in_window=54452, lgc_outside=11208
+d3deep.main-t270                20000000 CAP     774.2   6543  CountLow(6) CountNeg(6) Drift(6) FreeLive@EBR(5) FreeLive@LGC(3) FreeZero@EBR(5) FreeZero@LGC(3) P1@parclear(4) P2@parclear(5) Stale(3) StrayWrite(6)  NOTE T1(2)  SEEN lgc-beside-clear-set(3) take-below(3)
+                                 lgc_beside_entries_out=1530200, lgc_frame_set=61949, lgc_in_window=1742239, lgc_outside=114759
+d3deep.route-t270                2566690          92.7    704  holds  NOTE T1(2)  SEEN lgc-beside-clear-set(6) take-below(3)
+                                 lgc_beside_entries_out=189806, lgc_frame_set=8184, lgc_in_window=209622, lgc_outside=33781
+d3deep.route-t270-noG            2628357          93.3    761  CountLow(8) CountNeg(8) Drift(8) FreeLive@LGC(4) FreeZero@LGC(4) P1@copySuspect(24) P1@parclear(6) P2@copySuspect(24) Stale(4)  NOTE T1(2)  SEEN lgc-beside-clear-set(6) take-below(3)
+                                 lgc_beside_entries_out=199794, lgc_frame_set=8599, lgc_in_window=220803, lgc_outside=35065
+d3deep.route-t1raw               1728515          52.6    587  CountLow(7) CountNeg(7) Drift(7) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(5) Stale(3)  NOTE T1(2)  SEEN lgc-beside-clear-set(4) take-below(3)
+                                 lgc_beside_entries_out=167228, lgc_frame_set=8187, lgc_in_window=189434, lgc_outside=33899
+d3deep.route-ccsplit              415984          11.8    165  holds  SEEN lgc-beside-clear-set(5) take-below(3)
+                                 lgc_beside_entries_out=45560, lgc_frame_set=3244, lgc_in_window=54452, lgc_outside=11208
+d3deep.route-noa1                 415984          14.4    156  holds  SEEN lgc-beside-clear-set(5) take-below(3)
+                                 lgc_beside_entries_out=45560, lgc_frame_set=3244, lgc_in_window=54452, lgc_outside=11208
+d3deep.route-ccsplit-noa1         415984          14.1    157  holds  SEEN lgc-beside-clear-set(5) take-below(3)
+                                 lgc_beside_entries_out=45560, lgc_frame_set=3244, lgc_in_window=54452, lgc_outside=11208
+d3nest.base                      1990363          69.5    877  FreeLive@LGC(3) P1@parclear(4) Stale(3) StrayWrite(7)  SEEN lgc-beside-clear-set(3)
+                                 lgc_beside_entries_out=294465, lgc_frame_set=3800, lgc_in_window=350250, lgc_outside=10776
+d3nest.main                      2479269          74.8   1011  CountLow(6) CountNeg(6) Drift(6) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(4) Stale(3) StrayWrite(7)  SEEN lgc-beside-clear-set(3)
+                                 lgc_beside_entries_out=318505, lgc_frame_set=4318, lgc_in_window=383904, lgc_outside=12446
+d3nest.route                      538354          16.0    212  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=39806, lgc_in_window=49060, lgc_outside=4592
+d3nest.route-nokeep               538354          12.8    217  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=39806, lgc_in_window=49060, lgc_outside=4592
+d3nest.route-setafter            1285298          38.3    468  CountLow(7) CountNeg(7) Drift(7) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(5) Stale(3) StrayWrite(8) WindowFloor(2)  SEEN lgc-beside-clear-set(3)
+                                 lgc_beside_entries_out=80201, lgc_frame_set=2726, lgc_in_window=98265, lgc_outside=7875
+d3nest.route-early                780380          23.5    337  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=55594, lgc_in_window=92452, lgc_outside=4832
+d3nest.route-exn                  843338          25.2    361  CountHigh(3) FloorRestored(3)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=52126, lgc_in_window=77572, lgc_outside=4592
+d3nest.route-exnh                 969116          26.8    430  CountHigh(3)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=64900, lgc_in_window=90346, lgc_outside=4884
+d3nest.route-exnr                 893243          25.0    389  CountHigh(3) FreeZero@LGC(4)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=60980, lgc_in_window=83366, lgc_outside=23336
+d3nest.route-noG                  538354          14.4    224  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=39806, lgc_in_window=49060, lgc_outside=4592
+d3nest.route-nostop               538354          14.7    224  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=39806, lgc_in_window=49060, lgc_outside=4592
+d3nest.main-t270                20000000 CAP     756.3   8457  CountLow(6) CountNeg(6) Drift(6) FreeLive@EBR(5) FreeLive@LGC(3) FreeZero@EBR(5) FreeZero@LGC(3) P1@parclear(4) P2@parclear(5) Stale(3) StrayWrite(6)  NOTE T1(2)  SEEN lgc-beside-clear-set(3)
+                                 lgc_beside_entries_out=1688315, lgc_frame_set=4702, lgc_in_window=1765471, lgc_outside=7837
+d3nest.route-t270                3950644         153.1   1271  holds  NOTE T1(2)  SEEN lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=183672, lgc_in_window=205382, lgc_outside=14601
+d3nest.route-t270-noG            4030189         120.8   1392  CountLow(8) CountNeg(8) Drift(8) FreeLive@LGC(5) FreeZero@LGC(5) P1@parclear(6) Stale(5)  NOTE T1(2)  SEEN lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=189172, lgc_in_window=211477, lgc_outside=14839
+d3nest.route-t1raw               2490520          84.4    817  CountLow(7) CountNeg(7) Drift(7) FreeLive@LGC(4) FreeZero@LGC(4) P1@parclear(5) Stale(4)  NOTE T1(2)  SEEN lgc-beside-clear-set(4)
+                                 lgc_beside_entries_out=152075, lgc_in_window=173967, lgc_outside=13702
+d3nest.route-ccsplit              538354          17.4    216  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=39806, lgc_in_window=49060, lgc_outside=4592
+d3nest.route-noa1                 538354          17.1    221  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=39806, lgc_in_window=49060, lgc_outside=4592
+d3nest.route-ccsplit-noa1         538354          17.5    213  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=39806, lgc_in_window=49060, lgc_outside=4592
+d3ccd.base                       1318466          38.7    488  FreeLive@CC(4) FreeLive@EBR(5) FreeLive@LGC(5) P1@clear(6) P1@copySuspect(6) P1@parclear(6) P2@copySuspect(6) P2@parclear(5) Stale(4) StrayWrite(6)  SEEN lgc-beside-clear-set(4)
+                                 lgc_beside_entries_out=82118, lgc_frame_set=2489, lgc_in_window=98053, lgc_outside=14949
+d3ccd.main                       1378091          41.8    506  CountLow(8) CountNeg(8) Drift(8) FreeLive@EBR(5) FreeLive@LGC(5) FreeZero@EBR(5) FreeZero@LGC(5) P1@parclear(6) P2@parclear(5) Stale(4) StrayWrite(6)  SEEN lgc-beside-clear-set(4)
+                                 lgc_beside_entries_out=78857, lgc_frame_set=2426, lgc_in_window=95554, lgc_outside=15417
+d3ccd.route                       314925           8.7    133  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=12658, lgc_in_window=14567, lgc_outside=9045
+d3ccd.route-nokeep                321974           9.1    135  FreeLive@CC(4) P1@clear(6) P1@copySuspect(6) P1@parclear(7) P2@copySuspect(6) Stale(4)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=13232, lgc_in_window=15179, lgc_outside=9169
+d3ccd.route-setafter              998930          29.3    367  CountLow(9) CountNeg(9) Drift(9) FreeLive@EBR(5) FreeLive@LGC(5) FreeZero@EBR(5) FreeZero@LGC(5) P1@parclear(7) P2@parclear(6) Stale(4) StrayWrite(7) WindowFloor(2)  SEEN lgc-beside-clear-set(4)
+                                 lgc_beside_entries_out=28546, lgc_frame_set=2426, lgc_in_window=32910, lgc_outside=12808
+d3ccd.route-early                 342606           8.7    136  WindowFloor(6)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=12700, lgc_in_window=20555, lgc_outside=9141
+d3ccd.route-exn                   385390           9.7    166  CountHigh(3) FloorRestored(3)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=12658, lgc_in_window=14567, lgc_outside=9045
+d3ccd.route-exnh                  389949          10.7    168  CountHigh(3)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=12658, lgc_in_window=14567, lgc_outside=9269
+d3ccd.route-exnr                  422714          11.6    190  CountHigh(3) FreeZero@EBR(6) FreeZero@LGC(6)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=12658, lgc_in_window=14567, lgc_outside=27326
+d3ccd.route-noG                   315203           8.9    130  CountLow(15) CountNeg(16) FreeLive@LGC(7) FreeZero@LGC(7) P1@copySuspect(15) P2@copySuspect(15) Stale(7)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=12694, lgc_in_window=14630, lgc_outside=9054
+d3ccd.route-nostop                362273          10.6    171  CountHigh(7) CountLow(4) CountNeg(4) Drift(8) FreeLive@EBR(5) FreeLive@LGC(3) FreeZero@EBR(5) FreeZero@LGC(3) P1@clear(5) P1@copySuspect(4) P1@parclear(6) P2@copySuspect(4) Stale(3) StrayWrite(9)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=15071, lgc_in_window=16974, lgc_outside=9717
+d3ccd.main-t270                 20000000 CAP     515.9   6903  CountLow(8) CountNeg(8) Drift(8) FreeLive@EBR(5) FreeLive@LGC(5) FreeZero@EBR(5) FreeZero@LGC(5) P1@parclear(6) P2@parclear(5) Stale(4) StrayWrite(6)  NOTE T1(2)  SEEN lgc-beside-clear-set(4)
+                                 lgc_beside_entries_out=813593, lgc_frame_set=12023, lgc_in_window=883095, lgc_outside=59238
+d3ccd.route-t270                 3228037          98.9   1175  holds  NOTE T1(2)  SEEN lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=102939, lgc_in_window=111152, lgc_outside=47626
+d3ccd.route-t270-noG             3250840          81.7   1214  CountHigh(17) CountLow(8) CountNeg(8) Drift(8) FreeLive@CC(17) FreeLive@LGC(5) FreeZero@EBR(18) FreeZero@LGC(5) P1@copySuspect(16) P1@parclear(6) P2@copySuspect(16) Stale(5)  NOTE T1(2)  SEEN lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=107249, lgc_in_window=116411, lgc_outside=47742
+d3ccd.route-t1raw                2154732          54.0    730  CountHigh(17) CountLow(7) CountNeg(7) Drift(7) FreeLive@CC(16) FreeLive@LGC(4) FreeZero@EBR(18) FreeZero@LGC(4) P1@copySuspect(17) P1@parclear(5) P2@copySuspect(17) P2@parclear(7) Stale(4) StrayWrite(8)  NOTE T1(2)  SEEN lgc-beside-clear-set(4)
+                                 lgc_beside_entries_out=86572, lgc_in_window=93957, lgc_outside=36375
+d3ccd.route-ccsplit               327372           6.3    148  holds  NOTE SplitOdd(6)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=13252, lgc_in_window=15283, lgc_outside=9784
+d3ccd.route-noa1                  314925           5.9    145  holds  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=12658, lgc_in_window=14567, lgc_outside=9045
+d3ccd.route-ccsplit-noa1          350623           6.7    179  CountLow(7) CountNeg(8) FreeLive@CC(5) FreeZero@CC(5) FreeZero@LGC(8) P1@clear(7) P1@copySuspect(7) P1@parclear(8) P2@copySuspect(7) Stale(5)  NOTE SplitOdd(6)  SEEN lgc-beside-clear-set(5)
+                                 lgc_beside_entries_out=15062, lgc_in_window=17236, lgc_outside=10584
+d3tread.base                       32009           0.6     38  FreeLive@EBR(20) FreeLive@LGC(3) P1@parclear(4) P2@parclear(20) Stale(3) StrayWrite(8)  SEEN lgc-beside-clear-set(3) take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=874, lgc_frame_set=549, lgc_in_window=1972, lgc_outside=1039, thief_lgc_in_window=1800
+d3tread.main                       37861           0.8     40  CountLow(8) CountNeg(8) Drift(8) FreeLive@EBR(20) FreeLive@LGC(3) FreeZero@EBR(20) FreeZero@LGC(3) P1@parclear(4) P2@parclear(20) Stale(3) StrayWrite(8)  SEEN lgc-beside-clear-set(3) take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=874, lgc_frame_set=549, lgc_in_window=1972, lgc_outside=1039, thief_lgc_in_window=2136
+d3tread.route                      17176           0.4     33  holds  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=728, lgc_frame_set=416, lgc_in_window=1560, lgc_outside=1039, thief_lgc_in_window=950
+d3tread.route-nokeep               17176           0.4     33  holds  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=728, lgc_frame_set=416, lgc_in_window=1560, lgc_outside=1039, thief_lgc_in_window=950
+d3tread.route-setafter             31462           0.7     37  CountLow(9) CountNeg(9) Drift(9) FreeLive@EBR(21) FreeLive@LGC(3) FreeZero@EBR(21) FreeZero@LGC(3) P1@parclear(5) P2@parclear(22) Stale(3) StrayWrite(9) WindowFloor(2)  SEEN lgc-beside-clear-set(3) take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=885, lgc_frame_set=549, lgc_in_window=2109, lgc_outside=1039, thief_lgc_in_window=2014
+d3tread.route-early                21472           0.6     33  holds  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=728, lgc_frame_set=416, lgc_in_window=2658, lgc_outside=1039, thief_lgc_in_window=1478
+d3tread.route-exn                  75589           1.9     53  CountHigh(3) FloorRestored(3)  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=728, lgc_frame_set=1248, lgc_in_window=3224, lgc_outside=4003, thief_lgc_in_window=2294
+d3tread.route-exnh                126602           2.8     80  CountHigh(3)  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=1456, lgc_frame_set=1352, lgc_in_window=3952, lgc_outside=5169, thief_lgc_in_window=2716
+d3tread.route-exnr                117422           2.4     77  CountHigh(3) FreeZero@EBR(13) FreeZero@LGC(4)  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=1456, lgc_frame_set=1144, lgc_in_window=3536, lgc_outside=6243, thief_lgc_in_window=2396
+d3tread.route-noG                  17266           0.3     33  CountLow(19) CountNeg(19) FreeLive@LGC(16) FreeZero@LGC(16) P1@copySuspect(19) P1@parclear(21) P2@copySuspect(19) Stale(16)  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=728, lgc_frame_set=416, lgc_in_window=1560, lgc_outside=1053, thief_lgc_in_window=950
+d3tread.route-nostop               17200           0.4     33  FreeLive@LGC(18) FreeZero@LGC(18) P1@parclear(21) Stale(18)  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=728, lgc_frame_set=416, lgc_in_window=1560, lgc_outside=1039, thief_lgc_in_window=950
+d3tread.main-t270                 140267           3.6     71  CountLow(8) CountNeg(8) Drift(8) FreeLive@EBR(5) FreeLive@LGC(3) FreeZero@EBR(5) FreeZero@LGC(3) P1@parclear(4) P2@parclear(5) Stale(3) StrayWrite(6)  NOTE T1(2)  SEEN lgc-beside-clear-set(3) take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=2692, lgc_frame_set=666, lgc_in_window=4024, lgc_outside=1258, thief_lgc_in_window=8664
+d3tread.route-t270                 49781           1.2     44  holds  NOTE T1(2)  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=2394, lgc_frame_set=504, lgc_in_window=3402, lgc_outside=1258, thief_lgc_in_window=2862
+d3tread.route-t270-noG             51993           1.3     44  CountLow(9) CountNeg(9) Drift(9) FreeLive@LGC(4) FreeZero@LGC(4) P1@copySuspect(21) P1@parclear(6) P2@copySuspect(21) Stale(4)  NOTE T1(2)  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=2603, lgc_frame_set=548, lgc_in_window=3699, lgc_outside=1350, thief_lgc_in_window=2966
+d3tread.route-t1raw                54010           1.3     45  CountLow(8) CountNeg(8) Drift(8) FreeLive@LGC(3) FreeZero@LGC(3) P1@parclear(5) Stale(3)  NOTE T1(2)  SEEN lgc-beside-clear-set(4) take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=2394, lgc_frame_set=504, lgc_in_window=3402, lgc_outside=1258, thief_lgc_in_window=2914
+d3tread.route-ccsplit              17176           0.4     33  holds  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=728, lgc_frame_set=416, lgc_in_window=1560, lgc_outside=1039, thief_lgc_in_window=950
+d3tread.route-noa1                 17176           0.4     32  holds  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=728, lgc_frame_set=416, lgc_in_window=1560, lgc_outside=1039, thief_lgc_in_window=950
+d3tread.route-ccsplit-noa1         17176           0.3     33  holds  SEEN take-below(3) thief-lgc-beside-clear-set(6)
+                                 lgc_beside_entries_out=728, lgc_frame_set=416, lgc_in_window=1560, lgc_outside=1039, thief_lgc_in_window=950
+window.route-ccsplit                2505           0.0     28  holds
+                                 lgc_outside=91
+window.route-noa1                   2505           0.0     28  holds
+                                 lgc_outside=91
+window.route-ccsplit-noa1           2505           0.0     28  holds
+                                 lgc_outside=91
+drift.route-ccsplit                 2266           0.0     28  holds  NOTE SplitOdd(6)
+                                 lgc_outside=56
+drift.route-noa1                    2140           0.0     28  holds
+                                 lgc_outside=52
+drift.route-ccsplit-noa1            2786           0.1     28  CountLow(7) CountNeg(13) Drift(11) FreeLive@CC(5) FreeZero@CC(5) P1@copySuspect(7) P1@parclear(9) P2@copySuspect(7) Stale(5)  NOTE SplitOdd(6)
+                                 lgc_outside=66
+drift2.route-ccsplit                 108           0.0     27  holds
+                                 lgc_outside=8
+drift2.route-noa1                    108           0.0     27  holds
+                                 lgc_outside=8
+drift2.route-ccsplit-noa1            108           0.0     27  holds
+                                 lgc_outside=8
+pinned.route-ccsplit               71295           1.6     50  holds
+                                 lgc_outside=2143
+pinned.route-noa1                  72033           1.6     51  holds
+                                 lgc_outside=2194
+pinned.route-ccsplit-noa1          72033           1.6     51  holds
+                                 lgc_outside=2194
+mixed.route-ccsplit               240076           5.7    110  holds
+                                 lgc_outside=8331
+mixed.route-noa1                  241156           6.5    114  holds
+                                 lgc_outside=8369
+mixed.route-ccsplit-noa1          241156           7.0    104  holds
+                                 lgc_outside=8369
+ccd.route-ccsplit                  27825           0.8     37  holds  NOTE SplitOdd(5)
+                                 lgc_outside=492
+ccd.route-noa1                     24211           0.8     36  holds
+                                 lgc_outside=400
+ccd.route-ccsplit-noa1             30525           0.9     38  CountLow(6) CountNeg(11) FreeLive@CC(4) FreeZero@CC(4) P1@clear(7) P1@copySuspect(6) P1@parclear(8) P2@copySuspect(6) Stale(4)  NOTE SplitOdd(5)
+                                 lgc_outside=563
+ccj.route-ccsplit                   1231           0.0     28  holds
+                                 lgc_outside=78
+ccj.route-noa1                      1182           0.0     28  holds
+                                 lgc_outside=78
+ccj.route-ccsplit-noa1              1231           0.0     27  holds
+                                 lgc_outside=78
+nest.route-ccsplit                 11036           0.3     32  holds
+                                 lgc_outside=532
+nest.route-noa1                    11036           0.4     31  holds
+                                 lgc_outside=532
+nest.route-ccsplit-noa1            11036           0.3     32  holds
+                                 lgc_outside=532
+solo.route-ccsplit                  4620           0.1     29  holds
+                                 lgc_outside=238
+solo.route-noa1                     4620           0.1     29  holds
+                                 lgc_outside=238
+solo.route-ccsplit-noa1             4620           0.1     29  holds
+                                 lgc_outside=238
+total: 153 checks, 153498747 states, 5026 s of search, largest peak 8457 MB

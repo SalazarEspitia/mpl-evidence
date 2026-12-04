@@ -1,0 +1,21 @@
+== split drift.route: 2266 states, 5676 transitions, 0.0 s, exhaustive; 
+-- FAILS SplitOdd (6 steps): decided block freed by another collector
+      1. E: allocates o2 in block 1
+      2. o2 becomes unreachable
+      3. H: CC: block 1 has nothing marked and its count reads 0 (cc.c:1030)
+      4. T: joins E: heaps A, T, E merge into J at depth 1; lists merge (ES_move); T at depth 1
+      5. T: local collection 1 of depths 1..1 (floor 1): o0 copy, o1 copy, o2 garbage; frees [0, 1]
+      6. H: CC: block 1 already gone
+== split pinned.route: 71295 states, 214565 transitions, 1.1 s, exhaustive; 
+   every property holds
+== split mixed.route: 240076 states, 629878 transitions, 4.0 s, exhaustive; 
+   every property holds
+== split ccd.route: 27825 states, 86964 transitions, 0.5 s, exhaustive; 
+-- FAILS SplitOdd (5 steps): decided block freed by another collector
+      1. o3 becomes unreachable
+      2. H: CC: block 2 has nothing marked and its count reads 0 (cc.c:1030)
+      3. T: joins E: heaps A, T, E merge into J at depth 1; lists merge (ES_move); T at depth 1
+      4. T: local collection 1 of depths 1..1 (floor 1): o0 copy, o1 copy, o2 copy, o3 garbage; frees [0, 1, 2]
+      5. H: CC: block 2 already gone
+== split ccj.route: 1231 states, 2822 transitions, 0.0 s, exhaustive; 
+   every property holds

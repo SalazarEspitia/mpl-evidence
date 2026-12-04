@@ -1,0 +1,113 @@
+== preset window, variant main-noA1: 10612 states, 24929 transitions, depth 15, 0.2 s, exhaustive
+    -- FAILS CountLow (6 steps): block 1: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 1 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (1, 0, 1, 1) lands on block 1 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 1 freed while entries point into it: [(1, 1, 1, 2), (1, 0, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 1 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (1, 0, 1, 1): block 1 is free
+    -- FAILS Stale (3 steps): entry (1, 1, 1, 2): its chunk is freed or reused
+    -- FAILS StrayWrite (8 steps): T: the clear CASes bit 30 off None at block 1 slot 1 (entry (1, 1, 1, 2))
+== preset window, variant route-noA1: 2505 states, 6259 transitions, depth 15, 0.1 s, exhaustive
+    every property holds
+== preset drift, variant main-noA1: 5406 states, 12871 transitions, depth 16, 0.1 s, exhaustive
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap E, count 0)
+    -- FAILS FreeLive@CC (9 steps): block 0 freed while entries point into it: [(0, 0, 2, 2)]
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+== preset drift, variant route-noA1: 2140 states, 5386 transitions, depth 16, 0.0 s, exhaustive
+    every property holds
+== preset drift2, variant main-noA1: 346 states, 608 transitions, depth 12, 0.0 s, exhaustive
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+== preset drift2, variant route-noA1: 108 states, 182 transitions, depth 12, 0.0 s, exhaustive
+    every property holds
+== preset pinned, variant main-noA1: 288854 states, 861157 transitions, depth 25, 7.6 s, exhaustive
+    -- FAILS CountLow (7 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (7 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (7 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap J, count 0)
+    -- FAILS FreeLive@EBR (5 steps): block 1 freed while entries point into it: [(1, 1, 1, 2), (1, 0, 1, 1)]
+    -- FAILS FreeLive@LGC (4 steps): block 2 freed while entries point into it: [(2, 0, 1, 2)]
+    -- FAILS FreeZero@EBR (5 steps): block 1 freed with count 2 (chunk.c:189)
+    -- FAILS FreeZero@LGC (4 steps): block 2 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (2, 0, 1, 2): block 2 is free
+    -- FAILS P2@parclear (4 steps): entry (1, 1, 1, 2): the word is ('F', 2, 2, 0, 1, 1, False), not the header of o2
+    -- FAILS Stale (3 steps): entry (1, 1, 1, 2): the word is ('F', 2, 2, 0, 1, 1, False)
+    -- FAILS StrayWrite (5 steps): T: the clear CASes bit 30 off ('F', 2, 2, 0, 1, 1, False) at block 1 slot 1 (entry (1, 1, 1, 2))
+== preset pinned, variant route-noA1: 72033 states, 216961 transitions, depth 25, 2.0 s, exhaustive
+    every property holds
+== preset mixed, variant main-noA1: 1126454 states, 2887478 transitions, depth 27, 33.6 s, exhaustive
+    -- FAILS CountLow (6 steps): block 1: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 1 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (1, 0, 1, 1) lands on block 1 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@EBR (6 steps): block 1 freed while entries point into it: [(1, 1, 1, 2), (1, 0, 1, 1)]
+    -- FAILS FreeLive@LGC (3 steps): block 1 freed while entries point into it: [(1, 1, 1, 2), (1, 0, 1, 1)]
+    -- FAILS FreeZero@EBR (6 steps): block 1 freed with count 2 (chunk.c:189)
+    -- FAILS FreeZero@LGC (3 steps): block 1 freed with count 2 (chunk.c:189)
+    -- FAILS P1@clear (14 steps): entry (1, 1, 1, 2): block 1 is reused (gen 2, heap J)
+    -- FAILS P1@parclear (4 steps): entry (1, 0, 1, 1): block 1 is free
+    -- FAILS P2@parclear (5 steps): entry (1, 1, 1, 2): the word is ('F', 2, 3, 0, 1, 1, False), not the header of o2
+    -- FAILS Stale (3 steps): entry (1, 1, 1, 2): its chunk is freed or reused
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off ('F', 2, 3, 0, 1, 1, False) at block 1 slot 1 (entry (1, 1, 1, 2))
+== preset mixed, variant route-noA1: 240076 states, 631561 transitions, depth 26, 5.7 s, exhaustive
+    every property holds
+== preset ccd, variant main-noA1: 72888 states, 225931 transitions, depth 22, 1.8 s, exhaustive
+    -- FAILS FreeLive@EBR (6 steps): block 1 freed while entries point into it: [(1, 1, 1, 2), (1, 0, 1, 1)]
+    -- FAILS FreeLive@LGC (4 steps): block 0 freed while entries point into it: [(0, 0, 1, 0)]
+    -- FAILS FreeZero@EBR (6 steps): block 1 freed with count 2 (chunk.c:189)
+    -- FAILS FreeZero@LGC (4 steps): block 0 freed with count 1 (chunk.c:189)
+    -- FAILS P1@parclear (5 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS P2@parclear (6 steps): entry (1, 0, 1, 1): the word is ('F', 1, 3, 1, 1, 1, False), not the header of o1
+    -- FAILS Stale (4 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off ('F', 1, 3, 1, 1, 1, False) at block 1 slot 0 (entry (1, 0, 1, 1))
+== preset ccd, variant route-noA1: 24211 states, 75980 transitions, depth 22, 0.6 s, exhaustive
+    every property holds
+== preset ccj, variant main-noA1: 3882 states, 9299 transitions, depth 19, 0.1 s, exhaustive
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+== preset ccj, variant route-noA1: 1182 states, 2731 transitions, depth 19, 0.0 s, exhaustive
+    every property holds
+== preset nest, variant main-noA1: 44494 states, 113827 transitions, depth 22, 1.1 s, exhaustive
+    -- FAILS CountLow (6 steps): block 0: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 0 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (0, 0, 1, 0) lands on block 0 (gen 2, heap T, count 0)
+    -- FAILS FreeLive@LGC (3 steps): block 0 freed while entries point into it: [(0, 0, 1, 0), (0, 1, 1, 1)]
+    -- FAILS FreeZero@LGC (3 steps): block 0 freed with count 2 (chunk.c:189)
+    -- FAILS P1@parclear (4 steps): entry (0, 0, 1, 0): block 0 is free
+    -- FAILS Stale (3 steps): entry (0, 0, 1, 0): its chunk is freed or reused
+    -- FAILS StrayWrite (7 steps): T: the clear CASes bit 30 off None at block 0 slot 1 (entry (0, 1, 1, 1))
+== preset nest, variant route-noA1: 11036 states, 26507 transitions, depth 22, 0.2 s, exhaustive
+    every property holds
+== preset solo, variant main-noA1: 18780 states, 44647 transitions, depth 18, 0.6 s, exhaustive
+    -- FAILS CountLow (6 steps): block 1: count -1 < 0 entries into it
+    -- FAILS CountNeg (6 steps): uncount at the clear: block 1 count 0 -> -1 (wraps to 2^32-1 in release; assert(old > 0) es.h:25 in debug)
+    -- FAILS Drift (6 steps): uncount through a stale entry (1, 0, 1, 1) lands on block 1 (gen 2, heap T, count 0)
+    -- FAILS F1 (12 steps): entry (0, 0, 1, 0) follows a forwarding pointer of collection 1 in collection 2
+    -- FAILS FreeLive@EBR (5 steps): block 0 freed while entries point into it: [(0, 0, 1, 0)]
+    -- FAILS FreeLive@LGC (3 steps): block 1 freed while entries point into it: [(1, 1, 1, 2), (1, 0, 1, 1)]
+    -- FAILS FreeZero@EBR (5 steps): block 0 freed with count 1 (chunk.c:189)
+    -- FAILS FreeZero@LGC (3 steps): block 1 freed with count 2 (chunk.c:189)
+    -- FAILS P1@copySuspect (13 steps): entry (0, 0, 1, 0): block 0 reused (gen 2)
+    -- FAILS P1@parclear (4 steps): entry (1, 0, 1, 1): block 1 is free
+    -- FAILS P2@copySuspect (13 steps): entry (0, 0, 1, 0): the header of o1
+    -- FAILS P2@parclear (5 steps): entry (0, 0, 1, 0): the word is ('F', 0, 2, 0, 1, 1, False), not the header of o0
+    -- FAILS Stale (3 steps): entry (1, 1, 1, 2): its chunk is freed or reused
+    -- FAILS StrayWrite (6 steps): T: the clear CASes bit 30 off ('F', 0, 2, 0, 1, 1, False) at block 0 slot 0 (entry (0, 0, 1, 0))
+== preset solo, variant route-noA1: 4620 states, 11114 transitions, depth 18, 0.1 s, exhaustive
+    every property holds
+ran 18 checks
