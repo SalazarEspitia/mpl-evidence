@@ -7,9 +7,9 @@ L1 = ../depth0-optE-rocq
 FLAGS = -Q $(L1) D0E -Q . D0C
 VS = Cost.v Space.v CostSanity.v
 NTHM = 14
-# The extensions (completeness, the IntInf free, the call structure), counted apart.
-VSX = Complete.v IntInf.v Calls.v
-NTHMX = 31
+# The extensions (completeness, the IntInf free, the call structure, the call-labelled lift), counted apart.
+VSX = Complete.v IntInf.v Calls.v CallLift.v
+NTHMX = 41
 
 all: check
 
@@ -34,11 +34,14 @@ IntInf.vo: IntInf.v Complete.vo
 Calls.vo: Calls.v IntInf.vo
 	$(ROCQ) $(FLAGS) Calls.v
 
+CallLift.vo: CallLift.v Calls.vo
+	$(ROCQ) $(FLAGS) CallLift.v
+
 assumptions.log: Assumptions.v Cost.vo Space.vo CostSanity.vo
 	$(ROCQ) $(FLAGS) Assumptions.v > assumptions.log 2>&1
 	cat assumptions.log
 
-assumptions-ext.log: AssumptionsExt.v Complete.vo IntInf.vo Calls.vo
+assumptions-ext.log: AssumptionsExt.v Complete.vo IntInf.vo Calls.vo CallLift.vo
 	$(ROCQ) $(FLAGS) AssumptionsExt.v > assumptions-ext.log 2>&1
 	cat assumptions-ext.log
 

@@ -3,7 +3,7 @@
 A cost and space layer on the level-1 model of **design E** for MPLLang/mpl issue
 [115](https://github.com/MPLLang/mpl/issues/115), in [`../depth0-optE-rocq/`](../depth0-optE-rocq/) (read its README
 first). It proves the written proof's claim **S8**: the collections the policy starts before the boot cost
-O(A + G·A/m) together, A the bytes allocated, and size(H) stays within (1 + r)·S + (4/3)·U + m + C, S the size of H
+O(A + G·A/m) together, A the counted allocation (whole chunks, so at least the bytes the program asked for), and size(H) stays within (1 + r)·S + (4/3)·U + m + C, S the size of H
 after the last collection. It also
 proves that every run of level 1 lifts to these layers, adds the IntInf chunk free, and bounds what one runtime
 call adds. The level-1 model isn't changed: these files import its modules and use its J5,
@@ -43,20 +43,36 @@ for the space bounds).
     counter, so they never weaken the bound for the others; they aren't bounded themselves (limit L3).
 - **The space (r ≥ 1).** In every state, size(H) ≤ (1 + r)·S + (4/3)·U + m + C. During a collection, from-space
   plus to-space ≤ that bound + S′, S′ the survivors of that collection. Between collections,
-  size(H) = S + a + U exactly.
+  size(H) = S + a + U exactly. **U isn't bounded by S or by A**, and while S + U > 3a the trigger says "don't
+  collect" (`hierarchical-heap.c:1395-1403`), so grown stacks delay collections. A test on E's build
+  ([`stackgrow/`](stackgrow/), 2026-12-03, macOS arm64): a program that recursed 1M frames deep and
+  then allocated a 1M-element list, in rounds, levelled off at 304 MiB peak RSS from 20 to 50 rounds, against
+  157 MiB without the recursion; `main`, which collects nothing before the boot, reached 1.0 GiB at 50 rounds. Before
+  the boot a program can't make threads of its own (`MLton.Thread.switch` is unsupported), and calls from C reused
+  one stack in the test, so U stays within a small multiple of the deepest stack [inferred from the code and the
+  test]. The same rule applies to local collections after the boot, on `main` too.
 - **Completeness against level 1.** Every run of level 1 before the boot with sizes given to its chunks lifts to a
   run of the cost layer, and of the space layer, with the same state and the counters as these layers define them,
-  under the named hypotheses below. So the bounds hold for those runs. The hypotheses aren't contradictory: a start
-  satisfies them (one processor, `init_state 1`, every chunk a block).
+  under the named hypotheses below. So the bounds hold for those runs: the work bound in full; the space bound with
+  C counting every chunk added since the last collection, since that lifted run has no checks. The hypotheses
+  aren't contradictory: a start satisfies them (one processor, `init_state 1`, every chunk a block).
+  **With the calls labelled** (the hypothesis H_calls below: the trigger is evaluated where the runtime's calls
+  open, a check that says "collect" is followed by the collection, and every chunk is added inside an open call,
+  within its kind's budget), every such run lifts to the call layer, and to the space layer with a check at every
+  call that opened with "don't collect". There C is exactly what the current call added after its check, so
+  **C ≤ cs + 3·ca** and size(H) ≤ (1 + r)·S + (4/3)·U + m + cs + 3·ca for level-1 runs, with cs and ca caps on
+  the chunks that call added. H_calls only labels a sized run (`lcrun_srun`), and a labelled run with a check
+  exists (`calls_lift_run`). The labels are read in the code, not derived from level 1, which has no calls.
 - **The IntInf chunk free.** With the free of an oversized IntInf chunk as a step: J1 to J5 hold after it, and the
   work and space bounds hold with A taken net of the frees.
 - **What one runtime call adds (the bound on C).** With the runtime calls as steps, a check provably precedes every
   chunk added outside a collection, C is exactly what the current call added after its check, and that is at most
   one grown stack chunk and three counted chunks. So with every grown stack chunk ≤ cs and every counted chunk ≤ ca:
-  **C ≤ cs + 3·ca**, and size(H) ≤ (1 + r)·S + (4/3)·U + m + cs + 3·ca.
+  **C ≤ cs + 3·ca**, and size(H) ≤ (1 + r)·S + (4/3)·U + m + cs + 3·ca. Level-1 runs get the same bound through
+  the call-labelled lift (above).
 - **The layers aren't vacuous:** initial states exist, and runs reach a collection the policy starts and an IntInf
   call that frees its chunk.
-- **Proof hygiene:** 14 theorems in the first layer and 31 in the extensions, all closed under the global context;
+- **Proof hygiene:** 14 theorems in the first layer and 41 in the extensions, all closed under the global context;
   none uses level 1's classical lemma; no `Admitted`, `admit`, `Axiom` or `Parameter`; `make check` fails
   otherwise.
 
@@ -99,6 +115,12 @@ The extensions:
 | calls | `S8_space_calls`, `S8_space_calls_caps` | the space bound with C replaced by the call's additions, and by cs + 3·ca |
 | calls | `calls_space_equality` | under the call structure, with the free: size(H) = S + a + U in every state |
 | calls | `calls_intinf_run` | a run: a check opens an IntInf call, `HM_HH_extend` adds an m + B chunk, the epilogue frees it, the call returns with C = m + B, the counter and A (net) back to 0, size(H) = 2B |
+| call-labelled lift | `zstep_ystep`, `zreach_C_exact` (`CallLift.v`) | a step of the call layer that makes no free is a step of the space layer or none; C is the current call's additions (`calls_C_exact` without the premise r ≥ 1) |
+| call-labelled lift | `lcrun_srun` | a level-1 run labelled with calls (H_calls) is a sized run (`srun`): the labels add no step |
+| call-labelled lift | `lift_calls` | every such run is a run of the call layer and of the space layer, with a check wherever a call opened with "don't collect", no free, the same state and sizes, and the call's kind, budget left and additions as labelled |
+| call-labelled lift | `lift_calls_C`, `lift_calls_space` | so in the space layer C is exactly the current call's additions, which fit its kind's budget, and size(H) ≤ (1 + r)·S + (4/3)·U + m + those additions |
+| call-labelled lift | `lift_calls_space_caps`, `lcrun_adds_in_H`, `lift_calls_space_caps_now` | with caps cs, ca on the chunks the current call added (as labelled, or as they are now: they are still in H at the same size): C ≤ cs + 3·ca and size(H) ≤ (1 + r)·S + (4/3)·U + m + cs + 3·ca |
+| call-labelled lift | `calls_lift_run` | H_calls isn't contradictory: from the start, a `GC_collect` call opens with a check that says "don't collect", `HM_HH_extend` adds an m + B chunk, the call returns; lifted, C = m + B and the space bound holds with it |
 
 ## What is assumed
 
@@ -129,13 +151,29 @@ The extensions:
   a grown stack's chunk is the new stack in whole blocks, a counted chunk the request in whole blocks (inferred: the
   block allocator wasn't read). For a large sequence or an IntInf result the request is the object, so ca isn't
   bounded by S.
+- **H_calls, the calls on a level-1 run** (`CallLift.v`, `lcrun`): ghost labels mark where the runtime's calls
+  open and return; they are no steps of level 1. (a) A call opens only when none is open, either with the check
+  saying "don't collect" in that state (`HZ_check`: the trigger fails for the running thread and size(H)), or with a
+  collection as the step (the policy's, with `HZ_policy`, or a forced one in a `GC_collect` call); a collection
+  happens only there. (b) A step that adds a chunk to H happens only in an open call whose kind's budget still
+  allows its label. (c) Any other step may happen anywhere. (d) The sizing hypotheses of `srun`, unchanged. Nothing
+  bounds how long a call stays open or which kind opens. The code: the trigger is evaluated only at the start of
+  `HM_ensureHierarchicalHeapAssurances` (`local-heap.c:91-94`); before the boot the root heap can be collected
+  (`hierarchical-heap.c:1365-1370`), so a "collect" answer runs the collection at once (`local-heap.c:96-103`, the
+  only call of `HM_HHC_collectLocal`); every chunk added to H before the boot is added after an ensure, within
+  the budget of its call kind (the table below). `HM_HH_getRoot` (`hierarchical-heap.c:1076`) is an ensure that
+  table doesn't list; it adds nothing after its ensure, so it labels as `KCollect` (whether it runs before the
+  boot wasn't checked).
 
 ## What is not proved (yet)
 
 - **The span.** Before the boot one pthread runs (the written proof's A1), so a collection adds as much to the span
   as to the work; that isn't a cost question in this model.
-- **The lift into the layers with the free and with calls.** Level 1 has neither a free nor calls, so there is
-  nothing to lift from; a level-1 run labelled with calls (which steps belong to which call) is the missing piece.
+- **The lift into the layers with the free.** Level 1 has no free, so there is nothing to lift from; the
+  call-labelled lift (`lift_calls`) gives runs of the call layer that make no free.
+- **That level 1's runs obey H_calls.** Level 1 has no calls, so the labelling is a hypothesis read in the code,
+  not a theorem; a sized run where the trigger says "collect" and a chunk is then added without a collection is a
+  run of `srun` with no labelling (inferred, not proved here).
 - **Whether a copy's fourth chunk can happen.** The budget of `GC_copyThread` allows a block crossing after the new
   stack's own chunk (`new-object.c:132`, then `:33-44`); the reading doesn't show that this case is reached. It is
   the only kind with three counted chunks: without it the uniform bound would be cs + 2·ca.
@@ -233,4 +271,6 @@ level 1's build.
 | `Complete.v` | the chunk-monotonicity lemma, sized runs of level 1 (`crun`, `srun`) with the named hypotheses `HZ_*`, and their lift to the cost and space layers |
 | `IntInf.v` | the IntInf free on level 1's state (`ifree`), J1 to J5 after it, the layers with the free (`ixstep`, `iystep`), their bounds, the equality without frees, and the counterexample with them |
 | `Calls.v` | the runtime calls as steps over the space layer with the free (`zstep`), C as the call's additions, its bound, the space bound with it, the equality, and a run |
-| `AssumptionsExt.v` | `Print Assumptions` for the 31 theorems of the extensions |
+| `CallLift.v` | the call-labelled lift: level-1 runs labelled with calls (`lcrun`, H_calls), their lift into the call layer and into the space layer with the checks, and the space bound with C ≤ cs + 3·ca for them |
+| `AssumptionsExt.v` | `Print Assumptions` for the 41 theorems of the extensions |
+| `stackgrow/` | the stack-growth test on E's build and `main`: two SML programs, a C file, the results (2026-12-03) |

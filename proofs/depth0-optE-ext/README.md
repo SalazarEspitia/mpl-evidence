@@ -66,10 +66,16 @@ over). Neither is in this repository; each label is explained where it's used.
 
 ## What is not proved (yet)
 
-- **Weak pointers:** the weak object's layout and `MLton.Weak` itself; the collections after the boot, where weak
-  pointers are weak; the concurrent collector, which runs only after the boot.
-- **Heap records:** the reclamation protocol itself (epochs, announcements, the quiescent bit, the fence in option
-  1's quiescent wait, the reader's two loads on ARM). `Ebr.v` shows only the part option 1's lemma 4.2 adds for E: a record is
+- **Weak pointers:** the weak object's layout and `MLton.Weak` itself; the concurrent collector, which runs only
+  after the boot. After the boot weak objects are unsupported, as on `main`: a local collection that reaches one
+  stops the program (`hierarchical-heap-collection.c:1898-1906`, `:1132-1134`, `:1435-1437` at 7ecbbee07).
+- **Heap records:** the reclamation protocol itself (epochs, announcements, the quiescent bit, the reader's two
+  loads on ARM). E's start-up wait uses it too: `Proc_waitForInitialization` enters and leaves a quiescent state
+  around a fence (`processor.c:27`, `:43-44` at 7ecbbee07). The protocol's own ordering on `main` is the subject of
+  SalazarEspitia/mpl [PR 51](https://github.com/SalazarEspitia/mpl/pull/51) (open), which shows in GenMC that
+  `ebr.c`'s plain loads and stores can let a retired object be freed while in use, and adds a fence at every
+  quiescent exit; with it, the fence at E's wait becomes redundant, not wrong. Whatever the protocol does, the claim
+  here stands: S7 needs no grace period for records. `Ebr.v` shows only the part option 1's lemma 4.2 adds for E: a record is
   retired only when no chunk can lead to it. A reader that took a record pointer *before* the retirement and still
   holds it is the reclamation protocol's job; before the boot a waiting processor holds none (option 1's 4.1).
 - Path compression in the union-find isn't modelled (it only shortens paths among live records).
