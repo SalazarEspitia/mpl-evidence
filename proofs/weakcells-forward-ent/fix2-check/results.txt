@@ -1,0 +1,16 @@
+## replay
+| scenario | main | fix-lb | fix-lb-pk | fix-lb-walk | all-keep | all-fixes |
+|---|---|---|---|---|---|---|
+| hole1 | FAIL@11 | ok | ok | ok | ok | ok |
+| hole2 | FAIL@17 | FAIL@17 | ok | ok | ok | ok |
+| fix2 | ok | ok | FAIL@13 | ok | FAIL@13 | ok |
+
+## search: 3 objects, heaps to depth 2, 1 fork, 10 steps (all-keep, all-fixes)
+all-keep    ok          states 22591
+all-fixes   ok          states 22446
+
+## search: 4 objects, heaps to depth 2, 1 fork, 9 steps (all-fixes)
+all-fixes   ok          states 461143
+
+## search: 3 objects, heaps to depth 3, 2 forks, 9 steps (all-fixes)
+all-fixes   ok          states 103666
