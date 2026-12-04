@@ -1,0 +1,36 @@
+== preset ccd, variant route-nokeep: 24596 states, 76343 transitions, depth 20, 0.6 s, exhaustive
+   config: G=True, addwin=False, blocks=5, ccA=False, ccE=False, ccJ=False, ccT=True, early=False, ebr=True, exn=False, exnmode=none, exnset=False, floor0=1, keep=False, nestpar=False, objs=4, preset_init=std, route=True, setafter=False, slots=2, solo=False, stop=True, wbe=False, wbepin=2
+   budgets: drop=2, eread=1, lgc=1, pclear=1, sclear=1
+-- FAILS FreeLive@CC (3 steps): block 1 freed while entries point into it: [(1, 1, 1, 2), (1, 0, 1, 1)]
+      1. o1 becomes unreachable
+      2. o2 becomes unreachable
+      3. H: CC sweep frees block 1 (heap T, count 0) (cc.c:1027-1033, :1071)
+-- FAILS P1@clear (5 steps): entry (1, 0, 1, 1): block 1 is free
+      1. T: serial clear at depth 2, 2 entries (S.sml:989-990, ES_clear es.c:160-161)
+      2. o1 becomes unreachable
+      3. o2 becomes unreachable
+      4. H: CC sweep frees block 1 (heap T, count 0) (cc.c:1027-1033, :1071)
+      5. T: serial clear reads the header of o1 at block 1 slot 0: 'FREE' (es.c:56)
+-- FAILS P1@copySuspect (5 steps): entry (1, 0, 1, 1): block 1 reused (gen 2)
+      1. o1 becomes unreachable
+      2. o2 becomes unreachable
+      3. H: CC sweep frees block 1 (heap T, count 0) (cc.c:1027-1033, :1071)
+      4. T: joins E: heaps A, T, E merge into J at depth 1; lists merge (ES_move); T at depth 1
+      5. T: local collection 1 of depths 1..1 (floor 1): o0 copy, o3 copy; frees [0, 2]
+-- FAILS P1@parclear (6 steps): entry (1, 0, 1, 1): block 1 is free
+      1. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. o1 becomes unreachable
+      4. o2 becomes unreachable
+      5. H: CC sweep frees block 1 (heap T, count 0) (cc.c:1027-1033, :1071)
+      6. T: grain reads the header of o1 at block 1 slot 0: 'FREE' (es.c:278)
+-- FAILS P2@copySuspect (5 steps): entry (1, 0, 1, 1): the header of o0
+      1. o1 becomes unreachable
+      2. o2 becomes unreachable
+      3. H: CC sweep frees block 1 (heap T, count 0) (cc.c:1027-1033, :1071)
+      4. T: joins E: heaps A, T, E merge into J at depth 1; lists merge (ES_move); T at depth 1
+      5. T: local collection 1 of depths 1..1 (floor 1): o0 copy, o3 copy; frees [0, 2]
+-- FAILS Stale (3 steps): entry (1, 1, 1, 2): its chunk is freed or reused
+      1. o1 becomes unreachable
+      2. o2 becomes unreachable
+      3. H: CC sweep frees block 1 (heap T, count 0) (cc.c:1027-1033, :1071)

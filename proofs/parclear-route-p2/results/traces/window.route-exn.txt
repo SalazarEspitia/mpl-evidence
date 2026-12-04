@@ -1,0 +1,11 @@
+== preset window, variant route-exn: 3037 states, 7157 transitions, depth 15, 0.0 s, exhaustive
+   config: G=True, addwin=False, blocks=5, ccA=False, ccE=False, ccJ=False, ccT=False, early=False, ebr=True, exn=True, exnmode=none, exnset=False, floor0=1, keep=True, nestpar=False, objs=4, preset_init=std, route=True, setafter=False, slots=2, solo=False, stop=True, wbe=False, wbepin=2
+   budgets: drop=1, lgc=2, pclear=1, sclear=0
+-- FAILS CountHigh (3 steps): block 1: count 2 > 0 entries into it
+      1. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: (mutant exn) an exception leaves the parallel clear(s), floor stays 3
+-- FAILS FloorRestored (3 steps): no clear in progress, floor 3 (was 1)
+      1. T: parallel clear at depth 2: floor 1 -> 3 (S.sml:997-998)
+      2. T: ES_takeClearSet depth 2 (es.c:229-231, S.sml:999), 2 entries
+      3. T: (mutant exn) an exception leaves the parallel clear(s), floor stays 3
