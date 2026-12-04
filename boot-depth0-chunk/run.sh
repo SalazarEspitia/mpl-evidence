@@ -26,6 +26,8 @@ for b in main fix; do
   part stress && { ev_compile "$m" "stress.$b" "$HERE/stress.mlb" -default-type int64 || exit 1; }
 done
 part stress && { ev_compile "$FIX" stress.fixdbg "$HERE/stress.mlb" -default-type int64 -debug-runtime true || exit 1; }
+# TEMPORARY (tmp-f5-ad12): main on the debug runtime too, to tell a hang of the fix from the debug runtime's slowness
+part stress && { ev_compile "$MAIN" stress.maindbg "$HERE/stress.mlb" -default-type int64 -debug-runtime true || exit 1; }
 
 # maxpeak ROW: the largest peak (MB) of ROW's runs
 maxpeak() { awk -F'\t' -v r="$1" '$1 == r { if ($5 + 0 > m) m = $5 + 0 } END { print m + 0 }' "$EV_O/runs.tsv"; }
@@ -63,10 +65,14 @@ if part stress; then
     ev_row "stress 300 rounds, fix, procs $p" "the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16)"
   done
   # shellcheck disable=SC2154
+  # TEMPORARY (tmp-f5-ad12): a 900 s limit, one run per build, main and the fix alternating, for the debug rows
+  TL0=$EV_TLIMIT; EV_TLIMIT=900
   for p in 1 2; do
-    for i in $(seq 1 "$SRUNS"); do ev_run "stress 200 rounds, fix, debug runtime, procs $p" "$ok_200" "$EV_O/bin/stress.fixdbg" @mpl procs "$p" -- 200; done
+    for b in main fix; do ev_run "stress 200 rounds, $b, debug runtime, procs $p" "$ok_200" "$EV_O/bin/stress.${b}dbg" @mpl procs "$p" -- 200; done
+    ev_row "stress 200 rounds, main, debug runtime, procs $p" "the same as MLton (temporary row)"
     ev_row "stress 200 rounds, fix, debug runtime, procs $p" "the same as MLton, no assertion (Linux: procs 1, 2, 4)"
   done
+  EV_TLIMIT=$TL0
   ev_note "stress: the fork PR's stress test (a growing live structure at the top level, refs and arrays updated with fresh data, par phases reading it), \`stress N\`, against the reference output for N (ref-N.txt, MLton's, from the owner's repro/cases/fork5); $SRUNS runs per row. A wrong result here would mean the fix lost an object it moved."
 fi
 ev_finish
