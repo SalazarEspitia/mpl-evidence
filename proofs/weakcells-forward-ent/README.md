@@ -31,7 +31,9 @@ pointer layer (pointer fields, each thread's roots, the suspect bit, the pin typ
 barrier), to look at the premise ENT of `Lazy.v`. ENT follows from a pointer invariant, but the code breaks that
 invariant in two ways (the write barrier's last branch, `assign.c:222-224`; a `PIN_DOWN` pin that downgrades a
 `PIN_ANY` object, `pin.c:103`, before the clear). The check is 86 theorems: the 71 earlier ones, unchanged, and 15
-new. [`ENT-NOTES.md`](ENT-NOTES.md) has the results, the runs and what remains.
+new. [`ENT-NOTES.md`](ENT-NOTES.md) has the results, the runs and what remains. **Correction (2026-12-04):** the
+second of its two proposed fixes, as first stated (the pin type only goes up), is unsound; `ENT-NOTES.md` has the
+run, the sound forms, and [`fix2-check/`](fix2-check/) the checker that finds it.
 
 **Status (2026-12-03).** Upstream `main` didn't take weak cells. It has per-chunk counts of suspect entries
 instead (a concurrent collection keeps any chunk whose count isn't zero), and fork PR 36 now conflicts with it.
