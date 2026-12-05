@@ -228,6 +228,31 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-combo-rest, not for merging): the combination combo-rest of open fork PRs
+#     5 10 18 21 23 28 29 30 31 39 40 44 47 48 51 53
+#     (fork branch combo-rest, bfaa2be05, made by repro/combo-merge.py in mpl-gc), and every finding's fix
+#     build whose fork PRs are all in it, redefined as the same commit (the last definition counts)
+ev_def combo 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest: fork PRs 5 10 18 21 23 28 29 30 31 39 40 44 47 48 51 53 (temporary)"
+ev_def f5 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of f5 (temporary)"
+ev_def cf2-a 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of cf2-a (temporary)"
+ev_def cf2-b 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of cf2-b (temporary)"
+ev_def cf2-ab 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of cf2-ab (temporary)"
+ev_def bfix-ab300 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of bfix-ab300 (temporary)"
+ev_def d0-a 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of d0-a (temporary)"
+ev_def gcs-24 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of gcs-24 (temporary)"
+ev_def gcs-25 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of gcs-25 (temporary)"
+ev_def gcs-26 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of gcs-26 (temporary)"
+ev_def gcs-27 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of gcs-27 (temporary)"
+ev_def gcs-28 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of gcs-28 (temporary)"
+ev_def gcs-29 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of gcs-29 (temporary)"
+ev_def ge 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of ge (temporary)"
+ev_def st 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of st (temporary)"
+ev_def rd 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of rd (temporary)"
+ev_def rr 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of rr (temporary)"
+ev_def rr47 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of rr47 (temporary)"
+ev_def ebr 75956e3130ffffe8a673fcbccc7185f040260a88 "fork:bfaa2be056a2f42ce37a78131db5ade8f0f756ff" "combo-rest in place of ebr (temporary)"
+EV_COMBO_NOTE="TEMPORARY (branch tmp-combo-rest): the builds f5 cf2-a cf2-b cf2-ab bfix-ab300 d0-a gcs-24 gcs-25 gcs-26 gcs-27 gcs-28 gcs-29 ge st rd rr rr47 ebr are all the combination combo-rest (bfaa2be05: fork PRs 5 10 18 21 23 28 29 30 31 39 40 44 47 48 51 53, on upstream main ad125186b), not the PR alone that this folder's other notes describe."
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
