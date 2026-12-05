@@ -1,6 +1,6 @@
 cgc-stale-marks	mutate, before, procs 3, cc-seq-threshold-ratio 2	darwin-arm64	0 right of 5; 4 crashed (SIGSEGV in Chunk_1 x4); 1 wrong	-	wrong or crashed in most runs (macOS procs 4: 2 of 8 right, and 0 of 6; Linux, PR 258's heads: 0 of 8 right)	yes
-cgc-stale-marks	mutate, after, procs 3, cc-seq-threshold-ratio 2	darwin-arm64	5 right of 5	64.68 s	right in every run (macOS 8 of 8 at procs 4 and 2; Linux 8 of 8)	yes
-cgc-stale-marks	mutate, main, procs 3, cc-seq-threshold-ratio 2	darwin-arm64	5 right of 5	68.46 s	right in every run (macOS 8 of 8 at procs 4 and 2; Linux 8 of 8)	yes
-cgc-stale-marks	cgc-stale-marks, before, procs 3	darwin-arm64	0 right of 10; 10 crashed (SIGSEGV in MLton_threadFunc x4, SIGSEGV in Chunk_5 x4, SIGSEGV in Parallel_run x2)	-	crashes (macOS: 13 of 13, SIGSEGV; Linux, on the main before PR 258: 0, 4 and 1 of 5 right)	yes
-cgc-stale-marks	cgc-stale-marks, after, procs 3	darwin-arm64	10 right of 10	0.48 s	right in every run	yes
-cgc-stale-marks	cgc-stale-marks, main, procs 3	darwin-arm64	10 right of 10	0.46 s	right in every run	yes
+cgc-stale-marks	mutate, after, procs 3, cc-seq-threshold-ratio 2	darwin-arm64	5 right of 5	31.61 s	right in every run (macOS 8 of 8 at procs 4 and 2; Linux 8 of 8)	yes
+cgc-stale-marks	mutate, main, procs 3, cc-seq-threshold-ratio 2	darwin-arm64	5 right of 5	36.18 s	right in every run (macOS 8 of 8 at procs 4 and 2; Linux 8 of 8)	yes
+cgc-stale-marks	cgc-stale-marks, before, procs 3	darwin-arm64	0 right of 10; 10 crashed (SIGSEGV in Chunk_5 x9, SIGSEGV in Parallel_run)	-	crashes (macOS: 13 of 13, SIGSEGV; Linux, on the main before PR 258: 0, 4 and 1 of 5 right)	yes
+cgc-stale-marks	cgc-stale-marks, after, procs 3	darwin-arm64	10 right of 10	0.32 s	right in every run	yes
+cgc-stale-marks	cgc-stale-marks, main, procs 3	darwin-arm64	10 right of 10	0.32 s	right in every run	yes

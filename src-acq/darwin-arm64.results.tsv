@@ -1,6 +1,6 @@
-src-acq	group A, release: main, procs 2	darwin-arm64	0 right of 5; 5 crashed (SIGSEGV in make_entangled x5)	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	group A, release: main, procs 4	darwin-arm64	0 right of 5; 4 crashed (SIGSEGV in make_entangled x4); 1 wrong	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	group A, release: main, procs 8	darwin-arm64	0 right of 5; 5 crashed (SIGBUS in foreachObjptrInObject, SIGSEGV in make_entangled x3, SIGSEGV in Chunk_7)	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	control (r in the parent's heap): main, procs 4	darwin-arm64	3 right of 3	35.05 s	right (Linux 20 of 20, macOS 6 of 6)	yes
-src-acq	control (r in the parent's heap): main, procs 8	darwin-arm64	1 right of 3; 2 hung	90.23 s	right (Linux 20 of 20, macOS 6 of 6)	no: right=all
-src-acq	group A, debug runtime: main, procs 2	darwin-arm64	0 right of 3; 3 crashed (SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC) x2, SIGABRT: Assertion failed: (0 == chunk->numSuspects))	-	stops at an assertion (CHUNK_MAGIC or numSuspects; Linux 4 of 4 at procs 2)	yes
+src-acq	group A, release: main, procs 2	darwin-arm64	0 right of 5; 5 crashed (SIGSEGV, SIGSEGV in make_entangled x4)	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: main, procs 4	darwin-arm64	0 right of 5; 5 crashed (SIGSEGV in make_entangled x3, SIGSEGV in HM_foreachPublic, exit 1)	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: main, procs 8	darwin-arm64	0 right of 5; 5 crashed (exit 1, SIGSEGV in make_entangled x4)	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	control (r in the parent's heap): main, procs 4	darwin-arm64	3 right of 3	30.25 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	control (r in the parent's heap): main, procs 8	darwin-arm64	3 right of 3	75.81 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	group A, debug runtime: main, procs 2	darwin-arm64	0 right of 3; 3 crashed (SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC) x2, SIGABRT: Assertion failed: (isPinned(new_ptr)))	-	stops at an assertion (CHUNK_MAGIC or numSuspects; Linux 4 of 4 at procs 2)	yes

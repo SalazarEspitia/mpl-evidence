@@ -1,13 +1,13 @@
 ### Stores lost to a local collection's write-back: upstream main against fork PR 43
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-02 00:02 UTC, 31 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 04:10 UTC, 28 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | lost.sml, main, procs 3 | 0 right of 3; 3 wrong | - | wrong in every run: stores lost in most rounds (macOS procs 4: release 58 of 60 rounds, debug 60 of 60) | yes |
-| lost.sml, fix, procs 3 | 3 right of 3 | 0.50 s | all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug) | yes |
+| lost.sml, fix, procs 3 | 3 right of 3 | 0.46 s | all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug) | yes |
 | lost.sml debug runtime, main, procs 3 | 0 right of 3; 3 wrong | - | wrong in every run: stores lost in most rounds (macOS procs 4: release 58 of 60 rounds, debug 60 of 60) | yes |
-| lost.sml debug runtime, fix, procs 3 | 3 right of 3 | 1.15 s | all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug) | yes |
+| lost.sml debug runtime, fix, procs 3 | 3 right of 3 | 1.11 s | all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug) | yes |
 
 Expectations (manifest.sh, finding): 4 of 4 rows match.
 
@@ -17,5 +17,5 @@ Builds:
 - `lcw`: `lgc-cas-writeback (fork PR 43)` (fork:3c0eb5b9682f15751c5f7420c9f54a04be010a7a), tree 40b7f7f60, built by common/build.sh (reused)
 - `up-300a`: `upstream main 300aaf276 (PR 277's merge)` (up:300aaf2762305733959613e1591224802ce81bf7), tree 13a1215ec, built by common/build.sh (reused)
 
-Peak memory per run (MB, from /usr/bin/time -l): largest 17; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -l): largest 18; each run's in runs.tsv.
 

@@ -1,15 +1,15 @@
 ### refFlatten and compareAndSwap (issue 268): upstream main against fork PR 37
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-02 00:14 UTC, 126 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 04:23 UTC, 181 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | issue 268's program, refFlatten off (the reference) | 1 right of 1 | 0.03 s | compiles and prints 0 | yes |
 | issue 268's program, main | 0 right of 1; 1 crashed (compile fails: TypeError (SSA2)) | - | compile fails: TypeError (SSA2) (Linux and macOS) | yes |
-| issue 268's program, fix | 1 right of 1 | 0.06 s | right: prints 0, as with refFlatten off | yes |
-| variants, refFlatten off (the reference) | 12 right of 12 | 0.03 s | 12 of 12 compile and run | yes |
-| variants, main | 2 right of 12; 10 crashed (compile fails: TypeError (SSA2) x10) | 0.02 s | 2 right of 12 (t268d, t268h); the other 10 fail to compile, TypeError (SSA2) | yes |
-| variants, fix | 12 right of 12 | 0.02 s | 12 right of 12: the output of refFlatten off | yes |
+| issue 268's program, fix | 1 right of 1 | 0.03 s | right: prints 0, as with refFlatten off | yes |
+| variants, refFlatten off (the reference) | 12 right of 12 | 0.04 s | 12 of 12 compile and run | yes |
+| variants, main | 2 right of 12; 10 crashed (compile fails: TypeError (SSA2) x10) | 0.04 s | 2 right of 12 (t268d, t268h); the other 10 fail to compile, TypeError (SSA2) | yes |
+| variants, fix | 12 right of 12 | 0.03 s | 12 right of 12: the output of refFlatten off | yes |
 | regression test ref-flatten-cas, main | 0 right of 1; 1 crashed (compile fails: TypeError (SSA2)) | - | compile fails: TypeError (SSA2) | yes |
 | regression test ref-flatten-cas, fix | 1 right of 1 | 0.03 s | right: prints its .ok | yes |
 
@@ -21,5 +21,5 @@ Builds:
 - `main`: `upstream main 5677a3830` (up:5677a3830ffc7fd3ce7cf99750b6a89940fee150), tree dcc9ff2ce, built by common/build.sh (fresh)
 - `rf`: `fix-refflatten-cas-unify (fork PR 37)` (fork:4a0c750189d6bf8301ec705dc246c98c8b9de76a), tree c9eee3a22, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -l): largest 753; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -l): largest 756; each run's in runs.tsv.
 

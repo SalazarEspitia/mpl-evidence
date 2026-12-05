@@ -1,6 +1,6 @@
-lgc-pin-any	t269s vvec1: main, procs 8	darwin-arm64	0 right of 5; 5 crashed (SIGSEGV in copyStackObject x2, SIGSEGV in Chunk_3 x2, SIGABRT)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
-lgc-pin-any	t269s vvec1: fix, procs 8	darwin-arm64	5 right of 5	0.87 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
-lgc-pin-any	t269s vtup2: main, procs 8	darwin-arm64	1 right of 5; 4 crashed (SIGSEGV in copyStackObject x3, SIGSEGV in tryMarkAndAddToWorkList)	2.23 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
-lgc-pin-any	t269s vtup2: fix, procs 8	darwin-arm64	5 right of 5	2.37 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
-lgc-pin-any	t269s vlist: main, procs 8	darwin-arm64	4 right of 5; 1 wrong	0.83 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
-lgc-pin-any	t269s vlist: fix, procs 8	darwin-arm64	5 right of 5	0.80 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vvec1: main, procs 8	darwin-arm64	0 right of 5; 5 crashed (SIGSEGV in phaseLoop, SIGSEGV in Chunk_3, SIGSEGV in copyStackObject x2, exit 1)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vvec1: fix, procs 8	darwin-arm64	5 right of 5	0.75 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vtup2: main, procs 8	darwin-arm64	1 right of 5; 4 crashed (SIGSEGV in makeInitialElem x2, SIGSEGV in tryMarkAndAddToWorkList, SIGABRT)	2.11 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vtup2: fix, procs 8	darwin-arm64	5 right of 5	1.95 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vlist: main, procs 8	darwin-arm64	4 right of 5; 1 wrong	0.75 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vlist: fix, procs 8	darwin-arm64	5 right of 5	0.74 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
