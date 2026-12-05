@@ -239,3 +239,5 @@ tso   np3-hm-all-wit-late-use-free   expect=err ERROR    execs=404486     32.97s
 arm8  np3-hm-all-wit-late-use-free   expect=err ERROR    execs=523217    589.55s Safety violation! (0, 36) ebr-model.c:382 assert(!(freed[1] && anyLateUse)) 
 tso   np3-patch-hm                   expect=?   no-error execs=1621876   110.75s  (warning: unordered writes)
 tso   np3-hh-current                 expect=?   TIMEOUT  execs=?               ?  
+# Added 2026-12-03, after the review's pass: np3-patch-hh under TSO, run with this run.sh (EBR_SLOW=1 EBR_NTHREADS=4 EBR_TIMEOUT=10h zsh run.sh tso '^np3-patch-hh$'), GenMC v0.20.0, shared machine.
+tso   np3-patch-hh                   expect=?   no-error execs=31114543 2168.51s 
