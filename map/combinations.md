@@ -190,10 +190,15 @@ here on both platforms. The (E) and (U) mismatches are the same as above.
     high too: over 64 MB in 17 and 24 of 40 runs, against 29 and 32 of 40 on `ad125186b`. So the host is the main
     factor, and the newer upstream base adds to it. Combining fork PRs doesn't.
   - Upstream `main` keeps 563-577 MB in every run on every host; fork PR 5's high runs keep 200-450 MB. On the Mac
-    and on a 16-core Linux machine fork PR 5 stays at 8 MB at procs 4. Why some 4-core hosts differ is being looked
-    into separately; the upstream PR for fork PR 5 already reports a run-to-run spread at procs 4.
-  - The folder's limit, 64 MB at procs 4, is too tight for GitHub's runners even for fork PR 5 alone: its row
-    fails when any of its 3 runs passes 64 MB, and fork PR 5 alone did in 1 to 14 runs of 30 here.
+    and on a 16-core Linux machine fork PR 5 stays at 8 MB at procs 4.
+  - A later probe found that the spread follows CPU contention. With nothing beside it, fork PR 5 stays at 9 MB
+    on seven runner hosts; with the harness's memory sampler or busy loops beside it, the high runs come back, and
+    they complete fewer concurrent collections. Hosts differ in how much the contention hurts. Tables:
+    [`combinations/f5-load/`](combinations/f5-load/).
+  - The folder's limit, 64 MB at procs 4, was too tight for GitHub's runners even for fork PR 5 alone: its row
+    failed when any of its 3 runs passed 64 MB, and fork PR 5 alone did in 1 to 14 runs of 30 here. The folder's
+    check has since changed: at procs 4, every run of the fix must stay below every run of `main`, and a median of at
+    most 64 MB is a soft check.
 
 ## Fork PR 5's own rows
 
