@@ -228,6 +228,44 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-combo-all, not for merging): the combination combo-all of open fork PRs
+#     5 10 18 21 23 28 29 30 31 38 39 40 43 44 45 46 47 48 50 51 52 53 54 55 56 57 59
+#     (fork branch combo-all, 2127d8211, made by repro/combo-merge.py in mpl-gc), and every finding's fix
+#     build whose fork PRs are all in it, redefined as the same commit (the last definition counts)
+ev_def combo 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all: fork PRs 5 10 18 21 23 28 29 30 31 38 39 40 43 44 45 46 47 48 50 51 52 53 54 55 56 57 59 (temporary)"
+ev_def f5 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of f5 (temporary)"
+ev_def mes 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of mes (temporary)"
+ev_def cf2-a 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of cf2-a (temporary)"
+ev_def cf2-b 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of cf2-b (temporary)"
+ev_def cf2-ab 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of cf2-ab (temporary)"
+ev_def bfix-ab300 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of bfix-ab300 (temporary)"
+ev_def d0-a 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of d0-a (temporary)"
+ev_def gcs-24 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of gcs-24 (temporary)"
+ev_def gcs-25 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of gcs-25 (temporary)"
+ev_def gcs-26 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of gcs-26 (temporary)"
+ev_def gcs-27 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of gcs-27 (temporary)"
+ev_def gcs-28 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of gcs-28 (temporary)"
+ev_def gcs-29 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of gcs-29 (temporary)"
+ev_def ge 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of ge (temporary)"
+ev_def st 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of st (temporary)"
+ev_def rd 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of rd (temporary)"
+ev_def lcw 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of lcw (temporary)"
+ev_def pin 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of pin (temporary)"
+ev_def cap 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of cap (temporary)"
+ev_def w286 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of w286 (temporary)"
+ev_def p52 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of p52 (temporary)"
+ev_def rr 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of rr (temporary)"
+ev_def rr47 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of rr47 (temporary)"
+ev_def hdr 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of hdr (temporary)"
+ev_def hdr52 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of hdr52 (temporary)"
+ev_def w55 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of w55 (temporary)"
+ev_def r56 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of r56 (temporary)"
+ev_def f57 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of f57 (temporary)"
+ev_def rbf 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of rbf (temporary)"
+ev_def p52rbf 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of p52rbf (temporary)"
+ev_def ebr 14876ebb30b5608c4a11c4754888a23eba474664 "fork:2127d8211554c79bef9f6cc4f68fa5d6e3ef8eaf" "combo-all in place of ebr (temporary)"
+EV_COMBO_NOTE="TEMPORARY (branch tmp-combo-all): the builds f5 mes cf2-a cf2-b cf2-ab bfix-ab300 d0-a gcs-24 gcs-25 gcs-26 gcs-27 gcs-28 gcs-29 ge st rd lcw pin cap w286 p52 rr rr47 hdr hdr52 w55 r56 f57 rbf p52rbf ebr are all the combination combo-all (2127d8211: fork PRs 5 10 18 21 23 28 29 30 31 38 39 40 43 44 45 46 47 48 50 51 52 53 54 55 56 57 59, on upstream main ad125186b), not the PR alone that this folder's other notes describe."
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
