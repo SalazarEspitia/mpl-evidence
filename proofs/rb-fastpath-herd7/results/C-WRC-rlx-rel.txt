@@ -1,0 +1,15 @@
+Test C-WRC-rlx-rel Allowed
+States 5
+0:r0=0; 1:r0=0; 1:r1=0;
+0:r0=0; 1:r0=0; 1:r1=1;
+0:r0=1; 1:r0=0; 1:r1=0;
+0:r0=1; 1:r0=0; 1:r1=1;
+0:r0=1; 1:r0=1; 1:r1=1;
+No
+Witnesses
+Positive: 0 Negative: 5
+Condition exists (0:r0=1 /\ 1:r0=1 /\ 1:r1=0)
+Observation C-WRC-rlx-rel Never 0 5
+Time C-WRC-rlx-rel 0.00
+Hash=e9e0687c857d7dd45f6489f237c4d274
+

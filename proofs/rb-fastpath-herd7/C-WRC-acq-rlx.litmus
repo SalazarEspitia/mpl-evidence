@@ -1,0 +1,15 @@
+C C-WRC-acq-rlx
+"RC11 WRC: P2 marks h; the writer tests it (acq), then stores f (rlx); reader acq"
+{ }
+P0 (atomic_int* h, atomic_int* f) {
+  int r0 = atomic_load_explicit(h, memory_order_acquire);
+  if (r0 == 1) { atomic_store_explicit(f, 1, memory_order_relaxed); }
+}
+P1 (atomic_int* h, atomic_int* f) {
+  int r0 = atomic_load_explicit(f, memory_order_acquire);
+  int r1 = atomic_load_explicit(h, memory_order_relaxed);
+}
+P2 (atomic_int* h) {
+  atomic_fetch_or_explicit(h, 1, memory_order_seq_cst);
+}
+exists (0:r0=1 /\ 1:r0=1 /\ 1:r1=0)

@@ -1,0 +1,14 @@
+Test C-MP-asis-rlx Allowed
+States 4
+1:r0=0; 1:r1=0;
+1:r0=0; 1:r1=1;
+1:r0=1; 1:r1=0;
+1:r0=1; 1:r1=1;
+Ok
+Witnesses
+Positive: 1 Negative: 3
+Condition exists (1:r0=1 /\ 1:r1=0)
+Observation C-MP-asis-rlx Sometimes 1 3
+Time C-MP-asis-rlx 0.00
+Hash=422de2afb1a02808c09cb85932ffbb4a
+

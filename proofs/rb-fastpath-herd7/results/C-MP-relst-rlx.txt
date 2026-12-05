@@ -1,0 +1,14 @@
+Test C-MP-relst-rlx Allowed
+States 4
+1:r0=0; 1:r1=0;
+1:r0=0; 1:r1=1;
+1:r0=1; 1:r1=0;
+1:r0=1; 1:r1=1;
+Ok
+Witnesses
+Positive: 1 Negative: 3
+Condition exists (1:r0=1 /\ 1:r1=0)
+Observation C-MP-relst-rlx Sometimes 1 3
+Time C-MP-relst-rlx 0.00
+Hash=13e8f5a646fa542fe9d3f612201d63b3
+

@@ -123,7 +123,7 @@ soft.
 
 ## Not here
 
-In fork PR 58's Testing, not rerun by this folder: herd7 (26 tests) and an earlier GenMC model; the hardware litmus
+In fork PR 58's Testing, not rerun by this folder: herd7 (now 30 tests, in [`proofs/rb-fastpath-herd7/`](../../proofs/rb-fastpath-herd7/)) and an earlier GenMC model; the hardware litmus
 test on the Apple M5 Pro (its Linux aarch64 run is in `records/`); the damage runs with GCC 16 on macOS; the
 compare-and-swap test on fork PR 57 + fork PR 5 (refused swaps in 5 of 6 x86-64 runs, 0 of 6 with the fix:
 `records/linux-x86_64-2026-12-05-ci-287.md`); MLton's regression suite and MPL's examples (the same as `main` on
