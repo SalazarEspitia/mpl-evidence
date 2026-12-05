@@ -5,16 +5,21 @@
 #   peak     top-ref (n 100000): peak memory at procs 1 and 4, main and the fix alternating; and the count of
 #            "remembered downptr 0->1" log lines at n 2000 (main one per update, the fix none)
 #   stress   the fork PR's stress test against MLton's outputs (ref-N.txt): 300 rounds at procs 1 and 4, main and
-#            the fix; the fix's debug runtime at 200 rounds, procs 1 and 2
+#            the fix; the fix's debug runtime at 200 rounds, procs 1 and 2, with a heartbeat period of DBG_HB
 # Usage: ./run.sh    Settings: PARTS ("peak stress"), RUNS (3 per peak row at procs 1), RUNS4 (9 at procs 4),
 # SRUNS (2 per stress row), P4 (4; 3
-# under 4 cores), MPL_MAIN, MPL_F5 (existing compilers), and those of common/lib.sh.
+# under 4 cores), DBG_HB (50000: the debug rows' heartbeat period in microseconds), MPL_MAIN, MPL_F5 (existing
+# compilers), and those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
 PARTS=${PARTS:-peak stress}
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
 RUNS=${RUNS:-3}; RUNS4=${RUNS4:-9}; SRUNS=${SRUNS:-2}
+# The debug runtime checks the promotion stack's answer at every heartbeat by walking the whole stack
+# (findPromotableFrame, assertions only), and the stress test's stack is 20,000 frames deep: at the default period
+# (500 us) it barely moves on GitHub's runners. A longer period keeps the check and lets the test finish.
+DBG_HB=${DBG_HB:-50000}
 if [ -z "${P4:-}" ]; then if [ "$(ev_cores)" -ge 4 ]; then P4=4; else P4=3; fi; fi
 LIMIT_MB=64   # the fix stays far below; main keeps every value (about 540 MB)
 
@@ -80,9 +85,9 @@ if part stress; then
   done
   # shellcheck disable=SC2154
   for p in 1 2; do
-    for i in $(seq 1 "$SRUNS"); do ev_run "stress 200 rounds, fix, debug runtime, procs $p" "$ok_200" "$EV_O/bin/stress.fixdbg" @mpl procs "$p" -- 200; done
-    ev_row "stress 200 rounds, fix, debug runtime, procs $p" "the same as MLton, no assertion (Linux: procs 1, 2, 4)"
+    for i in $(seq 1 "$SRUNS"); do ev_run "stress 200 rounds, fix, debug runtime, procs $p" "$ok_200" "$EV_O/bin/stress.fixdbg" @mpl procs "$p" heartbeat-us "$DBG_HB" -- 200; done
+    ev_row "stress 200 rounds, fix, debug runtime, procs $p" "the same as MLton, no assertion, heartbeat-us $DBG_HB (Linux: procs 1, 2, 4)"
   done
-  ev_note "stress: the fork PR's stress test (a growing live structure at the top level, refs and arrays updated with fresh data, par phases reading it), \`stress N\`, against the reference output for N (ref-N.txt, MLton's, from the owner's repro/cases/fork5); $SRUNS runs per row. A wrong result here would mean the fix lost an object it moved."
+  ev_note "stress: the fork PR's stress test (a growing live structure at the top level, refs and arrays updated with fresh data, par phases reading it), \`stress N\`, against the reference output for N (ref-N.txt, MLton's, from the owner's repro/cases/fork5); $SRUNS runs per row. A wrong result here would mean the fix lost an object it moved. The debug rows run with \`@mpl heartbeat-us $DBG_HB\`: at every heartbeat the debug runtime walks the whole stack to check the promotion stack (findPromotableFrame, assertions only), and this test's stack is 20,000 frames deep, so at the default 500 us it barely moves on GitHub's runners."
 fi
 ev_finish

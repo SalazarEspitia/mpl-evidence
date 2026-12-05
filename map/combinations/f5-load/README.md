@@ -69,3 +69,5 @@ every build and setting.
 Each host's folder has the run's tables (`boot-depth0-chunk.md`, `.results.tsv`, `.verdict.txt`, `.run.txt`), every
 run's line (`load.tsv`: peak, times, context switches, faults and the collector's counters), the host's `lscpu`
 (`host.txt`), the builds (`builds.txt`) and the probe's own note (`notes.txt`). The CI artifacts expire after 7 days.
+
+I used AI coding assistants (large language models) to help run this probe, store its tables and write this page. I've checked it against the folders myself.
