@@ -237,4 +237,4 @@ yet.
 | Option 1, fork PR 35 (prototype) | Its EBR wait needs a fence [M] | fork PR 51 on ARMv8 [I] | — |
 | upstream PR 280, upstream PR 284, upstream PR 295; statistics and documentation PRs | No premise shared with the rows above | — | — |
 
-I used AI coding assistants (large language models) to make this map from my report's dependency section (not published) and the proof folders' notes, and to draw the graphs. I've checked it against the folders myself.
+I used AI coding assistants (large language models) to help make this map from my report's dependency section (not published) and the proof folders' notes, and to draw the graphs. I've checked it against the folders myself.
