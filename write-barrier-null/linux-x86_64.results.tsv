@@ -2,5 +2,5 @@ write-barrier-null	main: link, -debug true -detect-entanglement false	linux-x86_
 write-barrier-null	fix: link, -debug true -detect-entanglement false	linux-x86_64	links	-	main: fails (traverseAndCheck undefined); the fix: links	yes
 write-barrier-null	main: wnull2, debug runtime	linux-x86_64	0 right of 3; 3 crashed (SIGSEGV in traverseAndCheck x3)	-	main: SIGSEGV (macOS 3 of 3); the fix: right (macOS 3 of 3)	yes
 write-barrier-null	main: wnull2, release	linux-x86_64	3 right of 3	0.01 s	right (control; the call is debug-only)	yes
-write-barrier-null	fix: wnull2, debug runtime	linux-x86_64	3 right of 3	0.10 s	main: SIGSEGV (macOS 3 of 3); the fix: right (macOS 3 of 3)	yes
+write-barrier-null	fix: wnull2, debug runtime	linux-x86_64	3 right of 3	0.13 s	main: SIGSEGV (macOS 3 of 3); the fix: right (macOS 3 of 3)	yes
 write-barrier-null	fix: wnull2, release	linux-x86_64	3 right of 3	0.01 s	right (control; the call is debug-only)	yes

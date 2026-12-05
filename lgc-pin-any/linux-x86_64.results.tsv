@@ -1,6 +1,6 @@
-lgc-pin-any	t269s vvec1: main, procs 8	linux-x86_64	0 right of 5; 5 crashed (SIGSEGV in makeInitialElem x2, SIGSEGV in copyStackObject, SIGABRT, SIGSEGV in Chunk_1)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
-lgc-pin-any	t269s vvec1: fix, procs 8	linux-x86_64	5 right of 5	0.88 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
-lgc-pin-any	t269s vtup2: main, procs 8	linux-x86_64	0 right of 5; 5 crashed (SIGSEGV in markAndAdd x2, SIGSEGV in copyStackObject, SIGABRT, SIGSEGV in computeObjectCopyParameters)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
-lgc-pin-any	t269s vtup2: fix, procs 8	linux-x86_64	5 right of 5	1.72 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
-lgc-pin-any	t269s vlist: main, procs 8	linux-x86_64	3 right of 5; 2 crashed (SIGSEGV in Chunk_1 x2)	0.77 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
-lgc-pin-any	t269s vlist: fix, procs 8	linux-x86_64	5 right of 5	0.83 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vvec1: main, procs 8	linux-x86_64	1 right of 5; 4 crashed (SIGSEGV in Chunk_1 x3, SIGSEGV in copyStackObject)	0.51 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vvec1: fix, procs 8	linux-x86_64	5 right of 5	0.51 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vtup2: main, procs 8	linux-x86_64	0 right of 5; 5 crashed (SIGSEGV in markAndAdd, SIGSEGV in makeInitialElem x3, SIGSEGV in copyNonStackObject)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vtup2: fix, procs 8	linux-x86_64	5 right of 5	1.02 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vlist: main, procs 8	linux-x86_64	1 right of 5; 4 crashed (SIGSEGV in Chunk_1 x4)	0.56 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vlist: fix, procs 8	linux-x86_64	5 right of 5	0.50 s	all right (macOS 15 of 15, Linux 30 of 30)	yes

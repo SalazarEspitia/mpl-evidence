@@ -1,6 +1,6 @@
 ### Debug write barrier: NULL passed to traverseAndCheck (issue 286)
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 13:58 UTC, 191 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 15:15 UTC, 130 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -8,7 +8,7 @@ Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 13
 | fix: link, -debug true -detect-entanglement false | links | - | main: fails (traverseAndCheck undefined); the fix: links | yes |
 | main: wnull2, debug runtime | 0 right of 3; 3 crashed (SIGSEGV in traverseAndCheck x3) | - | main: SIGSEGV (macOS 3 of 3); the fix: right (macOS 3 of 3) | yes |
 | main: wnull2, release | 3 right of 3 | 0.01 s | right (control; the call is debug-only) | yes |
-| fix: wnull2, debug runtime | 3 right of 3 | 0.10 s | main: SIGSEGV (macOS 3 of 3); the fix: right (macOS 3 of 3) | yes |
+| fix: wnull2, debug runtime | 3 right of 3 | 0.13 s | main: SIGSEGV (macOS 3 of 3); the fix: right (macOS 3 of 3) | yes |
 | fix: wnull2, release | 3 right of 3 | 0.01 s | right (control; the call is debug-only) | yes |
 
 Expectations (manifest.sh, finding): 6 of 6 rows match.

@@ -3,4 +3,4 @@ write-barrier-depth	wb217b nowrite, release (control)	linux-x86_64	5 right of 5	
 write-barrier-depth	wb217b write, release	linux-x86_64	0 right of 5; 5 hung	-	crashes or hangs (macOS arm64: 5 of 5 SIGSEGV)	yes
 write-barrier-depth	lost work: forkleftgc, release (the left branch collects)	linux-x86_64	0 right of 3; 3 hung	-	hangs (the join never comes) or crashes: macOS 13 of 13 (12 hung, 1 SIGSEGV), Linux 5 of 5 hung	yes
 write-barrier-depth	lost work: forkrightgc, release (the right branch collects)	linux-x86_64	3 right of 3	1.63 s	all right (macOS 13 of 13, Linux 3 of 3)	yes
-write-barrier-depth	lost work: forkpure, release (no collection in the fork)	linux-x86_64	3 right of 3	0.50 s	all right (macOS 13 of 13, Linux 3 of 3)	yes
+write-barrier-depth	lost work: forkpure, release (no collection in the fork)	linux-x86_64	3 right of 3	0.49 s	all right (macOS 13 of 13, Linux 3 of 3)	yes

@@ -1,9 +1,9 @@
-bytes-allocated	alloc-count, collection on, before	linux-x86_64	1 right of 1	0.34 s	right	-
-bytes-allocated	alloc-count, collection off, before	linux-x86_64	1 right of 1	0.56 s	right	-
-bytes-allocated	alloc-count, before: bytes allocated with collection / without	linux-x86_64	ratio 1.14 (976 / 858 MB, 14 local collections)	-	above 1 (Linux and macOS: 1.13): the collector's chunks counted	yes
-bytes-allocated	alloc-count, collection on, after	linux-x86_64	1 right of 1	0.34 s	right	yes
-bytes-allocated	alloc-count, collection off, after	linux-x86_64	1 right of 1	0.55 s	right	yes
+bytes-allocated	alloc-count, collection on, before	linux-x86_64	1 right of 1	0.30 s	right	-
+bytes-allocated	alloc-count, collection off, before	linux-x86_64	1 right of 1	0.50 s	right	-
+bytes-allocated	alloc-count, before: bytes allocated with collection / without	linux-x86_64	ratio 1.13 (974 / 858 MB, 14 local collections)	-	above 1 (Linux and macOS: 1.13): the collector's chunks counted	yes
+bytes-allocated	alloc-count, collection on, after	linux-x86_64	1 right of 1	0.30 s	right	yes
+bytes-allocated	alloc-count, collection off, after	linux-x86_64	1 right of 1	0.50 s	right	yes
 bytes-allocated	alloc-count, after: bytes allocated with collection / without	linux-x86_64	ratio 1.00 (734 / 734 MB, 14 local collections)	-	1.00 (within 2%)	yes
-bytes-allocated	alloc-count, collection on, main	linux-x86_64	1 right of 1	0.34 s	right	yes
-bytes-allocated	alloc-count, collection off, main	linux-x86_64	1 right of 1	0.56 s	right	yes
+bytes-allocated	alloc-count, collection on, main	linux-x86_64	1 right of 1	0.29 s	right	yes
+bytes-allocated	alloc-count, collection off, main	linux-x86_64	1 right of 1	0.49 s	right	yes
 bytes-allocated	alloc-count, main: bytes allocated with collection / without	linux-x86_64	ratio 1.00 (734 / 734 MB, 14 local collections)	-	1.00 (within 2%)	yes

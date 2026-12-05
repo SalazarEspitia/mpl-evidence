@@ -1,6 +1,6 @@
-gc-task-handoff	gc-task-pins, before	linux-x86_64	2 right of 2	0.89 s	right (prints ok)	-
-gc-task-handoff	gc-task-pins, before: pinned after the last collection	linux-x86_64	concurrent collections per run: 1835 1942; pinned after the last: 1834 1941	-	one GC task left pinned per concurrent collection (Linux: 1,704-1,920 after the last; macOS: 7,150-14,077)	yes
-gc-task-handoff	gc-task-pins, after	linux-x86_64	2 right of 2	0.68 s	right (prints ok)	yes
-gc-task-handoff	gc-task-pins, after: pinned after the last collection	linux-x86_64	concurrent collections per run: 1350 1368; pinned after the last: 0 0	-	0 pinned after every concurrent collection	yes
-gc-task-handoff	gc-task-pins, main	linux-x86_64	2 right of 2	0.74 s	right (prints ok)	yes
-gc-task-handoff	gc-task-pins, main: pinned after the last collection	linux-x86_64	concurrent collections per run: 1475 1472; pinned after the last: 0 0	-	0 pinned after every concurrent collection	yes
+gc-task-handoff	gc-task-pins, before	linux-x86_64	0 right of 2; 2 hung	-	right (prints ok)	-
+gc-task-handoff	gc-task-pins, before: pinned after the last collection	linux-x86_64	concurrent collections per run: 26898 26535; pinned after the last: 26897 26534	-	one GC task left pinned per concurrent collection (Linux: 1,704-1,920 after the last; macOS: 7,150-14,077)	yes
+gc-task-handoff	gc-task-pins, after	linux-x86_64	2 right of 2	1.21 s	right (prints ok)	yes
+gc-task-handoff	gc-task-pins, after: pinned after the last collection	linux-x86_64	concurrent collections per run: 2424 2427; pinned after the last: 0 0	-	0 pinned after every concurrent collection	yes
+gc-task-handoff	gc-task-pins, main	linux-x86_64	2 right of 2	1.15 s	right (prints ok)	yes
+gc-task-handoff	gc-task-pins, main: pinned after the last collection	linux-x86_64	concurrent collections per run: 2317 2267; pinned after the last: 0 0	-	0 pinned after every concurrent collection	yes

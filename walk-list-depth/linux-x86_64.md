@@ -1,25 +1,25 @@
 ### Walk bug 1: main against fork PR 55 (change (a))
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 13:56 UTC, 126 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 15:19 UTC, 152 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | walkclear, release: main, procs 4 | 0 right of 3; 3 wrong | - | wrong (writes lost) | yes |
-| walkgap, release: main, procs 4, rd 2 | 0 right of 3; 1 crashed (SIGSEGV in Chunk_17); 2 wrong | - | wrong (writes lost) | yes |
+| walkgap, release: main, procs 4, rd 2 | 0 right of 3; 3 wrong | - | wrong (writes lost) | yes |
 | walkclear, release: main, procs 8 | 0 right of 3; 3 wrong | - | wrong (writes lost) | yes |
 | walkgap, release: main, procs 8, rd 2 | 0 right of 3; 3 wrong | - | wrong (writes lost) | yes |
-| walkgap, release: main, procs 4, rd 1 | 0 right of 3; 1 crashed (SIGSEGV in Chunk_17); 2 wrong | - | wrong (writes lost) | yes |
+| walkgap, release: main, procs 4, rd 1 | 0 right of 3; 3 wrong | - | wrong (writes lost) | yes |
 | walkclear, debug runtime: main, procs 4 | 0 right of 2; 2 wrong | - | wrong (writes lost), no assertion | yes |
-| walkgap, debug runtime: main, procs 4, rd 2 | 0 right of 2; 2 wrong | - | wrong (writes lost), no assertion | yes |
-| control (no walk): walkclear, main, procs 4 | 1 right of 1 | 0.26 s | right | yes |
+| walkgap, debug runtime: main, procs 4, rd 2 | 0 right of 2; 1 crashed (SIGSEGV in Chunk_17); 1 wrong | - | wrong (writes lost), no assertion | yes |
+| control (no walk): walkclear, main, procs 4 | 1 right of 1 | 0.27 s | right | yes |
 | control (no walk): walkgap, main, procs 4 | 1 right of 1 | 0.26 s | right | yes |
 | walkclear, release: w55, procs 4 | 3 right of 3 | 0.26 s | right (0 lost) | yes |
 | walkgap, release: w55, procs 4, rd 2 | 3 right of 3 | 0.26 s | right (0 lost) | yes |
-| walkclear, release: w55, procs 8 | 3 right of 3 | 0.33 s | right (0 lost) | yes |
+| walkclear, release: w55, procs 8 | 3 right of 3 | 0.32 s | right (0 lost) | yes |
 | walkgap, release: w55, procs 8, rd 2 | 3 right of 3 | 0.32 s | right (0 lost) | yes |
 | walkgap, release: w55, procs 4, rd 1 | 3 right of 3 | 0.26 s | right (0 lost) | yes |
-| walkclear, debug runtime: w55, procs 4 | 2 right of 2 | 5.01 s | right, no assertion | yes |
-| walkgap, debug runtime: w55, procs 4, rd 2 | 2 right of 2 | 5.35 s | right, no assertion | yes |
+| walkclear, debug runtime: w55, procs 4 | 2 right of 2 | 5.00 s | right, no assertion | yes |
+| walkgap, debug runtime: w55, procs 4, rd 2 | 2 right of 2 | 5.23 s | right, no assertion | yes |
 | control (no walk): walkclear, w55, procs 4 | 1 right of 1 | 0.26 s | right | yes |
 | control (no walk): walkgap, w55, procs 4 | 1 right of 1 | 0.26 s | right | yes |
 
@@ -33,11 +33,10 @@ Builds:
 
 Peak memory per run (MB, from /usr/bin/time -v): largest 31; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (2)</summary>
+<details><summary>Crashes with a backtrace (1)</summary>
 
 ```
-walkgap, release: main, procs 4, rd 1 run 1: SIGSEGV, fault address 0x636b7f661980, frames: Chunk_17 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-walkgap, release: main, procs 4, rd 2 run 2: SIGSEGV, fault address 0x5a570cb4c980, frames: Chunk_17 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+walkgap, debug runtime: main, procs 4, rd 2 run 2: SIGSEGV, fault address 0x586628ef8a60, frames: Chunk_17 < MLton_trampoline < MLton_threadFunc < libc.so.6+0xabdeb
 ```
 </details>
 
