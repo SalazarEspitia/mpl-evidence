@@ -1,23 +1,23 @@
 ### HM_HH_freeAllDependants always retires (issue 229): upstream main against fork PR 18
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 14:50 UTC, 345 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 16:57 UTC, 325 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| deps N=200000 R=1, rel, procs 3, main | 2 right of 2 | 0.03 s | right (macOS: every configuration) | yes |
-| deps N=200000 R=1, rel, procs 3, fix | 2 right of 2 | 0.03 s | right, the same sum as main | yes |
-| deps N=200000 R=4, rel, procs 3, main | 2 right of 2 | 0.04 s | right (macOS: every configuration) | yes |
+| deps N=200000 R=1, rel, procs 3, main | 2 right of 2 | 0.04 s | right (macOS: every configuration) | yes |
+| deps N=200000 R=1, rel, procs 3, fix | 2 right of 2 | 0.04 s | right, the same sum as main | yes |
+| deps N=200000 R=4, rel, procs 3, main | 2 right of 2 | 0.05 s | right (macOS: every configuration) | yes |
 | deps N=200000 R=4, rel, procs 3, fix | 2 right of 2 | 0.04 s | right, the same sum as main | yes |
-| deps N=200000 R=16, rel, procs 3, main | 2 right of 2 | 0.08 s | right (macOS: every configuration) | yes |
-| deps N=200000 R=16, rel, procs 3, fix | 2 right of 2 | 0.08 s | right, the same sum as main | yes |
-| deps N=200000 R=4, rel, procs 1, main | 2 right of 2 | 0.05 s | right (macOS: every configuration) | yes |
-| deps N=200000 R=4, rel, procs 1, fix | 2 right of 2 | 0.05 s | right, the same sum as main | yes |
-| deps N=50000 R=2, dbg, procs 1, main | 2 right of 2 | 0.04 s | right (macOS: every configuration) | yes |
-| deps N=50000 R=2, dbg, procs 1, fix | 2 right of 2 | 0.04 s | right, the same sum as main | yes |
-| deps N=50000 R=2, dbg, procs 3, main | 2 right of 2 | 0.03 s | right (macOS: every configuration) | yes |
-| deps N=50000 R=2, dbg, procs 3, fix | 2 right of 2 | 0.03 s | right, the same sum as main | yes |
+| deps N=200000 R=16, rel, procs 3, main | 2 right of 2 | 0.14 s | right (macOS: every configuration) | yes |
+| deps N=200000 R=16, rel, procs 3, fix | 2 right of 2 | 0.10 s | right, the same sum as main | yes |
+| deps N=200000 R=4, rel, procs 1, main | 2 right of 2 | 0.06 s | right (macOS: every configuration) | yes |
+| deps N=200000 R=4, rel, procs 1, fix | 2 right of 2 | 0.07 s | right, the same sum as main | yes |
+| deps N=50000 R=2, dbg, procs 1, main | 2 right of 2 | 0.08 s | right (macOS: every configuration) | yes |
+| deps N=50000 R=2, dbg, procs 1, fix | 2 right of 2 | 0.07 s | right, the same sum as main | yes |
+| deps N=50000 R=2, dbg, procs 3, main | 2 right of 2 | 0.07 s | right (macOS: every configuration) | yes |
+| deps N=50000 R=2, dbg, procs 3, fix | 2 right of 2 | 0.09 s | right, the same sum as main | yes |
 | examples, main | 52 right of 52 | 0.02 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
-| examples, fix | 52 right of 52 | 0.03 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
+| examples, fix | 52 right of 52 | 0.02 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
 | examples, main against the fix, run by run | identical, run by run (52 runs) | - | identical | yes |
 
 Expectations (manifest.sh, finding): 15 of 15 rows match.

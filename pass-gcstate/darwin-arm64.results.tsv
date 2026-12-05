@@ -1,22 +1,22 @@
-pass-gcstate	parallel lock, before, opt, procs 1	darwin-arm64	2 right of 2	0.04 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, before, opt, procs 3	darwin-arm64	2 right of 2	0.04 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, before, dbg, procs 1	darwin-arm64	2 right of 2	0.22 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, before, dbg, procs 3	darwin-arm64	2 right of 2	0.12 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, before, opt, procs 1	darwin-arm64	2 right of 2	0.03 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, before, opt, procs 3	darwin-arm64	2 right of 2	0.03 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, before, dbg, procs 1	darwin-arm64	2 right of 2	0.20 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, before, dbg, procs 3	darwin-arm64	2 right of 2	0.15 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
 pass-gcstate	parallel lock, before, nodetect, procs 1	darwin-arm64	2 right of 2	0.05 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, before, nodetect, procs 3	darwin-arm64	2 right of 2	0.06 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, after, opt, procs 1	darwin-arm64	2 right of 2	0.04 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, after, opt, procs 3	darwin-arm64	2 right of 2	0.06 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, after, dbg, procs 1	darwin-arm64	2 right of 2	0.36 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, after, dbg, procs 3	darwin-arm64	2 right of 2	0.24 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, after, nodetect, procs 1	darwin-arm64	2 right of 2	0.06 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, before, nodetect, procs 3	darwin-arm64	2 right of 2	0.03 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, after, opt, procs 1	darwin-arm64	2 right of 2	0.05 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, after, opt, procs 3	darwin-arm64	2 right of 2	0.03 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, after, dbg, procs 1	darwin-arm64	2 right of 2	0.21 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, after, dbg, procs 3	darwin-arm64	2 right of 2	0.14 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, after, nodetect, procs 1	darwin-arm64	2 right of 2	0.04 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
 pass-gcstate	parallel lock, after, nodetect, procs 3	darwin-arm64	2 right of 2	0.04 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, main, opt, procs 1	darwin-arm64	2 right of 2	0.04 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, main, opt, procs 3	darwin-arm64	2 right of 2	0.03 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, main, dbg, procs 1	darwin-arm64	2 right of 2	0.24 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
-pass-gcstate	parallel lock, main, dbg, procs 3	darwin-arm64	2 right of 2	0.13 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, main, opt, procs 1	darwin-arm64	2 right of 2	0.06 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, main, opt, procs 3	darwin-arm64	2 right of 2	0.04 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, main, dbg, procs 1	darwin-arm64	2 right of 2	0.22 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
+pass-gcstate	parallel lock, main, dbg, procs 3	darwin-arm64	2 right of 2	0.15 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
 pass-gcstate	parallel lock, main, nodetect, procs 1	darwin-arm64	2 right of 2	0.04 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
 pass-gcstate	parallel lock, main, nodetect, procs 3	darwin-arm64	2 right of 2	0.04 s	right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20)	yes
 pass-gcstate	examples, before	darwin-arm64	52 right of 52	0.03 s	13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs	yes
-pass-gcstate	examples, after	darwin-arm64	52 right of 52	0.03 s	13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs	yes
-pass-gcstate	examples, main	darwin-arm64	52 right of 52	0.02 s	13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs	yes
+pass-gcstate	examples, after	darwin-arm64	52 right of 52	0.02 s	13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs	yes
+pass-gcstate	examples, main	darwin-arm64	52 right of 52	0.03 s	13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs	yes
 pass-gcstate	examples, before against after, run by run	darwin-arm64	identical, run by run (52 runs)	-	identical	yes

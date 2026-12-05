@@ -1,6 +1,6 @@
-refflatten-cas	issue 268's program, refFlatten off (the reference)	darwin-arm64	1 right of 1	0.02 s	compiles and prints 0	yes
+refflatten-cas	issue 268's program, refFlatten off (the reference)	darwin-arm64	1 right of 1	0.04 s	compiles and prints 0	yes
 refflatten-cas	issue 268's program, main	darwin-arm64	0 right of 1; 1 crashed (compile fails: TypeError (SSA2))	-	compile fails: TypeError (SSA2) (Linux and macOS)	yes
-refflatten-cas	issue 268's program, fix	darwin-arm64	1 right of 1	0.02 s	right: prints 0, as with refFlatten off	yes
+refflatten-cas	issue 268's program, fix	darwin-arm64	1 right of 1	0.03 s	right: prints 0, as with refFlatten off	yes
 refflatten-cas	variants, refFlatten off (the reference)	darwin-arm64	12 right of 12	0.02 s	12 of 12 compile and run	yes
 refflatten-cas	variants, main	darwin-arm64	2 right of 12; 10 crashed (compile fails: TypeError (SSA2) x10)	0.02 s	2 right of 12 (t268d, t268h); the other 10 fail to compile, TypeError (SSA2)	yes
 refflatten-cas	variants, fix	darwin-arm64	12 right of 12	0.02 s	12 right of 12: the output of refFlatten off	yes

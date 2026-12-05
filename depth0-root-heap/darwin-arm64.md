@@ -1,44 +1,44 @@
 ### The root heap at depth 0 (issue 115): upstream main against designs A, E and option 1
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 14:17 UTC, 134 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 15:34 UTC, 206 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | loop, procs 1, main | 0 right of 1; 1 crashed (killed over 2500 MB) | - | keeps all it allocates: far above the designs, or stopped at the cap | - |
 | loop, procs 1, A (PR 23) | 1 right of 1 | 0.85 s | right, as MLton | yes |
-| loop, procs 1, E (PR 34) | 1 right of 1 | 0.67 s | right, as MLton | yes |
-| loop, procs 1, option 1 (PR 35) | 1 right of 1 | 0.64 s | right, as MLton | yes |
-| loop, procs 1, peak memory (MB) | main over 2607 (stopped), A (PR 23) 3, E (PR 34) 3, option 1 (PR 35) 3; the designs under 300 MB: yes; main above 1000 MB: yes | - | Linux: main 3596, the designs 3; macOS: main past the cap, the designs 4 | yes |
+| loop, procs 1, E (PR 34) | 1 right of 1 | 1.03 s | right, as MLton | yes |
+| loop, procs 1, option 1 (PR 35) | 1 right of 1 | 0.78 s | right, as MLton | yes |
+| loop, procs 1, peak memory (MB) | main over 2515 (stopped), A (PR 23) 3, E (PR 34) 3, option 1 (PR 35) 3; the designs under 300 MB: yes; main above 1000 MB: yes | - | Linux: main 3596, the designs 3; macOS: main past the cap, the designs 4 | yes |
 | live, procs 1, main | 0 right of 1; 1 crashed (killed over 2500 MB) | - | keeps all it allocates: far above the designs, or stopped at the cap | - |
-| live, procs 1, A (PR 23) | 1 right of 1 | 1.06 s | right, as MLton | yes |
-| live, procs 1, E (PR 34) | 1 right of 1 | 1.12 s | right, as MLton | yes |
-| live, procs 1, option 1 (PR 35) | 1 right of 1 | 1.17 s | right, as MLton | yes |
-| live, procs 1, peak memory (MB) | main over 2688 (stopped), A (PR 23) 236, E (PR 34) 236, option 1 (PR 35) 236; the designs under 300 MB: yes; main above 1000 MB: yes | - | Linux: main stopped at 4 GB, the designs 236; macOS: main 4838, the designs 236 | yes |
+| live, procs 1, A (PR 23) | 1 right of 1 | 1.39 s | right, as MLton | yes |
+| live, procs 1, E (PR 34) | 1 right of 1 | 1.66 s | right, as MLton | yes |
+| live, procs 1, option 1 (PR 35) | 1 right of 1 | 1.62 s | right, as MLton | yes |
+| live, procs 1, peak memory (MB) | main over 2768 (stopped), A (PR 23) 236, E (PR 34) 236, option 1 (PR 35) 236; the designs under 300 MB: yes; main above 1000 MB: yes | - | Linux: main stopped at 4 GB, the designs 236; macOS: main 4838, the designs 236 | yes |
 | export, procs 1, main | 0 right of 1; 1 crashed (killed over 2500 MB) | - | keeps all it allocates: far above the designs, or stopped at the cap | - |
-| export, procs 1, A (PR 23) | 1 right of 1 | 4.76 s | right, as MLton | yes |
-| export, procs 1, E (PR 34) | 1 right of 1 | 1.70 s | right, as MLton | yes |
-| export, procs 1, option 1 (PR 35) | 1 right of 1 | 2.02 s | right, as MLton | yes |
-| export, procs 1, peak memory (MB) | main over 2583 (stopped), A (PR 23) 6, E (PR 34) 3, option 1 (PR 35) 3; the designs under 300 MB: yes; main above 1000 MB: yes | - | Linux: main stopped at 4 GB, the designs 3-4; macOS: main past the cap, the designs 4-6 | yes |
-| xheapa, procs 1, main | 1 right of 1 | 1.81 s | keeps all it allocates: far above the designs, or stopped at the cap | - |
-| xheapa, procs 1, A (PR 23) | 1 right of 1 | 5.80 s | right, as MLton | yes |
-| xheapa, procs 1, E (PR 34) | 1 right of 1 | 0.44 s | right, as MLton | yes |
-| xheapa, procs 1, option 1 (PR 35) | 1 right of 1 | 0.48 s | right, as MLton | yes |
+| export, procs 1, A (PR 23) | 1 right of 1 | 6.17 s | right, as MLton | yes |
+| export, procs 1, E (PR 34) | 1 right of 1 | 2.48 s | right, as MLton | yes |
+| export, procs 1, option 1 (PR 35) | 1 right of 1 | 3.20 s | right, as MLton | yes |
+| export, procs 1, peak memory (MB) | main over 2588 (stopped), A (PR 23) 6, E (PR 34) 3, option 1 (PR 35) 3; the designs under 300 MB: yes; main above 1000 MB: yes | - | Linux: main stopped at 4 GB, the designs 3-4; macOS: main past the cap, the designs 4-6 | yes |
+| xheapa, procs 1, main | 1 right of 1 | 2.05 s | keeps all it allocates: far above the designs, or stopped at the cap | - |
+| xheapa, procs 1, A (PR 23) | 1 right of 1 | 6.97 s | right, as MLton | yes |
+| xheapa, procs 1, E (PR 34) | 1 right of 1 | 0.71 s | right, as MLton | yes |
+| xheapa, procs 1, option 1 (PR 35) | 1 right of 1 | 0.71 s | right, as MLton | yes |
 | xheapa, procs 1, peak memory (MB) | main 1939, A (PR 23) 28, E (PR 34) 28, option 1 (PR 35) 28; the designs under 300 MB: yes; main above 1000 MB: yes | - | Linux: main 2179, the designs 26; macOS: main 1939, the designs 29 | yes |
-| xheapb, procs 1, main | 1 right of 1 | 0.51 s | keeps all it allocates: far above the designs, or stopped at the cap | - |
-| xheapb, procs 1, A (PR 23) | 1 right of 1 | 6.66 s | right, as MLton | yes |
-| xheapb, procs 1, E (PR 34) | 1 right of 1 | 0.53 s | right, as MLton | yes |
-| xheapb, procs 1, option 1 (PR 35) | 1 right of 1 | 0.50 s | right, as MLton | yes |
+| xheapb, procs 1, main | 1 right of 1 | 1.78 s | keeps all it allocates: far above the designs, or stopped at the cap | - |
+| xheapb, procs 1, A (PR 23) | 1 right of 1 | 7.14 s | right, as MLton | yes |
+| xheapb, procs 1, E (PR 34) | 1 right of 1 | 0.64 s | right, as MLton | yes |
+| xheapb, procs 1, option 1 (PR 35) | 1 right of 1 | 0.64 s | right, as MLton | yes |
 | xheapb, procs 1, peak memory (MB) | main 1985, A (PR 23) 28, E (PR 34) 26, option 1 (PR 35) 26; the designs under 300 MB: yes; main above 1000 MB: yes | - | Linux: main 2234, the designs 21-26; macOS: main 1985, the designs 27-29 | yes |
-| boot, procs 1, main | 1 right of 1 | 0.66 s | keeps all it allocates: far above the designs, or stopped at the cap | - |
-| boot, procs 1, A (PR 23) | 1 right of 1 | 0.61 s | right, as main | yes |
-| boot, procs 1, E (PR 34) | 1 right of 1 | 0.59 s | right, as main | yes |
-| boot, procs 1, option 1 (PR 35) | 1 right of 1 | 0.72 s | right, as main | yes |
+| boot, procs 1, main | 1 right of 1 | 1.48 s | keeps all it allocates: far above the designs, or stopped at the cap | - |
+| boot, procs 1, A (PR 23) | 1 right of 1 | 0.74 s | right, as main | yes |
+| boot, procs 1, E (PR 34) | 1 right of 1 | 0.65 s | right, as main | yes |
+| boot, procs 1, option 1 (PR 35) | 1 right of 1 | 0.62 s | right, as main | yes |
 | boot, procs 1, peak memory (MB) | main 1451, A (PR 23) 111, E (PR 34) 111, option 1 (PR 35) 111; the designs under 300 MB: yes; main above 1000 MB: yes | - | Linux: main 1634-1639, the designs 109-115; macOS: main 1451-1455, the designs 111-115 | yes |
-| boot, procs 3, main | 1 right of 1 | 1.56 s | keeps all it allocates: far above the designs, or stopped at the cap | - |
-| boot, procs 3, A (PR 23) | 1 right of 1 | 0.82 s | right, as main | yes |
-| boot, procs 3, E (PR 34) | 1 right of 1 | 0.76 s | right, as main | yes |
-| boot, procs 3, option 1 (PR 35) | 1 right of 1 | 0.82 s | right, as main | yes |
-| boot, procs 3, peak memory (MB) | main 1476, A (PR 23) 114, E (PR 34) 114, option 1 (PR 35) 116; the designs under 300 MB: yes; main above 1000 MB: yes | - | Linux: main 1634-1639, the designs 109-115; macOS: main 1451-1455, the designs 111-115 | yes |
+| boot, procs 3, main | 1 right of 1 | 1.53 s | keeps all it allocates: far above the designs, or stopped at the cap | - |
+| boot, procs 3, A (PR 23) | 1 right of 1 | 0.64 s | right, as main | yes |
+| boot, procs 3, E (PR 34) | 1 right of 1 | 0.66 s | right, as main | yes |
+| boot, procs 3, option 1 (PR 35) | 1 right of 1 | 0.71 s | right, as main | yes |
+| boot, procs 3, peak memory (MB) | main 1454, A (PR 23) 113, E (PR 34) 114, option 1 (PR 35) 113; the designs under 300 MB: yes; main above 1000 MB: yes | - | Linux: main 1634-1639, the designs 109-115; macOS: main 1451-1455, the designs 111-115 | yes |
 
 Expectations (manifest.sh, finding): 28 of 28 rows match.
 
@@ -50,5 +50,5 @@ Builds:
 - `d0-o1`: `gc-depth0-callbacks-in-caller (fork PR 35, option 1)` (fork:3e1420b2adaad7cf0bc6b6334f1012cd0bc0b427), tree ef18397ce, built by common/build.sh (reused)
 - `main`: `upstream main 5677a3830` (up:5677a3830ffc7fd3ce7cf99750b6a89940fee150), tree dcc9ff2ce, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -l): largest 2688; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -l): largest 2768; each run's in runs.tsv.
 

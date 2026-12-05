@@ -1,45 +1,45 @@
-mutate, before, procs 3, cc-seq-threshold-ratio 2	crashed	2428	SIGBUS in Chunk_1 < MLton_threadFunc < MLton_main < start	107	138
-mutate, before, procs 3, cc-seq-threshold-ratio 2	crashed	12078	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < _pthread_start	261	139
-mutate, before, procs 3, cc-seq-threshold-ratio 2	crashed	11677	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < _pthread_start	246	139
-mutate, before, procs 3, cc-seq-threshold-ratio 2	crashed	2477	SIGSEGV in Chunk_1 < MLton_threadFunc < MLton_main < start	100	139
-mutate, before, procs 3, cc-seq-threshold-ratio 2	crashed	2123	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < _pthread_start	98	139
-mutate, after, procs 3, cc-seq-threshold-ratio 2	right	25906		270	0
-mutate, after, procs 3, cc-seq-threshold-ratio 2	right	26677		269	0
-mutate, after, procs 3, cc-seq-threshold-ratio 2	right	24984		263	0
-mutate, after, procs 3, cc-seq-threshold-ratio 2	right	23779		273	0
-mutate, after, procs 3, cc-seq-threshold-ratio 2	right	24279		273	0
-mutate, main, procs 3, cc-seq-threshold-ratio 2	right	24467		274	0
-mutate, main, procs 3, cc-seq-threshold-ratio 2	right	23976		273	0
-mutate, main, procs 3, cc-seq-threshold-ratio 2	right	24300		282	0
-mutate, main, procs 3, cc-seq-threshold-ratio 2	right	23104		283	0
-mutate, main, procs 3, cc-seq-threshold-ratio 2	right	22809		285	0
-cgc-stale-marks, before, procs 3	crashed	99	SIGSEGV in Chunk_5 < MLton_threadFunc < MLton_main < start	40	139
-cgc-stale-marks, before, procs 3	crashed	30	SIGSEGV in Chunk_5 < Parallel_run < MLton_threadFunc < _pthread_start	21	139
-cgc-stale-marks, before, procs 3	crashed	27	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	20	139
-cgc-stale-marks, before, procs 3	crashed	31	SIGSEGV in Chunk_5 < Parallel_run < MLton_threadFunc < _pthread_start	18	139
-cgc-stale-marks, before, procs 3	crashed	54	SIGSEGV in MLton_threadFunc < MLton_threadFunc < MLton_main < start	25	139
-cgc-stale-marks, before, procs 3	crashed	32	SIGSEGV in Chunk_5 < Parallel_run < MLton_threadFunc < _pthread_start	19	139
-cgc-stale-marks, before, procs 3	crashed	42	SIGSEGV in Chunk_5 < Parallel_run < MLton_threadFunc < _pthread_start	20	139
-cgc-stale-marks, before, procs 3	crashed	34	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	21	139
-cgc-stale-marks, before, procs 3	crashed	31	SIGSEGV in Chunk_5 < MLton_threadFunc < MLton_main < start	19	139
-cgc-stale-marks, before, procs 3	crashed	30	SIGSEGV in Chunk_5 < MLton_threadFunc < MLton_main < start	17	139
-cgc-stale-marks, after, procs 3	right	224		63	0
-cgc-stale-marks, after, procs 3	right	222		63	0
-cgc-stale-marks, after, procs 3	right	222		57	0
-cgc-stale-marks, after, procs 3	right	224		61	0
-cgc-stale-marks, after, procs 3	right	223		59	0
-cgc-stale-marks, after, procs 3	right	223		62	0
-cgc-stale-marks, after, procs 3	right	223		60	0
-cgc-stale-marks, after, procs 3	right	225		63	0
-cgc-stale-marks, after, procs 3	right	221		62	0
-cgc-stale-marks, after, procs 3	right	229		64	0
-cgc-stale-marks, main, procs 3	right	238		63	0
-cgc-stale-marks, main, procs 3	right	222		57	0
-cgc-stale-marks, main, procs 3	right	220		62	0
-cgc-stale-marks, main, procs 3	right	218		62	0
-cgc-stale-marks, main, procs 3	right	220		59	0
-cgc-stale-marks, main, procs 3	right	222		61	0
-cgc-stale-marks, main, procs 3	right	219		61	0
-cgc-stale-marks, main, procs 3	right	218		59	0
-cgc-stale-marks, main, procs 3	right	222		59	0
-cgc-stale-marks, main, procs 3	right	217		57	0
+mutate, before, procs 3, cc-seq-threshold-ratio 2	crashed	23365	SIGSEGV in Chunk_1 < MLton_threadFunc < MLton_main < start	254	139
+mutate, before, procs 3, cc-seq-threshold-ratio 2	wrong	32029	procs 3 1099137	259	0
+mutate, before, procs 3, cc-seq-threshold-ratio 2	crashed	7161	SIGSEGV in Chunk_1 < MLton_threadFunc < MLton_main < start	130	139
+mutate, before, procs 3, cc-seq-threshold-ratio 2	crashed	5879	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < _pthread_start	125	139
+mutate, before, procs 3, cc-seq-threshold-ratio 2	crashed	11015	SIGSEGV in Chunk_1 < MLton_threadFunc < MLton_main < start	228	139
+mutate, after, procs 3, cc-seq-threshold-ratio 2	right	35599		276	0
+mutate, after, procs 3, cc-seq-threshold-ratio 2	right	37205		271	0
+mutate, after, procs 3, cc-seq-threshold-ratio 2	right	35859		284	0
+mutate, after, procs 3, cc-seq-threshold-ratio 2	right	35598		283	0
+mutate, after, procs 3, cc-seq-threshold-ratio 2	right	38354		277	0
+mutate, main, procs 3, cc-seq-threshold-ratio 2	right	38153		275	0
+mutate, main, procs 3, cc-seq-threshold-ratio 2	right	33888		272	0
+mutate, main, procs 3, cc-seq-threshold-ratio 2	right	28497		272	0
+mutate, main, procs 3, cc-seq-threshold-ratio 2	right	41830		273	0
+mutate, main, procs 3, cc-seq-threshold-ratio 2	right	34638		275	0
+cgc-stale-marks, before, procs 3	crashed	80	SIGSEGV in Chunk_5 < Parallel_run < MLton_threadFunc < _pthread_start	21	139
+cgc-stale-marks, before, procs 3	crashed	57	SIGSEGV in Chunk_5 < Parallel_run < MLton_threadFunc < _pthread_start	19	139
+cgc-stale-marks, before, procs 3	crashed	40	SIGSEGV in Chunk_5 < Parallel_run < MLton_threadFunc < _pthread_start	18	139
+cgc-stale-marks, before, procs 3	crashed	31	SIGSEGV in Chunk_5 < Parallel_run < MLton_threadFunc < _pthread_start	19	139
+cgc-stale-marks, before, procs 3	crashed	126	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	26	139
+cgc-stale-marks, before, procs 3	crashed	44	SIGSEGV in Chunk_5 < Parallel_run < MLton_threadFunc < _pthread_start	19	139
+cgc-stale-marks, before, procs 3	crashed	36	SIGSEGV in Chunk_5 < Parallel_run < MLton_threadFunc < _pthread_start	16	139
+cgc-stale-marks, before, procs 3	crashed	49	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	21	139
+cgc-stale-marks, before, procs 3	crashed	65	SIGSEGV in Chunk_5 < MLton_threadFunc < MLton_main < start	21	139
+cgc-stale-marks, before, procs 3	crashed	97	SIGSEGV in Chunk_5 < MLton_threadFunc < MLton_main < start	21	139
+cgc-stale-marks, after, procs 3	right	412		61	0
+cgc-stale-marks, after, procs 3	right	450		63	0
+cgc-stale-marks, after, procs 3	right	379		62	0
+cgc-stale-marks, after, procs 3	right	403		58	0
+cgc-stale-marks, after, procs 3	right	388		64	0
+cgc-stale-marks, after, procs 3	right	353		63	0
+cgc-stale-marks, after, procs 3	right	312		64	0
+cgc-stale-marks, after, procs 3	right	317		63	0
+cgc-stale-marks, after, procs 3	right	310		63	0
+cgc-stale-marks, after, procs 3	right	332		63	0
+cgc-stale-marks, main, procs 3	right	431		61	0
+cgc-stale-marks, main, procs 3	right	299		61	0
+cgc-stale-marks, main, procs 3	right	312		65	0
+cgc-stale-marks, main, procs 3	right	335		62	0
+cgc-stale-marks, main, procs 3	right	302		62	0
+cgc-stale-marks, main, procs 3	right	320		63	0
+cgc-stale-marks, main, procs 3	right	284		63	0
+cgc-stale-marks, main, procs 3	right	321		63	0
+cgc-stale-marks, main, procs 3	right	284		63	0
+cgc-stale-marks, main, procs 3	right	291		58	0

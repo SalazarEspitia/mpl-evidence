@@ -1,128 +1,128 @@
-deps N=200000 R=1, rel, procs 3, main	right	32		11	0
-deps N=200000 R=1, rel, procs 3, fix	right	26		10	0
-deps N=200000 R=1, rel, procs 3, main	right	24		11	0
-deps N=200000 R=1, rel, procs 3, fix	right	25		12	0
-deps N=200000 R=4, rel, procs 3, main	right	35		15	0
-deps N=200000 R=4, rel, procs 3, fix	right	35		13	0
-deps N=200000 R=4, rel, procs 3, main	right	38		14	0
-deps N=200000 R=4, rel, procs 3, fix	right	35		13	0
-deps N=200000 R=16, rel, procs 3, main	right	85		14	0
-deps N=200000 R=16, rel, procs 3, fix	right	82		14	0
-deps N=200000 R=16, rel, procs 3, main	right	79		14	0
-deps N=200000 R=16, rel, procs 3, fix	right	77		16	0
-deps N=200000 R=4, rel, procs 1, main	right	57		4	0
-deps N=200000 R=4, rel, procs 1, fix	right	57		4	0
-deps N=200000 R=4, rel, procs 1, main	right	52		4	0
-deps N=200000 R=4, rel, procs 1, fix	right	52		4	0
-deps N=50000 R=2, dbg, procs 1, main	right	46		4	0
-deps N=50000 R=2, dbg, procs 1, fix	right	41		4	0
-deps N=50000 R=2, dbg, procs 1, main	right	36		4	0
-deps N=50000 R=2, dbg, procs 1, fix	right	39		4	0
-deps N=50000 R=2, dbg, procs 3, main	right	29		13	0
-deps N=50000 R=2, dbg, procs 3, fix	right	30		12	0
-deps N=50000 R=2, dbg, procs 3, main	right	29		13	0
-deps N=50000 R=2, dbg, procs 3, fix	right	31		13	0
+deps N=200000 R=1, rel, procs 3, main	right	43		12	0
+deps N=200000 R=1, rel, procs 3, fix	right	37		14	0
+deps N=200000 R=1, rel, procs 3, main	right	28		8	0
+deps N=200000 R=1, rel, procs 3, fix	right	33		9	0
+deps N=200000 R=4, rel, procs 3, main	right	39		14	0
+deps N=200000 R=4, rel, procs 3, fix	right	38		13	0
+deps N=200000 R=4, rel, procs 3, main	right	62		16	0
+deps N=200000 R=4, rel, procs 3, fix	right	47		12	0
+deps N=200000 R=16, rel, procs 3, main	right	151		14	0
+deps N=200000 R=16, rel, procs 3, fix	right	101		14	0
+deps N=200000 R=16, rel, procs 3, main	right	126		14	0
+deps N=200000 R=16, rel, procs 3, fix	right	100		16	0
+deps N=200000 R=4, rel, procs 1, main	right	63		4	0
+deps N=200000 R=4, rel, procs 1, fix	right	64		4	0
+deps N=200000 R=4, rel, procs 1, main	right	66		4	0
+deps N=200000 R=4, rel, procs 1, fix	right	76		4	0
+deps N=50000 R=2, dbg, procs 1, main	right	77		4	0
+deps N=50000 R=2, dbg, procs 1, fix	right	66		4	0
+deps N=50000 R=2, dbg, procs 1, main	right	81		4	0
+deps N=50000 R=2, dbg, procs 1, fix	right	80		4	0
+deps N=50000 R=2, dbg, procs 3, main	right	79		13	0
+deps N=50000 R=2, dbg, procs 3, fix	right	47		10	0
+deps N=50000 R=2, dbg, procs 3, main	right	58		11	0
+deps N=50000 R=2, dbg, procs 3, fix	right	141		10	0
 examples, main	right	20		2	0
-examples, main	right	19		2	0
-examples, main	right	22		3	0
+examples, main	right	38		2	0
+examples, main	right	37		3	0
+examples, main	right	35		3	0
 examples, main	right	24		3	0
-examples, main	right	20		3	0
-examples, main	right	22		6	0
-examples, main	right	19		3	0
-examples, main	right	25		4	0
-examples, main	right	23		3	0
-examples, main	right	19		3	0
-examples, main	right	19		3	0
-examples, main	right	20		3	0
-examples, main	right	19		3	0
-examples, main	right	21		4	0
-examples, main	right	20		4	0
-examples, main	right	20		4	0
-examples, main	right	24		4	0
-examples, main	right	21		4	0
-examples, main	right	24		8	0
-examples, main	right	22		4	0
-examples, main	right	28		7	0
-examples, main	right	22		4	0
-examples, main	right	21		4	0
-examples, main	right	21		4	0
-examples, main	right	23		5	0
-examples, main	right	25		4	0
-examples, main	right	19		3	0
-examples, main	right	20		3	0
-examples, main	right	21		3	0
-examples, main	right	27		3	0
-examples, main	right	20		3	0
-examples, main	right	61		5	0
+examples, main	right	29		7	0
+examples, main	right	26		3	0
+examples, main	right	29		4	0
 examples, main	right	24		3	0
-examples, main	right	28		4	0
-examples, main	right	20		3	0
-examples, main	right	21		3	0
-examples, main	right	19		3	0
-examples, main	right	23		4	0
-examples, main	right	20		3	0
-examples, main	right	28		4	0
-examples, main	right	20		4	0
-examples, main	right	21		4	0
-examples, main	right	23		4	0
-examples, main	right	19		4	0
-examples, main	right	34		8	0
-examples, main	right	21		4	0
-examples, main	right	26		8	0
-examples, main	right	20		4	0
-examples, main	right	20		4	0
-examples, main	right	19		4	0
-examples, main	right	28		5	0
+examples, main	right	28		2	0
+examples, main	right	26		3	0
+examples, main	right	25		3	0
+examples, main	right	39		3	0
+examples, main	right	35		4	0
 examples, main	right	27		4	0
+examples, main	right	23		4	0
+examples, main	right	26		4	0
+examples, main	right	23		4	0
+examples, main	right	25		8	0
+examples, main	right	22		4	0
+examples, main	right	28		6	0
+examples, main	right	22		4	0
+examples, main	right	23		4	0
+examples, main	right	28		4	0
+examples, main	right	29		5	0
+examples, main	right	25		4	0
+examples, main	right	18		3	0
+examples, main	right	18		3	0
+examples, main	right	20		3	0
+examples, main	right	22		3	0
+examples, main	right	20		3	0
+examples, main	right	34		5	0
+examples, main	right	20		3	0
+examples, main	right	26		4	0
+examples, main	right	21		3	0
+examples, main	right	24		3	0
+examples, main	right	22		3	0
+examples, main	right	24		4	0
+examples, main	right	21		3	0
+examples, main	right	21		4	0
+examples, main	right	21		4	0
+examples, main	right	20		4	0
+examples, main	right	25		4	0
+examples, main	right	22		4	0
+examples, main	right	32		8	0
+examples, main	right	23		4	0
+examples, main	right	27		7	0
+examples, main	right	22		4	0
+examples, main	right	28		4	0
+examples, main	right	26		4	0
+examples, main	right	26		5	0
+examples, main	right	21		4	0
 examples, fix	right	19		2	0
 examples, fix	right	20		2	0
-examples, fix	right	19		3	0
-examples, fix	right	23		3	0
 examples, fix	right	21		3	0
-examples, fix	right	23		5	0
-examples, fix	right	25		3	0
-examples, fix	right	30		4	0
-examples, fix	right	25		3	0
-examples, fix	right	25		2	0
-examples, fix	right	31		3	0
-examples, fix	right	41		3	0
-examples, fix	right	34		3	0
-examples, fix	right	20		4	0
-examples, fix	right	21		4	0
-examples, fix	right	23		4	0
-examples, fix	right	32		4	0
-examples, fix	right	23		4	0
-examples, fix	right	34		7	0
-examples, fix	right	22		4	0
-examples, fix	right	33		7	0
-examples, fix	right	31		4	0
-examples, fix	right	26		4	0
-examples, fix	right	29		4	0
-examples, fix	right	24		5	0
-examples, fix	right	33		4	0
-examples, fix	right	30		3	0
-examples, fix	right	21		3	0
-examples, fix	right	25		3	0
-examples, fix	right	21		3	0
-examples, fix	right	23		3	0
-examples, fix	right	52		5	0
-examples, fix	right	32		3	0
-examples, fix	right	44		4	0
 examples, fix	right	22		3	0
-examples, fix	right	24		3	0
-examples, fix	right	32		3	0
-examples, fix	right	30		4	0
-examples, fix	right	41		3	0
-examples, fix	right	37		4	0
-examples, fix	right	33		4	0
-examples, fix	right	39		4	0
-examples, fix	right	37		4	0
-examples, fix	right	33		4	0
-examples, fix	right	38		8	0
-examples, fix	right	36		4	0
-examples, fix	right	31		7	0
+examples, fix	right	20		3	0
+examples, fix	right	24		7	0
+examples, fix	right	21		3	0
+examples, fix	right	26		4	0
+examples, fix	right	21		3	0
+examples, fix	right	20		2	0
+examples, fix	right	22		3	0
+examples, fix	right	23		3	0
+examples, fix	right	18		3	0
+examples, fix	right	20		4	0
+examples, fix	right	20		4	0
+examples, fix	right	19		4	0
+examples, fix	right	25		4	0
+examples, fix	right	20		4	0
+examples, fix	right	23		8	0
+examples, fix	right	20		4	0
+examples, fix	right	25		6	0
+examples, fix	right	23		4	0
+examples, fix	right	20		4	0
 examples, fix	right	22		4	0
+examples, fix	right	22		5	0
 examples, fix	right	24		4	0
-examples, fix	right	34		4	0
-examples, fix	right	29		5	0
-examples, fix	right	30		4	0
+examples, fix	right	19		3	0
+examples, fix	right	18		3	0
+examples, fix	right	18		3	0
+examples, fix	right	20		3	0
+examples, fix	right	22		3	0
+examples, fix	right	42		5	0
+examples, fix	right	27		3	0
+examples, fix	right	25		4	0
+examples, fix	right	24		3	0
+examples, fix	right	20		3	0
+examples, fix	right	23		3	0
+examples, fix	right	24		4	0
+examples, fix	right	22		3	0
+examples, fix	right	21		4	0
+examples, fix	right	24		4	0
+examples, fix	right	24		4	0
+examples, fix	right	23		4	0
+examples, fix	right	23		4	0
+examples, fix	right	31		8	0
+examples, fix	right	26		4	0
+examples, fix	right	29		7	0
+examples, fix	right	23		4	0
+examples, fix	right	25		4	0
+examples, fix	right	24		4	0
+examples, fix	right	24		5	0
+examples, fix	right	22		4	0

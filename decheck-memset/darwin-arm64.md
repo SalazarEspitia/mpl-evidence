@@ -1,16 +1,16 @@
 ### The debug runtime's synch-depths table without a memset (upstream PR 245): before and after the merge, and main
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 14:15 UTC, 15 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 15:31 UTC, 21 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | trivial, debug runtime, before, procs 2 | 0 right of 3; 3 crashed (killed over 1000 MB x3) | - | killed over the cap: the start-up memset touches 8 GB (Linux: 2,025-2,093 MB when a 2 GB watchdog killed it) | yes |
-| trivial, debug runtime, after, procs 2 | 3 right of 3 | 0.02 s | right, a few MB (Linux and macOS: about 3 MB) | yes |
-| trivial, debug runtime, main, procs 2 | 3 right of 3 | 0.02 s | right, a few MB (Linux and macOS: about 3 MB) | yes |
+| trivial, debug runtime, after, procs 2 | 3 right of 3 | 0.04 s | right, a few MB (Linux and macOS: about 3 MB) | yes |
+| trivial, debug runtime, main, procs 2 | 3 right of 3 | 0.04 s | right, a few MB (Linux and macOS: about 3 MB) | yes |
 
 Expectations (manifest.sh, guard): 3 of 3 rows match.
 
-- before: peak memory per run (MB): 1001, 1241, 1369.
+- before: peak memory per run (MB): 1212, 1084, 1252.
 - after: peak memory per run (MB): 3, 3, 3.
 - main: peak memory per run (MB): 3, 3, 3.
 - `trivial a b` compiled with `-debug-runtime true`, run at `@mpl procs 2`, 3 runs per side, under a 1000 MB cap on the process tree (sampled every 0.05 s). Right: exit 0 and the arguments printed.
@@ -20,5 +20,5 @@ Builds:
 - `up-f1d7`: `upstream main f1d78f463 (PR 248's merge; before PR 245)` (up:f1d78f463634d9fe9b0f11e43688e2ed31ccb24e), tree 6a89bec6a, built by common/build.sh (reused)
 - `up-f541`: `upstream main f541b82d5 (PR 245's merge; before PR 251)` (up:f541b82d53a2cd498288fcbd0f30a18d6acf3bc5), tree 2af54e920, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -l): largest 1369; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -l): largest 1252; each run's in runs.tsv.
 
