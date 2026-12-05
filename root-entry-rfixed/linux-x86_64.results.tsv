@@ -1,0 +1,18 @@
+root-entry-rfixed	rootentry, release: main, procs 4	linux-x86_64	3 right of 3	0.04 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
+root-entry-rfixed	rootimm, release: main, procs 4	linux-x86_64	3 right of 3	0.05 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
+root-entry-rfixed	rootentry, release: main, procs 4, 100 rounds	linux-x86_64	3 right of 3	0.34 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
+root-entry-rfixed	rootimm, release: main, procs 4, 100 rounds	linux-x86_64	3 right of 3	0.35 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
+root-entry-rfixed	rootentry, debug runtime: main, procs 4	linux-x86_64	0 right of 2; 2 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed. x2)	-	stops at an assertion or wrong	yes
+root-entry-rfixed	rootentry, release: r56, procs 4	linux-x86_64	3 right of 3	0.29 s	right	yes
+root-entry-rfixed	rootentry, release: r56, procs 8	linux-x86_64	3 right of 3	0.39 s	right	yes
+root-entry-rfixed	rootentry, release: r56, procs 4, small Y	linux-x86_64	3 right of 3	0.12 s	right	yes
+root-entry-rfixed	rootimm, release: r56, procs 4	linux-x86_64	3 right of 3	0.30 s	right	yes
+root-entry-rfixed	rootentry, debug runtime: r56, procs 4	linux-x86_64	2 right of 2	6.20 s	right, no assertion	yes
+root-entry-rfixed	rootentry, debug runtime: r56, procs 8	linux-x86_64	2 right of 2	8.03 s	right, no assertion	yes
+root-entry-rfixed	rootimm, debug runtime: r56, procs 4	linux-x86_64	2 right of 2	6.14 s	right, no assertion	yes
+root-entry-rfixed	control (no re-walk): rootentry, main, procs 4	linux-x86_64	1 right of 1	0.17 s	right	yes
+root-entry-rfixed	control (no re-walk): rootimm, main, procs 4	linux-x86_64	1 right of 1	0.16 s	right	yes
+root-entry-rfixed	control (no re-walk): rootentry, r56, procs 4	linux-x86_64	1 right of 1	0.16 s	right	yes
+root-entry-rfixed	control (no re-walk): rootimm, r56, procs 4	linux-x86_64	1 right of 1	0.16 s	right	yes
+root-entry-rfixed	stalesrc, debug runtime: main, procs 4	linux-x86_64	40 right of 40	0.13 s	right, but for a few stops at decheck.c, on both builds	-
+root-entry-rfixed	stalesrc, debug runtime: r56, procs 4	linux-x86_64	39 right of 40; 1 crashed (SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.)	0.14 s	right, but for a few stops at decheck.c, on both builds	-

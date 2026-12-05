@@ -1,6 +1,6 @@
 ### restrictAllocInBlock and big static transfers: upstream main against fork PR 21
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 03:18 UTC, 31 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 13:54 UTC, 26 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@ Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 03
 | shift 24223 bits, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: LimitCheck.restrictAllocInBlock: groups empty (Linux and macOS) | yes |
 | shift 24223 bits, fix | 1 right of 1 | 0.01 s | compiles and prints 24223 | yes |
 | shift 25600 bits, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: LimitCheck.restrictAllocInBlock: groups empty (Linux and macOS) | yes |
-| shift 25600 bits, fix | 1 right of 1 | 0.01 s | compiles and prints 25600 | yes |
+| shift 25600 bits, fix | 1 right of 1 | 0.00 s | compiles and prints 25600 | yes |
 | regression test int-inf.const-shift, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: groups empty | yes |
 | regression test int-inf.const-shift, fix | 1 right of 1 | 0.01 s | compiles and prints its .ok (24223) | yes |
 
