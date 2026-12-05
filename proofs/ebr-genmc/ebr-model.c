@@ -28,7 +28,7 @@
  * are not retired through EBR. hhEBR: union-find nodes of heaps that were merged,
  * retired by HM_HH_freeAllDependants (hierarchical-heap.c:1487; called with retire = TRUE from the LGC,
  * hierarchical-heap-collection.c:749, and from the CC after its leave, concurrent-collection.c:1118); their
- * users are processors walking chunk->levelHead chains (HM_getLevelHead, chunk.c:509-546).
+ * users are processors walking chunk->levelHead chains (HM_getLevelHead, chunk.c:509-557).
  *
  * The model. One link X holds object o (1) or o2 (2). P0 is the retirer: leave, unlink o (X := o2), retire o,
  * then L0 more leaves. Every other processor is a reader: in each critical section it reads X and, through

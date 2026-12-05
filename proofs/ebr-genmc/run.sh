@@ -30,7 +30,7 @@ mkdir -p out
 
 FIX_C11="-DFIX_EPOCH_ACQ -DFIX_ANN_REL -DFIX_ANN_ACQ"
 FIX_ALL="$FIX_C11 -DFIX_FENCE"
-# the hardware-minimal combination (the one the fix in preparation uses), and a C11-clean one whose fence
+# the hardware-minimal combination (the one fork PR 51 uses), and a C11-clean one whose fence
 # follows every leave's store but not enterQuiescentState's
 FIX_PATCH="-DFIX_EPOCH_ACQ -DFIX_ANN_REL -DFIX_FENCE_IF_Q"
 FIX_C11CLEAN="$FIX_C11 -DFIX_FENCE_LEAVE"

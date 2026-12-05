@@ -10,7 +10,7 @@ words, the epoch and the per-processor announcements:
    using?
 
 In short: **yes** to the first, and for the second **yes in the model, and on hardware in a stress test of `ebr.c`
-alone; not seen in an MPL program**. The orders that
+alone ([`findings/ebr-ordering/`](../../findings/ebr-ordering/)); not seen in an MPL program**. The orders that
 remove the early free are a few lines in `ebr.c`. This is a bounded model check, not a proof, and its limits are
 listed below.
 
@@ -29,8 +29,9 @@ that it has passed a point where it holds no pointer to it.
   announcement (`:123`), advances the epoch with a CAS once it has seen every processor at the current epoch or
   quiescent (`:124-131`), and announces the epoch it read (`:133`).
 - **Retiring and freeing.** Each processor keeps three bags. `EBR_retire` adds to the current one, and a leave
-  that sees a new epoch moves to the next bag and frees what is in it (`:51-78`, `:113-120`). So an object retired
-  while its processor's announced epoch is E is freed when that processor first sees E+3.
+  that sees a new epoch moves to the next bag and frees what is in it (`:51-78`, `:113-120`). A leave moves one
+  bag however far the epoch has moved, so an object retired while its processor's announced epoch is E is freed at
+  the third epoch change that processor sees after it (E+3, or later after a quiescent period).
 - **Protected stretches.** A processor's protected stretch runs from one leave to its next. `enter()` leaves on
   both instances at every runtime entry (`enter_leave.c:25-26`), so the stretch covers the runtime function and
   the mutator code after it, barriers included.
@@ -40,7 +41,7 @@ MPL has two instances of this one code:
 | | `hhEBR` | `hmEBR` |
 |---|---|---|
 | retires | union-find nodes of heaps that were merged, each with its heap record (`HM_HH_freeAllDependants`, `hierarchical-heap.c:1487`, from the local collector at `hierarchical-heap-collection.c:749` and the concurrent collector at `concurrent-collection.c:1118`) | from-space heap chunks out of which a local collection relocated an object that another processor may still hold (`retireChunk`, set at `hierarchical-heap-collection.c:1301`, retired at `:739`) |
-| read without a lock by | any processor that walks `chunk->levelHead` chains (`HM_getLevelHead`, `chunk.c:509-546`), from the write barrier among others | an entangled reader on another processor that holds a pointer to the old copy |
+| read without a lock by | any processor that walks `chunk->levelHead` chains (`HM_getLevelHead`, `chunk.c:509-519`, and `HM_getLevelHeadPathCompress`, to `:557`), from the write barrier among others | an entangled reader on another processor that holds a pointer to the old copy |
 | quiescent bit | set by the concurrent collector (CC) at `concurrent-collection.c:850`, cleared by its leave at `:1113` | never set: the calls are commented out (`assign.c:31`, `:68`; `hierarchical-heap-collection.c:757`) |
 
 All of these accesses are plain C: the epoch load, the announcement loads and stores. Only the epoch CAS is atomic
@@ -96,8 +97,10 @@ advances the epoch is neither the retirer nor the reader, with the same `FIX_` f
 | `exist-qbit` | `EBR_enterQuiescentState`'s plain load and store (`:48`) and that load (`:123`) | non-atomic race |
 | `exist-epoch-cas` (control) | two CASes of `epoch` | no error, 2 executions |
 
-Each access is one aligned 8-byte word, and clang -O2 emits each as a single `mov`, `ldr` or `str` and loads
-`epoch` once per leave (`asm-probe.c`). So the values aren't torn; the question is the order.
+Each access is one aligned 8-byte word, and Apple clang -O2 emits each as a single access and loads `epoch` once
+per leave (`asm-probe.c`): a `mov`, `ldr` or `str`, except that on x86-64 `EBR_enterQuiescentState` is one unlocked
+`orq $1` to the announcement (only its owner writes it), and on arm64 the leave loads `epoch` together with the
+`announce` pointer in one `ldp`. So the values aren't torn; the question is the order.
 
 **The early free, for the code as it is** (`ebr-model.c`, two processors):
 
@@ -116,8 +119,9 @@ leave. In the code as compiled for x86-64 there is a full barrier in between, wh
 **`hhEBR`, TSO (store buffering).** P1 is the CC's processor and P0 retires a union-find node.
 1. P1 sets the quiescent bit (`concurrent-collection.c:850`), and the store reaches memory.
 2. P1 leaves (`:1113`): it stores its announcement without the bit, and the store waits in P1's store buffer.
-3. P1's critical section loads `X` and gets `o`, because P0's unlink isn't visible to it yet. It reads `o` and
-   writes into it; the write waits behind the announcement.
+3. P1's critical section loads `X` and gets `o`: under TSO the load goes ahead of the buffered store, before P0
+   has unlinked `o` (or while the unlink is still in P0's own buffer). It reads `o` and writes into it; the write
+   waits behind the announcement.
 4. P0 unlinks `o`, retires it and keeps leaving. Each time it looks at P1 it still reads "quiescent", so it counts
    P1, advances the epoch three times alone and frees `o`.
 5. P1's buffer drains: the announcement, then the write into `o`, which is free by now.
@@ -167,6 +171,11 @@ macros without the prefix:
 - `c11` = `EPOCH_ACQ ANN_REL ANN_ACQ`; `all` = `c11 FENCE`; `patch` = `EPOCH_ACQ ANN_REL FENCE_IF_Q`;
 - `QBIT` is the `hhEBR` shape; under TSO and ARMv8 every `ebr-model.c` row also has `ATOMIC_FIELDS`.
 
+`results.txt` notes "(warning: unordered writes)" on 29 TSO and ARMv8 rows, most of them "no error" and `main`'s
+`tso hm-current` among them. GenMC v0.20.0 prints it when two writes to one location are not ordered by
+happens-before (here a free and a reader's write, both relaxed atomics) in a graph it meets while exploring; it is
+not a failed check.
+
 | configuration | flags | expected | RC11 | TSO | ARMv8 |
 |---|---|---|---|---|---|
 | `hm-current` | (none) | ? | **race** (6,217) | no error, 29,091 | **write after free** (6,217) |
@@ -215,10 +224,18 @@ What the table says:
   period (`hh-fenceq`).
 - **AArch64 (ARMv8).** Both instances need the acquire load of the epoch and the release store of the
   announcement (`hm-annrel-epochacq`; either one alone still fails). `hhEBR` also needs the fence
-  (`hh-annrel-epochacq-fenceq`).
+  (`hh-annrel-epochacq-fenceq`). On `hhEBR` each piece is needed too: without the release
+  (`QBIT EPOCH_ACQ FENCE_IF_Q`) a write after free after 14,512 executions, without the acquire
+  (`QBIT ANN_REL FENCE_IF_Q`) after 96,411, and with `patch` but `EBR_enterQuiescentState`'s store (`:48`) relaxed
+  after 63,085 (no error under TSO, 322,098), so the release is needed at `:48` as well as at `:133`. (Run in the
+  review of 2026-12-03; the first two are flag combinations of `ebr-model.c`, not in `run.sh`; the third needs a
+  flag the published model doesn't have.)
 - **The hardware-minimal fix** is those three together (`patch-hm`, `patch-hh`): no error under TSO and ARMv8. On
   x86-64 the acquire and the release are the same `mov`s as before, and the fence runs once per concurrent
-  collection. On AArch64 they are `ldar` and `stlr` at each leave.
+  collection. On AArch64 they are an acquire load (`ldapr` from Apple clang for its default target, `ldar` for a
+  generic armv8-a target) and an `stlr` at each leave. The review of 2026-12-03 also ran `patch-hh` with the longer
+  horizon of the `-big` rows (`L0=10 L1=4`): no error under TSO (8,231,543 executions, 4 threads) and ARMv8
+  (2,313,008, one thread).
 - **C11 (RC11) asks for more,** so the hardware-minimal fix still races there:
   - a relaxed load of an announcement gives no happens-before from the announcing processor, so the announcement
     loads must be acquire loads (`hm-c11` passes, `hm-annrel-epochacq` races);
@@ -266,20 +283,32 @@ leaves after retiring, so it can only watch the epoch; the reader makes 2.
 
 | configuration | flags | expected | RC11 | TSO | ARMv8 |
 |---|---|---|---|---|---|
-| `np3-hm-current` | np3 (alone) | ? | not finished | not finished | not finished |
+| `np3-hm-current` | np3 (alone) | ? | not finished | no error, 1,621,876 (a) | not finished |
 | `np3-hm-all-wit-late-use-free` | np3 all WITNESS_LATE_USE_THEN_FREE | err | reached (482,829) | reached (404,486) | reached (523,217) |
-| `np3-patch-hm` | np3 patch | ? | - | no error, 1,621,876 | - |
+| `np3-patch-hm` | np3 patch | ? | - | no error, 1,621,876 | no error, 973,026 (a) |
 | `np3-hh-current` | np3 QBIT | ? | - | not finished | - |
+| `np3-patch-hh` | np3 QBIT patch | ? | - | no error, 31,114,543 (b) | - |
+
+(a) Run in the review of 2026-12-03 with this folder's `run.sh` (`results.txt` has the earlier verdict, "not
+finished" or no row): `np3-hm-current` under TSO with 4 threads and a 10-minute cap, 110 s; `np3-patch-hm` under
+ARMv8, one thread, 682 s. (b) Run on 2026-12-03 with this folder's `run.sh` (`EBR_SLOW=1 EBR_NTHREADS=4
+EBR_TIMEOUT=10h zsh run.sh tso '^np3-patch-hh$'`), 2,169 s with 4 threads on a shared machine; its line is at the
+end of `results.txt`.
 
 - The witness is reached in all three models, so a free after a late use is inside these bounds, about half a
   million executions in.
-- Under TSO the hardware-minimal fix passes for `hmEBR`: all 1,621,876 executions, 111 s with 4 threads. Under
-  TSO the current code's `hmEBR` runs are the same executions (acquire and release change nothing there).
-- Not finished: the current code under ARMv8 (no counterexample in 30 minutes, one thread) and under RC11 (3
-  minutes); the `hhEBR` shape under TSO (no counterexample in 15 minutes with 4 threads; GenMC's estimate for the
-  fixed `hhEBR` shape is about 2x10^8 executions, against 6x10^6 for `hmEBR`). Not run: the fixes under ARMv8.
-  GenMC v0.20.0 aborted under `-arm8` with `-nthreads=4` on this model, so ARMv8 ran on one thread.
-- So for three processors the full model confirms one cell, and the reduced shape covers the rest.
+- The hardware-minimal fix passes for `hmEBR` under TSO (all 1,621,876 executions, 111 s with 4 threads) and
+  under ARMv8 (973,026, one thread): the fix, on the architecture where `hmEBR` fails, with a third processor
+  advancing the epoch. Under TSO the current code's `hmEBR` runs are the same executions (acquire and release
+  change nothing there), and they pass too. For `hhEBR` the fix passes under TSO (31,114,543 executions), the one
+  place where the fence is checked with an independent advancer in the full model.
+- Not finished: the current code's `hmEBR` under ARMv8 (no counterexample in 30 minutes, one thread) and under
+  RC11 (3 minutes); the current code's `hhEBR` under TSO (no counterexample in 15 minutes with 4 threads). Not
+  run: `np3-patch-hh` under ARMv8 (hours on one thread: ARMv8 explored about 1,400 executions per second in the
+  review, against 31 million executions for the TSO run), `np3-hm-all` and
+  `np3-hh-all`. GenMC v0.20.0 aborts under `-arm8` with `-nthreads=4` on this model, so ARMv8 runs on one thread.
+- So for three processors the full model confirms the fix in three cells (`hmEBR` under TSO and ARMv8, `hhEBR`
+  under TSO), and the reduced shape covers the rest.
 
 **A second retired object** (`-DRETIRE2=1`) and **the allocator's reuse** (`-DREUSE`):
 
@@ -324,9 +353,16 @@ treats the shapes the verdicts rest on.
   forbids it everywhere. **A seq_cst store does not forbid it under GenMC's `-tso`**, though on x86-64 it is an
   `xchg`, which does. So the `annsc` rows under TSO are GenMC's answer, not x86-64's, and a full barrier is
   modelled here with a fence.
-- **A CAS in place of one fence** (`calib-sb-fence-cas`): forbidden under TSO and ARMv8, allowed under RC11. This
-  is why the fence on the quiescent side alone is enough on hardware (the retirer's side is ordered by its CAS:
-  `lock cmpxchg`, `casal`) and not in C11.
+- **A CAS in place of one fence** (`calib-sb-fence-cas`): forbidden under TSO and ARMv8, allowed under RC11; so
+  C11 doesn't count the CAS as a fence, and the fence on the quiescent side alone isn't enough there. On
+  hardware the retirer's side is ordered differently on the two architectures. On x86-64 by its CAS: `lock
+  cmpxchg` empties the store buffer, which matters with the fence alone (`hh-fenceq`) when the retirer is also the
+  processor that advances the epoch. On AArch64 by the fix's own release store and acquire load, not by the CAS's
+  strength: in the review of 2026-12-03 the fix passed under ARMv8 with the CAS made acq_rel or relaxed (`patch-hm`
+  20,928 and 25,368 executions, `patch-hh` 144,481 and 168,447; `patch-hh` under TSO 322,098 with either), with a
+  copy of `ebr-model.c` whose CAS order is a macro (not kept here). That matters because on Linux aarch64
+  `__sync_val_compare_and_swap` need not be a `casal` (an `ldaxr`/`stlxr` loop, or a call to an outline atomic),
+  which wasn't probed.
 - **Message passing** (`mp-calibration.c`):
   - with **plain** data, GenMC's `-arm8` finds no weak outcome (and reports no race). So under `-arm8` and `-tso`
     the object's words are relaxed atomics (`-DATOMIC_FIELDS`), and their values are checked with assertions;
@@ -342,30 +378,36 @@ at a cost), **outside** (not with this approach), or **filled here** (done in th
 
 | # | Gap | What it leaves out; could it change a verdict? | How to fill it | Kind |
 |---|---|---|---|---|
-| 1 | Two processors | A processor that is neither the retirer nor the reader, and that checks announcements and advances the epoch. A failure found with two processors stays a failure with more. A fix that passes with two could fail with a third in between. | `checker-litmus.c`, the reduced shape with a third processor that advances the epoch: the two-processor verdicts in all three models. The full model with three processors (`np3-*`): one cell finished (TSO, the fix, `hmEBR`). The rest needs hours of GenMC, or a smaller encoding. | filled here in the reduced shape; the full model is deferred |
+| 1 | Two processors | A processor that is neither the retirer nor the reader, and that checks announcements and advances the epoch. A failure found with two processors stays a failure with more. A fix that passes with two could fail with a third in between. | `checker-litmus.c`, the reduced shape with a third processor that advances the epoch: the two-processor verdicts in all three models. The full model with three processors (`np3-*`): the fix passes for `hmEBR` under TSO and ARMv8 and for `hhEBR` under TSO (2026-12-03); `hhEBR` under ARMv8 and the current code's cells need many hours of GenMC, or a smaller encoding. | filled here in the reduced shape; the full model in part, the rest deferred |
 | 2 | One retired object, one retirement point | Several objects in one bag or in different bags, and retirements at other moments (the epoch ahead of the retirer's announcement, bags already rotated). Bags and `EBR_retire` touch only the retiring processor's own state, and each object's free depends only on its bag and on the epoch protocol, so no change is expected. | `-DRETIRE2=1`: a second object retired one leave later, into the same bag or the next. Same verdicts. More retirement points: more leaves. | filled here for one more object; more is deferred |
 | 3 | The allocator's reuse | In the base model the free writes `FREED` to every word, standing for any later write. Not modelled there: a free list, and a next owner that fills the block. Reuse can't remove an error (any access after the free is the error); it changes the symptom (a read of the next owner's data, a write into it). | `-DREUSE`: the free writes only the free list's word, and the retirer takes the block back after the leave and fills it. Same verdicts. | filled here |
-| 4 | The code between a leave and the next use | The model's reader uses the object right after its leave. The real path has code in between, and a full barrier there hides a store-buffering failure on that path. | Read the path and the compiled code. Done for the collector's exit on x86-64 ("`hhEBR` on x86-64 today"). Not done for `gcc` on Linux, or for other compilers' choice of `xchg`. | filled here for x86-64 with clang; the rest deferred |
+| 4 | The code between a leave and the next use | The model's reader uses the object right after its leave. The real path has code in between: a full barrier there hides a store-buffering failure on that path, and on AArch64 a `casal`, a `dmb` or an acquire load between a leave and the next use hides the early load, and an `stlr` or a barrier before the next leave the late store; the runtime has many of them. So "through any runtime entry" holds in the model; which paths keep the window was not read. | Read the paths and the compiled code. Done for the collector's exit on x86-64 ("`hhEBR` on x86-64 today"). Not done on AArch64, for `gcc` on Linux, or for other compilers' choice of `xchg`. | filled here for the collector's exit on x86-64 with clang; the rest deferred |
 | 5 | A fixed, short horizon | 9 and 3 leaves (11 and 4 in the `-big` rows): the epoch goes from 0 to 3 or 4, starting from EBR's initial state. Long runs aren't covered, though the protocol repeats with period 3 in the bags. | An inductive proof (a program logic for weak memory, or a transition system with an invariant). GenMC can't give it. | outside |
-| 6 | Abstract critical sections | Which MPL paths read a retired object shortly after a runtime entry, and whether every caller unlinks before retiring (`ctl-no-unlink` shows what happens if one doesn't). The model assumes there is such a path. | An audit of the barriers and collectors, or a model of them. | outside |
+| 6 | Abstract critical sections | Which MPL paths read a retired object shortly after a runtime entry, and whether every caller unlinks before retiring (`ctl-no-unlink` shows what happens if one doesn't). The model assumes there is such a path. Its reader also takes the pointer anew from the link in every critical section and never keeps one across a leave: that is the protocol's precondition, not something the model checks (a mutator that kept a pointer to an old copy across a runtime entry would be unprotected under any memory order). | An audit of the barriers and collectors, or a model of them. | outside |
 | 7 | One quiescent period, one collector | Two processors in a CC at once, repeated quiescent periods, a processor that both retires and reads. No new shape is expected. | More roles per processor in the model; larger runs. | deferred |
-| 8 | GenMC's models | The verdicts are GenMC's ARMv8, TSO and RC11, with the choices found in "Calibration". ARMv8 here tracks dependencies; a compiler can remove a control dependency but not, in practice, the address dependency of a dereference. | The reduced shapes in another tool (herd7 with the official ARMv8 model). | deferred |
+| 8 | GenMC's models | The verdicts are GenMC's ARMv8, TSO and RC11, with the choices found in "Calibration". ARMv8 here tracks dependencies; a compiler can remove a control dependency but not, in practice, the address dependency of a dereference. GenMC's acquire load is `ldar`; Apple clang emits `ldapr`, which drops the order from an earlier `stlr` to the load. The argument for the fix doesn't use that order, by hand; not model-checked. | The reduced shapes in another tool (herd7 with the official ARMv8 model). | deferred |
 | 9 | The compiler | `asm-probe.c` was compiled with Apple clang at -O2 only. Whether another compiler re-loads `epoch` between `:113` and `:133`, which C allows for a plain variable, wasn't checked. | The same probe with `gcc` on Linux, x86-64 and AArch64. | deferred |
-| 10 | Real hardware | Whether a processor ever keeps a store or a load pending that long. A model says what is allowed, not how likely it is. | A stress test of `ebr.c` itself on hardware (below, "How likely it is"): done, and it fails on `main`. Whether an MPL program meets the window is still open. | filled for `ebr.c` alone (2026-12-02); MPL programs open |
+| 10 | Real hardware | Whether a processor ever keeps a store or a load pending that long. A model says what is allowed, not how likely it is. | A stress test of `ebr.c` itself on hardware ([`findings/ebr-ordering/`](../../findings/ebr-ordering/); below, "How likely it is"): done, and it fails on `main`. Whether an MPL program meets the window is still open. | filled for `ebr.c` alone (2026-12-02); MPL programs open |
 
 ## How likely it is
 
 **In a stress test, it happens.** A small C program links `ebr.c` unchanged (upstream `main`'s, fork PR 51's, and
 controls made from `main`'s): writers publish an object, retire the old one and leave; readers leave, load the link
-and use the object; the free poisons the object, so a use after the free is detected. On `main` it detects one in
-both shapes on arm64 (macOS on Apple M5 Pro; Linux aarch64), and in the store-buffering shape (`hhEBR`'s) on x86-64
-(Linux; and under Rosetta's TSO mode), never in the message-passing shape there, as the model says. With fork PR 51's
-orders it never does (210 runs on the three platforms), and a control with every access seq_cst and fenced never does
-either. The test runs EBR much faster than MPL does (a retirement at every leave, leaves tens of nanoseconds apart),
-and on x86-64 it has no `CC_DONE` store after the leave, so it shows that the window exists on real processors, not
-that MPL programs hit it. (Its `ebr.c` unit is built without auto-vectorization: `EBR_new` allocates the
-`aligned(128)` `EBR_local` array with `malloc`, and GCC 15 at `-O2` on x86-64 initializes it with 32-byte aligned
-stores for the test's stub layout, which fault; MPL's own build uses 16-byte stores there.)
+and use the object; the free poisons the object, so a use after the free is detected. It is
+[`findings/ebr-ordering/`](../../findings/ebr-ordering/), with its runs of 2026-12-02 in `records/` there. On `main`
+it detects one in both shapes on arm64 (macOS on Apple M5 Pro; Linux aarch64): the store-buffering shape
+(`hhEBR`'s) also without help, the message-passing shape (`hmEBR`'s) only when the leave's loads are delayed on
+purpose (the reader's `ebr` pointer computed through cache-missing loads, standing for a miss on the epoch's line).
+On x86-64 (Linux; and under Rosetta's TSO mode) it detects one in the store-buffering shape, also without the delay,
+and never in the message-passing shape, as the model says. `main` failed in 66 of 192 runs on the three platforms
+(Linux aarch64 18 of 42, x86-64 13 of 42, the Mac 35 of 108). With fork PR 51's orders no run failed (0 of 192),
+nor did a control with every access seq_cst and fenced (0 of 132). The test runs EBR much faster than MPL does (a
+retirement at every leave, leaves tens of nanoseconds apart), most of its failing configurations use the delay
+technique, and on x86-64 it has no `CC_DONE` store after the leave, so it shows that the window exists on real
+processors, not that MPL programs hit it. It compares `main` with the whole fix: that each order is needed is shown
+in the model only. (Its `ebr.c` unit is built without auto-vectorization: `EBR_new` allocates the `aligned(128)`
+`EBR_local` array with `malloc`, and GCC 15 at `-O2` on x86-64 initializes it with 32-byte aligned stores for the
+test's stub layout, which fault; MPL's own build uses 16-byte stores there.)
 
 **In MPL, unlikely.** No crash, wrong result or failed assertion has been tied to this. Every failure in the model needs one processor's
 single pending store (TSO), early load or late store (ARMv8) to stay pending while the other processors advance the
@@ -390,8 +432,9 @@ executions that break it, and real processors produce them when the protocol run
   hardware-minimal set (the `patch-*` rows). The C11-clean set is the `c11clean-*` rows.
 - **Upstream issue 271** (false sharing of EBR's per-processor data, because of `malloc`'s alignment) is a
   different problem in the same file. Its fix changes how `EBR_new` allocates, not what a leave does. The model has
-  no layout, so its verdicts are the same with or without that fix. On AArch64 the ordering fix adds an `ldar` and
-  an `stlr` per leave, and that issue's program is where a leave's cost shows.
+  no layout, so its verdicts are the same with or without that fix (fork PR 39, branch `gc-ebr-align`). On AArch64
+  the ordering fix adds an acquire load (`ldapr` or `ldar`) and an `stlr` per leave, and that issue's program is
+  where a leave's cost shows.
 
 ## How to run
 
@@ -400,12 +443,15 @@ GenMC v0.20.0 (commit fab5bba, built with LLVM 22.1.8), and zsh.
 ```
 zsh run.sh                      # every configuration under rc11, tso and arm8: about 90 minutes on one core
 zsh run.sh arm8 '^hm-'          # some memory models, and the configurations whose name matches
-EBR_SLOW=1 EBR_NTHREADS=4 zsh run.sh tso,arm8 '^np3-'    # the three-processor rows
+EBR_SLOW=1 EBR_NTHREADS=4 zsh run.sh rc11,tso '^np3-'    # the three-processor rows, 4 GenMC threads
+EBR_SLOW=1 EBR_TIMEOUT=30m zsh run.sh arm8 '^np3-'       # under ARMv8: one thread (-nthreads=4 aborts there)
 zsh summarize.sh > results.txt  # one line per run, from out/
 ```
 
 - `GENMC` names the binary (default `genmc`). `EBR_TIMEOUT` caps each run (default `12m`; needs `timeout` or
-  `gtimeout`).
+  `gtimeout`). The caps behind `results.txt`'s three-processor rows are in its header; the slow group has seven
+  configurations, of which `np3-hm-all` and `np3-hh-all` were never run, and `np3-patch-hh` under TSO only (it
+  takes about 40 minutes with 4 threads; give it `EBR_TIMEOUT=10h` or so).
 - Each run is `genmc -MODEL -disable-mm-detector -disable-estimation -- [-DATOMIC_FIELDS] FLAGS FILE`. Its full
   output, with the counterexample's execution graph, goes to `out/MODEL-NAME.out.txt` (not kept in the repository).
 - Each run used about 46 MB of memory.
@@ -422,7 +468,7 @@ zsh summarize.sh > results.txt  # one line per run, from out/
 | `sb-calibration.c`, `mp-calibration.c` | store buffering and message passing, to see what GenMC's models reorder |
 | `asm-probe.c` | `EBR_leaveQuiescentState`, `EBR_enterQuiescentState` and the `CC_DONE` store, to see what they compile to |
 | `run.sh`, `summarize.sh` | run every configuration; print the table from the logs |
-| `results.txt` | the result of every run of the review's pass (2026-12-01) |
+| `results.txt` | the result of every run of the review's pass (2026-12-01), and at its end the `np3-patch-hh` run of 2026-12-03 |
 
 ## Review status
 
@@ -434,4 +480,13 @@ by a separate pass that had not written it. That review:
   the reuse, second-retirement and three-processor variants;
 - added the note on the collector's `CC_DONE` store ("`hhEBR` on x86-64 today").
 
-Both the model and the review were done with an AI assistant (Claude).
+A second independent review (2026-12-03) read the folder from a clean export, checked every cited line at
+ad125186b and every table cell against `results.txt`, and reran 106 of the published rows with the same verdicts
+and execution counts. Its corrections are in this text: `ldapr` beside `ldar`; the three-processor cells it filled
+(`np3-hm-current` under TSO, `np3-patch-hm` under ARMv8); the commands for the three-processor rows; the stress
+test's delay technique; what orders the retirer's side (the fix passes under ARMv8 with the CAS weakened); each
+order needed on `hhEBR`; the longer `patch-hh` horizon; and smaller ones (the third epoch change, the compiled
+accesses, the TSO step, `chunk.c`'s lines, the "unordered writes" warning, the AArch64 path in gap 4, the
+reader's precondition in gap 6). `np3-patch-hh` under TSO was run after it.
+
+The model and both reviews were done with an AI assistant (Claude).
