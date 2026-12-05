@@ -195,6 +195,10 @@ here on both platforms. The (E) and (U) mismatches are the same as above.
     on seven runner hosts; with the harness's memory sampler or busy loops beside it, the high runs come back, and
     they complete fewer concurrent collections. Hosts differ in how much the contention hurts. Tables:
     [`combinations/f5-load/`](combinations/f5-load/).
+  - Upstream `main` does the same without fork PR 5 when its garbage is at depth 1. A control program (the ref
+    created after a large array) stays at 28 MB with nothing beside it and goes above 64 MB in 17-32 of 40 runs per
+    host with two busy loops beside it, on `main` as with fork PR 5. Tables:
+    [`combinations/f5-late/`](combinations/f5-late/).
   - The folder's limit, 64 MB at procs 4, was too tight for GitHub's runners even for fork PR 5 alone: its row
     failed when any of its 3 runs passed 64 MB, and fork PR 5 alone did in 1 to 14 runs of 30 here. The folder's
     check has since changed: at procs 4, every run of the fix must stay below every run of `main`, and a median of at
