@@ -1,15 +1,15 @@
 ### restrictAllocInBlock and big static transfers: upstream main against fork PR 21
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 04:07 UTC, 23 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 14:28 UTC, 26 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| shift 24191 bits, main | 1 right of 1 | 0.02 s | compiles and prints 24191 | yes |
+| shift 24191 bits, main | 1 right of 1 | 0.03 s | compiles and prints 24191 | yes |
 | shift 24191 bits, fix | 1 right of 1 | 0.02 s | compiles and prints 24191 | yes |
 | shift 24192 bits, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: LimitCheck.restrictAllocInBlock: groups empty (Linux and macOS) | yes |
 | shift 24192 bits, fix | 1 right of 1 | 0.02 s | compiles and prints 24192 | yes |
 | shift 24223 bits, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: LimitCheck.restrictAllocInBlock: groups empty (Linux and macOS) | yes |
-| shift 24223 bits, fix | 1 right of 1 | 0.03 s | compiles and prints 24223 | yes |
+| shift 24223 bits, fix | 1 right of 1 | 0.02 s | compiles and prints 24223 | yes |
 | shift 25600 bits, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: LimitCheck.restrictAllocInBlock: groups empty (Linux and macOS) | yes |
 | shift 25600 bits, fix | 1 right of 1 | 0.02 s | compiles and prints 25600 | yes |
 | regression test int-inf.const-shift, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: groups empty | yes |

@@ -1,20 +1,20 @@
 ### gc-summary's live statistics and its JSON (upstream PR 255): before and after the merge, and main
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 04:02 UTC, 16 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 14:23 UTC, 18 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| gc-summary text, before | 1 right of 1 | 0.07 s | right | - |
+| gc-summary text, before | 1 right of 1 | 0.12 s | right | - |
 | gc-summary text, before: counter lines | lines of live counters per run: 0; of always-0 counters: 6 | - | no live counter lines, 6 always-0 ones | yes |
-| gc-summary json, before | 1 right of 1 | 0.07 s | right | - |
+| gc-summary json, before | 1 right of 1 | 0.09 s | right | - |
 | gc-summary json, before: the JSON file | per run: doesn't parse (JSONDecodeError: Illegal trailing comma before end of object: line 1 c) | - | doesn't parse: it ends with ", }" | yes |
-| gc-summary text, after | 1 right of 1 | 0.08 s | right | yes |
+| gc-summary text, after | 1 right of 1 | 0.09 s | right | yes |
 | gc-summary text, after: counter lines | lines of live counters per run: 4; of always-0 counters: 0 | - | live counter lines (4 per run on macOS and Linux), no always-0 ones | yes |
-| gc-summary json, after | 1 right of 1 | 0.08 s | right | yes |
+| gc-summary json, after | 1 right of 1 | 0.12 s | right | yes |
 | gc-summary json, after: the JSON file | per run: parses | - | parses | yes |
-| gc-summary text, main | 1 right of 1 | 0.07 s | right | yes |
+| gc-summary text, main | 1 right of 1 | 0.10 s | right | yes |
 | gc-summary text, main: counter lines | lines of live counters per run: 4; of always-0 counters: 0 | - | live counter lines (4 per run on macOS and Linux), no always-0 ones | yes |
-| gc-summary json, main | 1 right of 1 | 0.07 s | right | yes |
+| gc-summary json, main | 1 right of 1 | 0.10 s | right | yes |
 | gc-summary json, main: the JSON file | per run: parses | - | parses | yes |
 
 Expectations (manifest.sh, guard): 10 of 10 rows match.

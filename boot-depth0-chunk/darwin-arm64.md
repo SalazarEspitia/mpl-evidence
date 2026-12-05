@@ -1,22 +1,22 @@
 ### The boot thread's depth-0 chunk: upstream main against fork PR 5
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 15:09 UTC, 446 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 14:00 UTC, 461 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| top-ref, main, procs 1 | 3 right of 3 | 0.59 s | right (5050) | yes |
+| top-ref, main, procs 1 | 3 right of 3 | 0.72 s | right (5050) | yes |
 | top-ref, fix, procs 1 | 3 right of 3 | 0.08 s | right (5050) | yes |
 | top-ref peak memory, procs 1 | main largest 546 MB, fix largest 4 MB; fix at most 64 MB: yes; main above 64 MB: yes | - | main 543-546 MB, the fix 3-4 MB (Linux, macOS) | yes |
-| top-ref, main, procs 3 | 3 right of 3 | 0.12 s | right (5050) | yes |
-| top-ref, fix, procs 3 | 3 right of 3 | 0.07 s | right (5050) | yes |
+| top-ref, main, procs 3 | 3 right of 3 | 0.21 s | right (5050) | yes |
+| top-ref, fix, procs 3 | 3 right of 3 | 0.10 s | right (5050) | yes |
 | top-ref peak memory, procs 3 | main largest 493 MB, fix largest 7 MB; fix at most 64 MB: yes; main above 64 MB: yes | - | procs 4: main 566-572 MB (Linux), 484-494 (macOS); the fix 7-8 MB | yes |
 | remembered downptr 0->1 lines, n 2000, procs 1 | main 2000, fix 0 | - | main 2000, fix 0 (Linux, macOS) | yes |
-| stress 300 rounds, main, procs 1 | 2 right of 2 | 0.59 s | the same as MLton (ref-300.txt) | yes |
-| stress 300 rounds, fix, procs 1 | 2 right of 2 | 0.26 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
-| stress 300 rounds, main, procs 3 | 2 right of 2 | 0.19 s | the same as MLton (ref-300.txt) | yes |
-| stress 300 rounds, fix, procs 3 | 2 right of 2 | 0.17 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
-| stress 200 rounds, fix, debug runtime, procs 1 | 1 right of 2; 1 hung | 87.66 s | the same as MLton, no assertion (Linux: procs 1, 2, 4) | no: right=all |
-| stress 200 rounds, fix, debug runtime, procs 2 | 2 right of 2 | 97.84 s | the same as MLton, no assertion (Linux: procs 1, 2, 4) | yes |
+| stress 300 rounds, main, procs 1 | 2 right of 2 | 0.62 s | the same as MLton (ref-300.txt) | yes |
+| stress 300 rounds, fix, procs 1 | 2 right of 2 | 0.27 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
+| stress 300 rounds, main, procs 3 | 2 right of 2 | 0.25 s | the same as MLton (ref-300.txt) | yes |
+| stress 300 rounds, fix, procs 3 | 2 right of 2 | 0.20 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
+| stress 200 rounds, fix, debug runtime, procs 1 | 2 right of 2 | 87.70 s | the same as MLton, no assertion (Linux: procs 1, 2, 4) | yes |
+| stress 200 rounds, fix, debug runtime, procs 2 | 0 right of 2; 2 hung | - | the same as MLton, no assertion (Linux: procs 1, 2, 4) | no: right=all |
 
 Expectations (manifest.sh, finding): 12 of 13 rows match; 1 don't (1 on a hard expectation).
 

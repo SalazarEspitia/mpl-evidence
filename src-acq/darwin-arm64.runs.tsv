@@ -1,24 +1,48 @@
-group A, release: main, procs 2	crashed	7903	SIGSEGV	152	139
-group A, release: main, procs 4	crashed	11051	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	257	139
-group A, release: main, procs 8	crashed	3438	exit 1	37	1
-group A, release: main, procs 2	crashed	9778	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	144	139
-group A, release: main, procs 4	crashed	681	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	32	139
-group A, release: main, procs 8	crashed	71	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	9	139
-group A, release: main, procs 2	crashed	9764	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < MLton_threadFunc	152	139
-group A, release: main, procs 4	crashed	23404	SIGSEGV in HM_foreachPublic < HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	211	139
-group A, release: main, procs 8	crashed	198	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	11	139
-group A, release: main, procs 2	crashed	12226	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	158	139
-group A, release: main, procs 4	crashed	1299	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	44	139
-group A, release: main, procs 8	crashed	1606	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	29	139
-group A, release: main, procs 2	crashed	1133	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	41	139
-group A, release: main, procs 4	crashed	459	exit 1	9	1
-group A, release: main, procs 8	crashed	16438	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	122	139
-control (r in the parent's heap): main, procs 4	right	35283		325	0
-control (r in the parent's heap): main, procs 8	right	75808		489	0
-control (r in the parent's heap): main, procs 4	right	26206		324	0
-control (r in the parent's heap): main, procs 8	right	72010		565	0
-control (r in the parent's heap): main, procs 4	right	30252		328	0
-control (r in the parent's heap): main, procs 8	right	85049		412	0
-group A, debug runtime: main, procs 2	crashed	2938	SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC)	27	134
-group A, debug runtime: main, procs 2	crashed	6160	SIGABRT: Assertion failed: (isPinned(new_ptr))	34	134
-group A, debug runtime: main, procs 2	crashed	8253	SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC)	36	134
+group A, release: main, procs 2	crashed	9261	SIGSEGV in Chunk_7 < Chunk_7 < Parallel_run < MLton_threadFunc	160	139
+group A, release: p52, procs 2	right	13770		162	0
+group A, release: main, procs 4	crashed	6673	SIGSEGV in HM_HHC_collectLocal < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	297	139
+group A, release: p52, procs 4	right	16834		295	0
+group A, release: main, procs 8	crashed	4767	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	71	139
+group A, release: p52, procs 8	right	28868		381	0
+group A, release: main, procs 2	crashed	1446	SIGSEGV in HM_foreachPublic < HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	84	139
+group A, release: p52, procs 2	right	13845		162	0
+group A, release: main, procs 4	crashed	1483	exit 1	80	1
+group A, release: p52, procs 4	right	17291		293	0
+group A, release: main, procs 8	crashed	11615	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < MLton_threadFunc	180	139
+group A, release: p52, procs 8	right	27889		312	0
+group A, release: main, procs 2	crashed	6716	SIGBUS in forwardHHObjptr < foreachObjptrInObject < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	159	138
+group A, release: p52, procs 2	right	14638		162	0
+group A, release: main, procs 4	crashed	4655	SIGSEGV	140	139
+group A, release: p52, procs 4	right	16235		299	0
+group A, release: main, procs 8	wrong	16180	entanglements 5255642 local-gcs 2563169 pinned-bytes 542512	198	0
+group A, release: p52, procs 8	right	29751		265	0
+group A, release: main, procs 2	crashed	5140	SIGSEGV in HM_HHC_collectLocal < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	159	139
+group A, release: p52, procs 2	right	13631		162	0
+group A, release: main, procs 4	wrong	15446	entanglements 4600285 local-gcs 1498558 pinned-bytes 1434736	302	0
+group A, release: p52, procs 4	right	16365		289	0
+group A, release: main, procs 8	crashed	2154	SIGSEGV in LGC_markAndScan < HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	41	139
+group A, release: p52, procs 8	right	37943		270	0
+group A, release: main, procs 2	crashed	4877	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	146	139
+group A, release: p52, procs 2	right	27691		154	0
+group A, release: main, procs 4	crashed	2311	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	71	139
+group A, release: p52, procs 4	right	20337		265	0
+group A, release: main, procs 8	crashed	1493	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	38	139
+group A, release: p52, procs 8	right	32526		209	0
+control (r in the parent's heap): main, procs 4	right	34920		326	0
+control (r in the parent's heap): p52, procs 4	right	34074		324	0
+control (r in the parent's heap): main, procs 8	right	87796		492	0
+control (r in the parent's heap): p52, procs 8	right	103880		409	0
+control (r in the parent's heap): main, procs 4	right	33676		327	0
+control (r in the parent's heap): p52, procs 4	right	35989		244	0
+control (r in the parent's heap): main, procs 8	crashed	11244	SIGSEGV in allocateBlocksWithPurpose < allocateChunkInConcList < make_entangled < manage_entangled	125	139
+control (r in the parent's heap): p52, procs 8	right	108567		408	0
+control (r in the parent's heap): main, procs 4	right	31347		328	0
+control (r in the parent's heap): p52, procs 4	right	36619		328	0
+control (r in the parent's heap): main, procs 8	right	100726		410	0
+control (r in the parent's heap): p52, procs 8	right	115083		564	0
+group A, debug runtime: main, procs 2	crashed	32	SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC)	4	134
+group A, debug runtime: p52, procs 2	right	29620		69	0
+group A, debug runtime: main, procs 2	crashed	5267	SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC)	36	134
+group A, debug runtime: p52, procs 2	right	28147		67	0
+group A, debug runtime: main, procs 2	crashed	5039	SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC)	36	134
+group A, debug runtime: p52, procs 2	right	31293		69	0

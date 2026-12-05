@@ -1,14 +1,14 @@
 intinf-large-results	intinf-store, before, procs 1	darwin-arm64	0 right of 3; 3 crashed (SIGBUS in Chunk_5 x3)	-	crashes (macOS: bus error, 0 of 3; Linux: segfault)	yes
-intinf-large-results	intinf-par, before, procs 3	darwin-arm64	0 right of 3; 3 crashed (SIGBUS in Chunk_4 x2, SIGSEGV in forwardHHObjptr)	-	crashes (macOS: bus error, 0 of 3; Linux: segfault)	yes
-intinf-large-results	intinf-bitops, before, procs 1	darwin-arm64	3 right of 3	0.04 s	right (macOS 3 of 3): it checks that the fix keeps the bitwise operations right (fork PR 3's first version broke them)	-
+intinf-large-results	intinf-par, before, procs 3	darwin-arm64	0 right of 3; 3 crashed (SIGBUS in Chunk_4 x3)	-	crashes (macOS: bus error, 0 of 3; Linux: segfault)	yes
+intinf-large-results	intinf-bitops, before, procs 1	darwin-arm64	3 right of 3	0.03 s	right (macOS 3 of 3): it checks that the fix keeps the bitwise operations right (fork PR 3's first version broke them)	-
 intinf-large-results	top-shift, before, procs 1	darwin-arm64	3 right of 3	0.03 s	right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation	-
-intinf-large-results	top-shift, before, procs 3	darwin-arm64	3 right of 3	0.04 s	right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation	-
+intinf-large-results	top-shift, before, procs 3	darwin-arm64	3 right of 3	0.03 s	right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation	-
 intinf-large-results	intinf-store, after, procs 1	darwin-arm64	3 right of 3	0.17 s	right in every run	yes
 intinf-large-results	intinf-par, after, procs 3	darwin-arm64	3 right of 3	0.10 s	right in every run	yes
 intinf-large-results	intinf-bitops, after, procs 1	darwin-arm64	3 right of 3	0.03 s	right in every run	yes
 intinf-large-results	top-shift, after, procs 1	darwin-arm64	3 right of 3	0.03 s	right in every run (Linux: 1 of 1 at procs 1 and 4)	yes
 intinf-large-results	top-shift, after, procs 3	darwin-arm64	3 right of 3	0.03 s	right in every run (Linux: 1 of 1 at procs 1 and 4)	yes
-intinf-large-results	intinf-store, main, procs 1	darwin-arm64	3 right of 3	0.16 s	right in every run	yes
+intinf-large-results	intinf-store, main, procs 1	darwin-arm64	3 right of 3	0.18 s	right in every run	yes
 intinf-large-results	intinf-par, main, procs 3	darwin-arm64	3 right of 3	0.10 s	right in every run	yes
 intinf-large-results	intinf-bitops, main, procs 1	darwin-arm64	3 right of 3	0.03 s	right in every run	yes
 intinf-large-results	top-shift, main, procs 1	darwin-arm64	3 right of 3	0.03 s	right in every run (Linux: 1 of 1 at procs 1 and 4)	yes

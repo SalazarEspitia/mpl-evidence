@@ -1,24 +1,24 @@
-top-ref, main, procs 1	right	595		546	0
-top-ref, fix, procs 1	right	61		4	0
-top-ref, main, procs 1	right	497		546	0
-top-ref, fix, procs 1	right	82		4	0
-top-ref, main, procs 1	right	643		546	0
-top-ref, fix, procs 1	right	76		4	0
-top-ref, main, procs 3	right	112		485	0
-top-ref, fix, procs 3	right	66		7	0
-top-ref, main, procs 3	right	142		493	0
-top-ref, fix, procs 3	right	68		7	0
-top-ref, main, procs 3	right	125		493	0
-top-ref, fix, procs 3	right	85		7	0
-stress 300 rounds, main, procs 1	right	651		126	0
-stress 300 rounds, fix, procs 1	right	289		14	0
-stress 300 rounds, main, procs 1	right	535		120	0
-stress 300 rounds, fix, procs 1	right	235		14	0
-stress 300 rounds, main, procs 3	right	202		257	0
-stress 300 rounds, fix, procs 3	right	145		31	0
-stress 300 rounds, main, procs 3	right	182		260	0
-stress 300 rounds, fix, procs 3	right	186		38	0
-stress 200 rounds, fix, debug runtime, procs 1	hung	120000	killed at 120 s	16	137
-stress 200 rounds, fix, debug runtime, procs 1	right	87659		13	0
-stress 200 rounds, fix, debug runtime, procs 2	right	81497		19	0
-stress 200 rounds, fix, debug runtime, procs 2	right	114186		21	0
+top-ref, main, procs 1	right	1070		546	0
+top-ref, fix, procs 1	right	95		4	0
+top-ref, main, procs 1	right	724		546	0
+top-ref, fix, procs 1	right	68		4	0
+top-ref, main, procs 1	right	699		546	0
+top-ref, fix, procs 1	right	81		4	0
+top-ref, main, procs 3	right	224		493	0
+top-ref, fix, procs 3	right	103		7	0
+top-ref, main, procs 3	right	155		483	0
+top-ref, fix, procs 3	right	95		7	0
+top-ref, main, procs 3	right	213		493	0
+top-ref, fix, procs 3	right	98		7	0
+stress 300 rounds, main, procs 1	right	612		126	0
+stress 300 rounds, fix, procs 1	right	251		14	0
+stress 300 rounds, main, procs 1	right	634		132	0
+stress 300 rounds, fix, procs 1	right	292		14	0
+stress 300 rounds, main, procs 3	right	272		255	0
+stress 300 rounds, fix, procs 3	right	225		50	0
+stress 300 rounds, main, procs 3	right	230		255	0
+stress 300 rounds, fix, procs 3	right	168		38	0
+stress 200 rounds, fix, debug runtime, procs 1	right	97738		14	0
+stress 200 rounds, fix, debug runtime, procs 1	right	77657		13	0
+stress 200 rounds, fix, debug runtime, procs 2	hung	120000	killed at 120 s	23	137
+stress 200 rounds, fix, debug runtime, procs 2	hung	120000	killed at 120 s	23	137
