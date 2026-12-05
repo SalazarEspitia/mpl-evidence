@@ -1,0 +1,11 @@
+AArch64 A64-MP-llsc-ldapr-ldr
+"MP: writer llsc (mark h, then store f); reader ldapr-ldr"
+{ 0:X1=h; 0:X2=f; 1:X1=h; 1:X2=f; }
+ P0 | P1 ;
+ LDXR X6,[X1] | LDAPR X0,[X2] ;
+ ORR X6,X6,#1 | LDR X3,[X1] ;
+ STLXR W8,X6,[X1] |  ;
+ DMB ISH |  ;
+ MOV X7,#1 |  ;
+ STR X7,[X2] |  ;
+exists (0:X8=0 /\ 1:X0=1 /\ 1:X3=0)

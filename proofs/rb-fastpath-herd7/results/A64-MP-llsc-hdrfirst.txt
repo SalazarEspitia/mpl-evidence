@@ -1,0 +1,17 @@
+Test A64-MP-llsc-hdrfirst Allowed
+States 6
+0:X8=0; 1:X0=0; 1:X3=0;
+0:X8=0; 1:X0=0; 1:X3=1;
+0:X8=0; 1:X0=1; 1:X3=0;
+0:X8=0; 1:X0=1; 1:X3=1;
+0:X8=1; 1:X0=0; 1:X3=0;
+0:X8=1; 1:X0=1; 1:X3=0;
+Ok
+Witnesses
+Positive: 1 Negative: 5
+Flag Assuming-common-inner-shareable-domain
+Condition exists (0:X8=0 /\ 1:X0=1 /\ 1:X3=0)
+Observation A64-MP-llsc-hdrfirst Sometimes 1 5
+Time A64-MP-llsc-hdrfirst 0.01
+Hash=f3ecb49b8dc9d03e4f8d56bb6b653bbc
+

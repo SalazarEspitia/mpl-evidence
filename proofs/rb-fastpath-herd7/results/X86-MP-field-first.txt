@@ -1,0 +1,13 @@
+Test X86-MP-field-first Allowed
+States 3
+1:EAX=0; 1:EBX=0;
+1:EAX=0; 1:EBX=1;
+1:EAX=1; 1:EBX=1;
+No
+Witnesses
+Positive: 0 Negative: 3
+Condition exists (1:EAX=1 /\ 1:EBX=0)
+Observation X86-MP-field-first Never 0 3
+Time X86-MP-field-first 0.00
+Hash=d2ec3f406a02174ca31599c37d518df0
+

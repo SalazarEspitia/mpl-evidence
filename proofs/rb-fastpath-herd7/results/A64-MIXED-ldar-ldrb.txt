@@ -1,0 +1,13 @@
+Test A64-MIXED-ldar-ldrb Allowed
+States 3
+1:X0=0; 1:X3=0;
+1:X0=0; 1:X3=64;
+1:X0=1; 1:X3=64;
+No
+Witnesses
+Positive: 0 Negative: 3
+Condition exists (1:X0=1 /\ 1:X3=0)
+Observation A64-MIXED-ldar-ldrb Never 0 3
+Time A64-MIXED-ldar-ldrb 0.02
+Hash=40692a03df24bcff6a95a3e106e5d6d5
+

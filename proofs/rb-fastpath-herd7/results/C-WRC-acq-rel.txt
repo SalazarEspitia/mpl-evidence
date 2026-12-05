@@ -1,0 +1,15 @@
+Test C-WRC-acq-rel Allowed
+States 5
+0:r0=0; 1:r0=0; 1:r1=0;
+0:r0=0; 1:r0=0; 1:r1=1;
+0:r0=1; 1:r0=0; 1:r1=0;
+0:r0=1; 1:r0=0; 1:r1=1;
+0:r0=1; 1:r0=1; 1:r1=1;
+No
+Witnesses
+Positive: 0 Negative: 5
+Condition exists (0:r0=1 /\ 1:r0=1 /\ 1:r1=0)
+Observation C-WRC-acq-rel Never 0 5
+Time C-WRC-acq-rel 0.00
+Hash=5e0592851668cdb1ef56e34dd5bd65f7
+

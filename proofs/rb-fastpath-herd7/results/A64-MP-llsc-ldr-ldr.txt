@@ -1,0 +1,17 @@
+Test A64-MP-llsc-ldr-ldr Allowed
+States 6
+0:X8=0; 1:X0=0; 1:X3=0;
+0:X8=0; 1:X0=0; 1:X3=1;
+0:X8=0; 1:X0=1; 1:X3=0;
+0:X8=0; 1:X0=1; 1:X3=1;
+0:X8=1; 1:X0=0; 1:X3=0;
+0:X8=1; 1:X0=1; 1:X3=0;
+Ok
+Witnesses
+Positive: 1 Negative: 5
+Flag Assuming-common-inner-shareable-domain
+Condition exists (0:X8=0 /\ 1:X0=1 /\ 1:X3=0)
+Observation A64-MP-llsc-ldr-ldr Sometimes 1 5
+Time A64-MP-llsc-ldr-ldr 0.01
+Hash=f867dc7496320f8208bd98fbb762fe05
+

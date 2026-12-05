@@ -1,0 +1,13 @@
+C C-MP-relfence-rlx
+"RC11: writer relfence, reader rlx (field then header)"
+{ }
+P0 (atomic_int* h, atomic_int* f) {
+  atomic_fetch_or_explicit(h, 1, memory_order_seq_cst);
+  atomic_thread_fence(memory_order_release);
+  atomic_store_explicit(f, 1, memory_order_relaxed);
+}
+P1 (atomic_int* h, atomic_int* f) {
+  int r0 = atomic_load_explicit(f, memory_order_relaxed);
+  int r1 = atomic_load_explicit(h, memory_order_relaxed);
+}
+exists (1:r0=1 /\ 1:r1=0)

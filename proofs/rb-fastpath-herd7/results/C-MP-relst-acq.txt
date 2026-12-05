@@ -1,0 +1,13 @@
+Test C-MP-relst-acq Allowed
+States 3
+1:r0=0; 1:r1=0;
+1:r0=0; 1:r1=1;
+1:r0=1; 1:r1=1;
+No
+Witnesses
+Positive: 0 Negative: 3
+Condition exists (1:r0=1 /\ 1:r1=0)
+Observation C-MP-relst-acq Never 0 3
+Time C-MP-relst-acq 0.00
+Hash=a158a86bc5e83e7147bc97a75ad9ac84
+

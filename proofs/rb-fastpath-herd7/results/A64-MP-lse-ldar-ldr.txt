@@ -1,0 +1,13 @@
+Test A64-MP-lse-ldar-ldr Allowed
+States 3
+1:X0=0; 1:X3=0;
+1:X0=0; 1:X3=1;
+1:X0=1; 1:X3=1;
+No
+Witnesses
+Positive: 0 Negative: 3
+Condition exists (1:X0=1 /\ 1:X3=0)
+Observation A64-MP-lse-ldar-ldr Never 0 3
+Time A64-MP-lse-ldar-ldr 0.00
+Hash=a6cfd1b4c86af5b826f082f949c6e7fb
+

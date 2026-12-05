@@ -1,0 +1,10 @@
+AArch64 A64-WRC-ldr-ldr
+"WRC: P2 marks h; P0 sees the bit, then stores f (control dependency); reader ldr-ldr"
+{ 0:X1=h; 0:X2=f; 1:X1=h; 1:X2=f; 2:X1=h; }
+ P0 | P1 | P2 ;
+ LDR X0,[X1] | LDR X0,[X2] | MOV X5,#1 ;
+ CBZ X0,LC00 | LDR X3,[X1] | LDSETAL X5,X6,[X1] ;
+ MOV X7,#1 |  |  ;
+ STR X7,[X2] |  |  ;
+ LC00: |  |  ;
+exists (0:X0=1 /\ 1:X0=1 /\ 1:X3=0)

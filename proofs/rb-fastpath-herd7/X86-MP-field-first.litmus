@@ -1,0 +1,8 @@
+X86 X86-MP-field-first
+"MP on x86-TSO: writer locked RMW of h, then mov to f; reader field-first"
+{ }
+ P0 | P1 ;
+ MOV ECX,$1 | MOV EAX,[f] ;
+ XCHG [h],ECX | MOV EBX,[h] ;
+ MOV [f],$1 |  ;
+exists (1:EAX=1 /\ 1:EBX=0)
