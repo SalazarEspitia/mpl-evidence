@@ -1,0 +1,55 @@
+rc11   main               expect=err ERROR    as-expected execs=0      blocked=0      wall=0.19s Error: Non-atomic race! walk.c:183
+rc11hw main               expect=err ERROR    as-expected execs=1      blocked=0      wall=0.06s Error: Safety violation! walk.c:246
+tso    main               expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:246
+arm8   main               expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:246
+imm    main               expect=err ERROR    as-expected execs=1      blocked=0      wall=0.06s Error: Safety violation! walk.c:246
+rc11   main-nos1          expect=err ERROR    as-expected execs=0      blocked=0      wall=0.07s Error: Non-atomic race! walk.c:183
+rc11hw main-nos1          expect=err ERROR    as-expected execs=1      blocked=4      wall=0.07s Error: Safety violation! walk.c:159
+tso    main-nos1          expect=ok  no-error as-expected execs=12     blocked=46     wall=0.07s  
+arm8   main-nos1          expect=err ERROR    as-expected execs=1      blocked=4      wall=0.07s Error: Safety violation! walk.c:159
+imm    main-nos1          expect=err ERROR    as-expected execs=1      blocked=4      wall=0.07s Error: Safety violation! walk.c:159
+rc11   p273               expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:246
+rc11hw p273               expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:246
+tso    p273               expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:246
+arm8   p273               expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:246
+imm    p273               expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:246
+rc11   fix272             expect=err ERROR    as-expected execs=0      blocked=0      wall=0.07s Error: Non-atomic race! walk.c:183
+rc11hw fix272             expect=err ERROR    as-expected execs=1      blocked=10     wall=0.07s Error: Safety violation! walk.c:159
+tso    fix272             expect=ok  no-error as-expected execs=14     blocked=56     wall=0.07s  
+arm8   fix272             expect=err ERROR    as-expected execs=1      blocked=10     wall=0.07s Error: Safety violation! walk.c:159
+imm    fix272             expect=err ERROR    as-expected execs=1      blocked=10     wall=0.08s Error: Safety violation! walk.c:159
+rc11   fix272-nohop       expect=err ERROR    as-expected execs=0      blocked=0      wall=0.07s Error: Non-atomic race! walk.c:183
+rc11hw fix272-nohop       expect=ok  no-error as-expected execs=4      blocked=24     wall=0.07s  
+tso    fix272-nohop       expect=ok  no-error as-expected execs=4      blocked=24     wall=0.07s  
+arm8   fix272-nohop       expect=ok  no-error as-expected execs=4      blocked=24     wall=0.07s  
+imm    fix272-nohop       expect=ok  no-error as-expected execs=4      blocked=24     wall=0.08s  
+rc11   fix272-nohop-rlx   expect=err ERROR    as-expected execs=0      blocked=0      wall=0.06s Error: Non-atomic race! walk.c:183
+rc11hw fix272-nohop-rlx   expect=ok  no-error as-expected execs=4      blocked=24     wall=0.07s  
+tso    fix272-nohop-rlx   expect=ok  no-error as-expected execs=4      blocked=24     wall=0.07s  
+arm8   fix272-nohop-rlx   expect=ok  no-error as-expected execs=4      blocked=24     wall=0.08s  
+imm    fix272-nohop-rlx   expect=ok  no-error as-expected execs=4      blocked=24     wall=0.08s  
+rc11   both               expect=ok  no-error as-expected execs=10     blocked=60     wall=0.07s  
+rc11hw both               expect=ok  no-error as-expected execs=10     blocked=60     wall=0.07s  
+tso    both               expect=ok  no-error as-expected execs=10     blocked=60     wall=0.08s  
+arm8   both               expect=ok  no-error as-expected execs=10     blocked=60     wall=0.08s  
+imm    both               expect=ok  no-error as-expected execs=10     blocked=60     wall=0.09s  
+rc11   both-cont-rlx      expect=ok  no-error as-expected execs=10     blocked=60     wall=0.08s  
+rc11hw both-cont-rlx      expect=ok  no-error as-expected execs=10     blocked=60     wall=0.07s  
+tso    both-cont-rlx      expect=ok  no-error as-expected execs=10     blocked=60     wall=0.07s  
+arm8   both-cont-rlx      expect=ok  no-error as-expected execs=10     blocked=60     wall=0.08s  
+imm    both-cont-rlx      expect=ok  no-error as-expected execs=10     blocked=60     wall=0.09s  
+rc11   both-cont-plain    expect=ok  no-error as-expected execs=10     blocked=60     wall=0.07s  
+rc11hw both-cont-plain    expect=ok  no-error as-expected execs=10     blocked=60     wall=0.07s  
+tso    both-cont-plain    expect=ok  no-error as-expected execs=10     blocked=60     wall=0.07s  
+arm8   both-cont-plain    expect=ok  no-error as-expected execs=10     blocked=60     wall=0.08s  
+imm    both-cont-plain    expect=ok  no-error as-expected execs=10     blocked=60     wall=0.09s  
+rc11   both-nolock        expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:241
+rc11hw both-nolock        expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:241
+tso    both-nolock        expect=err ERROR    as-expected execs=4      blocked=45     wall=0.08s Error: Safety violation! walk.c:241
+arm8   both-nolock        expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:241
+imm    both-nolock        expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:241
+rc11   both-nolock-rlx    expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:241
+rc11hw both-nolock-rlx    expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:241
+tso    both-nolock-rlx    expect=err ERROR    as-expected execs=4      blocked=45     wall=0.07s Error: Safety violation! walk.c:241
+arm8   both-nolock-rlx    expect=err ERROR    as-expected execs=1      blocked=0      wall=0.07s Error: Safety violation! walk.c:241
+imm    both-nolock-rlx    expect=err ERROR    as-expected execs=1      blocked=0      wall=0.06s Error: Safety violation! walk.c:241

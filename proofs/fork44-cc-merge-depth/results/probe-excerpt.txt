@@ -1,0 +1,185 @@
+# probe-excerpt.txt: an excerpt of the probe log behind README.md's paragraph "An instrumented build of the fix ...".
+#
+# Program: test/entwr.sml in this folder, built with  mpl -output entwr.probefix entwr.mlb segvbt.c
+# Build:   upstream MPLLang/mpl main ad125186b, with fork PR 44 merged (787f69564), plus four commits that add a
+#          measurement-only probe; head 9f33f4e72. The probe commits are not published. The probe keeps the root
+#          lists that CC_freeStack frees, stamps them, and reports (lines "bcc: ...") a free that overlaps a write
+#          barrier on the same heap ("OVERLAP"), and a push that finds the list freed ("FREED DURING PUSH", "PUSH
+#          AFTER FREE"), with who freed it and from where; it drops that push, so the program does not crash on
+#          it. BCC_DELAY=N spins N iterations between the barrier's read of rootList and its push.
+#          "rel 0": the heap is not in the pushing thread's own chain of heaps (nor in its CC chains).
+# Command: BCC_DELAY=D ./entwr.probefix @mpl procs 8 cc-seq-threshold-ratio 1.1 cc-threshold-ratio 1.1 min-cc-size 64K \
+#            collection-threshold-ratio 1.5 min-collection-size 64K max-cc-depth 5 -- 2 2 200 300
+#          3 runs with D = 0 and 3 with D = 2000, one at a time, each with a 180 s time limit.
+# Date:    2026-12-04, macOS arm64.
+#
+# Kept: for each run, every OVERLAP line, every line reporting a push into a freed list, one backtrace of a free,
+# and the first frames of the crash that ended the run. Left out: the other backtraces of frees (every free
+# reported came from the same call path, below), the probe's per-chunk detail lines, and the log's own tally,
+# which counts the probe's end-of-run summary lines: no run printed one, since every run crashed first.
+#
+# Per run (counted from the full log): OVERLAP lines, pushes into a freed list
+#   delay 0 run 1:    5, 2
+#   delay 0 run 2:   10, 2
+#   delay 0 run 3:    1, 0
+#   delay 2000 run 1: 7, 5
+#   delay 2000 run 2: 6, 6
+#   delay 2000 run 3: 6, 6
+#   in all: 35 OVERLAP lines in 6 of 6 runs; 21 pushes into a freed list in 5 of 6 runs.
+# Every free in the log (33 reports, the 11 backtraces among them): from HM_HH_maybeRequestCC -> mergeCompletedCCs
+# -> CC_freeStack ("via maybeRequestCC(leaf=current)"), thread depth 4, leaf depth 4, the freed heap at depth 4,
+# DONE and closed.
+
+
+== delay 0 run 1
+bcc: BACKTRACE of the free (proc 7, via maybeRequestCC(leaf=current), thread depth 4, leaf depth 4, current chunk's heap depth 4, freed heap depth 4):
+0   entwr.probefix                      0x0000000102781770 CC_freeStackAt + 1492
+1   entwr.probefix                      0x000000010278aa14 mergeCompletedCCs + 256
+2   entwr.probefix                      0x00000001027872f4 HM_HH_maybeRequestCC + 144
+3   entwr.probefix                      0x0000000102786fac GC_collect + 84
+4   entwr.probefix                      0x000000010275fdb4 Chunk_3 + 92
+5   entwr.probefix                      0x000000010275c970 Parallel_run + 176
+6   entwr.probefix                      0x000000010275c884 MLton_threadFunc + 196
+7   libsystem_pthread.dylib             0x0000000197bf0ce4 _pthread_start + 136
+8   libsystem_pthread.dylib             0x0000000197bebcd0 thread_start + 8
+bcc: OVERLAP free by proc 7 at hierarchical-heap.c:846 heap 0x10f319360 depth 4 state DONE threadDepth 4 closed 1 while proc 2 is in the barrier on it (seq 10)
+bcc: OVERLAP free by proc 3 at hierarchical-heap.c:846 heap 0x10b299820 depth 4 state DONE threadDepth 4 closed 1 while proc 4 is in the barrier on it (seq 11)
+bcc: OVERLAP free by proc 3 at hierarchical-heap.c:846 heap 0x10b29a2d0 depth 4 state DONE threadDepth 4 closed 1 while proc 4 is in the barrier on it (seq 13)
+bcc: FREED DURING PUSH proc 4 threadDepth 4 | currHH 0x10b29a2d0 depth 4 state DONE levelHead 0 rel 0 (chain min depth 3) | dstHH 0x10b29a2d0 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10b1095a0 | caller Chunk_3+7940 | freed by proc 3 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10b29a2d0 depth 4 state DONE threadDepth 4 closed 1 seq 13 (now 13)
+bcc: OVERLAP free by proc 5 at hierarchical-heap.c:846 heap 0x10d2d8d70 depth 4 state DONE threadDepth 4 closed 1 while proc 6 is in the barrier on it (seq 14)
+bcc: PUSH AFTER FREE proc 6 threadDepth 4 | currHH 0x10d2d8ea0 depth 4 state DONE levelHead 1 rel 0 (chain min depth 3) | dstHH 0x10d2d8ea0 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10d137918 | caller Chunk_3+7940 | freed by proc 5 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10d2d8ea0 depth 4 state DONE threadDepth 4 closed 1 seq 19 (now 19)
+segv-bt: signal 11 at 0x1028c2f86
+0   entwr.probefix                      0x000000010277cb58 segvbtHandler + 100
+bcc: OVERLAP free by proc 5 at hierarchical-heap.c:846 heap 0x10d2d8ea0 depth 4 state DONE threadDepth 4 closed 1 while proc 6 is in the barrier on it (seq 19)
+1   libsystem_platform.dylib            0x000000019cbba144 _sigtramp + 56
+2   entwr.probefix                      0x0000000102781f60 tryMarkAndAddToWorkList + 40
+3   entwr.probefix                      0x0000000102782184 markLoop + 132
+4   entwr.probefix                      0x0000000102782a94 CC_collectWithRoots + 916
+
+== delay 0 run 2
+bcc: BACKTRACE of the free (proc 7, via maybeRequestCC(leaf=current), thread depth 4, leaf depth 4, current chunk's heap depth 4, freed heap depth 4):
+0   entwr.probefix                      0x0000000104de9770 CC_freeStackAt + 1492
+1   entwr.probefix                      0x0000000104df2a14 mergeCompletedCCs + 256
+2   entwr.probefix                      0x0000000104def2f4 HM_HH_maybeRequestCC + 144
+3   entwr.probefix                      0x0000000104deefac GC_collect + 84
+4   entwr.probefix                      0x0000000104dc7db4 Chunk_3 + 92
+5   entwr.probefix                      0x0000000104dc4970 Parallel_run + 176
+6   entwr.probefix                      0x0000000104dc4884 MLton_threadFunc + 196
+7   libsystem_pthread.dylib             0x0000000197bf0ce4 _pthread_start + 136
+8   libsystem_pthread.dylib             0x0000000197bebcd0 thread_start + 8
+bcc: OVERLAP free by proc 7 at hierarchical-heap.c:846 heap 0x111886530 depth 4 state DONE threadDepth 4 closed 1 while proc 1 is in the barrier on it (seq 13)
+bcc: OVERLAP free by proc 7 at hierarchical-heap.c:846 heap 0x111886070 depth 4 state DONE threadDepth 4 closed 1 while proc 1 is in the barrier on it (seq 19)
+bcc: OVERLAP free by proc 0 at hierarchical-heap.c:846 heap 0x10a7a61a0 depth 4 state DONE threadDepth 4 closed 1 while proc 6 is in the barrier on it (seq 20)
+bcc: OVERLAP free by proc 2 at hierarchical-heap.c:846 heap 0x10c7e5360 depth 4 state DONE threadDepth 4 closed 1 while proc 3 is in the barrier on it (seq 21)
+bcc: OVERLAP free by proc 5 at hierarchical-heap.c:846 heap 0x10f845100 depth 4 state DONE threadDepth 4 closed 1 while proc 4 is in the barrier on it (seq 22)
+bcc: OVERLAP free by proc 5 at hierarchical-heap.c:846 heap 0x10f844d70 depth 4 state DONE threadDepth 4 closed 1 while proc 4 is in the barrier on it (seq 24)
+bcc: OVERLAP free by proc 5 at hierarchical-heap.c:846 heap 0x10f846d80 depth 4 state DONE threadDepth 4 closed 1 while proc 4 is in the barrier on it (seq 30)
+bcc: OVERLAP free by proc 2 at hierarchical-heap.c:846 heap 0x10c7e4b10 depth 4 state DONE threadDepth 4 closed 1 while proc 3 is in the barrier on it (seq 32)
+bcc: PUSH AFTER FREE proc 3 threadDepth 4 | currHH 0x10c7e4b10 depth 4 state DONE levelHead 0 rel 0 (chain min depth 3) | dstHH 0x10c7e4b10 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10c709d60 | caller Chunk_3+7940 | freed by proc 2 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10c7e4b10 depth 4 state DONE threadDepth 4 closed 1 seq 32 (now 32)
+bcc: OVERLAP free by proc 2 at hierarchical-heap.c:846 heap 0x10c7e5360 depth 4 state DONE threadDepth 4 closed 1 while proc 3 is in the barrier on it (seq 34)
+bcc: OVERLAP free by proc 2 at hierarchical-heap.c:846 heap 0x10c7e4650 depth 4 state DONE threadDepth 4 closed 1 while proc 3 is in the barrier on it (seq 36)
+segv-bt: signal 10 at 0x1052f3c56
+0   entwr.probefix                      0x0000000104de4b58 segvbtHandler + 100
+1   libsystem_platform.dylib            0x000000019cbba144 _sigtramp + 56
+2   entwr.probefix                      0x0000000104de9f60 tryMarkAndAddToWorkList + 40
+bcc: PUSH AFTER FREE proc 3 threadDepth 4 | currHH 0x10c7e4650 depth 4 state DONE levelHead 0 rel 0 (chain min depth 3) | dstHH 0x10c7e4650 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10c5f7cd8 | caller Chunk_3+7940 | freed by proc 2 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10c7e4650 depth 4 state DONE threadDepth 4 closed 1 seq 36 (now 40)
+3   entwr.probefix                      0x0000000104dea184 markLoop + 132
+4   entwr.probefix                      0x0000000104deaa94 CC_collectWithRoots + 916
+
+== delay 0 run 3
+bcc: BACKTRACE of the free (proc 5, via maybeRequestCC(leaf=current), thread depth 4, leaf depth 4, current chunk's heap depth 4, freed heap depth 4):
+0   entwr.probefix                      0x0000000104dc5770 CC_freeStackAt + 1492
+1   entwr.probefix                      0x0000000104dcea14 mergeCompletedCCs + 256
+2   entwr.probefix                      0x0000000104dcb2f4 HM_HH_maybeRequestCC + 144
+3   entwr.probefix                      0x0000000104dcafac GC_collect + 84
+4   entwr.probefix                      0x0000000104da3db4 Chunk_3 + 92
+5   entwr.probefix                      0x0000000104da0970 Parallel_run + 176
+6   entwr.probefix                      0x0000000104da0884 MLton_threadFunc + 196
+7   libsystem_pthread.dylib             0x0000000197bf0ce4 _pthread_start + 136
+8   libsystem_pthread.dylib             0x0000000197bebcd0 thread_start + 8
+bcc: OVERLAP free by proc 5 at hierarchical-heap.c:846 heap 0x10e978780 depth 4 state DONE threadDepth 4 closed 1 while proc 3 is in the barrier on it (seq 5)
+segv-bt: signal 11 at 0x104fa6f46
+0   entwr.probefix                      0x0000000104dc0b58 segvbtHandler + 100
+1   libsystem_platform.dylib            0x000000019cbba144 _sigtramp + 56
+2   entwr.probefix                      0x0000000104dc5f60 tryMarkAndAddToWorkList + 40
+3   entwr.probefix                      0x0000000104dc6184 markLoop + 132
+4   entwr.probefix                      0x0000000104dc6a94 CC_collectWithRoots + 916
+
+== delay 2000 run 1
+bcc: BACKTRACE of the free (proc 3, via maybeRequestCC(leaf=current), thread depth 4, leaf depth 4, current chunk's heap depth 4, freed heap depth 4):
+0   entwr.probefix                      0x000000010468d770 CC_freeStackAt + 1492
+1   entwr.probefix                      0x0000000104696a14 mergeCompletedCCs + 256
+2   entwr.probefix                      0x00000001046932f4 HM_HH_maybeRequestCC + 144
+3   entwr.probefix                      0x0000000104692fac GC_collect + 84
+4   entwr.probefix                      0x000000010466bdb4 Chunk_3 + 92
+5   entwr.probefix                      0x0000000104668970 Parallel_run + 176
+bcc: PUSH AFTER FREE proc 2 threadDepth 4 | currHH 0x10d1988b0 depth 4 state DONE levelHead 1 rel 0 (chain min depth 1) | dstHH 0x10d1988b0 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10d269480 | caller Chunk_3+7940 | freed by proc 3 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10d1988b0 depth 4 state DONE threadDepth 4 closed 1 seq 7 (now 7)
+bcc: OVERLAP free by proc 3 at hierarchical-heap.c:846 heap 0x10d1988b0 depth 4 state DONE threadDepth 4 closed 1 while proc 2 is in the barrier on it (seq 7)
+bcc: PUSH AFTER FREE proc 7 threadDepth 4 | currHH 0x10e1b8ea0 depth 4 state DONE levelHead 1 rel 0 (chain min depth 2) | dstHH 0x10e1b8ea0 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10e2c5be0 | caller Chunk_3+7940 | freed by proc 4 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10e1b8ea0 depth 4 state DONE threadDepth 4 closed 1 seq 8 (now 8)
+bcc: OVERLAP free by proc 4 at hierarchical-heap.c:846 heap 0x10e1b8ea0 depth 4 state DONE threadDepth 4 closed 1 while proc 7 is in the barrier on it (seq 8)
+bcc: PUSH AFTER FREE proc 2 threadDepth 4 | currHH 0x10d199ce0 depth 4 state DONE levelHead 1 rel 0 (chain min depth 1) | dstHH 0x10d199ce0 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10d2b68b0 | caller Chunk_3+7940 | freed by proc 3 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10d199ce0 depth 4 state DONE threadDepth 4 closed 1 seq 9 (now 9)
+bcc: OVERLAP free by proc 3 at hierarchical-heap.c:846 heap 0x10d199ce0 depth 4 state DONE threadDepth 4 closed 1 while proc 2 is in the barrier on it (seq 9)
+bcc: OVERLAP free by proc 6 at hierarchical-heap.c:846 heap 0x1101f8ea0 depth 4 state DONE threadDepth 4 closed 1 while proc 0 is in the barrier on it (seq 10)
+bcc: PUSH AFTER FREE proc 7 threadDepth 4 | currHH 0x10e1b9490 depth 4 state DONE levelHead 1 rel 0 (chain min depth 2) | dstHH 0x10e1b9490 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10e2764d8 | caller Chunk_3+7940 | freed by proc 4 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10e1b9490 depth 4 state DONE threadDepth 4 closed 1 seq 11 (now 11)
+bcc: OVERLAP free by proc 4 at hierarchical-heap.c:846 heap 0x10e1b9490 depth 4 state DONE threadDepth 4 closed 1 while proc 7 is in the barrier on it (seq 11)
+bcc: OVERLAP free by proc 6 at hierarchical-heap.c:846 heap 0x1101f9230 depth 4 state DONE threadDepth 4 closed 1 while proc 0 is in the barrier on it (seq 12)
+bcc: OVERLAP free by proc 5 at hierarchical-heap.c:846 heap 0x10f1d8d70 depth 4 state DONE threadDepth 4 closed 1 while proc 1 is in the barrier on it (seq 13)
+bcc: PUSH AFTER FREE proc 1 threadDepth 4 | currHH 0x10f1d8d70 depth 4 state DONE levelHead 0 rel 0 (chain min depth 3) | dstHH 0x10f1d8d70 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10f23d9b8 | caller Chunk_3+7940 | freed by proc 5 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10f1d8d70 depth 4 state DONE threadDepth 4 closed 1 seq 13 (now 13)
+segv-bt: signal 10 at 0x104c1e566
+0   entwr.probefix                      0x0000000104688b58 segvbtHandler + 100
+1   libsystem_platform.dylib            0x000000019cbba144 _sigtramp + 56
+2   entwr.probefix                      0x000000010468df60 tryMarkAndAddToWorkList + 40
+3   entwr.probefix                      0x000000010468e184 markLoop + 132
+4   entwr.probefix                      0x000000010468ea94 CC_collectWithRoots + 916
+
+== delay 2000 run 2
+bcc: PUSH AFTER FREE proc 6 threadDepth 4 | currHH 0x1087c96f0 depth 4 state DONE levelHead 1 rel 0 (chain min depth 3) | dstHH 0x1087c96f0 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x108975530 | caller Chunk_3+7940 | freed by proc 0 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x1087c96f0 depth 4 state DONE threadDepth 4 closed 1 seq 4 (now 4)
+bcc: BACKTRACE of the free (proc 0, via maybeRequestCC(leaf=current), thread depth 4, leaf depth 4, current chunk's heap depth 4, freed heap depth 4):
+0   entwr.probefix                      0x0000000102c41770 CC_freeStackAt + 1492
+1   entwr.probefix                      0x0000000102c4aa14 mergeCompletedCCs + 256
+2   entwr.probefix                      0x0000000102c472f4 HM_HH_maybeRequestCC + 144
+3   entwr.probefix                      0x0000000102c46fac GC_collect + 84
+4   entwr.probefix                      0x0000000102c1fdb4 Chunk_3 + 92
+5   entwr.probefix                      0x0000000102c1c8b8 MLton_threadFunc + 248
+6   entwr.probefix                      0x0000000102c1cd08 MLton_main + 796
+bcc: OVERLAP free by proc 0 at hierarchical-heap.c:846 heap 0x1087c96f0 depth 4 state DONE threadDepth 4 closed 1 while proc 6 is in the barrier on it (seq 4)
+bcc: PUSH AFTER FREE proc 2 threadDepth 4 | currHH 0x10c848ea0 depth 4 state DONE levelHead 1 rel 0 (chain min depth 2) | dstHH 0x10c848ea0 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10c95df70 | caller Chunk_3+7940 | freed by proc 4 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10c848ea0 depth 4 state DONE threadDepth 4 closed 1 seq 10 (now 10)
+bcc: PUSH AFTER FREE proc 1 threadDepth 4 | currHH 0x10f8a8d70 depth 4 state DONE levelHead 1 rel 0 (chain min depth 3) | dstHH 0x10f8a8d70 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10f9d10e8 | caller Chunk_3+7940 | freed by proc 7 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10f8a8d70 depth 4 state DONE threadDepth 4 closed 1 seq 9 (now 10)
+bcc: OVERLAP free by proc 4 at hierarchical-heap.c:846 heap 0x10c848ea0 depth 4 state DONE threadDepth 4 closed 1 while proc 2 is in the barrier on it (seq 10)
+bcc: OVERLAP free by proc 7 at hierarchical-heap.c:846 heap 0x10f8a8d70 depth 4 state DONE threadDepth 4 closed 1 while proc 1 is in the barrier on it (seq 9)
+bcc: OVERLAP free by proc 0 at hierarchical-heap.c:846 heap 0x1087ca1a0 depth 4 state DONE threadDepth 4 closed 1 while proc 6 is in the barrier on it (seq 11)
+bcc: PUSH AFTER FREE proc 6 threadDepth 4 | currHH 0x1087ca1a0 depth 4 state DONE levelHead 0 rel 0 (chain min depth 3) | dstHH 0x1087ca1a0 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x1086af368 | caller Chunk_3+7940 | freed by proc 0 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x1087ca1a0 depth 4 state DONE threadDepth 4 closed 1 seq 11 (now 11)
+bcc: OVERLAP free by proc 7 at hierarchical-heap.c:846 heap 0x10f8a9360 depth 4 state DONE threadDepth 4 closed 1 while proc 1 is in the barrier on it (seq 12)
+bcc: PUSH AFTER FREE proc 1 threadDepth 4 | currHH 0x10f8a9360 depth 4 state DONE levelHead 0 rel 0 (chain min depth 3) | dstHH 0x10f8a9360 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10f909718 | caller Chunk_3+7940 | freed by proc 7 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10f8a9360 depth 4 state DONE threadDepth 4 closed 1 seq 12 (now 12)
+bcc: OVERLAP free by proc 5 at hierarchical-heap.c:846 heap 0x10d869360 depth 4 state DONE threadDepth 4 closed 1 while proc 3 is in the barrier on it (seq 13)
+bcc: PUSH AFTER FREE proc 3 threadDepth 4 | currHH 0x10d869360 depth 4 state DONE levelHead 0 rel 0 (chain min depth 3) | dstHH 0x10d869360 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10d935958 | caller Chunk_3+7940 | freed by proc 5 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10d869360 depth 4 state DONE threadDepth 4 closed 1 seq 13 (now 13)
+segv-bt: signal 11 at 0x102f64fc6
+0   entwr.probefix                      0x0000000102c3cb58 segvbtHandler + 100
+1   libsystem_platform.dylib            0x000000019cbba144 _sigtramp + 56
+2   entwr.probefix                      0x0000000102c41f60 tryMarkAndAddToWorkList + 40
+3   entwr.probefix                      0x0000000102c42184 markLoop + 132
+4   entwr.probefix                      0x0000000102c42a94 CC_collectWithRoots + 916
+
+== delay 2000 run 3
+bcc: BACKTRACE of the free (proc 3, via maybeRequestCC(leaf=current), thread depth 4, leaf depth 4, current chunk's heap depth 4, freed heap depth 4):
+0   entwr.probefix                      0x00000001024cd770 CC_freeStackAt + 1492
+1   entwr.probefix                      0x00000001024d6a14 mergeCompletedCCs + 256
+2   entwr.probefix                      0x00000001024d32f4 HM_HH_maybeRequestCC + 144
+bcc: PUSH AFTER FREE proc 0 threadDepth 4 | currHH 0x10aedcc40 depth 4 state DONE levelHead 1 rel 0 (chain min depth 3) | dstHH 0x10aedcc40 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10b059e00 | caller Chunk_3+7940 | freed by proc 3 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10aedcc40 depth 4 state DONE threadDepth 4 closed 1 seq 10 (now 10)
+bcc: OVERLAP free by proc 3 at hierarchical-heap.c:846 heap 0x10aedcc40 depth 4 state DONE threadDepth 4 closed 1 while proc 0 is in the barrier on it (seq 10)
+bcc: PUSH AFTER FREE proc 7 threadDepth 4 | currHH 0x10cf1cea0 depth 4 state DONE levelHead 1 rel 0 (chain min depth 2) | dstHH 0x10cf1cea0 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10d0314b0 | caller Chunk_3+7940 | freed by proc 5 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10cf1cea0 depth 4 state DONE threadDepth 4 closed 1 seq 11 (now 12)
+bcc: OVERLAP free by proc 4 at hierarchical-heap.c:846 heap 0x10befcd70 depth 4 state DONE threadDepth 4 closed 1 while proc 6 is in the barrier on it (seq 12)
+bcc: PUSH AFTER FREE proc 6 threadDepth 4 | currHH 0x10befcd70 depth 4 state DONE levelHead 0 rel 0 (chain min depth 3) | dstHH 0x10befcd70 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10c00dc08 | caller Chunk_3+7940 | freed by proc 4 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10befcd70 depth 4 state DONE threadDepth 4 closed 1 seq 12 (now 12)
+bcc: OVERLAP free by proc 5 at hierarchical-heap.c:846 heap 0x10cf1cea0 depth 4 state DONE threadDepth 4 closed 1 while proc 7 is in the barrier on it (seq 11)
+bcc: OVERLAP free by proc 4 at hierarchical-heap.c:846 heap 0x10befd360 depth 4 state DONE threadDepth 4 closed 1 while proc 6 is in the barrier on it (seq 13)
+bcc: PUSH AFTER FREE proc 6 threadDepth 4 | currHH 0x10befd360 depth 4 state DONE levelHead 0 rel 0 (chain min depth 3) | dstHH 0x10befd360 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10bf41308 | caller Chunk_3+7940 | freed by proc 4 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10befd360 depth 4 state DONE threadDepth 4 closed 1 seq 13 (now 13)
+bcc: OVERLAP free by proc 3 at hierarchical-heap.c:846 heap 0x10aedd6f0 depth 4 state DONE threadDepth 4 closed 1 while proc 0 is in the barrier on it (seq 14)
+bcc: PUSH AFTER FREE proc 0 threadDepth 4 | currHH 0x10aedd6f0 depth 4 state DONE levelHead 0 rel 0 (chain min depth 3) | dstHH 0x10aedd6f0 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10ada5d58 | caller Chunk_3+7940 | freed by proc 3 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10aedd6f0 depth 4 state DONE threadDepth 4 closed 1 seq 14 (now 14)
+bcc: OVERLAP free by proc 4 at hierarchical-heap.c:846 heap 0x10befc650 depth 4 state DONE threadDepth 4 closed 1 while proc 6 is in the barrier on it (seq 15)
+bcc: PUSH AFTER FREE proc 6 threadDepth 4 | currHH 0x10befc650 depth 4 state DONE levelHead 0 rel 0 (chain min depth 3) | dstHH 0x10befc650 depth 4 rel 0 dst tag 1 len 256 ptrs 1 | currp 0x10bff2490 | caller Chunk_3+7940 | freed by proc 4 at hierarchical-heap.c:846 via maybeRequestCC(leaf=current) leafDepth 4 chunkDepth 4 heap 0x10befc650 depth 4 state DONE threadDepth 4 closed 1 seq 15 (now 15)
+segv-bt: signal 10 at 0x10294ebb6
+0   entwr.probefix                      0x00000001024c8b58 segvbtHandler + 100
+1   libsystem_platform.dylib            0x000000019cbba144 _sigtramp + 56
+2   entwr.probefix                      0x00000001024cdf60 tryMarkAndAddToWorkList + 40
+3   entwr.probefix                      0x00000001024ce184 markLoop + 132
+4   entwr.probefix                      0x00000001024cea94 CC_collectWithRoots + 916

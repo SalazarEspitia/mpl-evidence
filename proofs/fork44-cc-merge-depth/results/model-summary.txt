@@ -1,0 +1,14 @@
+main-small         expect=err err as-expected main: use-after-free after 10 steps (174 states explored)
+fix-small          expect=ok  ok  as-expected fix depth<=2 kids<=1 ccs<=1: no use-after-free; 162 states, 350 transitions
+main               expect=err err as-expected main: use-after-free after 10 steps (13741 states explored)
+fix                expect=ok  ok  as-expected fix depth<=3 kids<=2 ccs<=2: no use-after-free; invariant holds in every state; 49250 states, 173745 transitions
+main-continue      expect=ok  ok  as-expected main depth<=3 kids<=2 ccs<=2: 1666 use-after-free transitions (--continue); 55166 states, 195663 transitions
+main-inv           expect=ok  ok  as-expected main depth<=3 kids<=2 ccs<=2: 1666 use-after-free transitions (--continue); invariant holds in every state; 55166 states, 195663 transitions
+fix-ent            expect=err err as-expected fix --ent: use-after-free after 8 steps (11405 states explored)
+fix-gap            expect=err err as-expected fix --gap: use-after-free after 10 steps (7909 states explored)
+main-gap           expect=err err as-expected main --gap: use-after-free after 10 steps (8001 states explored)
+fix-gap-inv        expect=inv inv as-expected fix --gap: the invariant fails after 1 steps
+fix-d3k2c3         expect=ok  ok  as-expected fix depth<=3 kids<=2 ccs<=3: no use-after-free; invariant holds in every state; 612577 states, 2511090 transitions
+fix-d4k3c2         expect=ok  ok  as-expected fix depth<=4 kids<=3 ccs<=2: no use-after-free; invariant holds in every state; 1443139 states, 6327131 transitions
+fix-d4k2c3         expect=ok  ok  as-expected fix depth<=4 kids<=2 ccs<=3: no use-after-free; invariant holds in every state; 612577 states, 2511090 transitions
+reach: fix 18226 configurations, main 18226, in fix and not in main: 0, in main and not in fix: 0

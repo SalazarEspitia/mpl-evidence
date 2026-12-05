@@ -55,3 +55,7 @@ rocqchk -silent -o -Q . D0E D0E.Model D0E.Invariant D0E.Preserve D0E.Theorems D0
 depends on an axiom or a source contains `Admitted`, `admit`, `Axiom` or `Parameter`. `rocqchk` lists only
 `ClassicalEpsilon.constructive_indefinite_description` and `Classical_Prop.classic`, both from level 1's
 `Sanity.v`. A clean build takes under a minute.
+
+---
+
+I used AI coding assistants (large language models) to help make the model and write this text. I've verified it myself and reviewed it.

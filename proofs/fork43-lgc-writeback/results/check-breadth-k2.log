@@ -1,0 +1,77 @@
+K=2 (W's operations). Per exploration: states, terminal states, states with a lost store, and how many terminal states carry each flag
+main  rb=steps  D=(A,A) root=-           states=3036     terminals=77      lost=640    {'LOST_STORE': 30}
+fix   rb=steps  D=(A,A) root=-           states=2428     terminals=47      lost=0      {}
+ideal rb=steps  D=(A,A) root=-           states=2178     terminals=47      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+  intermediate states of the fix that main has not: 4; the first: C:rem-scan D ; C:load D.0=A ; C:hdr unpinned ; W:store D.0:=D ; W:load D.1=A ; W:hdr unpinned ; C:copy+cas ok ; C:wb CAS FAILED ; C:load A'.0=B ; C:hdr unpinned ; C:copy+cas ok
+  main's shortest lost store: C:rem-scan D ; C:load D.0=A ; C:hdr unpinned ; C:copy+cas ok ; W:store D.0:=D ; C:wb D.0:=A'
+main  rb=steps  D=(A,A) root=A           states=3479     terminals=77      lost=757    {'LOST_STORE': 30}
+fix   rb=steps  D=(A,A) root=A           states=2758     terminals=47      lost=0      {}
+ideal rb=steps  D=(A,A) root=A           states=2502     terminals=47      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+  intermediate states of the fix that main has not: 4; the first: C:rem-scan D ; C:load D.0=A ; C:hdr unpinned ; W:store D.0:=D ; W:load D.1=A ; W:hdr unpinned ; C:copy+cas ok ; C:wb CAS FAILED ; C:load A'.0=B ; C:hdr unpinned ; C:copy+cas ok
+main  rb=steps  D=(A,A) root=B           states=3524     terminals=77      lost=760    {'LOST_STORE': 30}
+fix   rb=steps  D=(A,A) root=B           states=2800     terminals=47      lost=0      {}
+ideal rb=steps  D=(A,A) root=B           states=2542     terminals=47      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+  intermediate states of the fix that main has not: 4; the first: C:rem-scan D ; C:load D.0=A ; C:hdr unpinned ; W:store D.0:=X ; W:load D.1=A ; W:hdr unpinned ; C:copy+cas ok ; C:wb CAS FAILED ; C:load A'.0=B ; C:hdr unpinned ; C:copy+cas ok
+main  rb=steps  D=(A,B) root=-           states=4263     terminals=124     lost=915    {'LOST_STORE': 45}
+fix   rb=steps  D=(A,B) root=-           states=3348     terminals=79      lost=0      {}
+ideal rb=steps  D=(A,B) root=-           states=3075     terminals=79      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+main  rb=steps  D=(A,B) root=A           states=5082     terminals=124     lost=1107   {'LOST_STORE': 45}
+fix   rb=steps  D=(A,B) root=A           states=3975     terminals=79      lost=0      {}
+ideal rb=steps  D=(A,B) root=A           states=3700     terminals=79      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+main  rb=steps  D=(A,B) root=B           states=4935     terminals=124     lost=1090   {'LOST_STORE': 45}
+fix   rb=steps  D=(A,B) root=B           states=3845     terminals=79      lost=0      {}
+ideal rb=steps  D=(A,B) root=B           states=3570     terminals=79      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+main  rb=atomic D=(A,A) root=-           states=1661     terminals=77      lost=422    {'LOST_STORE': 30}
+fix   rb=atomic D=(A,A) root=-           states=1239     terminals=47      lost=0      {}
+ideal rb=atomic D=(A,A) root=-           states=1127     terminals=47      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+  fix, atomic barrier: terminal states with a hole flag or a lost store: 0
+main  rb=atomic D=(A,A) root=A           states=1926     terminals=77      lost=503    {'LOST_STORE': 30}
+fix   rb=atomic D=(A,A) root=A           states=1423     terminals=47      lost=0      {}
+ideal rb=atomic D=(A,A) root=A           states=1311     terminals=47      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+  fix, atomic barrier: terminal states with a hole flag or a lost store: 0
+main  rb=atomic D=(A,A) root=B           states=1943     terminals=77      lost=506    {'LOST_STORE': 30}
+fix   rb=atomic D=(A,A) root=B           states=1437     terminals=47      lost=0      {}
+ideal rb=atomic D=(A,A) root=B           states=1325     terminals=47      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+  fix, atomic barrier: terminal states with a hole flag or a lost store: 0
+main  rb=atomic D=(A,B) root=-           states=2413     terminals=124     lost=549    {'LOST_STORE': 45}
+fix   rb=atomic D=(A,B) root=-           states=1864     terminals=79      lost=0      {}
+ideal rb=atomic D=(A,B) root=-           states=1705     terminals=79      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+  fix, atomic barrier: terminal states with a hole flag or a lost store: 0
+main  rb=atomic D=(A,B) root=A           states=2878     terminals=124     lost=673    {'LOST_STORE': 45}
+fix   rb=atomic D=(A,B) root=A           states=2205     terminals=79      lost=0      {}
+ideal rb=atomic D=(A,B) root=A           states=2046     terminals=79      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+  fix, atomic barrier: terminal states with a hole flag or a lost store: 0
+main  rb=atomic D=(A,B) root=B           states=2795     terminals=124     lost=660    {'LOST_STORE': 45}
+fix   rb=atomic D=(A,B) root=B           states=2135     terminals=79      lost=0      {}
+ideal rb=atomic D=(A,B) root=B           states=1976     terminals=79      lost=0      {}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+  fix, atomic barrier: terminal states with a hole flag or a lost store: 0
+main  rb=steps  D=(X,X) root=- midread   states=3348     terminals=184     lost=313    {'LOST_STORE': 21, 'dangling_field': 30, 'dangling_held': 81, 'uaf': 33}
+fix   rb=steps  D=(X,X) root=- midread   states=3035     terminals=163     lost=0      {'dangling_field': 30, 'dangling_held': 81, 'uaf': 33}
+ideal rb=steps  D=(X,X) root=- midread   states=2863     terminals=163     lost=0      {'dangling_field': 30, 'dangling_held': 81, 'uaf': 33}
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+main  rb=steps  D=(X,X) root=A midread   states=5891     terminals=508     lost=453    {'LOST_STORE': 45, 'dangling_field': 102, 'dangling_held': 291, 'dangling_root': 66, 'pin_overwritten': 174, 'pinned_not_kept': 102, 'store_into_phase2_copy': 85, 'uaf': 72}
+fix   rb=steps  D=(X,X) root=A midread   states=5543     terminals=487     lost=105    {'LOST_STORE': 24, 'dangling_field': 102, 'dangling_held': 291, 'dangling_root': 66, 'pin_overwritten': 174, 'pinned_not_kept': 102, 'store_into_phase2_copy': 85, 'uaf': 72}
+ideal rb=steps  D=(X,X) root=A midread   states=5370     terminals=487     lost=105    {'LOST_STORE': 24, 'dangling_field': 102, 'dangling_held': 291, 'dangling_root': 66, 'pin_overwritten': 174, 'pinned_not_kept': 102, 'store_into_phase2_copy': 85, 'uaf': 72}
+  fix: lost-store states only in runs with a late pin (issue 287's window): C:rem-scan D ; C:load D.0=5 skip ; C:load D.1=5 skip ; C:wl-pop ; C:wl-empty ; C:phase1-end ; C:p2 load A ; C:p2 unpinned ; C:p2 copy+plain fwd ; C:p2 wb root ; C:p2 load B ; C:p2 unpinned ; C:p2 copy+plain fwd ; W:follow fwd ; W:hdr unpinned ; W:pin A' ; W:remember A' ; W:store A'.0:=D ; C:p2 wb field
+  ideal: lost-store states only in runs with a late pin (issue 287's window): C:rem-scan D ; C:load D.0=5 skip ; C:load D.1=5 skip ; C:wl-pop ; C:wl-empty ; C:phase1-end ; C:p2 load A ; C:p2 unpinned ; C:p2 copy+plain fwd ; C:p2 wb root ; C:p2 load B ; C:p2 unpinned ; C:p2 copy+plain fwd ; W:follow fwd ; W:hdr unpinned ; W:pin A' ; W:remember A' ; W:store A'.0:=D ; C:p2 wb field
+  terminal states: fix within main yes (0 extra); fix within ideal yes (0 extra); ideal within fix yes (0 extra)
+  main: shortest pin_overwritten: C:rem-scan D ; C:load D.0=5 skip ; C:load D.1=5 skip ; C:wl-pop ; C:wl-empty ; C:phase1-end ; C:p2 load A ; C:p2 unpinned ; W:hdr unpinned ; W:pin A ; C:p2 copy+plain fwd
+  main: shortest pinned_not_kept: C:rem-scan D ; C:load D.0=5 skip ; C:load D.1=5 skip ; C:wl-pop ; C:wl-empty ; C:phase1-end ; C:p2 load A ; W:hdr unpinned ; W:pin A ; C:p2 pinned
+  main: shortest store_into_phase2_copy: C:rem-scan D ; C:load D.0=5 skip ; C:load D.1=5 skip ; C:wl-pop ; C:wl-empty ; C:phase1-end ; C:p2 load A ; C:p2 unpinned ; C:p2 copy+plain fwd ; W:follow fwd ; W:hdr unpinned ; W:pin A' ; W:remember A' ; W:store A'.0:=A'
+  fix: shortest pin_overwritten: C:rem-scan D ; C:load D.0=5 skip ; C:load D.1=5 skip ; C:wl-pop ; C:wl-empty ; C:phase1-end ; C:p2 load A ; C:p2 unpinned ; W:hdr unpinned ; W:pin A ; C:p2 copy+plain fwd
+  fix: shortest pinned_not_kept: C:rem-scan D ; C:load D.0=5 skip ; C:load D.1=5 skip ; C:wl-pop ; C:wl-empty ; C:phase1-end ; C:p2 load A ; W:hdr unpinned ; W:pin A ; C:p2 pinned
+  fix: shortest store_into_phase2_copy: C:rem-scan D ; C:load D.0=5 skip ; C:load D.1=5 skip ; C:wl-pop ; C:wl-empty ; C:phase1-end ; C:p2 load A ; C:p2 unpinned ; C:p2 copy+plain fwd ; W:follow fwd ; W:hdr unpinned ; W:pin A' ; W:remember A' ; W:store A'.0:=A'
+total: 42 explorations; states: main 47174, fix 38035, ideal 35290; intermediate states of the fix that main has not: 12
+RESULT: all checks passed

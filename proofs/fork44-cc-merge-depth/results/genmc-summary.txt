@@ -1,0 +1,36 @@
+rc11  main           expect=err ERROR    as-expected execs=13    blocked=0    wall=0.25s Error: Non-atomic race!  (1,1)
+tso   main           expect=err ERROR    as-expected execs=13    blocked=0    wall=0.06s Error: Attempt to access freed memory!  (1,1)
+arm8  main           expect=err ERROR    as-expected execs=13    blocked=9    wall=0.06s Error: Attempt to access freed memory!  (1,1)
+imm   main           expect=err ERROR    as-expected execs=14    blocked=9    wall=0.06s Error: Attempt to access freed memory!  (1,1)
+rc11  fix            expect=ok  no-error as-expected execs=17    blocked=0    wall=0.06s   (1,1)
+tso   fix            expect=ok  no-error as-expected execs=15    blocked=0    wall=0.07s   (1,1)
+arm8  fix            expect=ok  no-error as-expected execs=16    blocked=9    wall=0.06s   (1,1)
+imm   fix            expect=ok  no-error as-expected execs=17    blocked=9    wall=0.06s   (1,1)
+rc11  main-open      expect=err ERROR    as-expected execs=0     blocked=0    wall=0.06s Error: Non-atomic race!  (2,3)@ccmerge.c:167 (1,19)@ccmerge.c:123
+tso   main-open      expect=err ERROR    as-expected execs=0     blocked=0    wall=0.06s Error: Attempt to access freed memory!  (2,4)@ccmerge.c:169
+arm8  main-open      expect=err ERROR    as-expected execs=0     blocked=0    wall=0.06s Error: Attempt to access freed memory!  (2,4)@ccmerge.c:169
+imm   main-open      expect=err ERROR    as-expected execs=0     blocked=0    wall=0.06s Error: Attempt to access freed memory!  (2,4)@ccmerge.c:169
+rc11  fix-open       expect=ok  no-error as-expected execs=1     blocked=0    wall=0.06s  
+tso   fix-open       expect=ok  no-error as-expected execs=1     blocked=0    wall=0.06s  
+arm8  fix-open       expect=ok  no-error as-expected execs=1     blocked=1    wall=0.06s  
+imm   fix-open       expect=ok  no-error as-expected execs=1     blocked=1    wall=0.06s  
+rc11  main-noacq     expect=err ERROR    as-expected execs=5     blocked=0    wall=0.06s Error: Non-atomic race!  (1,1)
+tso   main-noacq     expect=err ERROR    as-expected execs=5     blocked=0    wall=0.06s Error: Attempt to access freed memory!  (1,1)
+arm8  main-noacq     expect=err ERROR    as-expected execs=3     blocked=3    wall=0.06s Error: Safety violation!  (1,1)
+imm   main-noacq     expect=err ERROR    as-expected execs=4     blocked=3    wall=0.06s Error: Safety violation!  (1,1)
+rc11  fix-noacq      expect=err ERROR    as-expected execs=5     blocked=0    wall=0.06s Error: Non-atomic race!  (1,1)
+tso   fix-noacq      expect=err ERROR    as-expected execs=5     blocked=0    wall=0.06s Error: Attempt to access freed memory!  (1,1)
+arm8  fix-noacq      expect=err ERROR    as-expected execs=3     blocked=3    wall=0.06s Error: Safety violation!  (1,1)
+imm   fix-noacq      expect=err ERROR    as-expected execs=4     blocked=3    wall=0.06s Error: Safety violation!  (1,1)
+rc11  fix-join-rlx   expect=err ERROR    as-expected execs=5     blocked=0    wall=0.06s Error: Attempt to access freed memory!  (1,1)
+tso   fix-join-rlx   expect=err ERROR    as-expected execs=3     blocked=0    wall=0.06s Error: Attempt to access freed memory!  (1,1)
+arm8  fix-join-rlx   expect=ok  no-error as-expected execs=25    blocked=9    wall=0.06s   (1,1)
+imm   fix-join-rlx   expect=err ERROR    as-expected execs=2     blocked=2    wall=0.06s Error: Attempt to access freed memory!  (1,1)
+rc11  fix-nojoin     expect=err ERROR    as-expected execs=10    blocked=0    wall=0.06s Error: Non-atomic race!  (1,1)
+tso   fix-nojoin     expect=err ERROR    as-expected execs=10    blocked=0    wall=0.06s Error: Attempt to access freed memory!  (1,1)
+arm8  fix-nojoin     expect=err ERROR    as-expected execs=10    blocked=0    wall=0.06s Error: Attempt to access freed memory!  (1,1)
+imm   fix-nojoin     expect=err ERROR    as-expected execs=10    blocked=0    wall=0.06s Error: Attempt to access freed memory!  (1,1)
+rc11  fix-ac-plain   expect=err ERROR    as-expected execs=2     blocked=0    wall=0.06s Error: Non-atomic race!  (1,1)
+tso   fix-ac-plain   expect=ok  no-error as-expected execs=15    blocked=0    wall=0.06s   (1,1)
+arm8  fix-ac-plain   expect=ok  no-error as-expected execs=16    blocked=9    wall=0.06s   (1,1)
+imm   fix-ac-plain   expect=ok  no-error as-expected execs=17    blocked=9    wall=0.06s   (1,1)

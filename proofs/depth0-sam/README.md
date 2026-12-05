@@ -59,3 +59,7 @@ make            # ROCQ="opam exec --switch=S -- rocq compile" picks a switch
 
 Expected: "closed under the global context: 37 of 37 (expected 37)" and "check: OK"; `assumptions.log` is the
 `Print Assumptions` output. A clean build takes under a minute. No MPL program was run.
+
+---
+
+I used AI coding assistants (large language models) to help make the model and write this text. I've verified it myself and reviewed it.

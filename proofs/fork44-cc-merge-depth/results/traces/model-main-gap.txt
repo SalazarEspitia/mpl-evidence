@@ -1,0 +1,13 @@
+# python3 model.py main --gap
+main --gap: use-after-free after 10 steps (8001 states explored)
+   1. T registerCont (CC registered)
+   2. T push right side
+   3. CC claim h0
+   4. CC close list h0
+   5. CC done h0
+   6. R0 stolen
+   7. R0 barrier: ccstate(h0) != UNREG
+   8. R0 barrier: read rootList(h0)
+   9. T GC_collect merge
+  10. R0 barrier: read allClosed of h0's FREED list
+# exit 1

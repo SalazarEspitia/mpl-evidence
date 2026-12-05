@@ -1,0 +1,14 @@
+# rocq compile -Q . F44 Assumptions.v (Rocq 9.3.0): Print Assumptions of the 9 theorems
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+# rocqchk -Q . F44 F44.MergeDepth (last 3 lines)
+  checking cst:F44.MergeDepth.free_enabled_at_depth
+  checking cst:F44.MergeDepth.join_brings_depth
+Modules were successfully checked

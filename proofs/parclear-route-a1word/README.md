@@ -62,3 +62,7 @@ cd .. && python3 check.py 3 6 inv; python3 check.py 4 6 inv
 
 `rocq/P2Model.v` is a verbatim copy of `../parclear-route-p2/rocq/Model.v`, and `make check` fails if the two
 differ. The 4-address run of `check.py` on main takes several minutes. No MPL program was run.
+
+---
+
+I used AI coding assistants (large language models) to help make the models and write this text. I've verified them myself and reviewed them.

@@ -1,0 +1,302 @@
+# ptrcheck.py round 2, 2026-12-04 03:12 PST
+== replays (result per setting) ==
+  i270         cap=none fix1=off   fix2=off fix3=off   : CHAIN
+  i270         cap=thr  fix1=off   fix2=off fix3=off   : ok
+  i270         cap=pr   fix1=off   fix2=off fix3=off   : ok
+  hole1        cap=pr   fix1=off   fix2=off fix3=off   : BAD
+  hole1        cap=pr   fix1=on    fix2=off fix3=off   : ok
+  hole1        cap=pr   fix1=nodst fix2=off fix3=off   : ok
+  hole1        cap=none fix1=on    fix2=off fix3=off   : ok
+  hole2        cap=pr   fix1=off   fix2=off fix3=off   : BAD
+  hole2        cap=pr   fix1=on    fix2=off fix3=off   : BAD
+  hole2        cap=pr   fix1=on    fix2=on  fix3=off   : ok
+  hole2        cap=pr   fix1=on    fix2=on  fix3=cap   : ok
+  fix1-dst     cap=pr   fix1=off   fix2=on  fix3=off   : BAD
+  fix1-dst     cap=pr   fix1=nodst fix2=on  fix3=off   : BAD
+  fix1-dst     cap=pr   fix1=on    fix2=on  fix3=off   : ok
+  fix1-dst     cap=none fix1=on    fix2=on  fix3=off   : ok
+  hole3        cap=none fix1=off   fix2=off fix3=off   : BAD
+  hole3        cap=pr   fix1=off   fix2=off fix3=off   : BAD
+  hole3        cap=pr   fix1=on    fix2=on  fix3=off   : BAD
+  hole3        cap=pr   fix1=on    fix2=on  fix3=cap   : ok
+  hole3        cap=pr   fix1=on    fix2=on  fix3=skip  : ok
+  hole3        cap=pr   fix1=on    fix2=on  fix3=clear : ok
+  hole3        cap=pr   fix1=off   fix2=off fix3=cap   : ok
+  hole3-root   cap=none fix1=off   fix2=off fix3=off   : BAD
+  hole3-root   cap=thr  fix1=off   fix2=off fix3=off   : BAD
+  hole3-root   cap=pr   fix1=off   fix2=off fix3=off   : ok
+  hole3-root   cap=none fix1=on    fix2=on  fix3=off   : BAD
+  hole3-root   cap=none fix1=off   fix2=off fix3=clear : ok
+
+== the run hole3, with the PR's cap and fixes 1 and 2 ==
+replay hole3: cap=pr fix1=on fix2=on fix3=off
+  alloc('', True, None)        
+  fork('')                     
+  alloc('L', True, None)       
+  fork('L')                    
+  alloc('LL', False, 0)        
+  write('LL', 1, 2)            
+  read('LR', 1, 2)             walk-deeper-than-object
+  write('LL', 0, 1)            
+  join('L')                    
+      BAD: collection of 'L' (scope 2..2) can move object 2 held by 'R'
+      INVR: 'R' holds object 2 (heap 'L', pin A2), fork depth 1
+    thread 'L' (depth 2) roots [0, 1, 2]
+    thread 'R' (depth 2) roots [0, 1, 2]
+    obj 0: heap '' (depth 1) label '' mut pin A2 entry None fields [1]
+    obj 1: heap 'L' (depth 2) label 'L' mut pin D1 entry None fields [2]
+    obj 2: heap 'L' (depth 2) label 'LL' imm pin A2 entry None fields [0]
+result: BAD
+
+== the run hole3-root on main ==
+replay hole3-root: cap=none fix1=off fix2=off fix3=off
+  lfork('', 'L')               
+  alloc('L', True, None)       
+  ljoin('', 'L')               
+  alloc('', True, None)        
+  fork('')                     
+  alloc('L', True, None)       
+  write('L', 1, 2)             
+  read('R', 1, 2)              
+  write('R', 2, 0)             root-deeper-than-source walk-deeper-than-object wb-entangled
+  alloc('L', True, None)       
+  alloc('L', False, 3)         
+  write('L', 0, 4)             
+  lfork('R', 'L')              
+  ljoin('R', 'L')              
+      BAD: collection of 'L' (scope 2..2) can move object 3 held by 'R'
+      INVR: 'R' holds object 3 (heap 'L', pin N), fork depth 1
+    thread 'L' (depth 2) roots [0, 1, 2, 3, 4]
+    thread 'R' (depth 2) roots [0, 1, 2, 3, 4]
+    obj 0: heap '' (depth 1) label 'L' mut pin A2 entry None fields [4]
+    obj 1: heap '' (depth 1) label '' mut pin N entry '' fields [2]
+    obj 2: heap 'L' (depth 2) label 'L' mut pin A1 entry '' fields [0]
+    obj 3: heap 'L' (depth 2) label 'L' mut pin N entry None fields []
+    obj 4: heap 'L' (depth 2) label 'L' imm pin D1 entry None fields [3]
+result: BAD
+
+== the run hole3-root with the PR's cap ==
+replay hole3-root: cap=pr fix1=off fix2=off fix3=off
+  lfork('', 'L')               
+  alloc('L', True, None)       
+  ljoin('', 'L')               
+  alloc('', True, None)        
+  fork('')                     
+  alloc('L', True, None)       
+  write('L', 1, 2)             
+  read('R', 1, 2)              
+  write('R', 2, 0)             cap-binds-wb-entangled wb-entangled
+  alloc('L', True, None)       
+  alloc('L', False, 3)         
+  write('L', 0, 4)             
+  lfork('R', 'L')              
+  ljoin('R', 'L')              
+    thread 'L' (depth 2) roots [0, 1, 2, 3, 4]
+    thread 'R' (depth 2) roots [0, 1, 2]
+    obj 0: heap '' (depth 1) label 'L' mut pin A1 entry '' fields [4]
+    obj 1: heap '' (depth 1) label '' mut pin N entry '' fields [2]
+    obj 2: heap 'L' (depth 2) label 'L' mut pin A1 entry '' fields [0]
+    obj 3: heap 'L' (depth 2) label 'L' mut pin N entry None fields []
+    obj 4: heap 'L' (depth 2) label 'L' imm pin D1 entry None fields [3]
+result: ok
+
+== issue 270's depth: scope --len 2 --objs 3 --thr 2 ==
+cap=none fix1=off fix2=off fix3=off len=2 objs=3 thr=2 lfork=L steal-order=any: 3000001 states, state limit reached: every run of up to 17 steps covered, 173 s
+  CHAIN after 12 steps: ES_add of object 0 at depth 3 by thread 'R' at depth 2
+    fork('') lfork('L', 'L') alloc('LL', True, None) ljoin('L', 'L') join('') alloc('', True, None) fork('') lfork('L', 'L') alloc('LL', True, None) write('LL', 1, 2) read('R', 1, 2) write('R', 2, 0)
+  BAD: none
+  INVR: none
+  event root-deeper-than-source: first after 8 steps
+  event root-deeper-than-thread: first after 11 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=thr fix1=off fix2=off fix3=off len=2 objs=3 thr=2 lfork=L steal-order=any: 3000001 states, state limit reached: every run of up to 17 steps covered, 137 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 11 steps
+  event root-deeper-than-source: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=off fix2=off fix3=off len=2 objs=3 thr=2 lfork=L steal-order=any: 3000003 states, state limit reached: every run of up to 17 steps covered, 129 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=none fix1=on fix2=on fix3=cap len=2 objs=3 thr=2 lfork=L steal-order=any: 3000001 states, state limit reached: every run of up to 17 steps covered, 138 s
+  CHAIN after 14 steps: ES_add of object 1 at depth 3 by thread 'R' at depth 2
+    lfork('', 'L') alloc('L', True, None) fork('L') alloc('LL', True, None) write('LL', 0, 1) read('LR', 0, 1) join('L') ljoin('', 'L') fork('') lfork('L', 'L') alloc('LL', True, None) write('LL', 0, 2) read('R', 0, 2) write('R', 2, 1)
+  BAD: none
+  INVR: none
+  event cap-binds-wb-last: first after 8 steps
+  event root-deeper-than-source: first after 8 steps
+  event root-deeper-than-thread: first after 11 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+
+== fix 3 with the PR's cap and fixes 1 and 2 ==
+cap=pr fix1=on fix2=on fix3=cap len=2 objs=3 thr=3 lfork=L steal-order=any: 3000003 states, state limit reached: every run of up to 12 steps covered, 121 s
+  CHAIN: none
+  BAD after 10 steps: collection of 'L' (scope 2..2) can move object 1 held by 'R'
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) join('L') write('L', 0, 2) read('R', 0, 2)
+  INVR after 9 steps: 'R' holds object 1 (heap 'L', pin A2), fork depth 1
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) write('LL', 0, 2) read('R', 0, 2)
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=on fix3=cap len=2 objs=3 thr=3 lfork=L steal-order=yes: 1000002 states, state limit reached: every run of up to 10 steps covered, 21 s
+  CHAIN: none
+  BAD after 10 steps: collection of 'L' (scope 2..2) can move object 1 held by 'R'
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) join('L') write('L', 0, 2) read('R', 0, 2)
+  INVR after 9 steps: 'R' holds object 1 (heap 'L', pin A2), fork depth 1
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) write('LL', 0, 2) read('R', 0, 2)
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=on fix3=cap len=3 objs=3 thr=3 lfork=L steal-order=any: 1000003 states, state limit reached: every run of up to 8 steps covered, 14 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=on fix3=cap len=2 objs=4 thr=3 lfork=L steal-order=any: 1000004 states, state limit reached: every run of up to 7 steps covered, 11 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=on fix3=skip len=2 objs=3 thr=3 lfork=L steal-order=any: 3000005 states, state limit reached: every run of up to 12 steps covered, 91 s
+  CHAIN: none
+  BAD after 10 steps: collection of 'L' (scope 2..2) can move object 1 held by 'R'
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) join('L') write('L', 0, 2) read('R', 0, 2)
+  INVR after 9 steps: 'R' holds object 1 (heap 'L', pin N), fork depth 1
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) write('LL', 0, 2) read('R', 0, 2)
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=on fix3=skip len=2 objs=3 thr=3 lfork=L steal-order=yes: 1000001 states, state limit reached: every run of up to 10 steps covered, 30 s
+  CHAIN: none
+  BAD after 10 steps: collection of 'L' (scope 2..2) can move object 1 held by 'R'
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) join('L') write('L', 0, 2) read('R', 0, 2)
+  INVR after 9 steps: 'R' holds object 1 (heap 'L', pin N), fork depth 1
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) write('LL', 0, 2) read('R', 0, 2)
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=on fix3=skip len=3 objs=3 thr=3 lfork=L steal-order=any: 1000001 states, state limit reached: every run of up to 8 steps covered, 21 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=on fix3=skip len=2 objs=4 thr=3 lfork=L steal-order=any: 1000001 states, state limit reached: every run of up to 7 steps covered, 16 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=on fix3=clear len=2 objs=3 thr=3 lfork=L steal-order=any: 3000002 states, state limit reached: every run of up to 12 steps covered, 119 s
+  CHAIN: none
+  BAD after 10 steps: collection of 'L' (scope 2..2) can move object 1 held by 'R'
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) join('L') write('L', 0, 2) read('R', 0, 2)
+  INVR after 9 steps: 'R' holds object 1 (heap 'L', pin A2), fork depth 1
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) write('LL', 0, 2) read('R', 0, 2)
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=on fix3=clear len=2 objs=3 thr=3 lfork=L steal-order=yes: 1000006 states, state limit reached: every run of up to 10 steps covered, 26 s
+  CHAIN: none
+  BAD after 10 steps: collection of 'L' (scope 2..2) can move object 1 held by 'R'
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) join('L') write('L', 0, 2) read('R', 0, 2)
+  INVR after 9 steps: 'R' holds object 1 (heap 'L', pin A2), fork depth 1
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) write('LL', 0, 2) read('R', 0, 2)
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=on fix3=clear len=3 objs=3 thr=3 lfork=L steal-order=any: 1000001 states, state limit reached: every run of up to 8 steps covered, 17 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=on fix3=clear len=2 objs=4 thr=3 lfork=L steal-order=any: 1000004 states, state limit reached: every run of up to 7 steps covered, 14 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+
+== fix 3 without fix 1, without fix 2, without both ==
+cap=pr fix1=off fix2=on fix3=cap len=2 objs=3 thr=3 lfork=L steal-order=any: 1000001 states, state limit reached: every run of up to 10 steps covered, 21 s
+  CHAIN: none
+  BAD after 10 steps: collection of 'L' (scope 2..2) can move object 1 held by 'R'
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', False, 1) write('LL', 1, 2) read('LR', 1, 2) join('L') write('L', 0, 2) read('R', 0, 2)
+  INVR after 8 steps: 'R' holds object 2 (heap 'LL', pin A2), fork depth 1
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', True, None) write('LL', 1, 2) read('LR', 1, 2) write('LR', 0, 2)
+  event cap-binds-wb-entangled: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=off fix3=cap len=2 objs=3 thr=3 lfork=L steal-order=any: 3000004 states, state limit reached: every run of up to 12 steps covered, 94 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=off fix2=off fix3=cap len=2 objs=3 thr=3 lfork=L steal-order=any: 1000001 states, state limit reached: every run of up to 10 steps covered, 27 s
+  CHAIN: none
+  BAD: none
+  INVR after 8 steps: 'R' holds object 2 (heap 'LL', pin A2), fork depth 1
+    alloc('', True, None) fork('') alloc('L', True, None) fork('L') alloc('LL', True, None) write('LL', 1, 2) read('LR', 1, 2) write('LR', 0, 2)
+  event cap-binds-wb-entangled: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+
+# done 2026-12-04 03:33 PST

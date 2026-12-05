@@ -1,0 +1,22 @@
+FAIL  variant=p273 cap=2 writers=1 k=2 pre=1 appender=-1 walks=1
+  S1: NULL dereference at remembered-set.c:149-150 (a chunk was appended during the walk)
+  after 342 states, 0.0 s; shortest run to it, 18 steps:
+     1 w0:W0
+     2 w0:W1
+     3 walk:K0
+     4 walk:K1
+     5 walk:I0
+     6 walk:I1 visit
+     7 walk:I2 nextChunk NULL: fishy
+     8 walk:I4 nextChunk NULL: checkFishyChunks
+     9 walk:F0
+    10 walk:F2
+    11 w0:W2 cas ok
+    12 w0:W3
+    13 w0:W0
+    14 w0:W1 full
+    15 w0:A0
+    16 w0:A3 lock, new chunk
+    17 w0:A4b
+    18 w0:A4c
+  state: chunks=(((1, 2), 2, 1, False), ((0, 0), 0, -1, False)) first=0 last=1 walker=('G', -1, 0, 0, ((0, 1),), 0, False, 0)
