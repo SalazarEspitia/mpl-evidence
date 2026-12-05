@@ -102,8 +102,10 @@ jobs:
               if (.folders | length) == 0 then {include: []}
               else {include: [{id: "all", folders: ([.folders[].folder] | join(" "))}]} end' plan.json)
           else
-            builds=$(jq -c --arg p "$P" '. as $r | {include: [$r.builds[] | {id: ., builds: ., key: ("tree-" + $r.trees[.]),
-              path: (".builds/" + $p + "/" + $r.trees[.]), restore: ""}]}' plan.json)
+            # TEMPORARY (tmp-combo-* branches): one build job per tree; several build names share the combination's
+            # tree, and their artifacts (one TREE.tgz each) clashed when the folder jobs merged them
+            builds=$(jq -c --arg p "$P" '. as $r | {include: ([$r.builds[] | {id: ., tree: $r.trees[.]}] | unique_by(.tree)
+              | map({id: .id, builds: .id, key: ("tree-" + .tree), path: (".builds/" + $p + "/" + .tree), restore: ""}))}' plan.json)
             folders=$(jq -c '{include: [.folders[] | {id: .folder, folders: .folder}]}' plan.json)
           fi
           {
