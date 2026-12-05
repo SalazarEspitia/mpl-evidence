@@ -228,6 +228,20 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-combo-pins, not for merging): the combination combo-pins of open fork PRs
+#     38 45 46 50 52 55 56
+#     (fork branch combo-pins, bbbaabf5f, made by repro/combo-merge.py in mpl-gc), and every finding's fix
+#     build whose fork PRs are all in it, redefined as the same commit (the last definition counts)
+ev_def combo 026366bd15dcfb6da61c0707165cc43f88963e9c "fork:bbbaabf5f175c4d3bdf3c62f7400cd737447965a" "combo-pins: fork PRs 38 45 46 50 52 55 56 (temporary)"
+ev_def mes 026366bd15dcfb6da61c0707165cc43f88963e9c "fork:bbbaabf5f175c4d3bdf3c62f7400cd737447965a" "combo-pins in place of mes (temporary)"
+ev_def pin 026366bd15dcfb6da61c0707165cc43f88963e9c "fork:bbbaabf5f175c4d3bdf3c62f7400cd737447965a" "combo-pins in place of pin (temporary)"
+ev_def cap 026366bd15dcfb6da61c0707165cc43f88963e9c "fork:bbbaabf5f175c4d3bdf3c62f7400cd737447965a" "combo-pins in place of cap (temporary)"
+ev_def w286 026366bd15dcfb6da61c0707165cc43f88963e9c "fork:bbbaabf5f175c4d3bdf3c62f7400cd737447965a" "combo-pins in place of w286 (temporary)"
+ev_def p52 026366bd15dcfb6da61c0707165cc43f88963e9c "fork:bbbaabf5f175c4d3bdf3c62f7400cd737447965a" "combo-pins in place of p52 (temporary)"
+ev_def w55 026366bd15dcfb6da61c0707165cc43f88963e9c "fork:bbbaabf5f175c4d3bdf3c62f7400cd737447965a" "combo-pins in place of w55 (temporary)"
+ev_def r56 026366bd15dcfb6da61c0707165cc43f88963e9c "fork:bbbaabf5f175c4d3bdf3c62f7400cd737447965a" "combo-pins in place of r56 (temporary)"
+EV_COMBO_NOTE="TEMPORARY (branch tmp-combo-pins): the builds mes pin cap w286 p52 w55 r56 are all the combination combo-pins (bbbaabf5f: fork PRs 38 45 46 50 52 55 56, on upstream main ad125186b), not the PR alone that this folder's other notes describe."
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
