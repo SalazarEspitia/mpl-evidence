@@ -1,0 +1,6 @@
+lgc-pin-any	t269s vvec1: main, procs 8	linux-aarch64	3 right of 5; 2 crashed (SIGSEGV in tryMarkAndAddToWorkList, SIGSEGV in Chunk_1)	0.52 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vvec1: fix, procs 8	linux-aarch64	5 right of 5	0.62 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vtup2: main, procs 8	linux-aarch64	0 right of 5; 5 crashed (SIGABRT, SIGSEGV in markAndAdd, SIGSEGV in makeInitialElem x2, SIGSEGV in saveNoForward)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vtup2: fix, procs 8	linux-aarch64	5 right of 5	0.96 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vlist: main, procs 8	linux-aarch64	4 right of 5; 1 crashed (SIGSEGV in Chunk_1)	0.50 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vlist: fix, procs 8	linux-aarch64	5 right of 5	0.57 s	all right (macOS 15 of 15, Linux 30 of 30)	yes

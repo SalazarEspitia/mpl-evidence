@@ -1,0 +1,28 @@
+loop, procs 1, main	crashed	1000	killed over 2500 MB	2656	137
+loop, procs 1, A (PR 23)	right	579		3	0
+loop, procs 1, E (PR 34)	right	577		3	0
+loop, procs 1, option 1 (PR 35)	right	576		3	0
+live, procs 1, main	crashed	0	killed over 2500 MB	2525	137
+live, procs 1, A (PR 23)	right	1466		237	0
+live, procs 1, E (PR 34)	right	1497		237	0
+live, procs 1, option 1 (PR 35)	right	1499		237	0
+export, procs 1, main	crashed	2000	killed over 2500 MB	2758	137
+export, procs 1, A (PR 23)	right	6657		5	0
+export, procs 1, E (PR 34)	right	3331		3	0
+export, procs 1, option 1 (PR 35)	right	4066		3	0
+xheapa, procs 1, main	right	781		2179	0
+xheapa, procs 1, A (PR 23)	right	6763		27	0
+xheapa, procs 1, E (PR 34)	right	633		27	0
+xheapa, procs 1, option 1 (PR 35)	right	647		27	0
+xheapb, procs 1, main	right	809		2234	0
+xheapb, procs 1, A (PR 23)	right	6544		27	0
+xheapb, procs 1, E (PR 34)	right	599		25	0
+xheapb, procs 1, option 1 (PR 35)	right	553		21	0
+boot, procs 1, main	right	717		1634	0
+boot, procs 1, A (PR 23)	right	634		110	0
+boot, procs 1, E (PR 34)	right	641		110	0
+boot, procs 1, option 1 (PR 35)	right	636		110	0
+boot, procs 4, main	right	717		1640	0
+boot, procs 4, A (PR 23)	right	646		116	0
+boot, procs 4, E (PR 34)	right	653		116	0
+boot, procs 4, option 1 (PR 35)	right	656		116	0

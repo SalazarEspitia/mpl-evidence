@@ -1,0 +1,15 @@
+realref-cas	realref, ad12	linux-aarch64	0 right of 1; 1 crashed (compile fails: 1 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’)	-	compile fails (RefR64_cas or RefR32_cas: __sync_val_compare_and_swap on a real pointer)	yes
+realref-cas	realref32, ad12	linux-aarch64	0 right of 1; 1 crashed (compile fails: 1 error(s); first: error: operand type ‘Real32 *’ {aka ‘float *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’)	-	compile fails (RefR64_cas or RefR32_cas: __sync_val_compare_and_swap on a real pointer)	yes
+realref-cas	real-ref-cas, ad12	linux-aarch64	0 right of 1; 1 crashed (compile fails: 14 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’)	-	compile fails (RefR64_cas or RefR32_cas: __sync_val_compare_and_swap on a real pointer)	yes
+realref-cas	realrefpar, ad12	linux-aarch64	0 right of 1; 1 crashed (compile fails: 2 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’)	-	compile fails (RefR64_cas or RefR32_cas: __sync_val_compare_and_swap on a real pointer)	yes
+realref-cas	realcas, ad12	linux-aarch64	3 right of 3	0.00 s	x86-64 (GCC 15): compile fails (ArrayR64_cas, ArrayR32_cas: fork PR 47's case); aarch64 (GCC 13): right	yes
+realref-cas	realref, rr	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
+realref-cas	realref32, rr	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
+realref-cas	real-ref-cas, rr	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
+realref-cas	realrefpar, rr	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
+realref-cas	realcas, rr	linux-aarch64	3 right of 3	0.00 s	x86-64 (GCC 15): compile fails (ArrayR64_cas, ArrayR32_cas: fork PR 47's case); aarch64 (GCC 13): right	yes
+realref-cas	realref, rr47	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
+realref-cas	realref32, rr47	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
+realref-cas	real-ref-cas, rr47	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
+realref-cas	realrefpar, rr47	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
+realref-cas	realcas, rr47	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes

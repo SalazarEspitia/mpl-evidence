@@ -1,0 +1,63 @@
+group A, release: main, procs 2	right	11103		43	0
+group A, release: p52, procs 2	right	11082		43	0
+group A, release: p52nts, procs 2	right	10567		43	0
+group A, release: main, procs 4	right	10847		83	0
+group A, release: p52, procs 4	right	10472		83	0
+group A, release: p52nts, procs 4	right	10379		84	0
+group A, release: main, procs 8	crashed	1938	exit 1	38	1
+group A, release: p52, procs 8	right	10855		103	0
+group A, release: p52nts, procs 8	right	10950		123	0
+group A, release: main, procs 2	right	10556		43	0
+group A, release: p52, procs 2	right	10296		43	0
+group A, release: p52nts, procs 2	right	10688		43	0
+group A, release: main, procs 4	wrong	10569	entanglements 6623632 local-gcs 358476 pinned-bytes 1593872	83	0
+group A, release: p52, procs 4	right	10648		84	0
+group A, release: p52nts, procs 4	right	10385		83	0
+group A, release: main, procs 8	crashed	1474	SIGSEGV in pinObjectInfo < make_entangled < manage_entangled < Chunk_7	24	139
+group A, release: p52, procs 8	right	11223		84	0
+group A, release: p52nts, procs 8	right	11247		123	0
+group A, release: main, procs 2	right	10415		43	0
+group A, release: p52, procs 2	right	11063		43	0
+group A, release: p52nts, procs 2	right	10674		43	0
+group A, release: main, procs 4	wrong	10751	entanglements 6460374 local-gcs 362744 pinned-bytes 1593616	83	0
+group A, release: p52, procs 4	right	10437		63	0
+group A, release: p52nts, procs 4	right	10973		84	0
+group A, release: main, procs 8	hung	120000	killed at 120 s	47	137
+group A, release: p52, procs 8	right	11637		104	0
+group A, release: p52nts, procs 8	right	11548		103	0
+group A, release: main, procs 2	right	10821		43	0
+group A, release: p52, procs 2	right	11505		43	0
+group A, release: p52nts, procs 2	right	10890		43	0
+group A, release: main, procs 4	wrong	10445	entanglements 6522099 local-gcs 352811 pinned-bytes 1591856	64	0
+group A, release: p52, procs 4	right	10769		83	0
+group A, release: p52nts, procs 4	right	10789		83	0
+group A, release: main, procs 8	crashed	1430	SIGSEGV in pinObjectInfo < make_entangled < manage_entangled < Chunk_7	24	139
+group A, release: p52, procs 8	right	11594		103	0
+group A, release: p52nts, procs 8	right	10978		123	0
+group A, release: main, procs 2	right	10587		43	0
+group A, release: p52, procs 2	right	11127		43	0
+group A, release: p52nts, procs 2	right	10584		43	0
+group A, release: main, procs 4	crashed	4748	SIGSEGV in pinObjectInfo < make_entangled < manage_entangled < Chunk_7	43	139
+group A, release: p52, procs 4	right	11205		83	0
+group A, release: p52nts, procs 4	right	10959		84	0
+group A, release: main, procs 8	crashed	1365	SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7	26	139
+group A, release: p52, procs 8	right	11341		104	0
+group A, release: p52nts, procs 8	right	11722		143	0
+control (r in the parent's heap): main, procs 4	right	10493		85	0
+control (r in the parent's heap): p52, procs 4	right	9567		85	0
+control (r in the parent's heap): main, procs 8	right	10711		127	0
+control (r in the parent's heap): p52, procs 8	right	10401		127	0
+control (r in the parent's heap): main, procs 4	right	10580		85	0
+control (r in the parent's heap): p52, procs 4	right	9697		85	0
+control (r in the parent's heap): main, procs 8	right	10777		127	0
+control (r in the parent's heap): p52, procs 8	right	10287		148	0
+control (r in the parent's heap): main, procs 4	right	10498		85	0
+control (r in the parent's heap): p52, procs 4	right	9643		86	0
+control (r in the parent's heap): main, procs 8	right	10942		148	0
+control (r in the parent's heap): p52, procs 8	right	10405		127	0
+group A, debug runtime: main, procs 2	right	10985		21	0
+group A, debug runtime: p52, procs 2	right	11022		21	0
+group A, debug runtime: main, procs 2	right	11112		20	0
+group A, debug runtime: p52, procs 2	right	11258		20	0
+group A, debug runtime: main, procs 2	crashed	27727	SIGABRT: Assertion !hasFwdPtr(objptrToPointer(new_ptr, NULL)) failed.	4	134
+group A, debug runtime: p52, procs 2	right	11173		20	0

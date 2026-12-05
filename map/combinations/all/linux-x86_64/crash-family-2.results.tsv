@@ -1,0 +1,16 @@
+crash-family-2	ccscope: main, procs 4	linux-x86_64	18 right of 20; 2 crashed (SIGSEGV in HM_foreachPublic x2)	2.05 s	Linux: 15 right of 20 at procs 4 (A 4, C 1), 9 of 20 at procs 8 (A 11); macOS rarely: A in 19 of 400 runs, B in 2	-
+crash-family-2	classes: main, procs 4	linux-x86_64	A 2, B 0, C 0, barrier 0, other 0	-	Linux: 15 right of 20 at procs 4 (A 4, C 1), 9 of 20 at procs 8 (A 11); macOS rarely: A in 19 of 400 runs, B in 2	yes
+crash-family-2	ccscope: a, procs 4	linux-x86_64	20 right of 20	2.22 s	no crash in class A (Linux 0 in 160 runs over procs 4-32; macOS 0 in 280); C and barrier can remain	-
+crash-family-2	classes: a, procs 4	linux-x86_64	A 0, B 0, C 0, barrier 0, other 0	-	no crash in class A (Linux 0 in 160 runs over procs 4-32; macOS 0 in 280); C and barrier can remain	yes
+crash-family-2	ccscope: b, procs 4	linux-x86_64	20 right of 20	2.22 s	no crash in class B (macOS 0 in 280; B was never seen on Linux); A remains (Linux procs 4: 3 of 20)	-
+crash-family-2	classes: b, procs 4	linux-x86_64	A 0, B 0, C 0, barrier 0, other 0	-	no crash in class B (macOS 0 in 280; B was never seen on Linux); A remains (Linux procs 4: 3 of 20)	no (soft): text~^A [1-9]
+crash-family-2	ccscope: ab, procs 4	linux-x86_64	20 right of 20	2.21 s	no crash in class A or B (Linux 20 of 20 right at procs 4 and 8; macOS A 0, B 0 in 400); C remains at higher procs	-
+crash-family-2	classes: ab, procs 4	linux-x86_64	A 0, B 0, C 0, barrier 0, other 0	-	no crash in class A or B (Linux 20 of 20 right at procs 4 and 8; macOS A 0, B 0 in 400); C remains at higher procs	yes
+crash-family-2	wcspace: main, deep, procs 4	linux-x86_64	2 right of 5; 3 crashed (SIGSEGV in HM_foreachPublic x2, SIGSEGV in CC)	10.22 s	class A in some runs; Linux (procs 4, 8, 16): A in 7 of 30 runs (2, 3, 2), 10 of 30 right	-
+crash-family-2	wcspace classes: main, deep, procs 4	linux-x86_64	A 2, B 0, C 0, barrier 0, other 1	-	class A in some runs; Linux (procs 4, 8, 16): A in 7 of 30 runs (2, 3, 2), 10 of 30 right	yes
+crash-family-2	wcspace: a, deep, procs 4	linux-x86_64	5 right of 5	10.48 s	no crash in class A (Linux 0 in 30 runs at procs 4-16); other crashes remain (16 of 30 right)	-
+crash-family-2	wcspace classes: a, deep, procs 4	linux-x86_64	A 0, B 0, C 0, barrier 0, other 0	-	no crash in class A (Linux 0 in 30 runs at procs 4-16); other crashes remain (16 of 30 right)	yes
+crash-family-2	wcspace: b, deep, procs 4	linux-x86_64	5 right of 5	10.48 s	A remains (Linux: A in 4 of 30 runs at procs 4-16, 12 of 30 right)	-
+crash-family-2	wcspace classes: b, deep, procs 4	linux-x86_64	A 0, B 0, C 0, barrier 0, other 0	-	A remains (Linux: A in 4 of 30 runs at procs 4-16, 12 of 30 right)	-
+crash-family-2	wcspace: lgc, deep, procs 4	linux-x86_64	1 right of 5; 4 crashed (SIGSEGV in HM_foreachPublic x4)	10.75 s	A remains (Linux: crashes in HM_foreachPublic in 10 of 30 runs at procs 4-16, 8 of them class A; 11 of 30 right)	-
+crash-family-2	wcspace classes: lgc, deep, procs 4	linux-x86_64	A 4, B 0, C 0, barrier 0, other 0	-	A remains (Linux: crashes in HM_foreachPublic in 10 of 30 runs at procs 4-16, 8 of them class A; 11 of 30 right)	-

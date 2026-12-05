@@ -9,6 +9,9 @@ and what the fix secures for others. The proofs and models are in [`../proofs/`]
 State as of 2026-12-05. It is a summary of the folders' own notes, not a new result: where a link below and a
 folder's README disagree, the README is right.
 
+**Tested together:** [`combinations.md`](combinations.md) runs six combinations of the open fork PRs on Linux CI
+and compares what this map predicts with what happened.
+
 ## How to read it
 
 Each link is marked by how it is established:

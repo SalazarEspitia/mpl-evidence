@@ -1,0 +1,30 @@
+t269s vvec1: main, procs 8	crashed	3771	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	753	139
+t269s vvec1: fix, procs 8	right	766		750	0
+t269s vvec1: fix, procs 8	right	751		812	0
+t269s vvec1: main, procs 8	right	751		796	0
+t269s vvec1: main, procs 8	crashed	4035	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	788	139
+t269s vvec1: fix, procs 8	right	822		761	0
+t269s vvec1: fix, procs 8	right	779		765	0
+t269s vvec1: main, procs 8	crashed	3484	SIGSEGV in advanceOneField < CC_workList_pop < markLoop < CC_collectWithRoots	690	139
+t269s vvec1: main, procs 8	crashed	3867	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < forwardPinned < HM_foreachPrivate	769	139
+t269s vvec1: fix, procs 8	right	728		748	0
+t269s vtup2: main, procs 8	crashed	1121	SIGSEGV in copyStackObject < relocateObject < markAndAdd < LGC_markAndScan	185	139
+t269s vtup2: fix, procs 8	right	1265		972	0
+t269s vtup2: fix, procs 8	right	1285		967	0
+t269s vtup2: main, procs 8	crashed	3096	SIGABRT	624	134
+t269s vtup2: main, procs 8	crashed	4643	SIGABRT	850	134
+t269s vtup2: fix, procs 8	right	1439		1009	0
+t269s vtup2: fix, procs 8	right	1304		970	0
+t269s vtup2: main, procs 8	crashed	4525	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	857	139
+t269s vtup2: main, procs 8	crashed	4810	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	867	139
+t269s vtup2: fix, procs 8	right	1288		989	0
+t269s vlist: main, procs 8	right	789		809	0
+t269s vlist: fix, procs 8	right	785		810	0
+t269s vlist: fix, procs 8	right	668		761	0
+t269s vlist: main, procs 8	crashed	3663	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	754	139
+t269s vlist: main, procs 8	crashed	3518	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	720	139
+t269s vlist: fix, procs 8	right	720		803	0
+t269s vlist: fix, procs 8	right	696		769	0
+t269s vlist: main, procs 8	right	687		783	0
+t269s vlist: main, procs 8	right	726		777	0
+t269s vlist: fix, procs 8	right	753		820	0

@@ -1,0 +1,15 @@
+src-acq	group A, release: main, procs 2	linux-x86_64	2 right of 5; 3 crashed (SIGSEGV in HM_HH_rememberAtLevel, SIGSEGV in forwardHHObjptr, exit 1)	12.41 s	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: p52, procs 2	linux-x86_64	5 right of 5	13.13 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
+src-acq	group A, release: p52nts, procs 2	linux-x86_64	5 right of 5	13.32 s	right (p52 with -cc-opt -fno-tree-sink)	yes
+src-acq	group A, release: main, procs 4	linux-x86_64	0 right of 5; 2 crashed (exit 1, SIGSEGV in LGC_markAndScan); 3 wrong	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: p52, procs 4	linux-x86_64	5 right of 5	12.95 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
+src-acq	group A, release: p52nts, procs 4	linux-x86_64	5 right of 5	13.21 s	right (p52 with -cc-opt -fno-tree-sink)	yes
+src-acq	group A, release: main, procs 8	linux-x86_64	0 right of 5; 4 crashed (SIGSEGV in HM_HH_rememberAtLevel x3, exit 1); 1 wrong	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: p52, procs 8	linux-x86_64	5 right of 5	14.30 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
+src-acq	group A, release: p52nts, procs 8	linux-x86_64	5 right of 5	13.99 s	right (p52 with -cc-opt -fno-tree-sink)	yes
+src-acq	control (r in the parent's heap): main, procs 4	linux-x86_64	3 right of 3	14.64 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	control (r in the parent's heap): p52, procs 4	linux-x86_64	3 right of 3	14.85 s	right	yes
+src-acq	control (r in the parent's heap): main, procs 8	linux-x86_64	3 right of 3	16.78 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	control (r in the parent's heap): p52, procs 8	linux-x86_64	3 right of 3	16.19 s	right	yes
+src-acq	group A, debug runtime: main, procs 2	linux-x86_64	3 right of 3	14.69 s	stops at an assertion (CHUNK_MAGIC or numSuspects; Linux 4 of 4 at procs 2)	no (soft): bad>=1
+src-acq	group A, debug runtime: p52, procs 2	linux-x86_64	3 right of 3	14.52 s	right, no assertion	yes

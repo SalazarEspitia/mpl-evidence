@@ -1,0 +1,24 @@
+top-ref, main, procs 1	right	526		543	0
+top-ref, fix, procs 1	right	69		4	0
+top-ref, main, procs 1	right	523		543	0
+top-ref, fix, procs 1	right	69		4	0
+top-ref, main, procs 1	right	525		543	0
+top-ref, fix, procs 1	right	68		4	0
+top-ref, main, procs 4	right	250		570	0
+top-ref, fix, procs 4	right	93		71	0
+top-ref, main, procs 4	right	243		561	0
+top-ref, fix, procs 4	right	102		88	0
+top-ref, main, procs 4	right	249		568	0
+top-ref, fix, procs 4	right	76		15	0
+stress 300 rounds, main, procs 1	right	723		124	0
+stress 300 rounds, fix, procs 1	right	327		9	0
+stress 300 rounds, main, procs 1	right	721		124	0
+stress 300 rounds, fix, procs 1	right	328		9	0
+stress 300 rounds, main, procs 4	right	252		316	0
+stress 300 rounds, fix, procs 4	right	183		41	0
+stress 300 rounds, main, procs 4	right	242		273	0
+stress 300 rounds, fix, procs 4	right	184		42	0
+stress 200 rounds, fix, debug runtime, procs 1	hung	120000	killed at 120 s	29	137
+stress 200 rounds, fix, debug runtime, procs 1	hung	120000	killed at 120 s	28	137
+stress 200 rounds, fix, debug runtime, procs 2	hung	120000	killed at 120 s	33	137
+stress 200 rounds, fix, debug runtime, procs 2	hung	120000	killed at 120 s	31	137
