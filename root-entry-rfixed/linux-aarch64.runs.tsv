@@ -1,0 +1,116 @@
+rootentry, release: main, procs 4	right	26		27	0
+rootimm, release: main, procs 4	right	30		27	0
+rootentry, release: main, procs 4, 100 rounds	right	259		32	0
+rootimm, release: main, procs 4, 100 rounds	right	262		32	0
+rootentry, release: r56, procs 4	right	220		32	0
+rootentry, release: r56, procs 8	right	241		51	0
+rootentry, release: r56, procs 4, small Y	right	86		37	0
+rootimm, release: r56, procs 4	right	204		36	0
+rootentry, release: main, procs 4	right	32		26	0
+rootimm, release: main, procs 4	right	28		27	0
+rootentry, release: main, procs 4, 100 rounds	right	232		31	0
+rootimm, release: main, procs 4, 100 rounds	right	238		31	0
+rootentry, release: r56, procs 4	right	212		28	0
+rootentry, release: r56, procs 8	right	276		59	0
+rootentry, release: r56, procs 4, small Y	right	86		32	0
+rootimm, release: r56, procs 4	right	225		32	0
+rootentry, release: main, procs 4	right	28		32	0
+rootimm, release: main, procs 4	right	29		24	0
+rootentry, release: main, procs 4, 100 rounds	right	257		27	0
+rootimm, release: main, procs 4, 100 rounds	right	266		31	0
+rootentry, release: r56, procs 4	right	218		31	0
+rootentry, release: r56, procs 8	right	267		52	0
+rootentry, release: r56, procs 4, small Y	right	88		28	0
+rootimm, release: r56, procs 4	right	208		42	0
+rootentry, debug runtime: main, procs 4	crashed	29757	SIGABRT: Assertion 0 == chunk->numSuspects failed.	16	134
+rootentry, debug runtime: r56, procs 4	right	4758		28	0
+rootentry, debug runtime: r56, procs 8	right	6119		54	0
+rootimm, debug runtime: r56, procs 4	right	4770		29	0
+rootentry, debug runtime: main, procs 4	crashed	33260	SIGABRT: Assertion 0 == chunk->numSuspects failed.	15	134
+rootentry, debug runtime: r56, procs 4	right	4806		32	0
+rootentry, debug runtime: r56, procs 8	right	6399		53	0
+rootimm, debug runtime: r56, procs 4	right	4855		33	0
+control (no re-walk): rootentry, main, procs 4	right	129		31	0
+control (no re-walk): rootimm, main, procs 4	right	122		34	0
+control (no re-walk): rootentry, r56, procs 4	right	121		32	0
+control (no re-walk): rootimm, r56, procs 4	right	132		36	0
+stalesrc, debug runtime: main, procs 4	right	128		9	0
+stalesrc, debug runtime: r56, procs 4	right	133		10	0
+stalesrc, debug runtime: main, procs 4	right	136		9	0
+stalesrc, debug runtime: r56, procs 4	crashed	30876	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	8	134
+stalesrc, debug runtime: main, procs 4	right	130		9	0
+stalesrc, debug runtime: r56, procs 4	right	132		8	0
+stalesrc, debug runtime: main, procs 4	right	130		8	0
+stalesrc, debug runtime: r56, procs 4	right	132		10	0
+stalesrc, debug runtime: main, procs 4	right	133		8	0
+stalesrc, debug runtime: r56, procs 4	crashed	29211	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	8	134
+stalesrc, debug runtime: main, procs 4	right	131		9	0
+stalesrc, debug runtime: r56, procs 4	right	132		8	0
+stalesrc, debug runtime: main, procs 4	right	131		8	0
+stalesrc, debug runtime: r56, procs 4	right	130		9	0
+stalesrc, debug runtime: main, procs 4	right	131		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		8	0
+stalesrc, debug runtime: main, procs 4	right	134		10	0
+stalesrc, debug runtime: r56, procs 4	right	132		10	0
+stalesrc, debug runtime: main, procs 4	right	129		8	0
+stalesrc, debug runtime: r56, procs 4	right	132		10	0
+stalesrc, debug runtime: main, procs 4	right	127		11	0
+stalesrc, debug runtime: r56, procs 4	right	128		8	0
+stalesrc, debug runtime: main, procs 4	right	135		10	0
+stalesrc, debug runtime: r56, procs 4	right	133		8	0
+stalesrc, debug runtime: main, procs 4	crashed	30311	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	8	134
+stalesrc, debug runtime: r56, procs 4	right	133		9	0
+stalesrc, debug runtime: main, procs 4	right	133		9	0
+stalesrc, debug runtime: r56, procs 4	right	128		10	0
+stalesrc, debug runtime: main, procs 4	right	134		10	0
+stalesrc, debug runtime: r56, procs 4	right	128		10	0
+stalesrc, debug runtime: main, procs 4	right	128		9	0
+stalesrc, debug runtime: r56, procs 4	right	136		10	0
+stalesrc, debug runtime: main, procs 4	right	130		10	0
+stalesrc, debug runtime: r56, procs 4	right	128		9	0
+stalesrc, debug runtime: main, procs 4	right	133		8	0
+stalesrc, debug runtime: r56, procs 4	right	127		8	0
+stalesrc, debug runtime: main, procs 4	right	136		9	0
+stalesrc, debug runtime: r56, procs 4	right	136		7	0
+stalesrc, debug runtime: main, procs 4	right	135		8	0
+stalesrc, debug runtime: r56, procs 4	right	132		9	0
+stalesrc, debug runtime: main, procs 4	right	131		8	0
+stalesrc, debug runtime: r56, procs 4	crashed	28616	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	8	134
+stalesrc, debug runtime: main, procs 4	right	134		8	0
+stalesrc, debug runtime: r56, procs 4	right	131		9	0
+stalesrc, debug runtime: main, procs 4	crashed	28640	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	9	134
+stalesrc, debug runtime: r56, procs 4	right	128		9	0
+stalesrc, debug runtime: main, procs 4	right	127		9	0
+stalesrc, debug runtime: r56, procs 4	right	132		8	0
+stalesrc, debug runtime: main, procs 4	right	141		8	0
+stalesrc, debug runtime: r56, procs 4	crashed	30368	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	9	134
+stalesrc, debug runtime: main, procs 4	crashed	29051	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	8	134
+stalesrc, debug runtime: r56, procs 4	right	132		7	0
+stalesrc, debug runtime: main, procs 4	right	133		10	0
+stalesrc, debug runtime: r56, procs 4	right	137		9	0
+stalesrc, debug runtime: main, procs 4	right	127		9	0
+stalesrc, debug runtime: r56, procs 4	crashed	29053	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	9	134
+stalesrc, debug runtime: main, procs 4	right	129		9	0
+stalesrc, debug runtime: r56, procs 4	right	133		10	0
+stalesrc, debug runtime: main, procs 4	right	135		8	0
+stalesrc, debug runtime: r56, procs 4	right	133		9	0
+stalesrc, debug runtime: main, procs 4	right	132		10	0
+stalesrc, debug runtime: r56, procs 4	right	131		9	0
+stalesrc, debug runtime: main, procs 4	right	133		8	0
+stalesrc, debug runtime: r56, procs 4	right	129		9	0
+stalesrc, debug runtime: main, procs 4	crashed	29102	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	8	134
+stalesrc, debug runtime: r56, procs 4	right	136		9	0
+stalesrc, debug runtime: main, procs 4	right	131		10	0
+stalesrc, debug runtime: r56, procs 4	crashed	28909	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	8	134
+stalesrc, debug runtime: main, procs 4	right	127		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	132		10	0
+stalesrc, debug runtime: r56, procs 4	right	132		8	0
+stalesrc, debug runtime: main, procs 4	right	136		8	0
+stalesrc, debug runtime: r56, procs 4	crashed	29098	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	8	134
+stalesrc, debug runtime: main, procs 4	right	125		9	0
+stalesrc, debug runtime: r56, procs 4	right	131		8	0
+stalesrc, debug runtime: main, procs 4	right	132		8	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	129		8	0
+stalesrc, debug runtime: r56, procs 4	right	132		9	0

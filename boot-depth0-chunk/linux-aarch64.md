@@ -1,24 +1,24 @@
 ### The boot thread's depth-0 chunk: upstream main against fork PR 5
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 03:34 UTC, 520 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 14:09 UTC, 522 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| top-ref, main, procs 1 | 3 right of 3 | 0.54 s | right (5050) | yes |
+| top-ref, main, procs 1 | 3 right of 3 | 0.53 s | right (5050) | yes |
 | top-ref, fix, procs 1 | 3 right of 3 | 0.07 s | right (5050) | yes |
 | top-ref peak memory, procs 1 | main largest 543 MB, fix largest 4 MB; fix at most 64 MB: yes; main above 64 MB: yes | - | main 543-546 MB, the fix 3-4 MB (Linux, macOS) | yes |
-| top-ref, main, procs 4 | 3 right of 3 | 0.26 s | right (5050) | yes |
-| top-ref, fix, procs 4 | 3 right of 3 | 0.08 s | right (5050) | yes |
-| top-ref peak memory, procs 4 | main largest 570 MB, fix largest 43 MB; fix at most 64 MB: yes; main above 64 MB: yes | - | procs 4: main 566-572 MB (Linux), 484-494 (macOS); the fix 7-8 MB | yes |
+| top-ref, main, procs 4 | 3 right of 3 | 0.25 s | right (5050) | yes |
+| top-ref, fix, procs 4 | 3 right of 3 | 0.10 s | right (5050) | yes |
+| top-ref peak memory, procs 4 | main largest 570 MB, fix largest 84 MB; fix at most 64 MB: no; main above 64 MB: yes | - | procs 4: main 566-572 MB (Linux), 484-494 (macOS); the fix 7-8 MB | no: text~fix at most 64 MB: yes |
 | remembered downptr 0->1 lines, n 2000, procs 1 | main 2000, fix 0 | - | main 2000, fix 0 (Linux, macOS) | yes |
-| stress 300 rounds, main, procs 1 | 2 right of 2 | 0.72 s | the same as MLton (ref-300.txt) | yes |
-| stress 300 rounds, fix, procs 1 | 2 right of 2 | 0.32 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
-| stress 300 rounds, main, procs 4 | 2 right of 2 | 0.24 s | the same as MLton (ref-300.txt) | yes |
-| stress 300 rounds, fix, procs 4 | 2 right of 2 | 0.18 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
+| stress 300 rounds, main, procs 1 | 2 right of 2 | 0.75 s | the same as MLton (ref-300.txt) | yes |
+| stress 300 rounds, fix, procs 1 | 2 right of 2 | 0.33 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
+| stress 300 rounds, main, procs 4 | 2 right of 2 | 0.25 s | the same as MLton (ref-300.txt) | yes |
+| stress 300 rounds, fix, procs 4 | 2 right of 2 | 0.19 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
 | stress 200 rounds, fix, debug runtime, procs 1 | 0 right of 2; 2 hung | - | the same as MLton, no assertion (Linux: procs 1, 2, 4) | no: right=all |
 | stress 200 rounds, fix, debug runtime, procs 2 | 0 right of 2; 2 hung | - | the same as MLton, no assertion (Linux: procs 1, 2, 4) | no: right=all |
 
-Expectations (manifest.sh, finding): 11 of 13 rows match; 2 don't (2 on a hard expectation).
+Expectations (manifest.sh, finding): 10 of 13 rows match; 3 don't (3 on a hard expectation).
 
 - peak: `top-ref 100000` (a top-level ref given a fresh 100-element list 100,000 times), compiled with `-default-type int64`, 3 runs per build and procs, alternating; peak memory as lib.sh measures it. The log lines: `@mpl procs 1 log-level hh-promotion:info -- 2000`.
 - stress: the fork PR's stress test (a growing live structure at the top level, refs and arrays updated with fresh data, par phases reading it), `stress N`, against the reference output for N (ref-N.txt, MLton's, from the owner's repro/cases/fork5); 2 runs per row. A wrong result here would mean the fix lost an object it moved.

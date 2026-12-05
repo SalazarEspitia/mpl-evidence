@@ -1,15 +1,15 @@
 intinf-large-results	intinf-store, before, procs 1	linux-aarch64	0 right of 3; 3 crashed (SIGSEGV in Assignable_writeBarrier x3)	-	crashes (macOS: bus error, 0 of 3; Linux: segfault)	yes
-intinf-large-results	intinf-par, before, procs 4	linux-aarch64	0 right of 3; 3 crashed (SIGSEGV x2, SIGSEGV in forwardHHObjptr)	-	crashes (macOS: bus error, 0 of 3; Linux: segfault)	yes
+intinf-large-results	intinf-par, before, procs 4	linux-aarch64	0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x2, SIGSEGV)	-	crashes (macOS: bus error, 0 of 3; Linux: segfault)	yes
 intinf-large-results	intinf-bitops, before, procs 1	linux-aarch64	3 right of 3	0.02 s	right (macOS 3 of 3): it checks that the fix keeps the bitwise operations right (fork PR 3's first version broke them)	-
 intinf-large-results	top-shift, before, procs 1	linux-aarch64	3 right of 3	0.02 s	right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation	-
 intinf-large-results	top-shift, before, procs 4	linux-aarch64	3 right of 3	0.02 s	right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation	-
 intinf-large-results	intinf-store, after, procs 1	linux-aarch64	3 right of 3	0.15 s	right in every run	yes
-intinf-large-results	intinf-par, after, procs 4	linux-aarch64	3 right of 3	0.11 s	right in every run	yes
+intinf-large-results	intinf-par, after, procs 4	linux-aarch64	3 right of 3	0.12 s	right in every run	yes
 intinf-large-results	intinf-bitops, after, procs 1	linux-aarch64	3 right of 3	0.02 s	right in every run	yes
 intinf-large-results	top-shift, after, procs 1	linux-aarch64	3 right of 3	0.02 s	right in every run (Linux: 1 of 1 at procs 1 and 4)	yes
 intinf-large-results	top-shift, after, procs 4	linux-aarch64	3 right of 3	0.02 s	right in every run (Linux: 1 of 1 at procs 1 and 4)	yes
 intinf-large-results	intinf-store, main, procs 1	linux-aarch64	3 right of 3	0.15 s	right in every run	yes
-intinf-large-results	intinf-par, main, procs 4	linux-aarch64	3 right of 3	0.11 s	right in every run	yes
+intinf-large-results	intinf-par, main, procs 4	linux-aarch64	3 right of 3	0.12 s	right in every run	yes
 intinf-large-results	intinf-bitops, main, procs 1	linux-aarch64	3 right of 3	0.02 s	right in every run	yes
 intinf-large-results	top-shift, main, procs 1	linux-aarch64	3 right of 3	0.02 s	right in every run (Linux: 1 of 1 at procs 1 and 4)	yes
 intinf-large-results	top-shift, main, procs 4	linux-aarch64	3 right of 3	0.02 s	right in every run (Linux: 1 of 1 at procs 1 and 4)	yes

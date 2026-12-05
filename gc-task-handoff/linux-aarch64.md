@@ -1,15 +1,15 @@
 ### The GC task handed over without pinning (upstream PR 248, issue 236): before and after the merge, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 03:26 UTC, 265 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 14:08 UTC, 263 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | gc-task-pins, before | 0 right of 2; 2 hung | - | right (prints ok) | - |
-| gc-task-pins, before: pinned after the last collection | concurrent collections per run: 26819 27247; pinned after the last: 26818 27246 | - | one GC task left pinned per concurrent collection (Linux: 1,704-1,920 after the last; macOS: 7,150-14,077) | yes |
-| gc-task-pins, after | 2 right of 2 | 1.27 s | right (prints ok) | yes |
-| gc-task-pins, after: pinned after the last collection | concurrent collections per run: 2534 2559; pinned after the last: 0 0 | - | 0 pinned after every concurrent collection | yes |
-| gc-task-pins, main | 2 right of 2 | 1.20 s | right (prints ok) | yes |
-| gc-task-pins, main: pinned after the last collection | concurrent collections per run: 2393 2405; pinned after the last: 0 0 | - | 0 pinned after every concurrent collection | yes |
+| gc-task-pins, before: pinned after the last collection | concurrent collections per run: 26553 27005; pinned after the last: 26551 27004 | - | one GC task left pinned per concurrent collection (Linux: 1,704-1,920 after the last; macOS: 7,150-14,077) | yes |
+| gc-task-pins, after | 2 right of 2 | 1.26 s | right (prints ok) | yes |
+| gc-task-pins, after: pinned after the last collection | concurrent collections per run: 2525 2520; pinned after the last: 0 0 | - | 0 pinned after every concurrent collection | yes |
+| gc-task-pins, main | 2 right of 2 | 1.18 s | right (prints ok) | yes |
+| gc-task-pins, main: pinned after the last collection | concurrent collections per run: 2349 2366; pinned after the last: 0 0 | - | 0 pinned after every concurrent collection | yes |
 
 Expectations (manifest.sh, guard): 5 of 5 rows match.
 
@@ -20,5 +20,5 @@ Builds:
 - `up-1943`: `upstream main 194301ef5 (before PR 248)` (up:194301ef5260b7585e758707e1dec9a2cb865c15), tree eb3a2436f, built by common/build.sh (fresh)
 - `up-f1d7`: `upstream main f1d78f463 (PR 248's merge; before PR 245)` (up:f1d78f463634d9fe9b0f11e43688e2ed31ccb24e), tree 6a89bec6a, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 122; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 121; each run's in runs.tsv.
 

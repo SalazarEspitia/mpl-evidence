@@ -1,10 +1,10 @@
 ### refFlatten and compareAndSwap (issue 268): upstream main against fork PR 37
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 03:31 UTC, 139 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 14:10 UTC, 146 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| issue 268's program, refFlatten off (the reference) | 1 right of 1 | 0.00 s | compiles and prints 0 | yes |
+| issue 268's program, refFlatten off (the reference) | 1 right of 1 | 0.01 s | compiles and prints 0 | yes |
 | issue 268's program, main | 0 right of 1; 1 crashed (compile fails: TypeError (SSA2)) | - | compile fails: TypeError (SSA2) (Linux and macOS) | yes |
 | issue 268's program, fix | 1 right of 1 | 0.00 s | right: prints 0, as with refFlatten off | yes |
 | variants, refFlatten off (the reference) | 12 right of 12 | 0.00 s | 12 of 12 compile and run | yes |

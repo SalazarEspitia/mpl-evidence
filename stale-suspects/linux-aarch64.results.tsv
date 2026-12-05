@@ -1,27 +1,27 @@
-stale-suspects	msvspots: base, procs 2	linux-aarch64	8 right of 10; 2 crashed (SIGSEGV in CC_tryUnpinOrKeepPinned x2)	8.38 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	yes
-stale-suspects	msvspots: weak, procs 2	linux-aarch64	10 right of 10	7.88 s	all right (80 of 80 on that machine)	yes
-stale-suspects	msvspots: base, procs 4	linux-aarch64	6 right of 10; 4 crashed (SIGSEGV in clear_suspect, SIGSEGV in Chunk_3 x2, SIGSEGV in CC_tryUnpinOrKeepPinned)	3.73 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	yes
-stale-suspects	msvspots: weak, procs 4	linux-aarch64	10 right of 10	3.72 s	all right (80 of 80 on that machine)	yes
-stale-suspects	msvspots: base, procs 4, frequent collections	linux-aarch64	5 right of 10; 5 crashed (SIGSEGV in saveNoForward, SIGSEGV in Chunk_3, SIGSEGV in clear_suspect, SIGSEGV in CC_tryUnpinOrKeepPinned, SIGSEGV)	8.57 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	yes
-stale-suspects	msvspots: weak, procs 4, frequent collections	linux-aarch64	10 right of 10	8.32 s	all right (80 of 80 on that machine)	yes
-stale-suspects	parallel clear: base, plain, procs 1, early collections	linux-aarch64	5 right of 5	4.71 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, plain, procs 1, early collections	linux-aarch64	5 right of 5	4.97 s	all right	yes
-stale-suspects	parallel clear: base, plain, procs 2	linux-aarch64	3 right of 5; 2 crashed (SIGSEGV in Assignable_writeBarrier x2)	3.98 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, plain, procs 2	linux-aarch64	5 right of 5	4.36 s	all right	yes
-stale-suspects	parallel clear: base, plain, procs 4	linux-aarch64	4 right of 5; 1 crashed (SIGSEGV in Assignable_writeBarrier)	3.94 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, plain, procs 4	linux-aarch64	5 right of 5	4.36 s	all right	yes
-stale-suspects	parallel clear: base, half, procs 1, early collections	linux-aarch64	5 right of 5	4.77 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, half, procs 1, early collections	linux-aarch64	5 right of 5	5.08 s	all right	yes
-stale-suspects	parallel clear: base, half, procs 2	linux-aarch64	1 right of 5; 4 crashed (SIGSEGV in Assignable_writeBarrier x4)	4.08 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, half, procs 2	linux-aarch64	5 right of 5	4.48 s	all right	yes
-stale-suspects	parallel clear: base, tree, procs 4	linux-aarch64	5 right of 5	0.79 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, tree, procs 4	linux-aarch64	5 right of 5	0.92 s	all right	yes
-stale-suspects	parallel clear: base, big, procs 2	linux-aarch64	5 right of 5	4.75 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, big, procs 2	linux-aarch64	5 right of 5	4.79 s	all right	yes
-stale-suspects	parallel clear: stale entries weak cells met and dropped, all runs	linux-aarch64	2473195 pointing into freed chunks, 0 at forwarded objects	-	above 0: each is a write the base makes into freed or moved memory (about 200,000 in one plain run at 2 processors)	yes
-stale-suspects	heap placement: default	linux-aarch64	7 right of 15; 8 crashed (SIGSEGV in CC_tryUnpinOrKeepPinned x4, SIGSEGV in saveNoForward x2, SIGSEGV in clear_suspect, SIGSEGV in Chunk_3)	3.76 s	Linux: in between (24 of 50 right on our 16-core (32-thread) x86-64 machine); macOS: right (5 of 5)	-
-stale-suspects	heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	linux-aarch64	15 right of 15	3.77 s	all right (Linux 50 of 50, macOS 5 of 5)	yes
-stale-suspects	heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	linux-aarch64	1 right of 15; 14 crashed (SIGSEGV in CC_tryUnpinOrKeepPinned x7, SIGSEGV in Chunk_3 x5, SIGSEGV in saveNoForward, SIGSEGV in clear_suspect)	3.63 s	crashes in most runs (Linux 4 of 50 right, macOS 2 of 5)	yes
-stale-suspects	wcspace: main, deep, procs 4	linux-aarch64	1 right of 5; 4 crashed (SIGSEGV in HM_foreachPublic x2, SIGSEGV in 3:, SIGSEGV in localFreeBlocks)	10.70 s	crashes in some runs; Linux: 18 of 30 (crashes mostly at 0x18 in HM_foreachPublic) right; macOS: wrong results too (bad N, Subscript), as on every build there	yes
-stale-suspects	wcspace: base, deep, procs 4	linux-aarch64	4 right of 5; 1 crashed (SIGSEGV in 5:)	10.90 s	mostly right at procs 4, crashes in some runs at 8 and more; Linux: 9 of 10 right	-
-stale-suspects	wcspace: weak, deep, procs 4	linux-aarch64	4 right of 5; 1 crashed (SIGSEGV in localFreeBlocks)	10.79 s	right, but for a rare crash (localFreeBlocks); Linux: 19 of 20 right	yes
+stale-suspects	msvspots: base, procs 2	linux-aarch64	4 right of 10; 6 crashed (SIGSEGV in Chunk_3 x3, SIGSEGV in CC_tryUnpinOrKeepPinned x3)	6.26 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	yes
+stale-suspects	msvspots: weak, procs 2	linux-aarch64	10 right of 10	6.21 s	all right (80 of 80 on that machine)	yes
+stale-suspects	msvspots: base, procs 4	linux-aarch64	6 right of 10; 4 crashed (SIGSEGV in saveNoForward, SIGSEGV in Chunk_3 x3)	2.83 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	yes
+stale-suspects	msvspots: weak, procs 4	linux-aarch64	10 right of 10	2.82 s	all right (80 of 80 on that machine)	yes
+stale-suspects	msvspots: base, procs 4, frequent collections	linux-aarch64	5 right of 10; 5 crashed (SIGSEGV in clear_suspect x3, SIGSEGV in Chunk_3 x2)	6.88 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	yes
+stale-suspects	msvspots: weak, procs 4, frequent collections	linux-aarch64	10 right of 10	6.77 s	all right (80 of 80 on that machine)	yes
+stale-suspects	parallel clear: base, plain, procs 1, early collections	linux-aarch64	5 right of 5	4.18 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: weak, plain, procs 1, early collections	linux-aarch64	5 right of 5	4.52 s	all right	yes
+stale-suspects	parallel clear: base, plain, procs 2	linux-aarch64	5 right of 5	3.71 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: weak, plain, procs 2	linux-aarch64	5 right of 5	3.97 s	all right	yes
+stale-suspects	parallel clear: base, plain, procs 4	linux-aarch64	4 right of 5; 1 crashed (SIGSEGV in Assignable_writeBarrier)	3.72 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: weak, plain, procs 4	linux-aarch64	5 right of 5	4.02 s	all right	yes
+stale-suspects	parallel clear: base, half, procs 1, early collections	linux-aarch64	5 right of 5	4.26 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: weak, half, procs 1, early collections	linux-aarch64	5 right of 5	4.57 s	all right	yes
+stale-suspects	parallel clear: base, half, procs 2	linux-aarch64	2 right of 5; 3 crashed (SIGSEGV in Assignable_writeBarrier x3)	3.81 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: weak, half, procs 2	linux-aarch64	5 right of 5	4.35 s	all right	yes
+stale-suspects	parallel clear: base, tree, procs 4	linux-aarch64	5 right of 5	0.65 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: weak, tree, procs 4	linux-aarch64	5 right of 5	0.77 s	all right	yes
+stale-suspects	parallel clear: base, big, procs 2	linux-aarch64	5 right of 5	3.92 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: weak, big, procs 2	linux-aarch64	5 right of 5	3.98 s	all right	yes
+stale-suspects	parallel clear: stale entries weak cells met and dropped, all runs	linux-aarch64	1709010 pointing into freed chunks, 0 at forwarded objects	-	above 0: each is a write the base makes into freed or moved memory (about 200,000 in one plain run at 2 processors)	yes
+stale-suspects	heap placement: default	linux-aarch64	7 right of 15; 8 crashed (SIGSEGV in Chunk_3 x2, SIGSEGV in clear_suspect x3, SIGSEGV in CC_tryUnpinOrKeepPinned x3)	2.81 s	Linux: in between (24 of 50 right on our 16-core (32-thread) x86-64 machine); macOS: right (5 of 5)	-
+stale-suspects	heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	linux-aarch64	15 right of 15	2.82 s	all right (Linux 50 of 50, macOS 5 of 5)	yes
+stale-suspects	heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	linux-aarch64	0 right of 15; 15 crashed (SIGSEGV in Chunk_3 x6, SIGSEGV in CC_tryUnpinOrKeepPinned x7, SIGSEGV in clear_suspect, SIGSEGV in saveNoForward)	-	crashes in most runs (Linux 4 of 50 right, macOS 2 of 5)	yes
+stale-suspects	wcspace: main, deep, procs 4	linux-aarch64	2 right of 5; 3 crashed (SIGSEGV in forwardHHObjptr, SIGSEGV in HM_foreachPublic x2)	8.20 s	crashes in some runs; Linux: 18 of 30 (crashes mostly at 0x18 in HM_foreachPublic) right; macOS: wrong results too (bad N, Subscript), as on every build there	yes
+stale-suspects	wcspace: base, deep, procs 4	linux-aarch64	4 right of 5; 1 crashed (SIGSEGV in localFreeBlocks)	8.53 s	mostly right at procs 4, crashes in some runs at 8 and more; Linux: 9 of 10 right	-
+stale-suspects	wcspace: weak, deep, procs 4	linux-aarch64	3 right of 5; 2 crashed (SIGSEGV in CC, SIGSEGV in localFreeBlocks)	8.52 s	right, but for a rare crash (localFreeBlocks); Linux: 19 of 20 right	no (soft): bad<=1
