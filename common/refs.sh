@@ -220,6 +220,14 @@ ev_def dfold dd72517fa547c212719acbefdb434a8b77f0e5b4 \
   "fork:617a1228cfbda809b85cd33dbe40284683186b1c + fork:882eaddf80b0312d3584b76a777c78a27aea971f" \
   "fork PR 57 + probe-f1-delay (test only)"
 
+# --- findings/rb-fastpath/: the read barrier fast path's acquire field load (fork PR 58, fix-rb-fastpath-acquire
+#     d5ba2d9c3, two commits on ad125186b) against upstream main ad125186b (ad12, above), and fork PR 52 (p52,
+#     above) with and without it for issue 287's program, pinned (2026-12-05)
+ev_def rbf 85423f2d63417cb95242040af219c47da6bac06e "fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" "fix-rb-fastpath-acquire (fork PR 58, on ad125186b)"
+ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
+  "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
+  "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
