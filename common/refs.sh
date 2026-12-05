@@ -228,6 +228,20 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-combo-acq, not for merging): the combination combo-acq of open fork PRs
+#     51 52 54 57 59
+#     (fork branch combo-acq, 47e00d9a9, made by repro/combo-merge.py in mpl-gc), and every finding's fix
+#     build whose fork PRs are all in it, redefined as the same commit (the last definition counts)
+ev_def combo a332ad9d5edf0949a2c8e56335d61300cf2eb6fe "fork:47e00d9a9e47d309ee31380b01408535091d1d19" "combo-acq: fork PRs 51 52 54 57 59 (temporary)"
+ev_def lcw a332ad9d5edf0949a2c8e56335d61300cf2eb6fe "fork:47e00d9a9e47d309ee31380b01408535091d1d19" "combo-acq in place of lcw (temporary)"
+ev_def p52 a332ad9d5edf0949a2c8e56335d61300cf2eb6fe "fork:47e00d9a9e47d309ee31380b01408535091d1d19" "combo-acq in place of p52 (temporary)"
+ev_def hdr a332ad9d5edf0949a2c8e56335d61300cf2eb6fe "fork:47e00d9a9e47d309ee31380b01408535091d1d19" "combo-acq in place of hdr (temporary)"
+ev_def hdr52 a332ad9d5edf0949a2c8e56335d61300cf2eb6fe "fork:47e00d9a9e47d309ee31380b01408535091d1d19" "combo-acq in place of hdr52 (temporary)"
+ev_def f57 a332ad9d5edf0949a2c8e56335d61300cf2eb6fe "fork:47e00d9a9e47d309ee31380b01408535091d1d19" "combo-acq in place of f57 (temporary)"
+ev_def rbf a332ad9d5edf0949a2c8e56335d61300cf2eb6fe "fork:47e00d9a9e47d309ee31380b01408535091d1d19" "combo-acq in place of rbf (temporary)"
+ev_def p52rbf a332ad9d5edf0949a2c8e56335d61300cf2eb6fe "fork:47e00d9a9e47d309ee31380b01408535091d1d19" "combo-acq in place of p52rbf (temporary)"
+EV_COMBO_NOTE="TEMPORARY (branch tmp-combo-acq): the builds lcw p52 hdr hdr52 f57 rbf p52rbf are all the combination combo-acq (47e00d9a9: fork PRs 51 52 54 57 59, on upstream main ad125186b), not the PR alone that this folder's other notes describe."
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
