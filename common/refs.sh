@@ -228,6 +228,14 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-rbrel, not for merging): rbf and p52rbf redefined as option B, fix-rb-fastpath-release
+#     9b58083d4 (fork PR 58's d5ba2d9c3 + the write barrier's release store of the field, Assignable_writeBarrierStore),
+#     so that findings/rb-fastpath/ and tmp/rbrel-suite/ run it in place of fork PR 58 (the last definition counts)
+ev_def rbf 8abdb26fa8b78a5dafc89e9c214f609fdde43389 "fork:9b58083d4dd3d67852ee58a864b4ad0acad18bbe" "fix-rb-fastpath-release 9b58083d4 (option B, temporary: fork PR 58 + the release store)"
+ev_def p52rbf f93c39e7d1293bf3a72c5a1d22dca7f7bd0c854b \
+  "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:9b58083d4dd3d67852ee58a864b4ad0acad18bbe" \
+  "fix-src-acq-window + fix-rb-fastpath-release (fork PR 52 + option B, temporary)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi

@@ -378,5 +378,5 @@ if part 287; then
   EV_TLIMIT=120
 fi
 
-ev_note "Builds: main = upstream ad125186b; fix = fix-rb-fastpath-acquire d5ba2d9c3 (fork PR 58, on ad125186b): the fast path's field load is an acquire load (CPointer_loadObjptrAcquire in C; ldar in vibe-arm64; a plain mov in vibe-amd64); p52 = fix-src-acq-window 26ac51fac (fork PR 52); p52+fix = p52 with d5ba2d9c3 merged in."
+ev_note "Builds (TEMPORARY, branch tmp-rbrel): main = upstream ad125186b; fix = option B, fix-rb-fastpath-release 9b58083d4 (fork PR 58's d5ba2d9c3, the fast path's acquire field load, + the write barrier's release store of the field, Assignable_writeBarrierStore); p52 = fix-src-acq-window 26ac51fac (fork PR 52); p52+fix = p52 with 9b58083d4 merged in."
 ev_finish
