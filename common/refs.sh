@@ -228,6 +228,26 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-combo-g1a, not for merging): the combination combo-g1a of open fork PRs
+#     38 43 45 46 50 52 54 55 56 57 58
+#     (fork branch combo-g1a, 426ace55e, made by repro/combo-merge.py in mpl-gc), and every finding's fix
+#     build whose fork PRs are all in it, redefined as the same commit (the last definition counts)
+ev_def combo 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a: fork PRs 38 43 45 46 50 52 54 55 56 57 58 (temporary)"
+ev_def mes 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of mes (temporary)"
+ev_def lcw 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of lcw (temporary)"
+ev_def pin 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of pin (temporary)"
+ev_def cap 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of cap (temporary)"
+ev_def w286 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of w286 (temporary)"
+ev_def p52 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of p52 (temporary)"
+ev_def hdr 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of hdr (temporary)"
+ev_def hdr52 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of hdr52 (temporary)"
+ev_def w55 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of w55 (temporary)"
+ev_def r56 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of r56 (temporary)"
+ev_def f57 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of f57 (temporary)"
+ev_def rbf 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of rbf (temporary)"
+ev_def p52rbf 47e7ab2cd72a607d6ba215dcd75a2256a84e84fc "fork:426ace55e6ffe3006755c092d8a83a380df56596" "combo-g1a in place of p52rbf (temporary)"
+EV_COMBO_NOTE="TEMPORARY (branch tmp-combo-g1a): the builds mes lcw pin cap w286 p52 hdr hdr52 w55 r56 f57 rbf p52rbf are all the combination combo-g1a (426ace55e: fork PRs 38 43 45 46 50 52 54 55 56 57 58, on upstream main ad125186b), not the PR alone that this folder's other notes describe."
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
