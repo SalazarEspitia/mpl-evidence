@@ -1,0 +1,16 @@
+src-main: ad125186b (ad125186b0d759956577a3525c307dd9509d529d)
+src-fix: 852739f23 (852739f235ae9c676c69b8e02e66406e3d963e93)
+src-c11: de2904754 (de290475454b2f146e8f7fdfffb276812d3e1cad)
+src-ctl-skipcheck: src-main with:
+    -  if (UNPACK_EPOCH(otherann) == globalEpoch || UNPACK_QBIT(otherann))
+    +  if (1 || UNPACK_EPOCH(otherann) == globalEpoch || UNPACK_QBIT(otherann))
+src-ctl-twobags: src-main with:
+    -  int limboIdx = (ebr->local[mypid].limboIdx + 1) % 3;
+    +  int limboIdx = (ebr->local[mypid].limboIdx + 1) % 2;
+src-ctl-sc: src-main with:
+    -  return ebr->announce[ANNOUNCEMENT_PADDING * pid];
+    +  return __atomic_load_n(&(ebr->announce[ANNOUNCEMENT_PADDING * pid]), __ATOMIC_SEQ_CST);
+    -  ebr->announce[ANNOUNCEMENT_PADDING * pid] = ann;
+    +  __atomic_store_n(&(ebr->announce[ANNOUNCEMENT_PADDING * pid]), ann, __ATOMIC_SEQ_CST); __atomic_thread_fence(__ATOMIC_SEQ_CST);
+    -  size_t globalEpoch = ebr->epoch;
+    +  __atomic_thread_fence(__ATOMIC_SEQ_CST); size_t globalEpoch = __atomic_load_n(&(ebr->epoch), __ATOMIC_SEQ_CST);

@@ -1,0 +1,12 @@
+== main arm64
+	casal	x9, x8, [x19]
+== main x86_64
+	lock		cmpxchgq	%rcx, (%r14)
+== fix arm64
+	ldapr	x21, [x1]
+	casal	x9, x8, [x19]
+	stlr	x9, [x8]
+	dmb	ish
+== fix x86_64
+	lock		cmpxchgq	%rcx, (%r14)
+	lock		orl	$0, -64(%rsp)
