@@ -1,0 +1,276 @@
+w-main                       expect=err VIOLATION as-expected states=941      final=0      Q: chunk ('pre1', 0) not fishy, scanned to 0 of 1
+      shortest schedule (15 steps):
+        writer0(e1)    S84 load list.last
+        writer0(e1)    S90 load frontier
+        writer1(e2)    S84 load list.last
+        walker         W142 load list.first
+        walker         W155 load list.first
+        walker         W165 load frontier of ('pre1', 0)
+        writer0(e1)    S98 CAS frontier
+        writer1(e2)    S90 load frontier
+        writer1(e2)    A24 load list.last
+        writer1(e2)    A54 load list.last
+        writer1(e2)    A55 lock
+        writer1(e2)    A56 read list.last, list.first
+        writer1(e2)    A61 store last.next
+        walker         W load retire of ('pre1', 0) (main :137)
+        walker         W load next of ('pre1', 0) (main :137)
+w-main-noq                   expect=err VIOLATION as-expected states=2910     final=0      P: entries [1] were published and reachable when the last pass began, not visited
+      shortest schedule (27 steps):
+        writer0(e1)    S84 load list.last
+        writer0(e1)    S90 load frontier
+        writer1(e2)    S84 load list.last
+        walker         W142 load list.first
+        walker         W155 load list.first
+        walker         W165 load frontier of ('pre1', 0)
+        writer0(e1)    S98 CAS frontier
+        writer0(e1)    S109 store object (publish)
+        writer1(e2)    S90 load frontier
+        writer1(e2)    A24 load list.last
+        writer1(e2)    A54 load list.last
+        writer1(e2)    A55 lock
+        writer1(e2)    A56 read list.last, list.first
+        writer1(e2)    A61 store last.next
+        writer1(e2)    A63 store list.last
+        writer1(e2)    A66 unlock
+        walker         W load retire of ('pre1', 0) (main :137)
+        walker         W load next of ('pre1', 0) (main :137)
+        walker         W190 load next of ('pre1', 0)
+        walker         W165 load frontier of ('w1', 0)
+        walker         W load retire of ('w1', 0) (main :137)
+        walker         W load next of ('w1', 0) (main :137)
+        walker         W190 load next of ('w1', 0)
+        walker         F pass begins
+        walker         F113 load frontier of ('w1', 0)
+        walker         F121 load frontier of ('w1', 0)
+        walker         W193 CC_getLastChunk
+w-main-claimed-noq           expect=err VIOLATION as-expected states=2181     final=2      P: entries [1] were published and reachable when the last pass began, not visited
+      shortest schedule (28 steps):
+        writer0(e1)    S84 load list.last
+        writer0(e1)    S90 load frontier
+        writer0(e1)    S98 CAS frontier
+        writer1(e2)    S84 load list.last
+        writer1(e2)    S90 load frontier
+        writer1(e2)    A24 load list.last
+        writer1(e2)    A54 load list.last
+        writer1(e2)    A55 lock
+        writer1(e2)    A56 read list.last, list.first
+        writer1(e2)    A61 store last.next
+        writer1(e2)    A63 store list.last
+        writer1(e2)    A66 unlock
+        walker         W142 load list.first
+        walker         W155 load list.first
+        walker         W165 load frontier of ('pre1', 0)
+        walker         W166 load object ('pre1', 0)[0]
+        writer0(e1)    S109 store object (publish)
+        walker         W load retire of ('pre1', 0) (main :137)
+        walker         W load next of ('pre1', 0) (main :137)
+        walker         W190 load next of ('pre1', 0)
+        walker         W165 load frontier of ('w1', 0)
+        walker         W load retire of ('w1', 0) (main :137)
+        walker         W load next of ('w1', 0) (main :137)
+        walker         W190 load next of ('w1', 0)
+        walker         F pass begins
+        walker         F113 load frontier of ('w1', 0)
+        walker         F121 load frontier of ('w1', 0)
+        walker         W193 CC_getLastChunk
+w-fix-no-c3                  expect=err VIOLATION as-expected states=946      final=0      Q: chunk ('pre1', 0) not fishy, scanned to 0 of 1
+      shortest schedule (15 steps):
+        writer0(e1)    S84 load list.last
+        writer0(e1)    S90 load frontier
+        writer1(e2)    S84 load list.last
+        walker         W142 load list.first
+        walker         W155 load list.first
+        walker         W165 load frontier of ('pre1', 0)
+        writer0(e1)    S98 CAS frontier
+        writer1(e2)    S90 load frontier
+        writer1(e2)    A24 load list.last
+        writer1(e2)    A54 load list.last
+        writer1(e2)    A55 lock
+        writer1(e2)    A56 read list.last, list.first
+        writer1(e2)    A61 store last.next
+        walker         W181 load next of ('pre1', 0)
+        walker         W182 load retire of ('pre1', 0)
+w-fix-no-c3-noq              expect=err VIOLATION as-expected states=2758     final=0      P: entries [1] were published and reachable when the last pass began, not visited
+      shortest schedule (26 steps):
+        writer0(e1)    S84 load list.last
+        writer0(e1)    S90 load frontier
+        writer1(e2)    S84 load list.last
+        walker         W142 load list.first
+        walker         W155 load list.first
+        walker         W165 load frontier of ('pre1', 0)
+        writer0(e1)    S98 CAS frontier
+        writer0(e1)    S109 store object (publish)
+        writer1(e2)    S90 load frontier
+        writer1(e2)    A24 load list.last
+        writer1(e2)    A54 load list.last
+        writer1(e2)    A55 lock
+        writer1(e2)    A56 read list.last, list.first
+        writer1(e2)    A61 store last.next
+        writer1(e2)    A63 store list.last
+        writer1(e2)    A66 unlock
+        walker         W181 load next of ('pre1', 0)
+        walker         W182 load retire of ('pre1', 0)
+        walker         W190 load next of ('pre1', 0)
+        walker         W165 load frontier of ('w1', 0)
+        walker         W181 load next of ('w1', 0)
+        walker         W190 load next of ('w1', 0)
+        walker         F pass begins
+        walker         F113 load frontier of ('w1', 0)
+        walker         F121 load frontier of ('w1', 0)
+        walker         W193 CC_getLastChunk
+w-fix                        expect=ok  ok        as-expected states=3664     final=2      
+w-fix-notail                 expect=ok  ok        as-expected states=2956     final=2      
+w-fix-empty                  expect=ok  ok        as-expected states=16144    final=8      
+w-fix-pre1-cap2              expect=ok  ok        as-expected states=3829     final=2      
+w-fix-nw3                    expect=ok  ok        as-expected states=596820   final=24     
+w-fix-nw3-cap2               expect=ok  ok        as-expected states=47178    final=6      
+w-fix-empty-nw3              expect=ok  INCOMPLETE incomplete  states=3000001  final=204    stopped at 3000000 states (WALK_MAXSTATES); no violation up to depth 47
+w-fix-pre1-cap2-nw3          expect=ok  ok        as-expected states=285897   final=24     
+j-main                       expect=err VIOLATION as-expected states=396      final=0      Q: chunk ('pre1', 0) not fishy, scanned to 1 of 2
+      shortest schedule (12 steps):
+        joiner         J211 lock list2
+        joiner         J212-215 take list2
+        joiner         J216 unlock list2
+        joiner         J223 lock list1
+        joiner         J224 read list1.last
+        joiner         J store l1.next (main :211)
+        walker         W142 load list.first
+        walker         W155 load list.first
+        walker         W165 load frontier of ('pre1', 0)
+        walker         W166 load object ('pre1', 0)[0]
+        walker         W load retire of ('pre1', 0) (main :137)
+        walker         W load next of ('pre1', 0) (main :137)
+j-main-noqr                  expect=err VIOLATION as-expected states=2244     final=2      P: entries [3] were published and reachable when the last pass began, not visited
+      shortest schedule (29 steps):
+        writer0(e3)    S84 load list.last
+        writer0(e3)    S90 load frontier
+        joiner         J211 lock list2
+        joiner         J212-215 take list2
+        joiner         J216 unlock list2
+        joiner         J223 lock list1
+        joiner         J224 read list1.last
+        joiner         J store l1.next (main :211)
+        walker         W142 load list.first
+        walker         W155 load list.first
+        walker         W165 load frontier of ('pre1', 0)
+        writer0(e3)    S98 CAS frontier
+        writer0(e3)    S109 store object (publish)
+        walker         W166 load object ('pre1', 0)[0]
+        walker         W load retire of ('pre1', 0) (main :137)
+        joiner         J store l1.retire (main :212)
+        joiner         J232 store list1.last
+        joiner         J234 unlock list1
+        walker         W load next of ('pre1', 0) (main :137)
+        walker         W190 load next of ('pre1', 0)
+        walker         W165 load frontier of ('pre2', 0)
+        walker         W166 load object ('pre2', 0)[0]
+        walker         W load retire of ('pre2', 0) (main :137)
+        walker         W load next of ('pre2', 0) (main :137)
+        walker         W190 load next of ('pre2', 0)
+        walker         F pass begins
+        walker         F113 load frontier of ('pre2', 0)
+        walker         F121 load frontier of ('pre2', 0)
+        walker         W193 CC_getLastChunk
+j-main-nowriter-noqr         expect=ok  ok        as-expected states=235      final=1      
+j-fix                        expect=ok  ok        as-expected states=1755     final=2      
+j-fix-notail                 expect=ok  ok        as-expected states=1508     final=2      
+j-fix-ret-first              expect=err VIOLATION as-expected states=581      final=0      Q: chunk ('pre1', 0) not fishy, scanned to 1 of 2
+      shortest schedule (14 steps):
+        joiner         J211 lock list2
+        joiner         J212-215 take list2
+        joiner         J216 unlock list2
+        joiner         J223 lock list1
+        joiner         J224 read list1.last
+        walker         W142 load list.first
+        walker         W155 load list.first
+        walker         W165 load frontier of ('pre1', 0)
+        walker         W166 load object ('pre1', 0)[0]
+        walker         W load retire of ('pre1', 0) (main :137)
+        joiner         J229 store l1.retire
+        joiner         J230 store l1.next
+        walker         W load next of ('pre1', 0) (main :137)
+        walker         W183 load frontier of ('pre1', 0)
+j-fix-ret-first-noqr         expect=err VIOLATION as-expected states=2140     final=2      P: entries [3] were published and reachable when the last pass began, not visited
+      shortest schedule (30 steps):
+        writer0(e3)    S84 load list.last
+        writer0(e3)    S90 load frontier
+        joiner         J211 lock list2
+        joiner         J212-215 take list2
+        joiner         J216 unlock list2
+        joiner         J223 lock list1
+        joiner         J224 read list1.last
+        walker         W142 load list.first
+        walker         W155 load list.first
+        walker         W165 load frontier of ('pre1', 0)
+        walker         W166 load object ('pre1', 0)[0]
+        walker         W load retire of ('pre1', 0) (main :137)
+        joiner         J229 store l1.retire
+        joiner         J230 store l1.next
+        joiner         J232 store list1.last
+        joiner         J234 unlock list1
+        walker         W load next of ('pre1', 0) (main :137)
+        walker         W183 load frontier of ('pre1', 0)
+        writer0(e3)    S98 CAS frontier
+        writer0(e3)    S109 store object (publish)
+        walker         W190 load next of ('pre1', 0)
+        walker         W165 load frontier of ('pre2', 0)
+        walker         W166 load object ('pre2', 0)[0]
+        walker         W load retire of ('pre2', 0) (main :137)
+        walker         W load next of ('pre2', 0) (main :137)
+        walker         W190 load next of ('pre2', 0)
+        walker         F pass begins
+        walker         F113 load frontier of ('pre2', 0)
+        walker         F121 load frontier of ('pre2', 0)
+        walker         W193 CC_getLastChunk
+j-fix-next-first             expect=err VIOLATION as-expected states=489      final=0      Q: chunk ('pre1', 0) not fishy, scanned to 1 of 2
+      shortest schedule (13 steps):
+        joiner         J211 lock list2
+        joiner         J212-215 take list2
+        joiner         J216 unlock list2
+        joiner         J223 lock list1
+        joiner         J224 read list1.last
+        joiner         J store l1.next (main :211)
+        walker         W142 load list.first
+        walker         W155 load list.first
+        walker         W165 load frontier of ('pre1', 0)
+        walker         W166 load object ('pre1', 0)[0]
+        walker         W181 load next of ('pre1', 0)
+        walker         W182 load retire of ('pre1', 0)
+        walker         W183 load frontier of ('pre1', 0)
+j-fix-next-first-noqr        expect=err VIOLATION as-expected states=2169     final=2      P: entries [3] were published and reachable when the last pass began, not visited
+      shortest schedule (29 steps):
+        writer0(e3)    S84 load list.last
+        writer0(e3)    S90 load frontier
+        joiner         J211 lock list2
+        joiner         J212-215 take list2
+        joiner         J216 unlock list2
+        joiner         J223 lock list1
+        joiner         J224 read list1.last
+        joiner         J store l1.next (main :211)
+        walker         W142 load list.first
+        walker         W155 load list.first
+        walker         W165 load frontier of ('pre1', 0)
+        walker         W166 load object ('pre1', 0)[0]
+        walker         W181 load next of ('pre1', 0)
+        walker         W182 load retire of ('pre1', 0)
+        joiner         J store l1.retire (main :212)
+        joiner         J232 store list1.last
+        joiner         J234 unlock list1
+        walker         W183 load frontier of ('pre1', 0)
+        writer0(e3)    S98 CAS frontier
+        writer0(e3)    S109 store object (publish)
+        walker         W190 load next of ('pre1', 0)
+        walker         W165 load frontier of ('pre2', 0)
+        walker         W166 load object ('pre2', 0)[0]
+        walker         W181 load next of ('pre2', 0)
+        walker         W190 load next of ('pre2', 0)
+        walker         F pass begins
+        walker         F113 load frontier of ('pre2', 0)
+        walker         F121 load frontier of ('pre2', 0)
+        walker         W193 CC_getLastChunk
+j-fix-nw2                    expect=ok  ok        as-expected states=87289    final=10     
+j-fix-cap1                   expect=ok  INCOMPLETE incomplete  states=3000001  final=82     stopped at 3000000 states (WALK_MAXSTATES); no violation up to depth 70
+j-fix-empty1                 expect=ok  ok        as-expected states=4092     final=4      
+j-fix-l2writer               expect=ok  ok        as-expected states=39552    final=4      
+configurations: 26; as expected: 24; incomplete: 2; unexpected: 0

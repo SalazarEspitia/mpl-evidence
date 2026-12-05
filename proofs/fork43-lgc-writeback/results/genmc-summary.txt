@@ -1,0 +1,270 @@
+rc11  main-store             expect=err ERROR    as-expected execs=2     wall=0.07s Error: Safety violation!
+tso   main-store             expect=err ERROR    as-expected execs=2     wall=0.06s Error: Safety violation!
+arm8  main-store             expect=err ERROR    as-expected execs=2     wall=0.06s Error: Safety violation!
+imm   main-store             expect=err ERROR    as-expected execs=2     wall=0.06s Error: Safety violation!
+rc11  fix-store              expect=ok  no-error as-expected execs=4     wall=0.06s 
+tso   fix-store              expect=ok  no-error as-expected execs=4     wall=0.06s 
+arm8  fix-store              expect=ok  no-error as-expected execs=4     wall=0.06s 
+imm   fix-store              expect=ok  no-error as-expected execs=4     wall=0.06s 
+rc11  main-store-site1       expect=err ERROR    as-expected execs=2     wall=0.06s Error: Safety violation!
+tso   main-store-site1       expect=err ERROR    as-expected execs=2     wall=0.06s Error: Safety violation!
+arm8  main-store-site1       expect=err ERROR    as-expected execs=2     wall=0.06s Error: Safety violation!
+imm   main-store-site1       expect=err ERROR    as-expected execs=2     wall=0.06s Error: Safety violation!
+rc11  fix-store-site1        expect=ok  no-error as-expected execs=4     wall=0.06s 
+tso   fix-store-site1        expect=ok  no-error as-expected execs=4     wall=0.06s 
+arm8  fix-store-site1        expect=ok  no-error as-expected execs=4     wall=0.06s 
+imm   fix-store-site1        expect=ok  no-error as-expected execs=4     wall=0.06s 
+rc11  main-store2            expect=err ERROR    as-expected execs=11    wall=0.06s Error: Safety violation!
+tso   main-store2            expect=err ERROR    as-expected execs=11    wall=0.06s Error: Safety violation!
+arm8  main-store2            expect=err ERROR    as-expected execs=11    wall=0.06s Error: Safety violation!
+imm   main-store2            expect=err ERROR    as-expected execs=11    wall=0.06s Error: Safety violation!
+rc11  fix-store2             expect=ok  no-error as-expected execs=28    wall=0.06s 
+tso   fix-store2             expect=ok  no-error as-expected execs=28    wall=0.06s 
+arm8  fix-store2             expect=ok  no-error as-expected execs=28    wall=0.06s 
+imm   fix-store2             expect=ok  no-error as-expected execs=28    wall=0.06s 
+rc11  fix-store2-site1       expect=ok  no-error as-expected execs=28    wall=0.06s 
+tso   fix-store2-site1       expect=ok  no-error as-expected execs=28    wall=0.06s 
+arm8  fix-store2-site1       expect=ok  no-error as-expected execs=28    wall=0.06s 
+imm   fix-store2-site1       expect=ok  no-error as-expected execs=28    wall=0.06s 
+rc11  main-copyfield         expect=err ERROR    as-expected execs=2     wall=0.06s Error: Safety violation!
+tso   main-copyfield         expect=err ERROR    as-expected execs=2     wall=0.06s Error: Safety violation!
+arm8  main-copyfield         expect=err ERROR    as-expected execs=2     wall=0.06s Error: Safety violation!
+imm   main-copyfield         expect=err ERROR    as-expected execs=2     wall=0.06s Error: Safety violation!
+rc11  fix-copyfield          expect=ok  no-error as-expected execs=17    wall=0.06s 
+tso   fix-copyfield          expect=ok  no-error as-expected execs=17    wall=0.06s 
+arm8  fix-copyfield          expect=ok  no-error as-expected execs=17    wall=0.06s 
+imm   fix-copyfield          expect=ok  no-error as-expected execs=17    wall=0.06s 
+rc11  fix-copyfield-rhplain  expect=err ERROR    as-expected execs=12    wall=0.06s Error: Safety violation!
+tso   fix-copyfield-rhplain  expect=ok  no-error as-expected execs=17    wall=0.07s 
+arm8  fix-copyfield-rhplain  expect=ok  no-error as-expected execs=24    wall=0.06s 
+imm   fix-copyfield-rhplain  expect=err ERROR    as-expected execs=12    wall=0.07s Error: Safety violation!
+rc11  main-aba               expect=err ERROR    as-expected execs=10    wall=0.07s Error: Safety violation!
+tso   main-aba               expect=ok  no-error as-expected execs=10    wall=0.06s 
+arm8  main-aba               expect=ok  no-error as-expected execs=11    wall=0.06s 
+imm   main-aba               expect=err ERROR    as-expected execs=10    wall=0.06s Error: Safety violation!
+rc11  fix-aba                expect=ok  no-error as-expected execs=10    wall=0.06s 
+tso   fix-aba                expect=ok  no-error as-expected execs=9     wall=0.06s 
+arm8  fix-aba                expect=ok  no-error as-expected execs=10    wall=0.06s 
+imm   fix-aba                expect=ok  no-error as-expected execs=10    wall=0.06s 
+rc11  fix-aba-two            expect=ok  no-error as-expected execs=11    wall=0.06s 
+tso   fix-aba-two            expect=ok  no-error as-expected execs=9     wall=0.06s 
+arm8  fix-aba-two            expect=ok  no-error as-expected execs=11    wall=0.06s 
+imm   fix-aba-two            expect=ok  no-error as-expected execs=11    wall=0.06s 
+rc11  main-rawaba            expect=err ERROR    as-expected execs=0     wall=0.06s Error: Safety violation!
+tso   main-rawaba            expect=err ERROR    as-expected execs=0     wall=0.06s Error: Safety violation!
+arm8  main-rawaba            expect=err ERROR    as-expected execs=0     wall=0.06s Error: Safety violation!
+imm   main-rawaba            expect=err ERROR    as-expected execs=0     wall=0.06s Error: Safety violation!
+rc11  fix-rawaba             expect=err ERROR    as-expected execs=0     wall=0.06s Error: Safety violation!
+tso   fix-rawaba             expect=err ERROR    as-expected execs=0     wall=0.06s Error: Safety violation!
+arm8  fix-rawaba             expect=err ERROR    as-expected execs=0     wall=0.06s Error: Safety violation!
+imm   fix-rawaba             expect=err ERROR    as-expected execs=0     wall=0.06s Error: Safety violation!
+rc11  main-read              expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+tso   main-read              expect=ok  no-error as-expected execs=4     wall=0.06s 
+arm8  main-read              expect=ok  no-error as-expected execs=5     wall=0.06s 
+imm   main-read              expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+rc11  fix-read               expect=ok  no-error as-expected execs=5     wall=0.06s 
+tso   fix-read               expect=ok  no-error as-expected execs=4     wall=0.06s 
+arm8  fix-read               expect=ok  no-error as-expected execs=5     wall=0.06s 
+imm   fix-read               expect=ok  no-error as-expected execs=5     wall=0.06s 
+rc11  fix-read-two           expect=ok  no-error as-expected execs=5     wall=0.06s 
+tso   fix-read-two           expect=ok  no-error as-expected execs=4     wall=0.06s 
+arm8  fix-read-two           expect=ok  no-error as-expected execs=5     wall=0.06s 
+imm   fix-read-two           expect=ok  no-error as-expected execs=5     wall=0.06s 
+rc11  fix-read-casrlx        expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+tso   fix-read-casrlx        expect=ok  no-error as-expected execs=4     wall=0.06s 
+arm8  fix-read-casrlx        expect=ok  no-error as-expected execs=5     wall=0.06s 
+imm   fix-read-casrlx        expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+rc11  fix-store-casrlx       expect=ok  no-error as-expected execs=4     wall=0.06s 
+tso   fix-store-casrlx       expect=ok  no-error as-expected execs=4     wall=0.06s 
+arm8  fix-store-casrlx       expect=ok  no-error as-expected execs=4     wall=0.06s 
+imm   fix-store-casrlx       expect=ok  no-error as-expected execs=4     wall=0.06s 
+rc11  main-help              expect=ok  no-error as-expected execs=6     wall=0.06s 
+tso   main-help              expect=ok  no-error as-expected execs=5     wall=0.06s 
+arm8  main-help              expect=ok  no-error as-expected execs=6     wall=0.06s 
+imm   main-help              expect=ok  no-error as-expected execs=6     wall=0.06s 
+rc11  fix-help               expect=ok  no-error as-expected execs=6     wall=0.06s 
+tso   fix-help               expect=ok  no-error as-expected execs=5     wall=0.06s 
+arm8  fix-help               expect=ok  no-error as-expected execs=6     wall=0.06s 
+imm   fix-help               expect=ok  no-error as-expected execs=6     wall=0.06s 
+rc11  fix-help-two           expect=ok  no-error as-expected execs=6     wall=0.06s 
+tso   fix-help-two           expect=ok  no-error as-expected execs=5     wall=0.06s 
+arm8  fix-help-two           expect=ok  no-error as-expected execs=6     wall=0.06s 
+imm   fix-help-two           expect=ok  no-error as-expected execs=6     wall=0.06s 
+rc11  main-mcas-hw           expect=err ERROR    as-expected execs=5     wall=0.06s Error: Safety violation!
+tso   main-mcas-hw           expect=ok  no-error as-expected execs=6     wall=0.06s 
+arm8  main-mcas-hw           expect=ok  no-error as-expected execs=6     wall=0.06s 
+imm   main-mcas-hw           expect=err ERROR    as-expected execs=5     wall=0.06s Error: Safety violation!
+rc11  fix-mcas-hw            expect=ok  no-error as-expected execs=6     wall=0.06s 
+tso   fix-mcas-hw            expect=ok  no-error as-expected execs=6     wall=0.06s 
+arm8  fix-mcas-hw            expect=ok  no-error as-expected execs=6     wall=0.06s 
+imm   fix-mcas-hw            expect=ok  no-error as-expected execs=6     wall=0.06s 
+rc11  main-mcas-claim        expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+tso   main-mcas-claim        expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+arm8  main-mcas-claim        expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+imm   main-mcas-claim        expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+rc11  fix-mcas-claim         expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+tso   fix-mcas-claim         expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+arm8  fix-mcas-claim         expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+imm   fix-mcas-claim         expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+rc11  main-mcas-sole         expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+tso   main-mcas-sole         expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+arm8  main-mcas-sole         expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+imm   main-mcas-sole         expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+rc11  fix-mcas-sole          expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+tso   fix-mcas-sole          expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+arm8  fix-mcas-sole          expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+imm   fix-mcas-sole          expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+rc11  main-mcas-claim-site1  expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+tso   main-mcas-claim-site1  expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+arm8  main-mcas-claim-site1  expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+imm   main-mcas-claim-site1  expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+rc11  fix-mcas-claim-site1   expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+tso   fix-mcas-claim-site1   expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+arm8  fix-mcas-claim-site1   expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+imm   fix-mcas-claim-site1   expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+rc11  main-mcasr-claim       expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+tso   main-mcasr-claim       expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+arm8  main-mcasr-claim       expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+imm   main-mcasr-claim       expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+rc11  main-mcasr-hw          expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+tso   main-mcasr-hw          expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+arm8  main-mcasr-hw          expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+imm   main-mcasr-hw          expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+rc11  fix-mcasr-claim        expect=ok  no-error as-expected execs=7     wall=0.06s 
+tso   fix-mcasr-claim        expect=ok  no-error as-expected execs=7     wall=0.06s 
+arm8  fix-mcasr-claim        expect=ok  no-error as-expected execs=7     wall=0.06s 
+imm   fix-mcasr-claim        expect=ok  no-error as-expected execs=7     wall=0.06s 
+rc11  fix-mcasr-sole         expect=ok  no-error as-expected execs=7     wall=0.06s 
+tso   fix-mcasr-sole         expect=ok  no-error as-expected execs=7     wall=0.06s 
+arm8  fix-mcasr-sole         expect=ok  no-error as-expected execs=7     wall=0.06s 
+imm   fix-mcasr-sole         expect=ok  no-error as-expected execs=7     wall=0.06s 
+rc11  fix-mcasr-hw           expect=ok  no-error as-expected execs=7     wall=0.06s 
+tso   fix-mcasr-hw           expect=ok  no-error as-expected execs=7     wall=0.06s 
+arm8  fix-mcasr-hw           expect=ok  no-error as-expected execs=7     wall=0.06s 
+imm   fix-mcasr-hw           expect=ok  no-error as-expected execs=7     wall=0.06s 
+rc11  fix-mcasr-claim-site1  expect=ok  no-error as-expected execs=9     wall=0.06s 
+tso   fix-mcasr-claim-site1  expect=ok  no-error as-expected execs=9     wall=0.06s 
+arm8  fix-mcasr-claim-site1  expect=ok  no-error as-expected execs=9     wall=0.06s 
+imm   fix-mcasr-claim-site1  expect=ok  no-error as-expected execs=9     wall=0.06s 
+rc11  fix-mcasr-sole-site1   expect=ok  no-error as-expected execs=9     wall=0.06s 
+tso   fix-mcasr-sole-site1   expect=ok  no-error as-expected execs=9     wall=0.06s 
+arm8  fix-mcasr-sole-site1   expect=ok  no-error as-expected execs=9     wall=0.06s 
+imm   fix-mcasr-sole-site1   expect=ok  no-error as-expected execs=9     wall=0.06s 
+rc11  fix-mcasr-hw-site1     expect=ok  no-error as-expected execs=9     wall=0.06s 
+tso   fix-mcasr-hw-site1     expect=ok  no-error as-expected execs=9     wall=0.06s 
+arm8  fix-mcasr-hw-site1     expect=ok  no-error as-expected execs=9     wall=0.06s 
+imm   fix-mcasr-hw-site1     expect=ok  no-error as-expected execs=9     wall=0.06s 
+rc11  fix-mcasr-w2           expect=ok  no-error as-expected execs=40    wall=0.06s 
+tso   fix-mcasr-w2           expect=ok  no-error as-expected execs=40    wall=0.06s 
+arm8  fix-mcasr-w2           expect=ok  no-error as-expected execs=40    wall=0.06s 
+imm   fix-mcasr-w2           expect=ok  no-error as-expected execs=40    wall=0.07s 
+rc11  fix-mcasr-w2-site1     expect=ok  no-error as-expected execs=51    wall=0.06s 
+tso   fix-mcasr-w2-site1     expect=ok  no-error as-expected execs=51    wall=0.06s 
+arm8  fix-mcasr-w2-site1     expect=ok  no-error as-expected execs=51    wall=0.07s 
+imm   fix-mcasr-w2-site1     expect=ok  no-error as-expected execs=51    wall=0.07s 
+rc11  fix-mcas-w2            expect=err ERROR    as-expected execs=9     wall=0.06s Error: Safety violation!
+tso   fix-mcas-w2            expect=err ERROR    as-expected execs=9     wall=0.06s Error: Safety violation!
+arm8  fix-mcas-w2            expect=err ERROR    as-expected execs=9     wall=0.06s Error: Safety violation!
+imm   fix-mcas-w2            expect=err ERROR    as-expected execs=9     wall=0.06s Error: Safety violation!
+rc11  fix-mcasr-both         expect=ok  no-error as-expected execs=7     wall=0.06s 
+tso   fix-mcasr-both         expect=ok  no-error as-expected execs=7     wall=0.06s 
+arm8  fix-mcasr-both         expect=ok  no-error as-expected execs=7     wall=0.06s 
+imm   fix-mcasr-both         expect=ok  no-error as-expected execs=7     wall=0.06s 
+rc11  fix-mcasr-raw-both     expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+tso   fix-mcasr-raw-both     expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+arm8  fix-mcasr-raw-both     expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+imm   fix-mcasr-raw-both     expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+rc11  fix-mcas-raw-both      expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+tso   fix-mcas-raw-both      expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+arm8  fix-mcas-raw-both      expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+imm   fix-mcas-raw-both      expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+rc11  fix-mcasf-claim        expect=ok  no-error as-expected execs=8     wall=0.06s 
+tso   fix-mcasf-claim        expect=ok  no-error as-expected execs=8     wall=0.06s 
+arm8  fix-mcasf-claim        expect=ok  no-error as-expected execs=8     wall=0.06s 
+imm   fix-mcasf-claim        expect=ok  no-error as-expected execs=8     wall=0.06s 
+rc11  fix-mcasf-sole         expect=ok  no-error as-expected execs=8     wall=0.06s 
+tso   fix-mcasf-sole         expect=ok  no-error as-expected execs=8     wall=0.07s 
+arm8  fix-mcasf-sole         expect=ok  no-error as-expected execs=8     wall=0.06s 
+imm   fix-mcasf-sole         expect=ok  no-error as-expected execs=8     wall=0.06s 
+rc11  fix-mcasf-hw           expect=ok  no-error as-expected execs=8     wall=0.06s 
+tso   fix-mcasf-hw           expect=ok  no-error as-expected execs=8     wall=0.06s 
+arm8  fix-mcasf-hw           expect=ok  no-error as-expected execs=8     wall=0.06s 
+imm   fix-mcasf-hw           expect=ok  no-error as-expected execs=8     wall=0.06s 
+rc11  fix-mcasf-both         expect=ok  no-error as-expected execs=8     wall=0.06s 
+tso   fix-mcasf-both         expect=ok  no-error as-expected execs=8     wall=0.08s 
+arm8  fix-mcasf-both         expect=ok  no-error as-expected execs=8     wall=0.06s 
+imm   fix-mcasf-both         expect=ok  no-error as-expected execs=8     wall=0.06s 
+rc11  fix-mcasf-w2           expect=ok  no-error as-expected execs=47    wall=0.07s 
+tso   fix-mcasf-w2           expect=ok  no-error as-expected execs=47    wall=0.07s 
+arm8  fix-mcasf-w2           expect=ok  no-error as-expected execs=45    wall=0.07s 
+imm   fix-mcasf-w2           expect=ok  no-error as-expected execs=45    wall=0.07s 
+rc11  fix-mcasf-raw-both     expect=ok  no-error as-expected execs=6     wall=0.06s 
+tso   fix-mcasf-raw-both     expect=ok  no-error as-expected execs=6     wall=0.06s 
+arm8  fix-mcasf-raw-both     expect=ok  no-error as-expected execs=6     wall=0.06s 
+imm   fix-mcasf-raw-both     expect=ok  no-error as-expected execs=6     wall=0.06s 
+rc11  fix-mcasf-raw-sole     expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+tso   fix-mcasf-raw-sole     expect=err ERROR    as-expected execs=4     wall=0.07s Error: Safety violation!
+arm8  fix-mcasf-raw-sole     expect=err ERROR    as-expected execs=4     wall=0.06s Error: Safety violation!
+imm   fix-mcasf-raw-sole     expect=err ERROR    as-expected execs=4     wall=0.07s Error: Safety violation!
+rc11  fix-mcasf-noc2-both    expect=ok  no-error as-expected execs=8     wall=0.07s 
+tso   fix-mcasf-noc2-both    expect=ok  no-error as-expected execs=8     wall=0.06s 
+arm8  fix-mcasf-noc2-both    expect=ok  no-error as-expected execs=8     wall=0.06s 
+imm   fix-mcasf-noc2-both    expect=ok  no-error as-expected execs=8     wall=0.06s 
+rc11  fix-mcasf-noc2-raw-both expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+tso   fix-mcasf-noc2-raw-both expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+arm8  fix-mcasf-noc2-raw-both expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+imm   fix-mcasf-noc2-raw-both expect=err ERROR    as-expected execs=3     wall=0.07s Error: Safety violation!
+rc11  main-mcasf-claim       expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+tso   main-mcasf-claim       expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+arm8  main-mcasf-claim       expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+imm   main-mcasf-claim       expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+rc11  main-mcasf-hw          expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+tso   main-mcasf-hw          expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+arm8  main-mcasf-hw          expect=err ERROR    as-expected execs=3     wall=0.06s Error: Safety violation!
+imm   main-mcasf-hw          expect=err ERROR    as-expected execs=3     wall=0.07s Error: Safety violation!
+rc11  fix-mcasf-claim-site1  expect=ok  no-error as-expected execs=10    wall=0.06s 
+tso   fix-mcasf-claim-site1  expect=ok  no-error as-expected execs=10    wall=0.06s 
+arm8  fix-mcasf-claim-site1  expect=ok  no-error as-expected execs=10    wall=0.06s 
+imm   fix-mcasf-claim-site1  expect=ok  no-error as-expected execs=10    wall=0.07s 
+rc11  fix-mcasf-sole-site1   expect=ok  no-error as-expected execs=10    wall=0.06s 
+tso   fix-mcasf-sole-site1   expect=ok  no-error as-expected execs=10    wall=0.06s 
+arm8  fix-mcasf-sole-site1   expect=ok  no-error as-expected execs=10    wall=0.06s 
+imm   fix-mcasf-sole-site1   expect=ok  no-error as-expected execs=10    wall=0.06s 
+rc11  fix-mcasf-hw-site1     expect=ok  no-error as-expected execs=10    wall=0.07s 
+tso   fix-mcasf-hw-site1     expect=ok  no-error as-expected execs=10    wall=0.07s 
+arm8  fix-mcasf-hw-site1     expect=ok  no-error as-expected execs=10    wall=0.08s 
+imm   fix-mcasf-hw-site1     expect=ok  no-error as-expected execs=10    wall=0.07s 
+rc11  fix-mcasf-both-site1   expect=ok  no-error as-expected execs=10    wall=0.07s 
+tso   fix-mcasf-both-site1   expect=ok  no-error as-expected execs=10    wall=0.06s 
+arm8  fix-mcasf-both-site1   expect=ok  no-error as-expected execs=10    wall=0.06s 
+imm   fix-mcasf-both-site1   expect=ok  no-error as-expected execs=10    wall=0.06s 
+rc11  fix-mcasf-w2-site1     expect=ok  no-error as-expected execs=58    wall=0.07s 
+tso   fix-mcasf-w2-site1     expect=ok  no-error as-expected execs=58    wall=0.07s 
+arm8  fix-mcasf-w2-site1     expect=ok  no-error as-expected execs=56    wall=0.08s 
+imm   fix-mcasf-w2-site1     expect=ok  no-error as-expected execs=56    wall=0.08s 
+rc11  fix-mcasf-raw-both-site1 expect=ok  no-error as-expected execs=7     wall=0.06s 
+tso   fix-mcasf-raw-both-site1 expect=ok  no-error as-expected execs=6     wall=0.06s 
+arm8  fix-mcasf-raw-both-site1 expect=ok  no-error as-expected execs=7     wall=0.06s 
+imm   fix-mcasf-raw-both-site1 expect=ok  no-error as-expected execs=7     wall=0.06s 
+rc11  fix-mcasf-raw-sole-site1 expect=err ERROR    as-expected execs=5     wall=0.07s Error: Safety violation!
+tso   fix-mcasf-raw-sole-site1 expect=err ERROR    as-expected execs=4     wall=0.07s Error: Safety violation!
+arm8  fix-mcasf-raw-sole-site1 expect=err ERROR    as-expected execs=5     wall=0.07s Error: Safety violation!
+imm   fix-mcasf-raw-sole-site1 expect=err ERROR    as-expected execs=5     wall=0.07s Error: Safety violation!
+rc11  fix-mcasf-noc2-both-site1 expect=ok  no-error as-expected execs=10    wall=0.07s 
+tso   fix-mcasf-noc2-both-site1 expect=ok  no-error as-expected execs=10    wall=0.07s 
+arm8  fix-mcasf-noc2-both-site1 expect=ok  no-error as-expected execs=10    wall=0.07s 
+imm   fix-mcasf-noc2-both-site1 expect=ok  no-error as-expected execs=10    wall=0.07s 
+rc11  fix-mcasf-noc2-raw-both-site1 expect=err ERROR    as-expected execs=3     wall=0.07s Error: Safety violation!
+tso   fix-mcasf-noc2-raw-both-site1 expect=err ERROR    as-expected execs=2     wall=0.07s Error: Safety violation!
+arm8  fix-mcasf-noc2-raw-both-site1 expect=err ERROR    as-expected execs=3     wall=0.07s Error: Safety violation!
+imm   fix-mcasf-noc2-raw-both-site1 expect=err ERROR    as-expected execs=3     wall=0.07s Error: Safety violation!
+rc11  main-mcasf-claim-site1 expect=err ERROR    as-expected execs=4     wall=0.07s Error: Safety violation!
+tso   main-mcasf-claim-site1 expect=err ERROR    as-expected execs=4     wall=0.07s Error: Safety violation!
+arm8  main-mcasf-claim-site1 expect=err ERROR    as-expected execs=4     wall=0.07s Error: Safety violation!
+imm   main-mcasf-claim-site1 expect=err ERROR    as-expected execs=4     wall=0.07s Error: Safety violation!
+rc11  main-mcasf-hw-site1    expect=err ERROR    as-expected execs=4     wall=0.07s Error: Safety violation!
+tso   main-mcasf-hw-site1    expect=err ERROR    as-expected execs=4     wall=0.07s Error: Safety violation!
+arm8  main-mcasf-hw-site1    expect=err ERROR    as-expected execs=4     wall=0.07s Error: Safety violation!
+imm   main-mcasf-hw-site1    expect=err ERROR    as-expected execs=4     wall=0.09s Error: Safety violation!
+rc11  main-store-na          expect=err ERROR    as-expected execs=0     wall=0.07s Error: Non-atomic race!
+rc11  fix-store-na           expect=err ERROR    as-expected execs=0     wall=0.06s Error: Non-atomic race!

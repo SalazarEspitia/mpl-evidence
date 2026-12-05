@@ -1,0 +1,11 @@
+# python3 model.py fix --ent
+fix --ent: use-after-free after 8 steps (11405 states explored)
+   1. T registerCont (CC registered)
+   2. CC claim h0
+   3. CC close list h0
+   4. CC done h0
+   5. E barrier: ccstate(h0) != UNREG
+   6. E barrier: read rootList(h0)
+   7. T GC_collect merge
+   8. E barrier: read allClosed of h0's FREED list
+# exit 1

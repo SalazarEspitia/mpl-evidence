@@ -241,15 +241,15 @@ So `A4_decheck_ok` isn't only about bogus labels.
 | A step for CC's root and suspect handling, with the D1 guard | half a day |
 | Move the line numbers to upstream main and re-check them | 1 h |
 
-## Runs of the build (heavy-run, light, 1 core, shared machine)
+## Runs of the build (1 core, shared machine)
 
-| Job | Wall time | `peak_cores_beside` |
+| Run | Wall time | other jobs used up to |
 |---|---|---|
-| `a4/full` (clean build and check) | 24 s | 12 |
-| `a4/full` | 20 s | 11 |
-| `a4/full` (final, with the nine extra lifts) | 15 s | 7 |
-| `a4/rocqchk` | 46 s | 15 |
-| `a4/rocqchk` (final) | 40 s | 10 |
+| clean build and check | 24 s | 12 cores |
+| clean build and check | 20 s | 11 cores |
+| clean build and check (final, with the nine extra lifts) | 15 s | 7 cores |
+| `rocqchk` | 46 s | 15 cores |
+| `rocqchk` (final) | 40 s | 10 cores |
 
 No MPL program was run.
 
@@ -264,5 +264,5 @@ rocqchk -silent -o -Q . D0E D0E.Model D0E.Invariant D0E.Preserve D0E.Theorems D0
 `make` prints `level 1: ... 28 of 29`, `A4 layer: ... 38 of 38` and `check: OK`. It fails if any A4-layer
 theorem depends on an axiom, or if any source file contains `Admitted`, `admit`, `Axiom` or `Parameter`.
 
-`rocqchk` (Rocq 9.3.0, switch `nml`) lists only `ClassicalEpsilon.constructive_indefinite_description` and
+`rocqchk` (Rocq 9.3.0) lists only `ClassicalEpsilon.constructive_indefinite_description` and
 `Classical_Prop.classic`, both from level 1's `Sanity.v`.

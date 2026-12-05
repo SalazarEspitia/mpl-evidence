@@ -1,0 +1,235 @@
+# ptrcheck.py round 3, 2026-12-04 03:34 PST
+== replays (result per setting) ==
+  i270         cap=none fix1=off   fix2=off fix3=off   : CHAIN
+  i270         cap=thr  fix1=off   fix2=off fix3=off   : ok
+  i270         cap=pr   fix1=off   fix2=off fix3=off   : ok
+  hole1        cap=pr   fix1=off   fix2=off fix3=off   : BAD
+  hole1        cap=pr   fix1=on    fix2=off fix3=off   : ok
+  hole1        cap=pr   fix1=nodst fix2=off fix3=off   : ok
+  hole1        cap=none fix1=on    fix2=off fix3=off   : ok
+  hole2        cap=pr   fix1=off   fix2=off fix3=off   : BAD
+  hole2        cap=pr   fix1=on    fix2=off fix3=off   : BAD
+  hole2        cap=pr   fix1=on    fix2=on  fix3=off   : ok
+  hole2        cap=pr   fix1=on    fix2=on  fix3=cap   : ok
+  hole2        cap=pr   fix1=on    fix2=clear fix3=off   : ok
+  hole2        cap=pr   fix1=on    fix2=clear fix3=cap   : ok
+  fix2-hole    cap=pr   fix1=off   fix2=off fix3=off   : ok
+  fix2-hole    cap=pr   fix1=off   fix2=on  fix3=off   : BAD
+  fix2-hole    cap=none fix1=off   fix2=on  fix3=off   : BAD
+  fix2-hole    cap=pr   fix1=on    fix2=on  fix3=cap   : BAD
+  fix2-hole    cap=pr   fix1=on    fix2=clear fix3=cap   : ok
+  fix1-dst     cap=pr   fix1=off   fix2=on  fix3=off   : BAD
+  fix1-dst     cap=pr   fix1=nodst fix2=on  fix3=off   : BAD
+  fix1-dst     cap=pr   fix1=on    fix2=on  fix3=off   : ok
+  fix1-dst     cap=none fix1=on    fix2=on  fix3=off   : ok
+  hole3        cap=none fix1=off   fix2=off fix3=off   : BAD
+  hole3        cap=pr   fix1=off   fix2=off fix3=off   : BAD
+  hole3        cap=pr   fix1=on    fix2=on  fix3=off   : BAD
+  hole3        cap=pr   fix1=on    fix2=on  fix3=cap   : ok
+  hole3        cap=pr   fix1=on    fix2=on  fix3=skip  : ok
+  hole3        cap=pr   fix1=on    fix2=on  fix3=clear : ok
+  hole3        cap=pr   fix1=off   fix2=off fix3=cap   : ok
+  hole3        cap=pr   fix1=on    fix2=clear fix3=cap   : ok
+  hole3-root   cap=none fix1=off   fix2=off fix3=off   : BAD
+  hole3-root   cap=thr  fix1=off   fix2=off fix3=off   : BAD
+  hole3-root   cap=pr   fix1=off   fix2=off fix3=off   : ok
+  hole3-root   cap=none fix1=on    fix2=on  fix3=off   : BAD
+  hole3-root   cap=none fix1=off   fix2=off fix3=clear : ok
+
+== the run fix2-hole, with the PR's cap and fix 2 in the form on ==
+replay fix2-hole: cap=pr fix1=off fix2=on fix3=off
+  alloc('', True, None)        
+  fork('')                     
+  alloc('L', True, None)       
+  fork('L')                    
+  alloc('LL', False, 1)        
+  write('LL', 1, 2)            
+  read('LR', 1, 2)             
+  join('L')                    
+  write('L', 0, 2)             
+  read('R', 0, 2)              
+      BAD: collection of 'L' (scope 2..2) can move object 1 held by 'R'
+      INVR: 'R' holds object 1 (heap 'L', pin A2), fork depth 1
+    thread 'L' (depth 2) roots [0, 1, 2]
+    thread 'R' (depth 2) roots [0, 1, 2]
+    obj 0: heap '' (depth 1) label '' mut pin N entry '' fields [2]
+    obj 1: heap 'L' (depth 2) label 'L' mut pin A2 entry None fields [2]
+    obj 2: heap 'L' (depth 2) label 'LL' imm pin A1 entry None fields [1]
+result: BAD
+
+== the run fix2-hole, with the PR's cap and the code's pin rule ==
+replay fix2-hole: cap=pr fix1=off fix2=off fix3=off
+  alloc('', True, None)        
+  fork('')                     
+  alloc('L', True, None)       
+  fork('L')                    
+  alloc('LL', False, 1)        
+  write('LL', 1, 2)            
+  read('LR', 1, 2)             
+  join('L')                    
+  write('L', 0, 2)             
+  read('R', 0, 2)              
+    thread 'L' (depth 2) roots [0, 1, 2]
+    thread 'R' (depth 2) roots [0, 1, 2]
+    obj 0: heap '' (depth 1) label '' mut pin N entry '' fields [2]
+    obj 1: heap 'L' (depth 2) label 'L' mut pin A1 entry '' fields [2]
+    obj 2: heap 'L' (depth 2) label 'LL' imm pin A1 entry None fields [1]
+result: ok
+
+== the run hole2, with the PR's cap and fix 2 in the form clear ==
+replay hole2: cap=pr fix1=off fix2=clear fix3=off
+  alloc('', True, None)        
+  fork('')                     
+  alloc('L', True, None)       
+  fork('L')                    
+  alloc('LL', True, None)      
+  fork('LL')                   
+  alloc('LLL', True, None)     
+  alloc('LLL', True, 3)        
+  write('LLL', 1, 4)           
+  alloc('LLL', False, 4)       
+  write('LLL', 2, 5)           
+  read('LLR', 2, 5)            
+  read('LR', 1, 4)             
+  write('LLL', 0, 4)           
+  join('LL')                   
+    thread 'LL' (depth 3) roots [0, 1, 2, 3, 4, 5]
+    thread 'LR' (depth 3) roots [0, 1, 4]
+    thread 'R' (depth 2) roots [0]
+    obj 0: heap '' (depth 1) label '' mut pin N entry '' fields [4]
+    obj 1: heap 'L' (depth 2) label 'L' mut pin N entry 'L' fields [4]
+    obj 2: heap 'LL' (depth 3) label 'LL' mut pin N entry None fields [5]
+    obj 3: heap 'LL' (depth 3) label 'LLL' mut pin N entry None fields []
+    obj 4: heap 'LL' (depth 3) label 'LLL' mut pin D1 entry '' fields [3]
+    obj 5: heap 'LL' (depth 3) label 'LLL' imm pin A3 entry None fields [4]
+result: ok
+
+== the PR's cap, fix 1, fix 2 (clear), fix 3 ==
+cap=pr fix1=on fix2=clear fix3=cap len=2 objs=3 thr=3 lfork=L steal-order=any: 3000002 states, state limit reached: every run of up to 12 steps covered, 101 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=clear fix3=cap len=2 objs=3 thr=3 lfork=L steal-order=yes: 1000004 states, state limit reached: every run of up to 10 steps covered, 24 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=clear fix3=cap len=3 objs=3 thr=3 lfork=L steal-order=any: 1000003 states, state limit reached: every run of up to 8 steps covered, 16 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=clear fix3=cap len=2 objs=4 thr=3 lfork=L steal-order=any: 1000004 states, state limit reached: every run of up to 7 steps covered, 14 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=clear fix3=skip len=2 objs=3 thr=3 lfork=L steal-order=any: 3000004 states, state limit reached: every run of up to 12 steps covered, 121 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=clear fix3=skip len=2 objs=3 thr=3 lfork=L steal-order=yes: 1000001 states, state limit reached: every run of up to 10 steps covered, 28 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=clear fix3=skip len=3 objs=3 thr=3 lfork=L steal-order=any: 1000001 states, state limit reached: every run of up to 8 steps covered, 20 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=clear fix3=skip len=2 objs=4 thr=3 lfork=L steal-order=any: 1000001 states, state limit reached: every run of up to 7 steps covered, 17 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=clear fix3=clear len=2 objs=3 thr=3 lfork=L steal-order=any: 3000001 states, state limit reached: every run of up to 12 steps covered, 101 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=clear fix3=clear len=2 objs=3 thr=3 lfork=L steal-order=yes: 1000005 states, state limit reached: every run of up to 10 steps covered, 17 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event thread-cap-binds-wb-last: first after 10 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=clear fix3=clear len=3 objs=3 thr=3 lfork=L steal-order=any: 1000004 states, state limit reached: every run of up to 8 steps covered, 12 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+cap=pr fix1=on fix2=clear fix3=clear len=2 objs=4 thr=3 lfork=L steal-order=any: 1000004 states, state limit reached: every run of up to 7 steps covered, 10 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-entangled: first after 8 steps
+  event cap-binds-wb-last: first after 8 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+
+== main with fixes 1, 2 (clear) and 3, without the PR's cap ==
+cap=none fix1=on fix2=clear fix3=cap len=2 objs=3 thr=3 lfork=L steal-order=any: 3000002 states, state limit reached: every run of up to 12 steps covered, 111 s
+  CHAIN: none
+  BAD: none
+  INVR: none
+  event cap-binds-wb-last: first after 8 steps
+  event root-deeper-than-source: first after 8 steps
+  event root-deeper-than-thread: first after 11 steps
+  event walk-deeper-than-object: first after 7 steps
+  event wb-entangled: first after 6 steps
+  event wb-last: first after 6 steps
+
+# done 2026-12-04 03:44 PST

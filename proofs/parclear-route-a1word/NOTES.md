@@ -135,7 +135,7 @@ a1word.c:193 (decheck reads a freed chunk), :214 (the `fetch_or` found a pinned 
 address dependency.
 
 Each cell: result (complete executions, GenMC time). All 72 runs and the calibration took
-under 0.3 s each (light job, shared machine, 2026-12-03). "race :a/:b" = a non-atomic race
+under 0.3 s each (shared machine, 2026-12-03). "race :a/:b" = a non-atomic race
 between those lines; "assert :214" = the add found something other than a pinned header.
 
 | config | rc11 | tso | arm8 | imm |
@@ -202,10 +202,10 @@ From the GenMC model [V for the model; I for how it carries over to the code]:
 
 | what | command | result, time |
 |---|---|---|
-| Rocq build and check | `heavy-run --light --cores 1 --est "0 h 3 min +/- 0 h 3 min" a1word/rocq-all zsh -c 'make clean && make ROCQ="opam exec --switch=nml -- rocq compile"'` (in `rocq/`) | `check: OK`, 17 of 17 closed; 47 s and 84 s in two clean builds (light job, shared machine) |
-| rocqchk | `opam exec --switch=nml -- rocqchk -o -Q . A1W A1W.P2Model A1W.Protocol A1W.Inv A1W.Runs A1W.Connect` (in `rocq/`, as a light job) | "Modules were successfully checked", Axioms: none |
-| check.py | `heavy-run --light --cores 1 --est "0 h 12 min +/- 0 h 10 min" a1word/check-inv zsh -c "python3 check.py 3 6 inv > check-a3.log 2>&1; python3 check.py 4 6 inv > check-a4.log 2>&1"` | table above; the A=4 main exploration takes several minutes |
-| GenMC | `heavy-run --light --cores 1 --est "0 h 3 min +/- 0 h 3 min" a1word/genmc zsh run.sh` (in `genmc/`) | `out/summary.txt`, `out/calibration.txt`, `out/*.out.txt`; the run of 2026-12-03 is kept in `genmc/results/` |
+| Rocq build and check | `make clean && make` (in `rocq/`; `ROCQ="opam exec --switch=S -- rocq compile"` picks an opam switch S) | `check: OK`, 17 of 17 closed; 47 s and 84 s in two clean builds (shared machine) |
+| rocqchk | `rocqchk -o -Q . A1W A1W.P2Model A1W.Protocol A1W.Inv A1W.Runs A1W.Connect` (in `rocq/`) | "Modules were successfully checked", Axioms: none |
+| check.py | `python3 check.py 3 6 inv > check-a3.log 2>&1; python3 check.py 4 6 inv > check-a4.log 2>&1` | table above; the A=4 main exploration takes several minutes |
+| GenMC | `zsh run.sh` (in `genmc/`) | `out/summary.txt`, `out/calibration.txt`, `out/*.out.txt`; the run of 2026-12-03 is kept in `genmc/results/` |
 
 `rocq/P2Model.v` is a verbatim copy of `../parclear-route-p2/rocq/Model.v` (sha256
 396ac577..., copied 2026-12-03 after that file gained the ghost fields `gcn` and `fw`);

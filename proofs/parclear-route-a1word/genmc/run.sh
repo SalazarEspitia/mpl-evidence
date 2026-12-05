@@ -1,9 +1,8 @@
 #!/bin/zsh
 # Runs a1word.c's configurations under GenMC v0.20.0 (rc11, tso, arm8, imm), one GenMC run per configuration and
 # model, and writes one line per run to out/summary.txt (full output: out/MODEL-NAME.out.txt).
-#   zsh run.sh            (on this machine, submit the script itself as one light job:
-#                          heavy-run --light --cores 1 --est "0 h 5 min +/- 0 h 5 min" a1word/genmc zsh run.sh)
-# Environment: GENMC (default ~/.local/bin/genmc), A1W_TIMEOUT per run (default 5m; needs timeout or gtimeout).
+#   zsh run.sh
+# Environment: GENMC (default: genmc on the PATH), A1W_TIMEOUT per run (default 5m; needs timeout or gtimeout).
 # Under tso, arm8 and imm the plain accesses are relaxed atomics (-DHW): see a1word.c's header.
 # expect: ok = no error expected; err = an error expected; ? = the question asked; a/b/c/d = rc11/tso/arm8/imm.
 # Expectations corrected after the first run (2026-12-03): GenMC's imm does not order a relaxed load before a load
@@ -13,7 +12,7 @@
 set -u
 zmodload zsh/datetime
 cd "${0:A:h}"
-genmc=${GENMC:-$HOME/.local/bin/genmc}
+genmc=${GENMC:-genmc}
 tmo=()
 for t in timeout gtimeout; do
   if command -v $t >/dev/null; then tmo=($t ${A1W_TIMEOUT:-5m}); break; fi

@@ -1,0 +1,24 @@
+# entwr on upstream main ad125186b and on the fix (ad125186b + fork PR 44 at 787f69564), procs 8, args 2 2 200 300, alternating, 10 runs per build, macOS arm64, 2026-12-04 (not rerun for this folder)
+main #1 rc=139 barrier | segv-bt: signal 11 at 0x160 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.main             
+fix #1 rc=139 barrier | segv-bt: signal 11 at 0x90 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.fix                
+main #2 rc=139 barrier | segv-bt: signal 11 at 0x160 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.main             
+fix #2 rc=139 barrier | segv-bt: signal 11 at 0x1c8 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.fix               
+main #3 rc=139 barrier | segv-bt: signal 11 at 0x1c8 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.main             
+fix #3 rc=139 barrier | segv-bt: signal 11 at 0x1c8 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.fix               
+main #4 rc=139 barrier | segv-bt: signal 11 at 0x300 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.main             
+fix #4 rc=139 barrier | segv-bt: signal 11 at 0x300 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.fix               
+main #5 rc=139 other | segv-bt: signal 11 at 0x1012698d6 | tryMarkAndAddToWorkList markLoop CC_collectWithRoots CC_collectAtRoot Chunk_93 Parallel_run  | 0   entwr.main       
+fix #5 rc=139 barrier | segv-bt: signal 11 at 0x90 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.fix                
+main #6 rc=134 other |  |  | ERROR  [P05|./gc/cc-work-list.c:118]: makeInitialElem: cannot handle tag 2869690837
+fix #6 rc=139 barrier | segv-bt: signal 11 at 0x90 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.fix                
+main #7 rc=139 barrier | segv-bt: signal 11 at 0xf8 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.main              
+fix #7 rc=139 barrier | segv-bt: signal 11 at 0xf8 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.fix                
+main #8 rc=139 barrier | segv-bt: signal 11 at 0x90 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.main              
+fix #8 rc=139 barrier | segv-bt: signal 11 at 0x298 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.fix               
+main #9 rc=139 barrier | segv-bt: signal 11 at 0x28 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 MLton_threadFunc MLton_main  | 0   entwr.main                
+fix #9 rc=139 barrier | segv-bt: signal 11 at 0x300 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.fix               
+main #10 rc=139 barrier | segv-bt: signal 11 at 0x90 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.main             
+fix #10 rc=139 barrier | segv-bt: signal 11 at 0x1c8 | CC_stack_push CC_stack_push Assignable_writeBarrier Chunk_3 Parallel_run MLton_threadFunc  | 0   entwr.fix              
+== tally (entwr, procs 8, args 2 2 200 300, 10 runs per build)
+main: right 0 barrier 8 other 2 timeout 0
+fix: right 0 barrier 10 other 0 timeout 0

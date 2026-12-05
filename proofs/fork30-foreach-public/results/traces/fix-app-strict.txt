@@ -1,0 +1,27 @@
+FAIL  variant=fix cap=3 writers=1 k=1 pre=1 appender=1 walks=1
+  C1: an entry complete before the last pass began was not visited
+  after 1133 states, 0.0 s; shortest run to it, 23 steps:
+     1 w0:W0
+     2 w0:W1
+     3 app:P0
+     4 app:P1
+     5 walk:K0
+     6 walk:K1
+     7 walk:I0
+     8 w0:W2 cas ok
+     9 w0:W3
+    10 walk:I1 visit
+    11 walk:I2
+    12 app:P2
+    13 app:P3
+    14 walk:I3 not fishy
+    15 walk:I4
+    16 walk:I0
+    17 walk:I1 visit
+    18 walk:I2
+    19 walk:I3 nextChunk NULL: fishy
+    20 walk:I4 nextChunk NULL: checkFishyChunks
+    21 walk:F0
+    22 walk:F2
+    23 walk:G lastChunk is the last fishy chunk: the walk ends
+  state: chunks=(((1, 4, 0), 2, 1, True), ((2, 0, 0), 1, -1, False)) first=0 last=1 walker=('P', -1, 0, 0, ((1, 1),), 0, False, 1)

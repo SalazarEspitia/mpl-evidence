@@ -1,5 +1,5 @@
 # Build and check: make            (Rocq 9.3.0 and its Stdlib only)
-# ROCQ="opam exec --switch=nml -- rocq compile" picks a switch.
+# ROCQ="opam exec --switch=S -- rocq compile" picks an opam switch S.
 ROCQ ?= rocq compile
 FLAGS = -Q . A1W
 VS = P2Model.v Protocol.v Inv.v Runs.v Connect.v

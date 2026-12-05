@@ -1,0 +1,31 @@
+FAIL  variant=fix cap=2 writers=2 k=2 pre=0 appender=-1 walks=1 c0 only-c0
+  C0: an entry complete when the walk began was not visited
+  after 43460 states, 0.1 s; shortest run to it, 27 steps:
+     1 w0:W0
+     2 w0:W1
+     3 w0:W2 cas ok
+     4 w1:W0
+     5 w1:W1
+     6 w1:W2 cas ok
+     7 w1:W3
+     8 w1:W0
+     9 w1:W1 full
+    10 w1:A0
+    11 w1:A3 lock, new chunk
+    12 w1:A4b
+    13 w1:A4c
+    14 walk:K0
+    15 walk:K1
+    16 walk:I0
+    17 walk:I1 object 0: stop
+    18 walk:I2
+    19 walk:I3 not fishy
+    20 walk:I4
+    21 walk:I0
+    22 walk:I2
+    23 walk:I3 nextChunk NULL: fishy
+    24 walk:I4 nextChunk NULL: checkFishyChunks
+    25 walk:F0
+    26 walk:F2
+    27 walk:G lastChunk is the last fishy chunk: the walk ends
+  state: chunks=(((0, 4), 2, 1, False), ((0, 0), 0, -1, False)) first=0 last=1 walker=('P', -1, 0, 0, ((1, 0),), 0, False, 1)
