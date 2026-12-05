@@ -1,9 +1,9 @@
 block-size-alignment	block-size 32K, before, procs 1	linux-x86_64	2 right of 2	0.01 s	right on Linux (5 of 5); macOS: most runs crash	-
-block-size-alignment	block-size 32K, before, procs 4	linux-x86_64	0 right of 2; 2 crashed (SIGSEGV in , SIGSEGV in Assignable_writeBarrier)	-	Linux x86-64: crashes (0 of 5 right at each size); macOS: most runs crash	yes
+block-size-alignment	block-size 32K, before, procs 4	linux-x86_64	0 right of 2; 2 crashed (SIGSEGV, SIGSEGV in )	-	Linux x86-64: crashes (0 of 5 right at each size); macOS: most runs crash	yes
 block-size-alignment	block-size 64K, before, procs 1	linux-x86_64	2 right of 2	0.01 s	right on Linux (5 of 5); macOS: most runs crash	-
 block-size-alignment	block-size 64K, before, procs 4	linux-x86_64	0 right of 2; 2 crashed (SIGSEGV x2)	-	Linux x86-64: crashes (0 of 5 right at each size); macOS: most runs crash	yes
 block-size-alignment	block-size 128K, before, procs 1	linux-x86_64	2 right of 2	0.01 s	right on Linux (5 of 5); macOS: most runs crash	-
-block-size-alignment	block-size 128K, before, procs 4	linux-x86_64	0 right of 2; 2 crashed (SIGSEGV in Assignable_writeBarrier x2)	-	Linux x86-64: crashes (0 of 5 right at each size); macOS: most runs crash	yes
+block-size-alignment	block-size 128K, before, procs 4	linux-x86_64	0 right of 2; 2 crashed (SIGSEGV in Assignable_writeBarrier, SIGSEGV)	-	Linux x86-64: crashes (0 of 5 right at each size); macOS: most runs crash	yes
 block-size-alignment	block-size 48K, before	linux-x86_64	exit 134 (signal): alloc-chunk must be a multiple of the block-size (49152)	-	refused only by an unrelated check (alloc-blocks-min-size), or accepted	-
 block-size-alignment	block-size 32K, after, procs 1	linux-x86_64	2 right of 2	0.01 s	right	yes
 block-size-alignment	block-size 32K, after, procs 4	linux-x86_64	2 right of 2	0.01 s	right	yes
@@ -16,6 +16,6 @@ block-size-alignment	block-size 32K, main, procs 1	linux-x86_64	2 right of 2	0.0
 block-size-alignment	block-size 32K, main, procs 4	linux-x86_64	2 right of 2	0.01 s	right	yes
 block-size-alignment	block-size 64K, main, procs 1	linux-x86_64	2 right of 2	0.01 s	right	yes
 block-size-alignment	block-size 64K, main, procs 4	linux-x86_64	2 right of 2	0.01 s	right	yes
-block-size-alignment	block-size 128K, main, procs 1	linux-x86_64	2 right of 2	0.01 s	right	yes
+block-size-alignment	block-size 128K, main, procs 1	linux-x86_64	2 right of 2	0.00 s	right	yes
 block-size-alignment	block-size 128K, main, procs 4	linux-x86_64	2 right of 2	0.01 s	right	yes
 block-size-alignment	block-size 48K, main	linux-x86_64	refused as not a power of two (exit 134)	-	refused as not a power of two	yes

@@ -2,12 +2,12 @@ make-entangled-stack	t269, main, procs 4, n 20000	linux-x86_64	3 right of 3	0.01
 make-entangled-stack	t269, fix, procs 4, n 20000	linux-x86_64	3 right of 3	0.01 s	all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10)	yes
 make-entangled-stack	t269, main, procs 4, n 100000	linux-x86_64	3 right of 3	0.03 s	right on Linux at procs 4 (9 of 10; it crashes at procs 16); on macOS's 512 KiB worker stacks some runs overflow (procs 8: 4 of 10 right)	-
 make-entangled-stack	t269, fix, procs 4, n 100000	linux-x86_64	3 right of 3	0.02 s	all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10)	yes
-make-entangled-stack	t269, main, procs 4, n 500000	linux-x86_64	0 right of 3; 3 crashed (SIGSEGV x3)	-	crashes on Linux (procs 4: 0 of 5, SIGSEGV, the stack guard); macOS procs 8: 1 of 10 right (SIGBUS)	yes
-make-entangled-stack	t269, fix, procs 4, n 500000	linux-x86_64	3 right of 3	0.08 s	all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10)	yes
-make-entangled-stack	t269 debug runtime, fix, procs 4, n 20000	linux-x86_64	2 right of 2	1.23 s	all right, no assertion (Linux 3 of 3 at procs 4; macOS 5 of 5)	yes
-make-entangled-stack	wide vlist, main, procs 4	linux-x86_64	2 right of 2	0.10 s	macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size	-
-make-entangled-stack	wide vlist, fix, procs 4	linux-x86_64	2 right of 2	0.09 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes
-make-entangled-stack	wide vtup2, main, procs 4	linux-x86_64	2 right of 2	0.15 s	macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size	-
-make-entangled-stack	wide vtup2, fix, procs 4	linux-x86_64	2 right of 2	0.13 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes
-make-entangled-stack	wide vvec1, main, procs 4	linux-x86_64	2 right of 2	0.30 s	macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size	-
-make-entangled-stack	wide vvec1, fix, procs 4	linux-x86_64	2 right of 2	0.30 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes
+make-entangled-stack	t269, main, procs 4, n 500000	linux-x86_64	1 right of 3; 2 crashed (SIGSEGV x2)	0.09 s	crashes on Linux (procs 4: 0 of 5, SIGSEGV, the stack guard); macOS procs 8: 1 of 10 right (SIGBUS)	yes
+make-entangled-stack	t269, fix, procs 4, n 500000	linux-x86_64	3 right of 3	0.11 s	all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10)	yes
+make-entangled-stack	t269 debug runtime, fix, procs 4, n 20000	linux-x86_64	2 right of 2	7.22 s	all right, no assertion (Linux 3 of 3 at procs 4; macOS 5 of 5)	yes
+make-entangled-stack	wide vlist, main, procs 4	linux-x86_64	2 right of 2	0.12 s	macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size	-
+make-entangled-stack	wide vlist, fix, procs 4	linux-x86_64	2 right of 2	0.13 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes
+make-entangled-stack	wide vtup2, main, procs 4	linux-x86_64	2 right of 2	0.21 s	macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size	-
+make-entangled-stack	wide vtup2, fix, procs 4	linux-x86_64	2 right of 2	0.19 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes
+make-entangled-stack	wide vvec1, main, procs 4	linux-x86_64	2 right of 2	0.37 s	macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size	-
+make-entangled-stack	wide vvec1, fix, procs 4	linux-x86_64	2 right of 2	0.39 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes

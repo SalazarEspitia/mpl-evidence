@@ -1,27 +1,27 @@
 ### Crash family 2 (upstream PRs 272, 273; issue 274): crashes by class, upstream main dc5ddf163 against each fix
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-01 23:20 UTC, 622 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 03:25 UTC, 418 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| ccscope: main, procs 4 | 18 right of 20; 2 crashed (SIGSEGV in HM_foreachPublic x2) | 3.47 s | Linux: 15 right of 20 at procs 4 (A 4, C 1), 9 of 20 at procs 8 (A 11); macOS rarely: A in 19 of 400 runs, B in 2 | - |
-| classes: main, procs 4 | A 2, B 0, C 0, barrier 0, other 0 | - | Linux: 15 right of 20 at procs 4 (A 4, C 1), 9 of 20 at procs 8 (A 11); macOS rarely: A in 19 of 400 runs, B in 2 | yes |
-| ccscope: a, procs 4 | 19 right of 20; 1 crashed (SIGSEGV in localFreeBlocks) | 3.48 s | no crash in class A (Linux 0 in 160 runs over procs 4-32; macOS 0 in 280); C and barrier can remain | - |
-| classes: a, procs 4 | A 0, B 0, C 1, barrier 0, other 0 | - | no crash in class A (Linux 0 in 160 runs over procs 4-32; macOS 0 in 280); C and barrier can remain | yes |
-| ccscope: b, procs 4 | 19 right of 20; 1 crashed (SIGSEGV in HM_foreachPublic) | 3.48 s | no crash in class B (macOS 0 in 280; B was never seen on Linux); A remains (Linux procs 4: 3 of 20) | - |
-| classes: b, procs 4 | A 1, B 0, C 0, barrier 0, other 0 | - | no crash in class B (macOS 0 in 280; B was never seen on Linux); A remains (Linux procs 4: 3 of 20) | yes |
-| ccscope: ab, procs 4 | 20 right of 20 | 3.48 s | no crash in class A or B (Linux 20 of 20 right at procs 4 and 8; macOS A 0, B 0 in 400); C remains at higher procs | - |
+| ccscope: main, procs 4 | 20 right of 20 | 2.27 s | Linux: 15 right of 20 at procs 4 (A 4, C 1), 9 of 20 at procs 8 (A 11); macOS rarely: A in 19 of 400 runs, B in 2 | - |
+| classes: main, procs 4 | A 0, B 0, C 0, barrier 0, other 0 | - | Linux: 15 right of 20 at procs 4 (A 4, C 1), 9 of 20 at procs 8 (A 11); macOS rarely: A in 19 of 400 runs, B in 2 | no (soft): text~^A [1-9] |
+| ccscope: a, procs 4 | 20 right of 20 | 2.29 s | no crash in class A (Linux 0 in 160 runs over procs 4-32; macOS 0 in 280); C and barrier can remain | - |
+| classes: a, procs 4 | A 0, B 0, C 0, barrier 0, other 0 | - | no crash in class A (Linux 0 in 160 runs over procs 4-32; macOS 0 in 280); C and barrier can remain | yes |
+| ccscope: b, procs 4 | 14 right of 20; 6 crashed (SIGSEGV in HM_foreachPublic x6) | 2.27 s | no crash in class B (macOS 0 in 280; B was never seen on Linux); A remains (Linux procs 4: 3 of 20) | - |
+| classes: b, procs 4 | A 6, B 0, C 0, barrier 0, other 0 | - | no crash in class B (macOS 0 in 280; B was never seen on Linux); A remains (Linux procs 4: 3 of 20) | yes |
+| ccscope: ab, procs 4 | 20 right of 20 | 2.28 s | no crash in class A or B (Linux 20 of 20 right at procs 4 and 8; macOS A 0, B 0 in 400); C remains at higher procs | - |
 | classes: ab, procs 4 | A 0, B 0, C 0, barrier 0, other 0 | - | no crash in class A or B (Linux 20 of 20 right at procs 4 and 8; macOS A 0, B 0 in 400); C remains at higher procs | yes |
-| wcspace: main, deep, procs 4 | 3 right of 5; 2 crashed (SIGSEGV in 3:, SIGSEGV in CC) | 13.52 s | class A in some runs; Linux (procs 4, 8, 16): A in 7 of 30 runs (2, 3, 2), 10 of 30 right | - |
+| wcspace: main, deep, procs 4 | 3 right of 5; 2 crashed (SIGSEGV in 3:, SIGSEGV in CC) | 10.98 s | class A in some runs; Linux (procs 4, 8, 16): A in 7 of 30 runs (2, 3, 2), 10 of 30 right | - |
 | wcspace classes: main, deep, procs 4 | A 0, B 0, C 0, barrier 0, other 2 | - | class A in some runs; Linux (procs 4, 8, 16): A in 7 of 30 runs (2, 3, 2), 10 of 30 right | no (soft): text~^A [1-9] |
-| wcspace: a, deep, procs 4 | 4 right of 5; 1 crashed (SIGSEGV in tryUnpinOrKeepPinned) | 14.18 s | no crash in class A (Linux 0 in 30 runs at procs 4-16); other crashes remain (16 of 30 right) | - |
+| wcspace: a, deep, procs 4 | 4 right of 5; 1 crashed (SIGSEGV in pinned) | 11.18 s | no crash in class A (Linux 0 in 30 runs at procs 4-16); other crashes remain (16 of 30 right) | - |
 | wcspace classes: a, deep, procs 4 | A 0, B 0, C 0, barrier 0, other 1 | - | no crash in class A (Linux 0 in 30 runs at procs 4-16); other crashes remain (16 of 30 right) | yes |
-| wcspace: b, deep, procs 4 | 1 right of 5; 4 crashed (SIGSEGV in HM_foreachPublic, SIGABRT, SIGSEGV in 5:, SIGSEGV in forwardHHObjptr) | 15.07 s | A remains (Linux: A in 4 of 30 runs at procs 4-16, 12 of 30 right) | - |
+| wcspace: b, deep, procs 4 | 2 right of 5; 3 crashed (SIGSEGV in CC x2, SIGSEGV in HM_foreachPublic) | 10.72 s | A remains (Linux: A in 4 of 30 runs at procs 4-16, 12 of 30 right) | - |
 | wcspace classes: b, deep, procs 4 | A 1, B 0, C 0, barrier 0, other 2 | - | A remains (Linux: A in 4 of 30 runs at procs 4-16, 12 of 30 right) | - |
-| wcspace: lgc, deep, procs 4 | 1 right of 5; 4 crashed (SIGSEGV, SIGSEGV in localFreeBlocks, SIGSEGV in HM_foreachPublic, SIGSEGV in 3:) | 13.73 s | A remains (Linux: crashes in HM_foreachPublic in 10 of 30 runs at procs 4-16, 8 of them class A; 11 of 30 right) | - |
-| wcspace classes: lgc, deep, procs 4 | A 1, B 0, C 1, barrier 0, other 2 | - | A remains (Linux: crashes in HM_foreachPublic in 10 of 30 runs at procs 4-16, 8 of them class A; 11 of 30 right) | - |
+| wcspace: lgc, deep, procs 4 | 1 right of 5; 4 crashed (SIGSEGV in HM_foreachPublic x2, SIGSEGV in CC x2) | 10.76 s | A remains (Linux: crashes in HM_foreachPublic in 10 of 30 runs at procs 4-16, 8 of them class A; 11 of 30 right) | - |
+| wcspace classes: lgc, deep, procs 4 | A 2, B 0, C 0, barrier 0, other 2 | - | A remains (Linux: crashes in HM_foreachPublic in 10 of 30 runs at procs 4-16, 8 of them class A; 11 of 30 right) | - |
 
-Expectations (manifest.sh, finding): 5 of 6 rows match; 1 don't (0 on a hard expectation).
+Expectations (manifest.sh, finding): 4 of 6 rows match; 2 don't (0 on a hard expectation).
 
 - `ccscope 2 6 1000 ewr` with `@mpl procs P cc-seq-threshold-ratio 1.1 cc-threshold-ratio 1.1 min-cc-size 64K collection-threshold-ratio 1.5 min-collection-size 64K max-cc-depth 5` (frequent local and concurrent collections), 20 runs per build, builds alternating one run at a time. Right: exit 0 and `bad 0`. A crash's class comes from its fault address and its first frames (segvbt.c's backtrace; on Linux the frames are named by addr2line).
 - wcspace: `wcspace small 20 200 2000 4 20000` with `@mpl procs P gc-summary log-level block-allocator:info cc-collection:info block-usage-sample-interval 200m max-cc-depth 6`, 5 runs per build, builds alternating one run at a time; `lgc` is fork PR 19's head b3a633108 (issue 260's fix) on 5677a3830. Its crashes are classed as ccscope's. Only PR 272 removes the class-A crash; the other crashes (in the local collector, and C in the block allocator) stay on every one-fix build. On macOS the program also gives wrong results on every build (a separate finding).
@@ -34,25 +34,27 @@ Builds:
 - `lgc260`: `fix-lgc-stale-suspects (fork PR 19, issue 260's fix)` (fork:b3a633108b578192fcd696ebb8ea84f8caa7c111), tree 5423440ae, built by common/build.sh (fresh)
 - `up-dc5d`: `upstream main dc5ddf163 (PR 267's merge)` (up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42), tree fc31b9846, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 3454; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 2897; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (14)</summary>
+<details><summary>Crashes with a backtrace (16)</summary>
 
 ```
-ccscope: a, procs 4 run 1: SIGSEGV, fault address 0x32bd800e3, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList.part.0
-ccscope: main, procs 4 run 2: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
-ccscope: main, procs 4 run 5: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
-ccscope: b, procs 4 run 8: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
-wcspace: main, deep, procs 4 run 1: SIGSEGV, fault address 0x452ce00e3, frames: 3: < segvbtHandler < libc.so.6+0x47dd0 < localFreeBlocks
-wcspace: b, deep, procs 4 run 1: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < allocateSmallSequence
-wcspace: lgc, deep, procs 4 run 1: SIGSEGV, fault address 0x712db372a0d4, frames: none
-wcspace: main, deep, procs 4 run 3: SIGSEGV, fault address 0x60f2200e3, frames: CC < collecting < pinned < pinned
-wcspace: a, deep, procs 4 run 3: SIGSEGV, fault address 0x7be604772108, frames: tryUnpinOrKeepPinned < HM_foreachPrivate < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-wcspace: lgc, deep, procs 4 run 3: SIGSEGV, fault address 0x317800e3, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList.part.0
-wcspace: lgc, deep, procs 4 run 4: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
-wcspace: b, deep, procs 4 run 4: SIGSEGV, fault address 0x72daa8ad3030, frames: 5: < 5: < 5: < 5:
-wcspace: b, deep, procs 4 run 5: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_foreachPrivate < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-wcspace: lgc, deep, procs 4 run 5: SIGSEGV, fault address 0x18, frames: 3: < 3: < CC < collecting
+ccscope: b, procs 4 run 4: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+ccscope: b, procs 4 run 9: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+ccscope: b, procs 4 run 10: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+ccscope: b, procs 4 run 16: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+ccscope: b, procs 4 run 17: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+ccscope: b, procs 4 run 18: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+wcspace: lgc, deep, procs 4 run 2: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+wcspace: a, deep, procs 4 run 2: SIGSEGV, fault address 0x1861200e3, frames: pinned < segvbtHandler < libc.so.6+0x47dd0 < localFreeBlocks
+wcspace: main, deep, procs 4 run 2: SIGSEGV, fault address 0x72da2ad610e3, frames: 3: < 5: < 3: < 3:
+wcspace: main, deep, procs 4 run 3: SIGSEGV, fault address 0x18, frames: CC < collecting < pinned < pinned
+wcspace: b, deep, procs 4 run 3: SIGSEGV, fault address 0x18, frames: CC < collecting < segvbtHandler < libc.so.6+0x47dd0
+wcspace: lgc, deep, procs 4 run 3: SIGSEGV, fault address 0x18, frames: CC < collecting < pinned < pinned
+wcspace: lgc, deep, procs 4 run 4: SIGSEGV, fault address 0x18, frames: CC < 3: < collecting < pinned
+wcspace: b, deep, procs 4 run 4: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+wcspace: b, deep, procs 4 run 5: SIGSEGV, fault address 0x18, frames: CC < collecting < pinned < pinned
+wcspace: lgc, deep, procs 4 run 5: SIGSEGV, fault address 0x18, frames: HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
 ```
 </details>
 

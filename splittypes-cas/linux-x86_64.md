@@ -1,6 +1,6 @@
 ### splitTypes and compareAndSwap: upstream main against fork PR 10
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-01 23:10 UTC, 224 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 03:22 UTC, 195 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -19,5 +19,5 @@ Builds:
 - `main`: `upstream main 5677a3830` (up:5677a3830ffc7fd3ce7cf99750b6a89940fee150), tree dcc9ff2ce, built by common/build.sh (fresh)
 - `st`: `fix-splittypes-cas (fork PR 10)` (fork:0c0c65234e285edff6cca4f059b3c5644338e56e), tree 1a7d5951d, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 629; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 628; each run's in runs.tsv.
 
