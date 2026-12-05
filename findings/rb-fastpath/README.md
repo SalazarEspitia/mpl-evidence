@@ -16,7 +16,9 @@ skips the read barrier when `r`'s suspect bit is clear. The two are plain loads,
 after the field load: GCC 15 and 16 move the field load after the header test, and an arm64 processor may carry out
 two plain loads in either order. A reader can then see a newly stored down-pointer with the old header and keep it
 without the barrier, so no collection knows the reader holds it. Fork PR 58 loads the field with an acquire load:
-the witness then never skips the barrier, and no fast path in 37 compiled programs is unordered.
+the witness then never skips the barrier, and in 37 compiled programs the checker finds no fast path that reads
+the header first or loads the field with a plain load (what the checker shows, and what it doesn't, is under "The
+scan" below).
 
 **How it happens** (code of upstream `main` ad125186b; fork PR 58's "Problem"):
 
@@ -77,9 +79,9 @@ earlier commits faf05bc08 (C) and d0eca883a (native code generators, the scan), 
 | witness, Linux aarch64 | 0 in 8 runs | 0 in 5 runs |
 | witness, macOS (the owner's Mac, procs 2, 4, 8) | 306 in 30 runs with Apple clang (1-22 per run), 2,036 with GCC 16; not run on CI | 0 in 30 runs with each |
 | witness, `vibe-amd64` (Linux) and `vibe-arm64` (Linux; the owner's Mac) | 0 in 5 runs each (field first; on arm64 a plain `ldr`); 0 in 30 runs on the Mac | 0 (`ldar` in all 159 fast paths of `rbmp` on arm64) |
-| scan, Linux x86-64 | GCC 15.2: 10,324 of 10,332 header first; clang 21.1: 8,455 of 10,119 found; `vibe-amd64`: 0 (field first). The CI table has 10,326 and 8,462: its checker was this one but for calls, which this one follows by the ABI (rerun on that run's disassembly) | 0 unordered with each |
-| scan, Linux aarch64 | every fast path unordered: GCC 13.3 and `vibe-arm64` a plain field load first, clang 18.1 9,187 header first | 0 unordered with each |
-| scan, macOS arm64 (CI) | Apple clang 21: 7,647 header first, 2,473 plain of 10,120 found; `vibe-arm64` every fast path plain | 0 unordered with each |
+| scan, Linux x86-64 | GCC 15.2: 10,324 of 10,332 header first; clang 21.1: 8,455 of 10,119 found; `vibe-amd64`: 0 (field first). The CI table has 10,326 and 8,462: its checker was this one but for calls, which this one follows by the ABI (rerun on that run's disassembly) | 0 unordered with each; the second check (below): every fast path has its own object's load first |
+| scan, Linux aarch64 | every fast path unordered: GCC 13.3 and `vibe-arm64` a plain field load first, clang 18.1 9,187 header first | 0 unordered with each, by the first checker only (218 ACQ_FIRST_UNMATCHED with GCC 13.3, 6 with clang 18.1; below) |
+| scan, macOS arm64 (CI) | Apple clang 21: 7,647 header first, 2,473 plain of 10,120 found; `vibe-arm64` every fast path plain | 0 unordered with each, by the first checker only (8 ACQ_FIRST_UNMATCHED with Apple clang; below) |
 | issue 287's program, Linux x86-64 | on `p52`: wrong in 2 of 8 runs at procs 4 and 2 of 8 at procs 8 | on `p52+fix`: 16 of 16 right |
 | issue 287's program, Linux aarch64 | on `p52`: 16 of 16 right | 16 of 16 right |
 
@@ -100,10 +102,21 @@ Why the rows differ:
 - **The scan:** "found" can be below the fast paths counted in the C where clang merged or removed whole fast paths.
   On arm64 a few of the fix's fast paths fall in the checker's class ACQ_FIRST_UNMATCHED (an acquire load comes first
   on every path into the header test, but the object pointer came from another block); they are not counted as
-  unordered.
+  unordered. For those the checker shows only that some acquire load comes before the header load, not that it is
+  this fast path's own field; and where it does match, it accepts an earlier load of any field of the same object
+  (or any slot of the same array). So "0 unordered" means no fast path in the checker's unordered classes, not
+  that each one was shown to load its own field first. A second, tighter check (the owner's notes, not in this
+  folder) counts one acquire load for each header load along every path into it on arm64, and on x86-64 refuses a
+  load that an earlier fast path on the same object already answers for. With the fix it passes on the six builds
+  whose disassembly was kept: on the owner's Mac (Apple M5 Pro) all 10,337 header loads pair with GCC 16 (its 222
+  ACQ_FIRST_UNMATCHED included), all 10,326 with Apple clang and all 10,337 with `vibe-arm64`; on Linux x86-64 every
+  fast path has its own object's load first with GCC 15.2, clang 21.1 and `vibe-amd64` (CI's kept disassembly).
+  The Linux aarch64 builds and the macOS runner's were not rechecked, since this folder doesn't keep their
+  disassembly: their 218, 6 and 8 rest on the first checker. Nothing suggests a compiler moved an acquire load
+  below a later load, which is the failure these cases could hide.
 
 The manifest holds the fix to every row: no skip, `rbmp` field first with an acquire load (`mov` on x86-64), 0
-unordered fast paths, every compile succeeding, issue 287's program right on `p52+fix`. It holds `main` on Linux
+unordered fast paths (the first checker's classes), every compile succeeding, issue 287's program right on `p52+fix`. It holds `main` on Linux
 x86-64 to a skip in the witness and the header first in `rbmp` (hard: every run so far; it rests on the runner's
 GCC 15), and every platform's `main` scan to some unordered fast paths; the rest of `main`'s rows, and `p52`'s, are
 soft.
