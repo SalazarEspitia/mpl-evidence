@@ -36,7 +36,7 @@ earlier version changed the scheduler instead; its commits are in the branch.)
   `@mpl log-level hh-promotion:info` at procs 1, counting the `remembered downptr 0->1` lines: one per update on
   main, none with the fix.
 - `stress`: `stress 300` at procs 1 and 4, main and the fix, 2 runs each (`SRUNS`), against `ref-300.txt`; the
-  fix's debug runtime at `stress 200`, procs 1 and 2.
+  fix's debug runtime at `stress 200`, procs 1 and 2, with `@mpl heartbeat-us 50000` (`DBG_HB`; see below).
 
 All compiled with `-default-type int64`.
 
@@ -49,7 +49,7 @@ All compiled with `-default-type int64`.
 | top-ref peak, procs 4, GitHub's 4-core runners (2026-12-05, 30-40 runs per host) | main 558-582 MB in every run; the fix a median of 14-43 MB on most hosts; on AWS Intel hosts 14-24 of 30-40 runs over 64 MB, largest 405 | - |
 | `remembered downptr 0->1` lines, n 2000 | main 2000, the fix 0 | the same |
 | stress, 300 rounds | the fix as MLton at procs 1, 4, 8, 16 (3 runs each) | as MLton, release and debug |
-| stress, debug runtime, 200 rounds | the fix as MLton at procs 1, 2, 4, no assertion | as MLton |
+| stress, debug runtime, 200 rounds | the fix as MLton at procs 1, 2, 4, no assertion (default heartbeat) | as MLton (default heartbeat: 61-90 s) |
 
 **What EXPECT means here** (`manifest.sh`). Every program is expected right on both builds. The memory rows are not
 a race: main keeps every value stored, so main above 64 MB and the fix at or below it are hard expectations at
@@ -60,6 +60,18 @@ to 60% of the runs keep 100-405 MB; main keeps 558-582 MB in every run. So the h
 procs 4 is that every run of the fix stays below every run of main (the largest fix run seen on CI was 405 MB, the
 smallest main run 558), and the fix's median at most 64 MB is soft. The upstream PR reports this spread too; its cause
 isn't known yet.
+
+**The debug rows' heartbeat period.** At every heartbeat the scheduler asks the runtime for the oldest promotable
+frame, which the promotion stack answers in constant time. With assertions on, the runtime also walks the whole
+stack to check that answer (`findPromotableFrame` in `runtime/gc/stack.c`, under `#if ASSERT`, called from
+`GC_HH_findNextPromotableFrame` and `GC_HH_canForkThread` in `runtime/gc/thread.c`). The default period is 500
+microseconds, and the stress test's `garbage 20000` makes the stack 20,000 frames deep. On the Mac and on a 16-core
+Linux machine the debug runtime still finishes (61-90 s on the Mac, where the release build takes under 0.5 s). On
+GitHub's runners it barely moves: upstream main's debug runtime didn't finish even 5 rounds in 300 s, and gdb found
+the one busy thread in `findPromotableFrame` in 9 of 10 samples. With `@mpl heartbeat-us 50000`, 200 rounds finish
+there as MLton, with no assertion (27.8 s at procs 1 and 18.4 s at procs 2 on x86-64; 10.8 s and 6.1 s on aarch64;
+CI, 2026-12-05). The check itself still runs at every heartbeat, so the rows still test that the fix trips no
+assertion. This is upstream's debug runtime, not the fix: upstream main hangs the same way.
 
 **Longer stress runs.** With 2000 rounds, main's peak grows with the processors and the fix's doesn't (macOS, 5
 runs each, alternating: procs 4 main 1287-1504 MB, the fix 44-49; procs 8 main 1346-1808, the fix 69-137). On
