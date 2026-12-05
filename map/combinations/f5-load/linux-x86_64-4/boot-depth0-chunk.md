@@ -1,0 +1,50 @@
+### The boot thread's depth-0 chunk: upstream main against fork PR 5
+
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 23:18 UTC, 157 s.
+
+| Run | Result | Median time of the right runs | Expected | Matches expected |
+|---|---|---|---|---|
+| load: host | 7.0.0-1020-azure; Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz; 4 CPUs (2 cores, up to 2 thread(s) each); hypervisor Microsoft; steal over the part 0.00% | - | - | - |
+| load: quiet, fix, procs 4 | 40 right of 40; median 9 MB, largest 9 MB, over 16 MB in 0, over 64 MB in 0 of 40; median 77 ms | - | - | - |
+| load: quiet, fix, runs above 64 MB | no runs | - | - | - |
+| load: quiet, fix, runs at most 64 MB | 40 runs; 79 ms, user 0.115 s, system 0.009 s, context switches 2873 voluntary and 3 involuntary, minor faults 2210; collection time over wall time 0.19; per collection 0.9 MB given, 27 us; lgc 2530-3462 (2703.2) cc 543-543 (543.0) ccMB 459-459 (459.0) ccus 14000-16000 (15200.0) ccmaxproc 140-188 (157.9) | - | - | - |
+| load: quiet, fad, procs 4 | 40 right of 40; median 9 MB, largest 290 MB, over 16 MB in 2, over 64 MB in 1 of 40; median 78 ms | - | - | - |
+| load: quiet, fad, runs above 64 MB | 1 runs; 262 ms, user 0.360 s, system 0.170 s, context switches 8041 voluntary and 12 involuntary, minor faults 74149; collection time over wall time 0.54; per collection 4.2 MB given, 1339 us; lgc 7769-7769 (7769.0) cc 106-106 (106.0) ccMB 379-379 (379.0) ccus 142000-142000 (142000.0) ccmaxproc 35-35 (35.0) | - | - | - |
+| load: quiet, fad, runs at most 64 MB | 39 runs; 81 ms, user 0.119 s, system 0.008 s, context switches 2892 voluntary and 2 involuntary, minor faults 2322; collection time over wall time 0.20; per collection 0.9 MB given, 30 us; lgc 2492-3410 (2728.5) cc 515-543 (542.3) ccMB 459-459 (459.0) ccus 15000-24000 (16512.8) ccmaxproc 141-181 (156.7) | - | - | - |
+| load: quiet, fadn, procs 4 | 40 right of 40; median 9 MB, largest 33 MB, over 16 MB in 3, over 64 MB in 0 of 40; median 78 ms | - | - | - |
+| load: quiet, fadn, runs above 64 MB | no runs | - | - | - |
+| load: quiet, fadn, runs at most 64 MB | 40 runs; 80 ms, user 0.115 s, system 0.014 s, context switches 2918 voluntary and 2 involuntary, minor faults 2643; collection time over wall time 0.20; per collection 0.9 MB given, 30 us; lgc 2524-3350 (2754.6) cc 457-543 (538.7) ccMB 459-459 (459.0) ccus 14000-33000 (16050.0) ccmaxproc 129-171 (152.4) | - | - | - |
+| load: sampler, fix, procs 4 | 40 right of 40; median 29 MB, largest 307 MB, over 16 MB in 32, over 64 MB in 6 of 40; median 248 ms | - | - | - |
+| load: sampler, fix, runs above 64 MB | 6 runs; 286 ms, user 0.253 s, system 0.088 s, context switches 5512 voluntary and 73 involuntary, minor faults 39421; collection time over wall time 0.30; per collection 4.0 MB given, 907 us; lgc 3761-7802 (5185.0) cc 43-424 (216.2) ccMB 401-459 (426.2) ccus 45000-121000 (83666.7) ccmaxproc 14-119 (62.5) | - | - | - |
+| load: sampler, fix, runs at most 64 MB | 34 runs; 248 ms, user 0.136 s, system 0.019 s, context switches 3123 voluntary and 81 involuntary, minor faults 7071; collection time over wall time 0.10; per collection 0.9 MB given, 50 us; lgc 2529-3688 (2954.8) cc 408-543 (510.2) ccMB 459-460 (459.2) ccus 15000-52000 (24852.9) ccmaxproc 123-184 (146.6) | - | - | - |
+| load: sampler, fad, procs 4 | 40 right of 40; median 237 MB, largest 391 MB, over 16 MB in 36, over 64 MB in 26 of 40; median 251 ms | - | - | - |
+| load: sampler, fad, runs above 64 MB | 26 runs; 404 ms, user 0.343 s, system 0.164 s, context switches 7736 voluntary and 98 involuntary, minor faults 71446; collection time over wall time 0.34; per collection 6.8 MB given, 2307 us; lgc 3969-9095 (7294.3) cc 28-177 (75.0) ccMB 271-430 (342.1) ccus 85000-181000 (127076.9) ccmaxproc 8-51 (22.9) | - | - | - |
+| load: sampler, fad, runs at most 64 MB | 14 runs; 247 ms, user 0.136 s, system 0.016 s, context switches 3070 voluntary and 90 involuntary, minor faults 6167; collection time over wall time 0.10; per collection 0.9 MB given, 51 us; lgc 2571-3275 (2896.4) cc 395-542 (510.9) ccMB 458-460 (459.1) ccus 16000-52000 (25642.9) ccmaxproc 118-171 (147.4) | - | - | - |
+| load: sampler, fadn, procs 4 | 40 right of 40; median 33 MB, largest 203 MB, over 16 MB in 31, over 64 MB in 6 of 40; median 248 ms | - | - | - |
+| load: sampler, fadn, runs above 64 MB | 6 runs; 250 ms, user 0.245 s, system 0.073 s, context switches 5009 voluntary and 85 involuntary, minor faults 30258; collection time over wall time 0.33; per collection 3.3 MB given, 734 us; lgc 3825-6314 (4769.0) cc 68-433 (247.0) ccMB 396-459 (431.5) ccus 48000-121000 (83333.3) ccmaxproc 20-135 (73.7) | - | - | - |
+| load: sampler, fadn, runs at most 64 MB | 34 runs; 249 ms, user 0.139 s, system 0.020 s, context switches 3191 voluntary and 82 involuntary, minor faults 7362; collection time over wall time 0.10; per collection 0.9 MB given, 51 us; lgc 2589-4103 (3009.3) cc 361-543 (508.9) ccMB 458-460 (459.2) ccus 15000-64000 (25323.5) ccmaxproc 113-163 (146.1) | - | - | - |
+| load: load1, fad, procs 4 | 40 right of 40; median 37 MB, largest 293 MB, over 16 MB in 31, over 64 MB in 17 of 40; median 113 ms | - | - | - |
+| load: load1, fad, runs above 64 MB | 17 runs; 236 ms, user 0.288 s, system 0.138 s, context switches 7292 voluntary and 737 involuntary, minor faults 52136; collection time over wall time 0.41; per collection 2.2 MB given, 593 us; lgc 4383-10380 (6958.1) cc 71-431 (234.6) ccMB 283-439 (373.4) ccus 46000-155000 (97823.5) ccmaxproc 20-117 (67.5) | - | - | - |
+| load: load1, fad, runs at most 64 MB | 23 runs; 104 ms, user 0.148 s, system 0.018 s, context switches 3362 voluntary and 158 involuntary, minor faults 6136; collection time over wall time 0.24; per collection 0.9 MB given, 49 us; lgc 2795-3638 (3189.8) cc 419-543 (514.1) ccMB 441-460 (458.3) ccus 16000-49000 (25087.0) ccmaxproc 119-178 (146.3) | - | - | - |
+| load: load1, fadn, procs 4 | 40 right of 40; median 19 MB, largest 253 MB, over 16 MB in 22, over 64 MB in 3 of 40; median 100 ms | - | - | - |
+| load: load1, fadn, runs above 64 MB | 3 runs; 201 ms, user 0.250 s, system 0.103 s, context switches 6422 voluntary and 771 involuntary, minor faults 40835; collection time over wall time 0.43; per collection 2.1 MB given, 480 us; lgc 4494-7996 (6057.0) cc 126-331 (255.0) ccMB 372-414 (394.0) ccus 64000-129000 (87333.3) ccmaxproc 44-87 (72.7) | - | - | - |
+| load: load1, fadn, runs at most 64 MB | 37 runs; 101 ms, user 0.144 s, system 0.015 s, context switches 3379 voluntary and 179 involuntary, minor faults 5250; collection time over wall time 0.21; per collection 0.9 MB given, 43 us; lgc 2855-4001 (3211.6) cc 435-543 (522.4) ccMB 432-460 (458.3) ccus 15000-42000 (22162.2) ccmaxproc 115-178 (147.1) | - | - | - |
+| load: load2, fad, procs 4 | 40 right of 40; median 306 MB, largest 416 MB, over 16 MB in 40, over 64 MB in 40 of 40; median 429 ms | - | - | - |
+| load: load2, fad, runs above 64 MB | 40 runs; 416 ms, user 0.438 s, system 0.220 s, context switches 11432 voluntary and 4242 involuntary, minor faults 75336; collection time over wall time 0.48; per collection 8.4 MB given, 4671 us; lgc 4700-14585 (10816.2) cc 17-396 (86.9) ccMB 201-445 (339.5) ccus 81000-321000 (201550.0) ccmaxproc 6-118 (26.6) | - | - | - |
+| load: load2, fad, runs at most 64 MB | no runs | - | - | - |
+| load: load2, fadn, procs 4 | 40 right of 40; median 220 MB, largest 395 MB, over 16 MB in 39, over 64 MB in 36 of 40; median 343 ms | - | - | - |
+| load: load2, fadn, runs above 64 MB | 36 runs; 350 ms, user 0.376 s, system 0.172 s, context switches 9253 voluntary and 3002 involuntary, minor faults 59079; collection time over wall time 0.50; per collection 5.8 MB given, 2894 us; lgc 3739-14686 (8768.8) cc 27-471 (143.6) ccMB 194-452 (376.6) ccus 45000-259000 (179861.1) ccmaxproc 9-150 (43.5) | - | - | - |
+| load: load2, fadn, runs at most 64 MB | 4 runs; 152 ms, user 0.190 s, system 0.025 s, context switches 3396 voluntary and 618 involuntary, minor faults 8076; collection time over wall time 0.24; per collection 0.9 MB given, 87 us; lgc 2589-3960 (3229.5) cc 417-543 (492.2) ccMB 431-459 (446.8) ccus 17000-82000 (40000.0) ccmaxproc 121-151 (138.0) | - | - | - |
+| load: top-ref, fad, procs 4, through ev_run | 40 right of 40 | 0.12 s | right (5050) | - |
+| load: peak memory, fad, through ev_run | median 43 MB, largest 352 MB, over 16 MB in 28, over 64 MB in 19 of 40 | - | - | - |
+
+- TEMPORARY (branch tmp-f5s-load): load: top-ref-stats 100000 at procs 4, 40 runs per mode and build, interleaved, each under GNU time -v (runs/load.tsv; the host's lscpu in runs/host.txt). Modes: quiet = nothing beside the program; sampler = lib.sh's memory sampling loop beside it (ev_mem on the process tree every 0.2 s, as ev_exec does); load1, load2 = one or two busy shell loops beside it. Builds: fix = fork PR 5 (on 5677a3830); fad = fork PR 5 on ad125186b; fadn = the same without upstream PR 278. The last rows are plain top-ref on fad through ev_run, as in the folder's earlier tables. Counters as in tmp-f5s-rate (cc, ccMB, ccus: concurrent collections finished, MB reclaimed, microseconds; lgc local collections; ccmaxproc the most collections by one processor).
+
+Builds:
+- `f5`: `fix-boot-depth0-chunk (fork PR 5)` (fork:a0d46dd851aadc753be2c3f4f5156582930eec5c), tree a2b33dbd9, built by common/build.sh (fresh)
+- `f5ad`: `upstream main ad125186b + fork PR 5 (temporary control)` (up:ad125186b0d759956577a3525c307dd9509d529d + fork:a0d46dd851aadc753be2c3f4f5156582930eec5c), tree 504b3a1aa, built by common/build.sh (fresh)
+- `fadn`: `fork PR 5 on ad125186b without upstream PR 278 (probe, temporary)` (fork:8304962e75fdc7776c717eacc07bd68022f7e580), tree 8ef3bc6c6, built by common/build.sh (fresh)
+- `main`: `upstream main 5677a3830` (up:5677a3830ffc7fd3ce7cf99750b6a89940fee150), tree dcc9ff2ce, built by common/build.sh (fresh)
+
+Peak memory per run (MB, from /usr/bin/time -v): largest 352; each run's in runs.tsv.
+
