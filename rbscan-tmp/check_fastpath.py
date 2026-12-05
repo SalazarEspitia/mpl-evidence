@@ -479,10 +479,50 @@ def x86_sim(block):
     return out
 
 
+def x86_preds(blocks):
+    """As a64_preds, for x86-64: the jumps that target each block start, and the block before it if it can fall
+    through (it doesn't end in jmp or ret)."""
+    preds = {}
+    for bi, block in enumerate(blocks):
+        for ii, (addr, mn, ops) in enumerate(block):
+            if is_branch(mn, "x86_64") and mn.startswith("j") and "*" not in ops:
+                t = ops.split()[0]
+                if re.fullmatch(r"(0x)?[0-9a-f]+", t):
+                    preds.setdefault(int(t, 16), []).append((bi, ii))
+        if bi + 1 < len(blocks) and block and not block[-1][1].startswith(("jmp", "ret")):
+            preds.setdefault(blocks[bi + 1][0][0], []).append((bi, len(block) - 1))
+    return preds
+
+
+def x86_path_classify(blocks, preds, block, hi, depth=2):
+    """A fast path whose field load isn't in the header test's own block: x86-64 has no acquire instruction to mark
+    it, so follow every path into the block (up to DEPTH blocks back): the path's instructions (after its last call,
+    which clobbers registers) followed by the block's, simulated as one sequence, so that the object pointer is
+    tracked through registers and stack slots across the jump. FIELD_FIRST_PATHS if on every path a load of the same
+    object's field comes before the header load; else HEADER_FIRST."""
+    ps = preds.get(block[0][0], [])
+    if not ps or depth == 0:
+        return False
+    for bi, ii in ps:
+        pre = blocks[bi][: ii + 1]
+        calls = [k for k, x in enumerate(pre) if x[1].startswith("call")]
+        if calls:
+            pre = pre[calls[-1] + 1:]
+        seq = pre + block[: hi + 1]
+        if x86_classify(x86_sim(seq), len(seq) - 1) == "FIELD_FIRST":
+            continue
+        if not calls and x86_path_classify(blocks, preds, seq, len(seq) - 1, depth - 1) is True:
+            continue
+        return False
+    return True
+
+
 def x86_check(insns):
     targets = branch_targets(insns, "x86_64")
     results = []
-    for block in x86_blocks(insns, targets):
+    blocks = list(x86_blocks(insns, targets))
+    preds = x86_preds(blocks)
+    for block in blocks:
         sim = x86_sim(block)
         last_def = {}
         for i, rec in enumerate(sim):
@@ -496,7 +536,10 @@ def x86_check(insns):
                 if j is not None and sim[j]["addr"] and sim[j]["addr"][1] == -8 and sim[j]["kind"] == "plain":
                     hdr_i = j
             if hdr_i is not None:
-                results.append((block[hdr_i][0], x86_classify(sim, hdr_i)))
+                k = x86_classify(sim, hdr_i)
+                if k == "HEADER_FIRST" and x86_path_classify(blocks, preds, block, hdr_i):
+                    k = "FIELD_FIRST_PATHS"
+                results.append((block[hdr_i][0], k))
             for d in rec["dst"]:
                 last_def[d] = i
     return results
@@ -546,7 +589,7 @@ def main(argv):
                 where = {x[0]: n for n, x in enumerate(flat)}
                 for addr, k in res:
                     out.append(f"  {oname.split('/')[-1]} {addr:#x} {k}")
-                    if context and k in ("HEADER_FIRST", "ACQ_FIRST_UNMATCHED"):
+                    if context and k in ("HEADER_FIRST", "ACQ_FIRST_UNMATCHED", "FIELD_FIRST_PATHS"):
                         n = where[addr]
                         for x in flat[max(0, n - context): n + 3]:
                             out.append(f"      {x[0]:x}: {x[1]} {x[2]}")

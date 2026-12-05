@@ -10,7 +10,7 @@
 #   Each program is compiled with -detect-entanglement true -keep g -keep o; the program's own objects are
 #   disassembled (objdump -d) and check_fastpath.py (copied from mpl-gc) finds each fast path (a test of header bit
 #   30) and classifies its loads: ACQ_FIELD_FIRST, FIELD_FIRST (x86-64), PLAIN_FIELD_FIRST, LDP, HEADER_FIRST,
-#   ACQ_FIRST_UNMATCHED. Unordered = HEADER_FIRST + LDP, and PLAIN_FIELD_FIRST on arm64 (x86-64 keeps loads in order).
+#   ACQ_FIRST_UNMATCHED, FIELD_FIRST_PATHS (x86-64: the field load is in the block before, on every path in). Unordered = HEADER_FIRST + LDP, and PLAIN_FIELD_FIRST on arm64 (x86-64 keeps loads in order).
 #   Truth: the fast paths counted independently, in the generated C (acq2: CPointer_loadObjptrAcquire calls; main:
 #   the header tests) or in the native assembly (header tests with 0x40000000; arm64 acq2: ldar instructions).
 # Usage: ./run.sh    Settings: JOBS (compiles at once; default: cores, at most 4), PROGS (names, space-separated;
@@ -65,7 +65,9 @@ D=$EV_O/scan
 one() {  # KEY CG NAME MLB
   local key=$1 cg=$2 name=$3 mlb=$4 d=$D/$1-$2/$3 fl=() objs n
   mkdir -p "$d"
-  case $cg in clang) fl=(-cc clang) ;; vibe) fl=(-codegen "$VIBE") ;; esac
+  # -Wno-error=incompatible-pointer-types: GCC 14 and later reject the real-ref CAS in c-chunk.h (upstream issue 283)
+  case $cg in c) fl=(-cc-opt -Wno-error=incompatible-pointer-types) ;;
+    clang) fl=(-cc clang -cc-opt -Wno-error=incompatible-pointer-types) ;; vibe) fl=(-codegen "$VIBE") ;; esac
   # parallel-ml-bench programs need its library's path variable and default types (as its Makefile passes them)
   case $name in pml-*) fl+=(-mlb-path-var 'COMPAT mpl' -default-type int64 -default-type word64) ;; esac
   if ! ( cd "$d" && "$M" -detect-entanglement true ${fl[@]+"${fl[@]}"} -keep g -keep o -output "$name" "$mlb" ) > "$d/compile.log" 2>&1; then
@@ -76,6 +78,8 @@ one() {  # KEY CG NAME MLB
   objdump -d --no-show-raw-insn $objs > "$d/$name.odis" 2>/dev/null
   python3 "$HERE/check_fastpath.py" "$d/$name.odis" > "$d/check.txt"
   python3 "$HERE/check_fastpath.py" --context 8 "$d/$name.odis" > "$d/listing.txt"
+  # x86-64 has no acquire instruction to mark a fast path: keep the disassembly, to read unresolved cases by hand
+  [ $ARCH = x86_64 ] && gzip -9 -c "$d/$name.odis" > "$d/odis.gz"
   if [ "$cg" = vibe ]; then
     n=$(cat "$d/$name".[0-9]*.s 2>/dev/null | grep -c -E '(#0x40000000|\$1073741824|\$0x40000000)([^0-9a-fx]|$)')
     [ "$key" = acq2 ] && [ $ARCH = arm64 ] && n=$(grep -c -E '[[:space:]]ldar[[:space:]]' "$d/$name.odis")
@@ -133,7 +137,7 @@ done
 # keep the small files: per program the checker's output, the listing, the truth and the compile log
 for d in "$D"/*/*/; do
   r=$EV_O/runs/scan/${d#"$D"/}; mkdir -p "$r"
-  cp "$d"/check.txt "$d"/listing.txt "$d"/truth "$d"/status "$d"/compile.log "$r" 2>/dev/null
+  cp "$d"/check.txt "$d"/listing.txt "$d"/truth "$d"/status "$d"/compile.log "$d"/odis.gz "$r" 2>/dev/null
 done
 cp "$D"/*.total "$EV_O/runs/scan/" 2>/dev/null
 ccv=$(cc --version 2>/dev/null | head -1); clv=$(clang --version 2>/dev/null | head -1)
