@@ -1,0 +1,99 @@
+% The picture in map/README.md (deps-graph.svg). Build: pdflatex deps-graph.tex, then
+% pdftocairo -svg deps-graph.pdf deps-graph.svg, then set the svg element's width to 980 and its height to
+% match, keeping viewBox (README.md shows it at the page width). Arrow marks: solid = [P] or [M], dashed = weaker.
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.misc,fit,backgrounds}
+\newcommand{\fk}[1]{fork~PR~#1}
+\newcommand{\cd}[1]{\texttt{#1}}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \tolerance=9999
+\begin{document}
+\begin{tikzpicture}[
+  font=\scriptsize,
+  fix/.style={draw, rounded corners=2pt, fill=blue!6, text width=3.3cm, align=center, minimum height=0.8cm, inner sep=2pt},
+  prem/.style={draw, fill=gray!8, text width=3.6cm, align=center, minimum height=0.8cm, inner sep=2pt},
+  bad/.style={prem, draw=red!70!black, very thick},
+  res/.style={draw, rounded corners=6pt, fill=green!8, text width=3.2cm, align=center, minimum height=1.0cm, inner sep=2pt},
+  pr/.style={-{Stealth[length=2mm]}, thick},
+  ar/.style={-{Stealth[length=2mm]}, thick, dashed},
+  lbl/.style={fill=white, inner sep=1pt, font=\tiny, align=center, text=black!75},
+  ]
+% fixes (left)
+\node[fix] (frb)  at (0,  1.3) {\fk{58}:\\read barrier fast path};
+\node[fix] (f51)  at (0,  0.0) {\fk{51} / upstream PR 298:\\EBR ordering};
+\node[fix] (fhdr) at (0, -1.3) {\fk{54}: header atomics\\(fork only)};
+\node[fix] (f52)  at (0, -2.6) {\fk{52}: issue 287's window\\(fork only)};
+\node[fix] (f277) at (0, -3.9) {upstream PR 277 (merged)};
+\node[fix] (f45)  at (0, -5.2) {\fk{45} / upstream PR 296 (issue 282)\\+ \cd{RFixed} (\fk{56})};
+\node[fix] (f293) at (0, -6.5) {\fk{50} / upstream PR 293:\\unpin-depth cap};
+\node[fix] (fent) at (0, -7.8) {ENT fixes 1 and 2\\(tested; fix 2 to redo)};
+\node[fix] (fa)   at (0, -9.1) {\fk{55}: walk change (a)\\(fork only)};
+\node[fix] (f5)   at (0,-10.6) {\fk{5} / upstream PR 297:\\boot chunk};
+\node[fix] (f40)  at (0,-11.9) {\fk{40}:\\start-up flag (open)};
+% premises (middle)
+\node[bad]  (pRB)   at (7.4,  1.3) {RB: entangled reads take the slow path};
+\node[bad]  (pEBR)  at (7.4,  0.0) {EBR frees after readers};
+\node[bad]  (pA1)   at (7.4, -1.3) {A1: adds only on live chunks};
+\node[bad]  (pG)    at (7.4, -2.6) {G (+RS): keep pinned-below objects};
+\node[prem] (pFree) at (7.4, -3.9) {Free premise, walked lists};
+\node[prem] (pC4)   at (7.4, -5.2) {C4: own collections only};
+\node[bad]  (pT1)   at (7.4, -6.5) {T1: clear set in own chain, depth $\le d$};
+\node[prem] (pWB)   at (7.4, -7.6) {\cd{wb\_sound} (D1)};
+\node[bad]  (pENT)  at (7.4, -8.7) {ENT (third thread's objects)};
+\node[prem] (pS)    at (7.4, -9.8) {Lemma S};
+\node[prem] (pSF)   at (7.4,-10.9) {\cd{sched\_sf} (theorem of the deque model)};
+\node[prem] (pA4)   at (7.4,-12.0) {A4 (+P0): nothing at depth 0 before the boot};
+\node[bad]  (pBoot) at (7.4,-13.1) {Boot: no user object at depth 0 after it};
+\node[prem] (pFlag) at (7.4,-14.2) {Flag: start-up hand-off visible};
+% results (right)
+\node[res] (rPC) at (14.0, -3.2) {upstream PR 278 + the route:\\the parallel clear (issue 261)};
+\node[res] (rWC) at (14.0, -8.0) {Weak cells (\fk{36})};
+\node[res] (rE)  at (14.0,-12.6) {Design E (\fk{34})};
+\node[res] (rO1) at (14.0, -0.6) {Option 1 (\fk{35})};
+\begin{scope}[on background layer]
+% fix -> premise
+\draw[pr] (frb.east) -- (pRB.west);
+\draw[pr] (f51.east) -- node[lbl]{hardware models;\\C11 needs its variant} (pEBR.west);
+\draw[pr] (fhdr.east) -- (pA1.west);
+\draw[pr] (f52.east) -- (pA1.west);
+\draw[ar] (f52.east) -- (pG.west);
+\draw[pr] (f277.east) -- (pFree.west);
+\draw[pr] (f45.east) -- (pG.west);
+\draw[ar] (f293.east) -- node[lbl]{depth clause:\\assumed with the cap} (pT1.west);
+\draw[pr] (f293.east) -- (pWB.west);
+\draw[ar] (f293.east) -- (pC4.west);
+\draw[ar] (fent.east) -- (pENT.west);
+\draw[pr] (fa.east) -- (pS.west);
+\draw[ar] (f5.east) -- (pBoot.west);
+\draw[ar] (f40.east) -- (pFlag.west);
+% premise -> premise
+\draw[ar] (pEBR) -- (pA1);
+\draw[ar] (pRB.south west) to[bend right=35] (pA1.north west);
+\draw[pr] (pENT) -- (pS);
+\draw[pr] (pSF) -- (pS);
+\draw[pr] (pA4.north east) to[bend right=20] node[lbl, right, pos=0.55]{the walk model\textquotesingle s\\S assumes it} (pS.south east);
+\draw[pr] (pBoot.north west) to[bend left=35] node[lbl, left, pos=0.5]{a joint-\\model run} (pENT.south west);
+% premise -> result
+\draw[pr] (pA1.east) -- (rPC.west);
+\draw[pr] (pG.east) -- (rPC.west);
+\draw[pr] (pFree.east) -- (rPC.west);
+\draw[pr] (pC4.east) -- (rPC.west);
+\draw[pr] (pT1.east) -- (rPC.west);
+\draw[pr] (pS.east) -- (rPC.west);
+\draw[ar] (pA1.east) -- (rWC.west);
+\draw[ar] (pEBR.east) -- (rWC.west);
+\draw[pr] (pWB.east) -- (rWC.west);
+\draw[pr] (pS.east) -- (rWC.west);
+\draw[ar] (pEBR.east) -- (rE.west);
+\draw[ar] (pBoot.east) -- (rE.west);
+\draw[pr] (pFlag.east) -- (rE.west);
+\draw[ar] (pEBR.east) -- (rO1.west);
+% E proves A4
+\draw[pr, blue!60!black] (rE.west) to[bend right=10] node[lbl, text=blue!60!black, pos=0.45]{E\textquotesingle s model proves it\\(a different model)} (pA4.east);
+\end{scope}
+\end{tikzpicture}
+\end{document}

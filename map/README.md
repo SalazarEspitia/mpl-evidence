@@ -30,8 +30,16 @@ connect in the graph can sit in different models that are not connected to each 
 Fixes on the left, premises in the middle, the designs and results that rest on them on the right. A solid arrow is
 a link a model proves or checks ([P] or [M]); a dashed arrow is anything weaker: program runs ([T]), code reading
 ([C]) or inference ([I]). The table gives each link's marks. A premise drawn in red is false on `main` in a model
-run or a test. The structure is split in two to stay readable; EBR, ENT and lemma S
-appear in both graphs; each is the same premise in both.
+run or a test. The Mermaid graphs split the picture in two to stay readable; EBR, ENT and lemma S appear in both,
+and each is the same premise in both.
+
+### The whole picture
+
+![How the fixes secure the premises of other fixes' proofs](deps-graph.svg)
+
+The blue arrow: design E's model proves A4, in a different model from the walk model that assumes it. The picture
+is built from [`deps-graph.tex`](deps-graph.tex) (TikZ: `pdflatex`, then `pdftocairo -svg`). The two graphs below
+draw the same links in two halves, as Mermaid.
 
 ### Entangled reads, pins and the parallel clear
 
