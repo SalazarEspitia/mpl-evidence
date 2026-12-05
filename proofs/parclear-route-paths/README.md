@@ -23,7 +23,7 @@ Three models of how MPL clears suspect entries at a join, for the third path of 
 of the heap, grains read each entry's header and clear its suspect bit with a CAS, and a commit puts the "not
 ready" entries back. On `main`, a local collection of the same thread can run between the take and the commit. It
 doesn't see the entries (they are out of the list), so it frees or forwards their objects, and the grains then read
-and write that memory. [`parallel-clear-nolgc/`](../../parallel-clear-nolgc/) has the runs (main crashes on Linux,
+and write that memory. [`parallel-clear-nolgc/`](../../findings/parallel-clear-nolgc/) has the runs (main crashes on Linux,
 the route doesn't); this folder has the models. Their verdicts were posted in the
 [reply on issue 261](https://github.com/MPLLang/mpl/issues/261#issuecomment-7292038638).
 

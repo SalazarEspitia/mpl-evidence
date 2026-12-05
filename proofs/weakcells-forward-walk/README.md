@@ -156,7 +156,7 @@ In detail:
   such entries per round (object and unpin depth 2, entry at depth 3) in a test program written from the model's
   run. And when `u` exceeds the writer's own depth, the runtime fails by itself: this is MPLLang/mpl
   [issue 270](https://github.com/MPLLang/mpl/issues/270) (a heap deeper than its thread, then a lost join or a
-  crash), reproduced on macOS and Linux; see [`../../write-barrier-depth/`](../../write-barrier-depth/).
+  crash), reproduced on macOS and Linux; see [`../../findings/write-barrier-depth/`](../../findings/write-barrier-depth/).
 - *In the model, machine-checked:* with the barrier as coded (`wb_code`) the invariant's first clause fails, and a
   run reaches F1 with `u` = 3, the source at depth 2 and the writer at depth 4, so within the writer's depth
   (`F1_code`, `run_write_depths`). Bounding `u` by the writer's depth isn't enough for the proof; bounding it by
@@ -223,14 +223,14 @@ reason (Findings). It doesn't show that the code reaches F1.
   before this model: at `assign.c:217` the depth comes from two labels and can exceed the writer's depth. The
   model added which bound the proof needs: the source's heap depth, not the writer's. The fix is PR 50 on the
   fork, upstream PR 293 (open on 2026-12-01); its patch came from an outside review, and caps by both depths.
-  Runs: [`../../write-barrier-depth/`](../../write-barrier-depth/) and
-  [`../../write-barrier-depth-fix/`](../../write-barrier-depth-fix/).
+  Runs: [`../../findings/write-barrier-depth/`](../../findings/write-barrier-depth/) and
+  [`../../findings/write-barrier-depth-fix/`](../../findings/write-barrier-depth-fix/).
 - **Issue 285, the lost store.** The test program written to try the model's run on the real scheduler gave
   wrong results that had nothing to do with suspect lists: a local collection's write-back of a forwarded field
   overwrote a store another task had just made into a pinned array. That is MPLLang/mpl
   [issue 285](https://github.com/MPLLang/mpl/issues/285), fixed by upstream
   [PR 291](https://github.com/MPLLang/mpl/pull/291) (fork PR 43; open on 2026-12-01). Runs:
-  [`../../lost-store/`](../../lost-store/).
+  [`../../findings/lost-store/`](../../findings/lost-store/).
 - **The runtime's epoch-based reclamation (EBR).** A separate GenMC model of `ebr.c` (2026-12-01, two
   processors) found executions under ARMv8's memory model in which a retired chunk is freed while a reader is
   still inside it. That doesn't touch the theorems here: a retired chunk may be freed at any moment in this model

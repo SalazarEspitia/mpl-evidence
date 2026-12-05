@@ -53,6 +53,13 @@
 # tables), EV_BUILDS (where build.sh puts compilers; default .builds/ at the top of the repo).
 
 EV_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+# ev_fdir NAME: a folder's directory. Folders are named by their directory's name: findings/NAME (on main) or
+# tmp/NAME (temporary folders, on temporary branches only; CI fails on main if tmp/ holds one). Names are unique
+# across the two. Prints findings/NAME when there is none, so a missing folder is reported there.
+ev_fdir() {
+  if [ -d "$EV_ROOT/tmp/$1" ] && [ -r "$EV_ROOT/tmp/$1/manifest.sh" ]; then echo "$EV_ROOT/tmp/$1"
+  else echo "$EV_ROOT/findings/$1"; fi
+}
 . "$EV_ROOT/common/refs.sh"
 . "$EV_ROOT/common/lock.sh"
 
@@ -234,6 +241,8 @@ ev_mpl() {
 #   TITLE, AREA, CLAIM   for the index (./ev index), with UPSTREAM ("issue 260, issue 261"), FORK_PR ("36"),
 #                        UPSTREAM_PR, EXPECTED_LINUX and EXPECTED_MACOS (one phrase each), MINUTES ("3-8")
 #   BUILDS               the names of common/refs.sh it uses; PLATFORMS (ev_plat names) it runs on in CI
+#   GROUP                a finding's section in findings/README.md's index (./ev index): reads-pins, suspects,
+#                        ebr, lists, depth0 or standalone (the review groups); a guard is listed with the guards
 #   SMOKE=yes            in the smoke set: what CI runs when only common/ or ev changed (./ev plan --changed)
 #   WATCH=yes            its runs on the build "main" are its main side: ./ev watch runs it each week with
 #                        upstream main's head in place of main, with the settings WATCH_ENV ("NAME=value ...")
@@ -314,8 +323,8 @@ EOF
 ev_init() {
   EV_FINDING=$1; EV_TITLE=$2
   EV_PLATFORM=${EV_PLATFORM:-$(ev_plat)}
-  if [ -r "$EV_ROOT/$EV_FINDING/manifest.sh" ]; then . "$EV_ROOT/$EV_FINDING/manifest.sh"; fi
-  EV_O=${EV_OUT:-$EV_ROOT/$EV_FINDING/out}
+  if [ -r "$(ev_fdir "$EV_FINDING")/manifest.sh" ]; then . "$(ev_fdir "$EV_FINDING")/manifest.sh"; fi
+  EV_O=${EV_OUT:-$(ev_fdir "$EV_FINDING")/out}
   rm -rf "$EV_O"; mkdir -p "$EV_O/bin" "$EV_O/runs"
   EV_O=$(cd "$EV_O" && pwd)
   : > "$EV_O/runs.tsv"; : > "$EV_O/rows.tsv"; : > "$EV_O/notes.txt"; : > "$EV_O/builds.txt"

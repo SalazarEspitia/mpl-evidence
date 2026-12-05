@@ -36,19 +36,27 @@
 #   ./ev suite-collect RUNDIR DEST     a run of ./ev regsuite run as a results page: DEST/suite-type-check/
 #                                      PLATFORM.md (or suite/, without -type-check true), .results.txt, .run.txt
 #   ./ev combine DIR [OUT.md]          one table per folder, a column per platform (common/combine.sh)
-#   ./ev index [--check]               write the folder table of README.md from the manifests (between the
-#                                      "ev index" markers); --check: exit 1 if README.md isn't up to date
+#   ./ev index [--check]               write the folder tables of findings/README.md from the manifests (between
+#                                      the "ev index" markers), one per GROUP and one for the guards; tmp/ is never
+#                                      indexed; --check: exit 1 if findings/README.md isn't up to date
 #   ./ev index --results DIR           print the results branch's README.md: each folder's state per platform,
 #                                      read from DIR (a checkout of the branch, or a folder of its shape)
 #
-# A folder is a directory with a manifest.sh and a run.sh. The settings of common/lib.sh apply throughout.
+# A folder is a directory with a manifest.sh and a run.sh, in findings/ (or, on a temporary branch only, tmp/), named
+# by its directory's name; FOLDER above is that name. The settings of common/lib.sh apply throughout.
 set -u
 ROOT=$(cd "$(dirname "$0")" && pwd)
 . "$ROOT/common/lib.sh"
 
-folders() { local d; for d in "$ROOT"/*/; do d=${d%/}; [ -r "$d/manifest.sh" ] && [ -x "$d/run.sh" ] && basename "$d"; done; }
+# folders [findings|tmp]: the folders' names (both places by default)
+folders() {
+  local d w
+  for w in ${1:-findings tmp}; do
+    for d in "$ROOT/$w"/*/; do d=${d%/}; [ -r "$d/manifest.sh" ] && [ -x "$d/run.sh" ] && basename "$d"; done
+  done
+}
 # man FOLDER VAR: a manifest's field
-man() { ( KIND=finding; EXPECT() { :; }; . "$ROOT/$1/manifest.sh" >/dev/null 2>&1; eval "echo \"\${$2:-}\"" ); }
+man() { ( KIND=finding; EXPECT() { :; }; . "$(ev_fdir "$1")/manifest.sh" >/dev/null 2>&1; eval "echo \"\${$2:-}\"" ); }
 json_str() { printf '"%s"' "$(printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g')"; }
 json_list() { local first=1 x; printf '['; for x in $1; do [ $first = 1 ] || printf ','; first=0; json_str "$x"; done; printf ']'; }
 
@@ -92,7 +100,7 @@ cmd_plan() {
   for f in $(folders); do
     case $mode in
       only) case " $only " in *" $f "*|*" $f/ "*) ;; *) continue ;; esac ;;
-      changed) echo "$changed" | grep -q "^$f/" || case " $smoke " in *" $f "*) ;; *) continue ;; esac ;;
+      changed) echo "$changed" | grep -q -E "^(findings|tmp)/$f/" || case " $smoke " in *" $f "*) ;; *) continue ;; esac ;;
     esac
     p=$(man "$f" PLATFORMS)
     if [ -n "$plat" ] && [ -n "$p" ]; then case " $p " in *" $plat "*) ;; *) continue ;; esac; fi
@@ -142,8 +150,8 @@ cmd_run() {
   [ $# -gt 0 ] || { echo "ev run: name a folder (./ev list)" >&2; return 2; }
   for f in "$@"; do
     f=${f%/}
-    [ -x "$ROOT/$f/run.sh" ] || { echo "ev run: no $f/run.sh" >&2; rc=1; continue; }
-    "$ROOT/$f/run.sh"; r=$?
+    [ -x "$(ev_fdir "$f")/run.sh" ] || { echo "ev run: no findings/$f/run.sh (or tmp/$f/run.sh)" >&2; rc=1; continue; }
+    "$(ev_fdir "$f")/run.sh"; r=$?
     if [ "$r" != 0 ]; then echo "ev run: $f ended with status $r" >&2; rc=1; fi
   done
   return $rc
@@ -154,7 +162,7 @@ verdict_file() {
   local f=$1 d=${2:-}
   if [ -n "$d" ]; then
     if [ -r "$d/$f/out/verdict.txt" ]; then echo "$d/$f/out/verdict.txt"; else echo "$d/$f/verdict.txt"; fi
-  else echo "${EV_OUT:-$ROOT/$f/out}/verdict.txt"; fi
+  else echo "${EV_OUT:-$(ev_fdir "$f")/out}/verdict.txt"; fi
 }
 vfield() { sed -n "s/^$2: //p" "$1" | head -1; }
 cmd_check() {
@@ -183,7 +191,7 @@ ev_runinfo() {
 }
 cmd_collect() {
   local f=${1%/} dest=$2 o plat
-  o=${EV_OUT:-$ROOT/$f/out}
+  o=${EV_OUT:-$(ev_fdir "$f")/out}
   [ -r "$o/results.tsv" ] || { echo "ev collect: no $o/results.tsv (run ./ev run $f first)" >&2; return 1; }
   plat=$(cut -f3 "$o/results.tsv" | head -1)
   [ -n "$plat" ] || plat=$(vfield "$o/verdict.txt" platform 2>/dev/null)
@@ -225,18 +233,60 @@ mf() { local v; v=$(man "$1" "$2"); echo "${v:--}"; }
 # results_links FOLDER: a link per platform of its manifest to its page on the results branch
 results_links() {
   local p out=""
-  for p in $(man "$1" PLATFORMS); do out="$out${out:+ · }[$p](../../blob/results/$1/$p.md)"; done
+  # relative to findings/README.md: up to the repository's page, then the results branch
+  for p in $(man "$1" PLATFORMS); do out="$out${out:+ · }[$p](../../../blob/results/$1/$p.md)"; done
   echo "${out:--}"
 }
+# The index's sections: a finding's GROUP (manifest) puts it under one of the review groups, in the order they are
+# best reviewed (the premises first); a guard (a fix merged upstream) goes under the guards whatever its group.
+INDEX_GROUPS="reads-pins suspects ebr lists depth0 standalone"
+group_title() {
+  case $1 in
+    reads-pins) echo "1. Entangled reads and pins" ;;
+    suspects) echo "2. Suspect-entry lifetime" ;;
+    ebr) echo "3. EBR" ;;
+    lists) echo "4. Shared metadata lists" ;;
+    depth0) echo "5. Depth 0 (issue 115)" ;;
+    standalone) echo "Standalone" ;;
+    guards) echo "Guards: merged fixes, kept as regression tests" ;;
+    *) echo "Not in a group yet" ;;
+  esac
+}
+group_text() {
+  case $1 in
+    reads-pins) echo "The premises the other groups build on: the entangled read's window, the header accesses, the read barrier's fast path, and pinning." ;;
+    suspects) echo "When a suspect entry may be dropped. Complete only with group 1." ;;
+    ebr) echo "The reclamation of shared blocks." ;;
+    lists) echo "The public remembered sets and the concurrent collector's root lists." ;;
+    depth0) echo "The root heap before the boot." ;;
+    standalone) echo "Fixes that stand on their own: the compiler, the C toolchain, statistics, single bugs." ;;
+    guards) echo "Each job fails when a hard expectation doesn't hold; watch.yml runs them weekly on upstream main's newest commit." ;;
+    *) echo "Folders whose manifest gives no GROUP." ;;
+  esac
+}
+index_row() {
+  local f=$1 t
+  t=$(man "$f" MINUTES); [ -n "$t" ] && t="$t min"
+  printf '| [`%s/`](%s/) | %s | %s | %s | %s | %s | %s | %s | %s | %s |\n' "$f" "$f" "$(mf "$f" AREA)" \
+    "$(mf "$f" UPSTREAM)" "$(mf "$f" FORK_PR)" "$(mf "$f" UPSTREAM_PR)" "$(mf "$f" CLAIM)" \
+    "$(mf "$f" EXPECTED_LINUX)" "$(mf "$f" EXPECTED_MACOS)" "${t:--}" "$(results_links "$f")"
+}
+# index_table: findings/README.md's index, one table per section (tmp/ is never indexed)
 index_table() {
-  local f t
-  echo "| Folder | Area | Upstream | Fork PR | Upstream PR | Kind | Claim | Expected on Linux | Expected on macOS | Time | CI results |"
-  echo "|---|---|---|---|---|---|---|---|---|---|---|"
-  for f in $(folders); do
-    t=$(man "$f" MINUTES); [ -n "$t" ] && t="$t min"
-    printf '| [`%s/`](%s/) | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |\n' "$f" "$f" "$(mf "$f" AREA)" \
-      "$(mf "$f" UPSTREAM)" "$(mf "$f" FORK_PR)" "$(mf "$f" UPSTREAM_PR)" "$(mf "$f" KIND)" "$(mf "$f" CLAIM)" \
-      "$(mf "$f" EXPECTED_LINUX)" "$(mf "$f" EXPECTED_MACOS)" "${t:--}" "$(results_links "$f")"
+  local g f rows sect first=1
+  for g in $INDEX_GROUPS guards none; do
+    rows=""
+    for f in $(folders findings); do
+      if [ "$(man "$f" KIND)" = guard ]; then sect=guards
+      else sect=$(man "$f" GROUP); case " $INDEX_GROUPS " in *" $sect "*) ;; *) sect=none ;; esac; fi
+      [ "$sect" = "$g" ] && rows="$rows $f"
+    done
+    [ -n "$rows" ] || continue
+    [ $first = 1 ] || echo; first=0
+    echo "### $(group_title "$g")"; echo; group_text "$g"; echo
+    echo "| Folder | Area | Upstream | Fork PR | Upstream PR | Claim | Expected on Linux | Expected on macOS | Time | CI results |"
+    echo "|---|---|---|---|---|---|---|---|---|---|"
+    for f in $rows; do index_row "$f"; done
   done
 }
 
@@ -283,20 +333,20 @@ results_index() {
   for t in $(cd "$d" && ls -d */ 2>/dev/null | tr -d /); do
     ls "$d/$t"/*.md >/dev/null 2>&1 || continue
     kind=$(cat "$d/$t"/*.verdict.txt 2>/dev/null | sed -n 's/^kind: //p' | head -1)
-    [ -n "$kind" ] || kind=$( [ -r "$ROOT/$t/manifest.sh" ] && man "$t" KIND || echo page)
-    title=$( [ -r "$ROOT/$t/manifest.sh" ] && man "$t" TITLE || true)
+    [ -n "$kind" ] || kind=$( [ -r "$(ev_fdir "$t")/manifest.sh" ] && man "$t" KIND || echo page)
+    title=$( [ -r "$(ev_fdir "$t")/manifest.sh" ] && man "$t" TITLE || true)
     line="| [\`$t\`]($t/)${title:+ $title} | $kind |"
     for p in $plats; do line="$line $(results_cell "$d" "$t" "$p") |"; done
     echo "$line"
   done
 }
 cmd_index() {
-  local r=$ROOT/README.md new
+  local r=$ROOT/findings/README.md new
   if [ "${1:-}" = --results ]; then
     [ -d "${2:-}" ] || { echo "usage: ./ev index --results DIR" >&2; return 2; }
     results_index "$2"; return 0
   fi
-  grep -q '^<!-- ev index: start' "$r" && grep -q '^<!-- ev index: end' "$r" || { echo "ev index: no index markers in README.md" >&2; return 2; }
+  grep -q '^<!-- ev index: start' "$r" && grep -q '^<!-- ev index: end' "$r" || { echo "ev index: no index markers in findings/README.md" >&2; return 2; }
   new=$(mktemp)
   index_table > "$new.t"
   awk -v t="$new.t" '
@@ -305,10 +355,10 @@ cmd_index() {
     !skip { print }' "$r" > "$new"
   rm -f "$new.t"
   if [ "${1:-}" = --check ]; then
-    if cmp -s "$new" "$r"; then rm -f "$new"; echo "README.md index is up to date"; return 0; fi
-    diff "$r" "$new" >&2; rm -f "$new"; echo "ev index: README.md is not up to date; run ./ev index" >&2; return 1
+    if cmp -s "$new" "$r"; then rm -f "$new"; echo "findings/README.md index is up to date"; return 0; fi
+    diff "$r" "$new" >&2; rm -f "$new"; echo "ev index: findings/README.md is not up to date; run ./ev index" >&2; return 1
   fi
-  cat "$new" > "$r"; rm -f "$new"; echo "README.md index written"
+  cat "$new" > "$r"; rm -f "$new"; echo "findings/README.md index written"
 }
 
 # watch_class MATCH: yes, no, not-run or none
@@ -364,7 +414,7 @@ cmd_watch() {
   for f in $sel; do
     wenv=$(man "$f" WATCH_ENV)
     # shellcheck disable=SC2086
-    ( unset MPL MPL_MAIN; export EV_REFS_EXTRA="$out/refs-extra.sh" EV_OUT="$out/$f"; env $wenv "$ROOT/$f/run.sh" ) \
+    ( unset MPL MPL_MAIN; export EV_REFS_EXTRA="$out/refs-extra.sh" EV_OUT="$out/$f"; env $wenv "$(ev_fdir "$f")/run.sh" ) \
       || { echo "ev watch: $f ended with an error or a failing guard" >&2; rc=1; }
     if [ -r "$out/$f/results.tsv" ]; then
       awk -F'\t' -v k="$(man "$f" KIND)" 'BEGIN { OFS = "\t" } { print $1, k, $2, ($7 == "" ? "-" : $7), $4 }' "$out/$f/results.tsv" >> "$out/watch.tsv.rows"

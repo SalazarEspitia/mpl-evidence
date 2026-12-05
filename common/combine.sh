@@ -14,7 +14,9 @@ DIR=${1:?usage: common/combine.sh DIR [OUT.md]}
 OUT=${2:-$DIR/combined.md}
 title() {
   local t=""
-  [ -r "$ROOT/$1/manifest.sh" ] && t=$( (EXPECT() { :; }; . "$ROOT/$1/manifest.sh"; echo "${TITLE:-}") 2>/dev/null )
+  local m=$ROOT/findings/$1/manifest.sh
+  [ -r "$ROOT/tmp/$1/manifest.sh" ] && m=$ROOT/tmp/$1/manifest.sh
+  [ -r "$m" ] && t=$( (EXPECT() { :; }; . "$m"; echo "${TITLE:-}") 2>/dev/null )
   echo "${t:-$1}"
 }
 ALL=$(mktemp)
