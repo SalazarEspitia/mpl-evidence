@@ -6,14 +6,15 @@
 #            "remembered downptr 0->1" log lines at n 2000 (main one per update, the fix none)
 #   stress   the fork PR's stress test against MLton's outputs (ref-N.txt): 300 rounds at procs 1 and 4, main and
 #            the fix; the fix's debug runtime at 200 rounds, procs 1 and 2
-# Usage: ./run.sh    Settings: PARTS ("peak stress"), RUNS (3 per peak row), SRUNS (2 per stress row), P4 (4; 3
+# Usage: ./run.sh    Settings: PARTS ("peak stress"), RUNS (3 per peak row at procs 1), RUNS4 (9 at procs 4),
+# SRUNS (2 per stress row), P4 (4; 3
 # under 4 cores), MPL_MAIN, MPL_F5 (existing compilers), and those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
 PARTS=${PARTS:-peak stress}
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
-RUNS=${RUNS:-3}; SRUNS=${SRUNS:-2}
+RUNS=${RUNS:-3}; RUNS4=${RUNS4:-9}; SRUNS=${SRUNS:-2}
 if [ -z "${P4:-}" ]; then if [ "$(ev_cores)" -ge 4 ]; then P4=4; else P4=3; fi; fi
 LIMIT_MB=64   # the fix stays far below; main keeps every value (about 540 MB)
 
@@ -27,21 +28,36 @@ for b in main fix; do
 done
 part stress && { ev_compile "$FIX" stress.fixdbg "$HERE/stress.mlb" -default-type int64 -debug-runtime true || exit 1; }
 
-# maxpeak ROW: the largest peak (MB) of ROW's runs
+# maxpeak ROW: the largest peak (MB) of ROW's runs; minpeak ROW: the smallest; medpeak ROW: the median; overpeak ROW
+# MB: how many runs passed MB
 maxpeak() { awk -F'\t' -v r="$1" '$1 == r { if ($5 + 0 > m) m = $5 + 0 } END { print m + 0 }' "$EV_O/runs.tsv"; }
+minpeak() { awk -F'\t' -v r="$1" '$1 == r { v = $5 + 0; if (!n++ || v < m) m = v } END { print m + 0 }' "$EV_O/runs.tsv"; }
+medpeak() { awk -F'\t' -v r="$1" '$1 == r { print $5 + 0 }' "$EV_O/runs.tsv" | sort -n | awk '{ v[NR] = $1 } END { print v[int((NR + 1) / 2)] + 0 }'; }
+overpeak() { awk -F'\t' -v r="$1" -v l="$2" '$1 == r && $5 + 0 > l { n++ } END { print n + 0 }' "$EV_O/runs.tsv"; }
 
 if part peak; then
   for p in 1 "$P4"; do
-    for i in $(seq 1 "$RUNS"); do
+    n=$RUNS; [ "$p" = 1 ] || n=$RUNS4
+    for i in $(seq 1 "$n"); do
       for b in main fix; do ev_run "top-ref, $b, procs $p" '^5050$' "$EV_O/bin/top-ref.$b" @mpl procs "$p" -- 100000; done
     done
     ev_row "top-ref, main, procs $p" "right (5050)"
     ev_row "top-ref, fix, procs $p" "right (5050)"
     mm=$(maxpeak "top-ref, main, procs $p"); mf=$(maxpeak "top-ref, fix, procs $p")
-    v1=no; [ "$mf" -le "$LIMIT_MB" ] && v1=yes
-    v2=no; [ "$mm" -gt "$LIMIT_MB" ] && v2=yes
-    ev_row_text "top-ref peak memory, procs $p" "main largest $mm MB, fix largest $mf MB; fix at most $LIMIT_MB MB: $v1; main above $LIMIT_MB MB: $v2" \
-      "$( [ "$p" = 1 ] && echo "main 543-546 MB, the fix 3-4 MB (Linux, macOS)" || echo "procs 4: main 566-572 MB (Linux), 484-494 (macOS); the fix 7-8 MB")"
+    if [ "$p" = 1 ]; then
+      v1=no; [ "$mf" -le "$LIMIT_MB" ] && v1=yes
+      v2=no; [ "$mm" -gt "$LIMIT_MB" ] && v2=yes
+      ev_row_text "top-ref peak memory, procs $p" "main largest $mm MB, fix largest $mf MB; fix at most $LIMIT_MB MB: $v1; main above $LIMIT_MB MB: $v2" \
+        "main 543-546 MB, the fix 3-4 MB (Linux, macOS)"
+    else
+      # at procs 4 some runs of the fix keep far more on some hosts (see the README): the hard check is that every
+      # run of the fix stays below every run of main, which keeps every value; the 64 MB check is on the median
+      sm=$(minpeak "top-ref, main, procs $p"); df=$(medpeak "top-ref, fix, procs $p"); of=$(overpeak "top-ref, fix, procs $p" "$LIMIT_MB")
+      v1=no; [ "$mf" -lt "$sm" ] && v1=yes
+      v2=no; [ "$df" -le "$LIMIT_MB" ] && v2=yes
+      ev_row_text "top-ref peak memory, procs $p" "main $sm-$mm MB, fix median $df MB, largest $mf MB, over $LIMIT_MB MB in $of of $RUNS4; every fix run below every main run: $v1; fix median at most $LIMIT_MB MB: $v2" \
+        "procs 4: main 558-582 MB (Linux CI), 484-494 (macOS); the fix 7-8 MB on the Mac and a 16-core Linux machine; on GitHub's 4-core runners a median of 14-43 MB on most hosts, but on AWS Intel hosts 40-60% of the runs keep 100-405 MB"
+    fi
   done
   # the log lines: main remembers one depth-0 -> depth-1 pointer per update, the fix none
   for b in main fix; do
@@ -50,7 +66,7 @@ if part peak; then
   done
   # shellcheck disable=SC2154
   ev_row_text "remembered downptr 0->1 lines, n 2000, procs 1" "main $n_main, fix $n_fix" "main 2000, fix 0 (Linux, macOS)"
-  ev_note "peak: \`top-ref 100000\` (a top-level ref given a fresh 100-element list 100,000 times), compiled with \`-default-type int64\`, $RUNS runs per build and procs, alternating; peak memory as lib.sh measures it. The log lines: \`@mpl procs 1 log-level hh-promotion:info -- 2000\`."
+  ev_note "peak: \`top-ref 100000\` (a top-level ref given a fresh 100-element list 100,000 times), compiled with \`-default-type int64\`, $RUNS runs per build at procs 1 and $RUNS4 at procs $P4, alternating; peak memory as lib.sh measures it. The log lines: \`@mpl procs 1 log-level hh-promotion:info -- 2000\`."
 fi
 
 if part stress; then

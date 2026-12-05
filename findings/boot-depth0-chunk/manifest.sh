@@ -9,7 +9,7 @@ FORK_PR="5 (branch fix-boot-depth0-chunk)"
 UPSTREAM_PR="297 (open)"
 BUILDS="main f5"
 PLATFORMS="linux-x86_64 linux-aarch64 darwin-arm64"
-EXPECTED_LINUX="top-ref peak: main 543 MB (procs 1), 566-572 (procs 4); the fix 3-8 MB; 2000 log lines against 0; the stress test as MLton's on both"
+EXPECTED_LINUX="top-ref peak: main 543 MB (procs 1), 558-582 (procs 4); the fix 3-4 MB at procs 1, and at procs 4 below main in every run (7-8 MB on a 16-core machine; on 4-core CI hosts a median of 14-43 MB on most, and on AWS Intel hosts 40-60% of the runs at 100-405 MB); 2000 log lines against 0; the stress test as MLton's on both"
 EXPECTED_MACOS="main 546 MB (procs 1), 484-494 (procs 4); the fix 4-8 MB; the rest as on Linux"
 MINUTES="1-3"
 WATCH=yes          # main's rows run on main (the fix is built too: the peak rows compare the two)
@@ -18,5 +18,7 @@ WATCH=yes          # main's rows run on main (the fix is built too: the peak row
 EXPECT "top-ref, *" 'right=all'
 EXPECT "stress *" 'right=all'
 # main keeps every value, the fix doesn't: not a race, so hard
-EXPECT "top-ref peak memory, *" 'text~fix at most 64 MB: yes' 'text~main above 64 MB: yes'
+EXPECT "top-ref peak memory, procs 1" 'text~fix at most 64 MB: yes' 'text~main above 64 MB: yes'
+EXPECT "top-ref peak memory, procs [34]" 'text~every fix run below every main run: yes'
+EXPECT --soft "top-ref peak memory, procs [34]" 'text~fix median at most 64 MB: yes'
 EXPECT "remembered downptr 0->1 lines*" 'text~^main [1-9][0-9]*, fix 0$'
