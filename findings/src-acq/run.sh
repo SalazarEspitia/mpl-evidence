@@ -34,7 +34,7 @@ if [ "$(uname -s)" = Linux ]; then
   ev_compile "$F" srcacq.p52nts "$HERE/srcacq.mlb" -detect-entanglement true "${CC[@]}" -cc-opt -fno-tree-sink || exit 1
   SIDES="main p52 p52nts"
 fi
-bin() { case $1 in main) echo "$EV_O/bin/srcacq$2" ;; *) echo "$EV_O/bin/srcacq.$1$2" ;; esac; }
+bin() { case $1 in main) echo "$EV_O/bin/srcacq${2:-}" ;; *) echo "$EV_O/bin/srcacq.$1${2:-}" ;; esac; }
 OK='^srcacq .* ok$'
 A="arr 10 5000 700 1000 1 8 0 0"; D="arr 5 2000 700 1000 1 8 0 0"; K="arr 10 5000 700 1000 1 8 0 1"
 for i in $(seq 1 "$RUNS"); do
