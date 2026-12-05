@@ -1,6 +1,6 @@
 # The boot thread's depth-0 chunk (fork PR 5)
 
-**Upstream (MPLLang/mpl):** related to [issue 115](https://github.com/MPLLang/mpl/issues/115) (the root heap is never collected); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** [PR 5](https://github.com/SalazarEspitia/mpl/pull/5) (branch `fix-boot-depth0-chunk`).
+**Upstream (MPLLang/mpl):** related to [issue 115](https://github.com/MPLLang/mpl/issues/115) (the root heap is never collected); upstream PR: 297 (open). **Fork PR (SalazarEspitia/mpl):** [PR 5](https://github.com/SalazarEspitia/mpl/pull/5) (branch `fix-boot-depth0-chunk`).
 
 **Run:** `./ev run boot-depth0-chunk` (or `./run.sh` here). It builds upstream `main` and the fork PR's head if
 they aren't built yet, then prints the table and writes it to `out/results.md`.

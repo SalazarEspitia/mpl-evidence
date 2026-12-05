@@ -6,7 +6,7 @@ AREA="EBR, memory ordering"
 CLAIM="ebr.c's plain epoch and announcement accesses let EBR free a retired object while another processor still uses it: shown on hardware with ebr.c alone, on AArch64 (both shapes) and under TSO (the quiescent exit, hhEBR's); not shown in an MPL program; fork PR 51's orders remove it in these runs"
 UPSTREAM="issue 274 (a comment)"
 FORK_PR="51 (branch fix-ebr-ordering)"
-UPSTREAM_PR="(to be opened)"
+UPSTREAM_PR="298 (open)"
 # no MPL build: run.sh fetches ebr.c of up:ad125186b and fork:953e54630 and compiles it into harness.c
 BUILDS=""
 PLATFORMS="linux-x86_64 linux-aarch64 darwin-arm64"

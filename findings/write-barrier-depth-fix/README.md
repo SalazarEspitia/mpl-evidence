@@ -1,6 +1,6 @@
 # Write barrier: issue 270's reproducers against the depth cap (fork PR 50)
 
-**Upstream (MPLLang/mpl):** [issue 270](https://github.com/MPLLang/mpl/issues/270); upstream PR: not yet. **Fork PR
+**Upstream (MPLLang/mpl):** [issue 270](https://github.com/MPLLang/mpl/issues/270); upstream PR: 293 (open). **Fork PR
 (SalazarEspitia/mpl):** [PR 50](https://github.com/SalazarEspitia/mpl/pull/50) (branch `fix-entangled-unpin-depth`).
 The bug itself, on upstream `main`, is [`write-barrier-depth/`](../write-barrier-depth/).
 
