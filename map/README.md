@@ -31,7 +31,7 @@ Fixes on the left, premises in the middle, the designs and results that rest on 
 a link a model proves or checks ([P] or [M]); a dashed arrow is anything weaker: program runs ([T]), code reading
 ([C]) or inference ([I]). The table gives each link's marks. A premise drawn in red is false on `main` in a model
 run or a test. The structure is split in two to stay readable; EBR, ENT and lemma S
-appear in both.
+appear in both graphs; each is the same premise in both.
 
 ### Entangled reads, pins and the parallel clear
 
@@ -113,7 +113,7 @@ flowchart LR
   pEBR["EBR: frees only after readers"]
   pA4["A4 (+P0): nothing at depth 0 before the boot"]
   pENT["ENT: a third thread's objects already pinned"]
-  pS["lemma S (the walk model)"]
+  pS["lemma S"]
 
   rE(["design E (fork PR 34)"])
   rO1(["Option 1 (fork PR 35)"])
@@ -126,7 +126,7 @@ flowchart LR
   pEBR -.-> rE
   pEBR -.-> rO1
   rE ==>|"E's model proves it"| pA4
-  pA4 -->|"assumed in another model"| pS
+  pA4 -->|"assumed by the walk model's proof of S, at depth 0"| pS
   pBoot -->|"a joint-model run"| pENT
   pENT --> pS
 
