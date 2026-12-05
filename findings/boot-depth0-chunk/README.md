@@ -64,3 +64,7 @@ main dc5ddf163 against dc5ddf163 + the PR as it was then, 28c4bef9b; the head a0
 onto 5677a3830), and, as `history-*`, the earlier Linux runs of 2026-11-16 to 11-18 on the old pairing that needed
 fork PRs 2 and 4 under it. The repeated 2000-round runs above are in the notes (`repro/out/linux-f5-268/`
 20261127-141139 and 20261127-184731, `tests/fork5-dc5d/`).
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

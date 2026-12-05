@@ -330,8 +330,11 @@ the check takes about 5 s. `make check` prints "closed under the global context:
 
 ## Review status
 
-Machine-checked by Rocq: the theorems hold of the model as stated. Made on 2026-11-29 with an AI assistant (Claude
-Code). Reviewed on 2026-12-01 by a second, independent AI reviewer, who rebuilt it from clean (22 of 22 closed
+Machine-checked by Rocq: the theorems hold of the model as stated. Made on 2026-11-29. Reviewed on 2026-12-01 by a second, independent AI reviewer, who rebuilt it from clean (22 of 22 closed
 then; 29 of 29 with `Cap.v`), read the model and every statement against the code at a10b92dc1 and at 358949955,
 added `Cap.v`, and wrote the sections on the counterexample and the gaps. Nobody outside this work has reviewed
 it, the MaPLe maintainers included, and the model was checked against the C only by reading the cited lines.
+
+---
+
+I used AI coding assistants (large language models) to help make the model and write this text. I've verified it myself and reviewed it.

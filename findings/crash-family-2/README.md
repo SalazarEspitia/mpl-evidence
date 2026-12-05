@@ -133,3 +133,7 @@ runners the comparison is thin; the counts above need procs 4-16 and 10 runs eac
 `PARTS=wcspace WC_PROCS="4 8 16" WC_RUNS=10` (high-core, not CI; GAPS row 5 of the notes defers those runs).
 
 **Records.** [`records/`](records/): part D's `summary.txt` and `runs.tsv`.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

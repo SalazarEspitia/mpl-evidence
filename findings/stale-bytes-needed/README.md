@@ -51,3 +51,7 @@ PR 1 under both builds, against that main) and `repro/round2.sh` (64K and 128K b
 4 to 30, an 8 GB cap: `tests/round2-mac/job-213.sh` of the notes) needs parallel-ml-bench, which `common/` doesn't
 fetch yet, so it isn't run here. This folder's pair is the as-merged one, run first on macOS arm64 on 2026-11-28;
 CI's tables are on the results branch.
+
+---
+
+I used AI coding assistants (large language models) to help build this guard and write this text. I've verified it myself and reviewed it.

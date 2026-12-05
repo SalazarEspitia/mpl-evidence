@@ -44,3 +44,7 @@ run, RFixed with it is right), a second route to the same state through the conc
 run), MLton's regression suite and MPL's examples on the fix (the same as `main` on both Linux runners), and the cost.
 
 **Settings:** `RUNS` (3), `SRUNS` (40), and those of `common/lib.sh`.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

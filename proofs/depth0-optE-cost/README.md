@@ -274,3 +274,7 @@ level 1's build.
 | `CallLift.v` | the call-labelled lift: level-1 runs labelled with calls (`lcrun`, H_calls), their lift into the call layer and into the space layer with the checks, and the space bound with C ≤ cs + 3·ca for them |
 | `AssumptionsExt.v` | `Print Assumptions` for the 41 theorems of the extensions |
 | `stackgrow/` | the stack-growth test on E's build and `main`: two SML programs, a C file, the results (2026-12-03) |
+
+---
+
+I used AI coding assistants (large language models) to help make these checks and write this text. I've verified it myself and reviewed it.

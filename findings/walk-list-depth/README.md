@@ -40,3 +40,7 @@ so the program runs at procs 4 and 8 (debug at 4).
 regression suite and MPL's examples on the fix (the same as `main` on both Linux runners), and the cost.
 
 **Settings:** `RUNS` (3), and those of `common/lib.sh`.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

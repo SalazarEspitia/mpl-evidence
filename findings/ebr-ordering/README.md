@@ -164,3 +164,7 @@ the calibration litmus tests and the exploration that led to these configuration
 installed), `BUILDS_ONLY`, `MPL_GIT` (a repository that has both commits, instead of fetching), `PIN=1` (Linux),
 `CC`, `CFLAGS` (`-O2`), and those of `common/lib.sh`. One run: `out/bin/ebr-main -p sb -M 3 -D 300 -x 4 -w 1 -r 1
 -s 3` (`out/bin` is removed at the end of `run.sh`; `sh build.sh REPO DIR` builds it alone).
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

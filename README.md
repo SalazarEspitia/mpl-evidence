@@ -47,4 +47,6 @@ runs the programs one at a time, prints a table, and leaves `out/results.md` and
 `out/`. Settings, using compilers you already have, and what right, wrong, crashed and hung mean:
 [`docs/how-it-works.md`](docs/how-it-works.md).
 
-I used AI coding assistants (large language models) to investigate this, help write the change, and draft this description. I've verified the change myself and reviewed it.
+---
+
+I used AI coding assistants (large language models) to help investigate these findings, build the reproducers and models, and write these texts. I've verified them myself and reviewed them.

@@ -119,3 +119,7 @@ level 1's build.
 | `Weak.v` | weak pointers named as a subset of the level-1 model's pointers; L1's two statements |
 | `Ebr.v` | a model of heap records (union-find parents, the collection's to-space record, the zip, the retirement of the previous dependant) and option 1's lemma 4.2 for E |
 | `Assumptions.v` | `Print Assumptions` for the 5 theorems |
+
+---
+
+I used AI coding assistants (large language models) to help make the model and write this text. I've verified it myself and reviewed it.

@@ -175,3 +175,7 @@ What was used:
 | `Wait.v` | the killer's wait as a transition system: when it ends, and an execution where it doesn't |
 | `AssumptionsR.v` | `Print Assumptions` for the extension's 37 theorems |
 | `opam/` | the local opam repository with the gpfsl recipe |
+
+---
+
+I used AI coding assistants (large language models) to help make the model and write this text. I've verified it myself and reviewed it.

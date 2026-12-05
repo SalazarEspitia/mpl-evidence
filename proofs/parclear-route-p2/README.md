@@ -331,5 +331,7 @@ collect depth 1: an entry deeper than its object).
   verdicts, and the same counts for all 99 checks and TLC's two complete runs; TLC's six failing configurations
   stop after other numbers of states (it runs two workers). Not yet reviewed independently.
 - **Not reviewed by the maintainers**, and not checked line by line against the C by a second person.
-- The models and this text were written with AI coding assistants (large language models); the repository's
-  owner reviews them before they are published.
+
+---
+
+I used AI coding assistants (large language models) to help make the models and write this text. I've verified them myself and reviewed them.

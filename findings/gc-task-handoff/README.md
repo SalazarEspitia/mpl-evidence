@@ -60,3 +60,7 @@ tasks still pinned after the last collection.
 main of the time, against that main) on Linux (2026-11-16 to 11-18, `records/`) and macOS. This folder's pair is
 the as-merged one, run first on macOS arm64 on 2026-11-28 (`./ev run gc-task-handoff`, the results branch has
 CI's). The cost check (parallel-ml-bench, Linux) is in `records/` too; it is not rerun here.
+
+---
+
+I used AI coding assistants (large language models) to help build this guard and write this text. I've verified it myself and reviewed it.

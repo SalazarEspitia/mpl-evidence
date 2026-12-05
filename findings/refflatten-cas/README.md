@@ -54,3 +54,7 @@ check that the fix leaves refFlatten's output unchanged on 252 of 253 programs i
 **Records.** [`records/`](records/): the Linux run of `repro/linux-f5-268.sh` parts R and U (2026-11-27 10:53,
 WSL2 x86-64, 16 cores / 32 threads), main dc5ddf163 against the fix at 3d5f7bdd2 (the same change before its rebase
 onto 5677a3830): the table above, and the regression suite of both builds with their difference.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

@@ -35,3 +35,7 @@ suspect between the two loads skips the barrier and holds an object nothing pins
 round in which the reader's barrier saw no entanglement. That is the read barrier's fast-path order, a separate
 finding with its own fix (not in this folder). So `p52` is held to "all right" on aarch64 Linux and in the
 `-fno-tree-sink` build, and softly on x86-64 and macOS (Apple clang also compiles most fast paths header first).
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

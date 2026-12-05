@@ -55,3 +55,7 @@ geomeans 0.98-1.00 against main) is a timed run, in the records only.
 **Records.** [`records/`](records/): four Linux runs of `repro/linux-catchup-a.sh` part S (2026-11-22 and 11-23,
 each PR alone on ddb5b5c08 and, stacked, on its parent) and two parallel-ml-bench timings (heap/main 0.993-1.003,
 cpu/main 0.982-1.002).
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

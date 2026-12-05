@@ -185,3 +185,7 @@ SalazarEspitia/mpl#36, needs procs 8 and more: a local run with `WC_PROCS="4 8 1
 GAPS row 5 of the notes defers those runs).
 
 **Records.** [`records/`](records/): the two Linux runs above (`summary.txt` and `runs.tsv` of each).
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

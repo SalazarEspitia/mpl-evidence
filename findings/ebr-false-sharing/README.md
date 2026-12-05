@@ -51,3 +51,7 @@ how much ordinary programs gain is not measured here.
 2026-11-26): `repro/linux-weakcells-perf.sh` (the weak-cells pair, three sessions) and parallel-ml-bench on main
 against the change (geomean ebr/main 0.994-1.002 over 23 benchmarks at procs 1-16), with the placement check
 (builds with and without the alignment). These are timed tables, kept as records only: CI doesn't check timing.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

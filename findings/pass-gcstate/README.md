@@ -65,3 +65,7 @@ reference).
 macOS, and `repro/linux-next.sh` part G256 and `repro/linux-catchup-a.sh` on Linux, 2026-11-22 and 11-23
 (`records/`). This folder's span is the as-merged one, run first on macOS arm64 on 2026-11-28; CI's tables are on
 the results branch.
+
+---
+
+I used AI coding assistants (large language models) to help build this guard and write this text. I've verified it myself and reviewed it.

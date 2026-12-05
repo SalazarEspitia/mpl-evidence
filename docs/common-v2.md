@@ -73,11 +73,10 @@ runs made by the same script.
 
 ## What was tested, and how
 
-All on macOS arm64 (the owner's machine, 15 cores), with bash 3.2 (`/bin/bash`), each step a light job of the
-machine queue (`heavy-run --light`, labels `mpl-gc/ev-*`), MPL programs one at a time under the owner's shared
-lock (`EV_LOCK=~/Claude/mpl-gc/repro/out/.lock`). Builds went to `.builds/` in the repo; nothing in
-`~/Claude/mpl-gc/variants/` was changed (two of its builds were read: one to copy a compiler from, one as a
-`MPL_<NAME>` override).
+All on macOS arm64 (the owner's machine, 15 cores), with bash 3.2 (`/bin/bash`), one step at a time, MPL
+programs one at a time under a shared lock (`EV_LOCK`). Builds went to `.builds/` in the repo; the owner's own
+builds outside it were not changed (two of them were read: one to copy a compiler from, one as a `MPL_<NAME>`
+override).
 
 | Test | How | Result |
 |---|---|---|

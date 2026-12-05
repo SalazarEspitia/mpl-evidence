@@ -207,3 +207,7 @@ A clean build with the check takes about 5 s. It needs **Rocq 9.3.0** and its St
 | `Theorems.v` | the start, every step (`inv_step`), and the theorems above |
 | `Sanity.v` | the model isn't vacuous: an initial state for every P >= 1, a concrete run (P = 2) that copies a thread and switches to it before the boot, and `collect_enabled` |
 | `Assumptions.v` | `Print Assumptions` for the 29 theorems |
+
+---
+
+I used AI coding assistants (large language models) to help make the model and write this text. I've verified it myself and reviewed it.

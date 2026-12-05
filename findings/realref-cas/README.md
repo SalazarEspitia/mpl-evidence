@@ -47,3 +47,7 @@ checking the result by bits rather than `Real.==`, and MLton's regression suite 
 
 **Settings:** `RUNS` (3), `PROCS` (4), `PROGS`, `SIDES` ("ad12 rr rr47"), `MPL_AD12`, `MPL_RR` and `MPL_RR47`
 (existing compilers), and those of `common/lib.sh`.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

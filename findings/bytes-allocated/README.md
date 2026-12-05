@@ -52,3 +52,7 @@ that main) on Linux, 2026-11-16 to 11-18, with parallel-ml-bench's timing (geome
 `records/`), and macOS. This folder's pair is the as-merged one, run first on macOS arm64 on 2026-11-28; CI's
 tables are on the results branch. The PR text's comparison over 18 MLton benchmarks (`tests/round2-mac/job-p8.sh`
 of the notes, a timed run) is not repeated here; it goes with the timed tables of a later step.
+
+---
+
+I used AI coding assistants (large language models) to help build this guard and write this text. I've verified it myself and reviewed it.
