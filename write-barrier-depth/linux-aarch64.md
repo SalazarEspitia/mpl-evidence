@@ -1,6 +1,6 @@
 ### Write barrier: an unpin depth deeper than the writing thread (upstream main)
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-01 23:06 UTC, 484 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 03:34 UTC, 481 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -8,8 +8,8 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-01 
 | wb217b nowrite, release (control) | 5 right of 5 | 1.67 s | all right (macOS arm64: 5 of 5) | yes |
 | wb217b write, release | 0 right of 5; 5 hung | - | crashes or hangs (macOS arm64: 5 of 5 SIGSEGV) | yes |
 | lost work: forkleftgc, release (the left branch collects) | 0 right of 3; 3 hung | - | hangs (the join never comes) or crashes: macOS 13 of 13 (12 hung, 1 SIGSEGV), Linux 5 of 5 hung | yes |
-| lost work: forkrightgc, release (the right branch collects) | 3 right of 3 | 1.63 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
-| lost work: forkpure, release (no collection in the fork) | 3 right of 3 | 0.53 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
+| lost work: forkrightgc, release (the right branch collects) | 3 right of 3 | 1.62 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
+| lost work: forkpure, release (no collection in the fork) | 3 right of 3 | 0.44 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
 
 Expectations (manifest.sh, finding): 6 of 6 rows match.
 

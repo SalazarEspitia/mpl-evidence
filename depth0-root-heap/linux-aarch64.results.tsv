@@ -1,35 +1,35 @@
 depth0-root-heap	loop, procs 1, main	linux-aarch64	0 right of 1; 1 crashed (killed over 2500 MB)	-	keeps all it allocates: far above the designs, or stopped at the cap	-
 depth0-root-heap	loop, procs 1, A (PR 23)	linux-aarch64	1 right of 1	0.73 s	right, as MLton	yes
-depth0-root-heap	loop, procs 1, E (PR 34)	linux-aarch64	1 right of 1	0.74 s	right, as MLton	yes
+depth0-root-heap	loop, procs 1, E (PR 34)	linux-aarch64	1 right of 1	0.73 s	right, as MLton	yes
 depth0-root-heap	loop, procs 1, option 1 (PR 35)	linux-aarch64	1 right of 1	0.73 s	right, as MLton	yes
-depth0-root-heap	loop, procs 1, peak memory (MB)	linux-aarch64	main over 2600 (stopped), A (PR 23) 3, E (PR 34) 3, option 1 (PR 35) 3; the designs under 300 MB: yes; main above 1000 MB: yes	-	Linux: main 3596, the designs 3; macOS: main past the cap, the designs 4	yes
+depth0-root-heap	loop, procs 1, peak memory (MB)	linux-aarch64	main over 2586 (stopped), A (PR 23) 3, E (PR 34) 3, option 1 (PR 35) 3; the designs under 300 MB: yes; main above 1000 MB: yes	-	Linux: main 3596, the designs 3; macOS: main past the cap, the designs 4	yes
 depth0-root-heap	live, procs 1, main	linux-aarch64	0 right of 1; 1 crashed (killed over 2500 MB)	-	keeps all it allocates: far above the designs, or stopped at the cap	-
-depth0-root-heap	live, procs 1, A (PR 23)	linux-aarch64	1 right of 1	1.79 s	right, as MLton	yes
-depth0-root-heap	live, procs 1, E (PR 34)	linux-aarch64	1 right of 1	1.84 s	right, as MLton	yes
-depth0-root-heap	live, procs 1, option 1 (PR 35)	linux-aarch64	1 right of 1	1.85 s	right, as MLton	yes
-depth0-root-heap	live, procs 1, peak memory (MB)	linux-aarch64	main over 2598 (stopped), A (PR 23) 237, E (PR 34) 237, option 1 (PR 35) 237; the designs under 300 MB: yes; main above 1000 MB: yes	-	Linux: main stopped at 4 GB, the designs 236; macOS: main 4838, the designs 236	yes
+depth0-root-heap	live, procs 1, A (PR 23)	linux-aarch64	1 right of 1	1.74 s	right, as MLton	yes
+depth0-root-heap	live, procs 1, E (PR 34)	linux-aarch64	1 right of 1	1.75 s	right, as MLton	yes
+depth0-root-heap	live, procs 1, option 1 (PR 35)	linux-aarch64	1 right of 1	1.78 s	right, as MLton	yes
+depth0-root-heap	live, procs 1, peak memory (MB)	linux-aarch64	main over 2570 (stopped), A (PR 23) 237, E (PR 34) 237, option 1 (PR 35) 237; the designs under 300 MB: yes; main above 1000 MB: yes	-	Linux: main stopped at 4 GB, the designs 236; macOS: main 4838, the designs 236	yes
 depth0-root-heap	export, procs 1, main	linux-aarch64	0 right of 1; 1 crashed (killed over 2500 MB)	-	keeps all it allocates: far above the designs, or stopped at the cap	-
-depth0-root-heap	export, procs 1, A (PR 23)	linux-aarch64	1 right of 1	7.99 s	right, as MLton	yes
-depth0-root-heap	export, procs 1, E (PR 34)	linux-aarch64	1 right of 1	3.87 s	right, as MLton	yes
-depth0-root-heap	export, procs 1, option 1 (PR 35)	linux-aarch64	1 right of 1	4.69 s	right, as MLton	yes
-depth0-root-heap	export, procs 1, peak memory (MB)	linux-aarch64	main over 2696 (stopped), A (PR 23) 5, E (PR 34) 3, option 1 (PR 35) 3; the designs under 300 MB: yes; main above 1000 MB: yes	-	Linux: main stopped at 4 GB, the designs 3-4; macOS: main past the cap, the designs 4-6	yes
-depth0-root-heap	xheapa, procs 1, main	linux-aarch64	1 right of 1	1.05 s	keeps all it allocates: far above the designs, or stopped at the cap	-
-depth0-root-heap	xheapa, procs 1, A (PR 23)	linux-aarch64	1 right of 1	8.74 s	right, as MLton	yes
-depth0-root-heap	xheapa, procs 1, E (PR 34)	linux-aarch64	1 right of 1	0.83 s	right, as MLton	yes
-depth0-root-heap	xheapa, procs 1, option 1 (PR 35)	linux-aarch64	1 right of 1	0.84 s	right, as MLton	yes
+depth0-root-heap	export, procs 1, A (PR 23)	linux-aarch64	1 right of 1	8.04 s	right, as MLton	yes
+depth0-root-heap	export, procs 1, E (PR 34)	linux-aarch64	1 right of 1	3.92 s	right, as MLton	yes
+depth0-root-heap	export, procs 1, option 1 (PR 35)	linux-aarch64	1 right of 1	4.65 s	right, as MLton	yes
+depth0-root-heap	export, procs 1, peak memory (MB)	linux-aarch64	main over 2642 (stopped), A (PR 23) 5, E (PR 34) 3, option 1 (PR 35) 3; the designs under 300 MB: yes; main above 1000 MB: yes	-	Linux: main stopped at 4 GB, the designs 3-4; macOS: main past the cap, the designs 4-6	yes
+depth0-root-heap	xheapa, procs 1, main	linux-aarch64	1 right of 1	1.03 s	keeps all it allocates: far above the designs, or stopped at the cap	-
+depth0-root-heap	xheapa, procs 1, A (PR 23)	linux-aarch64	1 right of 1	8.41 s	right, as MLton	yes
+depth0-root-heap	xheapa, procs 1, E (PR 34)	linux-aarch64	1 right of 1	0.70 s	right, as MLton	yes
+depth0-root-heap	xheapa, procs 1, option 1 (PR 35)	linux-aarch64	1 right of 1	0.73 s	right, as MLton	yes
 depth0-root-heap	xheapa, procs 1, peak memory (MB)	linux-aarch64	main 2179, A (PR 23) 27, E (PR 34) 27, option 1 (PR 35) 27; the designs under 300 MB: yes; main above 1000 MB: yes	-	Linux: main 2179, the designs 26; macOS: main 1939, the designs 29	yes
-depth0-root-heap	xheapb, procs 1, main	linux-aarch64	1 right of 1	1.09 s	keeps all it allocates: far above the designs, or stopped at the cap	-
-depth0-root-heap	xheapb, procs 1, A (PR 23)	linux-aarch64	1 right of 1	8.50 s	right, as MLton	yes
-depth0-root-heap	xheapb, procs 1, E (PR 34)	linux-aarch64	1 right of 1	0.81 s	right, as MLton	yes
-depth0-root-heap	xheapb, procs 1, option 1 (PR 35)	linux-aarch64	1 right of 1	0.70 s	right, as MLton	yes
+depth0-root-heap	xheapb, procs 1, main	linux-aarch64	1 right of 1	1.03 s	keeps all it allocates: far above the designs, or stopped at the cap	-
+depth0-root-heap	xheapb, procs 1, A (PR 23)	linux-aarch64	1 right of 1	8.20 s	right, as MLton	yes
+depth0-root-heap	xheapb, procs 1, E (PR 34)	linux-aarch64	1 right of 1	0.67 s	right, as MLton	yes
+depth0-root-heap	xheapb, procs 1, option 1 (PR 35)	linux-aarch64	1 right of 1	0.66 s	right, as MLton	yes
 depth0-root-heap	xheapb, procs 1, peak memory (MB)	linux-aarch64	main 2234, A (PR 23) 27, E (PR 34) 25, option 1 (PR 35) 22; the designs under 300 MB: yes; main above 1000 MB: yes	-	Linux: main 2234, the designs 21-26; macOS: main 1985, the designs 27-29	yes
-depth0-root-heap	boot, procs 1, main	linux-aarch64	1 right of 1	0.97 s	keeps all it allocates: far above the designs, or stopped at the cap	-
-depth0-root-heap	boot, procs 1, A (PR 23)	linux-aarch64	1 right of 1	0.75 s	right, as main	yes
-depth0-root-heap	boot, procs 1, E (PR 34)	linux-aarch64	1 right of 1	0.75 s	right, as main	yes
-depth0-root-heap	boot, procs 1, option 1 (PR 35)	linux-aarch64	1 right of 1	0.77 s	right, as main	yes
+depth0-root-heap	boot, procs 1, main	linux-aarch64	1 right of 1	0.93 s	keeps all it allocates: far above the designs, or stopped at the cap	-
+depth0-root-heap	boot, procs 1, A (PR 23)	linux-aarch64	1 right of 1	0.73 s	right, as main	yes
+depth0-root-heap	boot, procs 1, E (PR 34)	linux-aarch64	1 right of 1	0.72 s	right, as main	yes
+depth0-root-heap	boot, procs 1, option 1 (PR 35)	linux-aarch64	1 right of 1	0.73 s	right, as main	yes
 depth0-root-heap	boot, procs 1, peak memory (MB)	linux-aarch64	main 1634, A (PR 23) 110, E (PR 34) 110, option 1 (PR 35) 110; the designs under 300 MB: yes; main above 1000 MB: yes	-	Linux: main 1634-1639, the designs 109-115; macOS: main 1451-1455, the designs 111-115	yes
-depth0-root-heap	boot, procs 4, main	linux-aarch64	1 right of 1	1.02 s	keeps all it allocates: far above the designs, or stopped at the cap	-
-depth0-root-heap	boot, procs 4, A (PR 23)	linux-aarch64	1 right of 1	0.83 s	right, as main	yes
-depth0-root-heap	boot, procs 4, E (PR 34)	linux-aarch64	1 right of 1	0.77 s	right, as main	yes
+depth0-root-heap	boot, procs 4, main	linux-aarch64	1 right of 1	0.95 s	keeps all it allocates: far above the designs, or stopped at the cap	-
+depth0-root-heap	boot, procs 4, A (PR 23)	linux-aarch64	1 right of 1	0.77 s	right, as main	yes
+depth0-root-heap	boot, procs 4, E (PR 34)	linux-aarch64	1 right of 1	0.76 s	right, as main	yes
 depth0-root-heap	boot, procs 4, option 1 (PR 35)	linux-aarch64	1 right of 1	0.80 s	right, as main	yes
-depth0-root-heap	boot, procs 4, peak memory (MB)	linux-aarch64	main 1645, A (PR 23) 117, E (PR 34) 115, option 1 (PR 35) 115; the designs under 300 MB: yes; main above 1000 MB: yes	-	Linux: main 1634-1639, the designs 109-115; macOS: main 1451-1455, the designs 111-115	yes
+depth0-root-heap	boot, procs 4, peak memory (MB)	linux-aarch64	main 1639, A (PR 23) 117, E (PR 34) 115, option 1 (PR 35) 116; the designs under 300 MB: yes; main above 1000 MB: yes	-	Linux: main 1634-1639, the designs 109-115; macOS: main 1451-1455, the designs 111-115	yes

@@ -1,6 +1,6 @@
 ### Debug write barrier: NULL passed to traverseAndCheck (issue 286)
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-01 23:00 UTC, 144 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 03:28 UTC, 126 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -21,11 +21,12 @@ Builds:
 
 Peak memory per run (MB, from /usr/bin/time -v): largest 8; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (2)</summary>
+<details><summary>Crashes with a backtrace (3)</summary>
 
 ```
 main: wnull2, debug runtime run 1: SIGSEGV, fault address (nil), frames: none
-main: wnull2, debug runtime run 2: SIGSEGV, fault address (nil), frames: traverseAndCheck < Assignable_writeBarrier < Chunk_3 < MLton_trampoline
+main: wnull2, debug runtime run 2: SIGSEGV, fault address (nil), frames: none
+main: wnull2, debug runtime run 3: SIGSEGV, fault address (nil), frames: traverseAndCheck < Assignable_writeBarrier < Chunk_3 < MLton_trampoline
 ```
 </details>
 

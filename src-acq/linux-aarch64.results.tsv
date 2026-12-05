@@ -1,6 +1,6 @@
-src-acq	group A, release: main, procs 2	linux-aarch64	3 right of 5; 1 crashed (SIGSEGV in LGC_markAndScan); 1 wrong	14.05 s	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	group A, release: main, procs 4	linux-aarch64	0 right of 5; 5 crashed (SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 x2, SIGBUS in forwardHHObjptr, SIGSEGV in LGC_markAndScan, SIGSEGV in Chunk_7)	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	group A, release: main, procs 8	linux-aarch64	0 right of 5; 5 crashed (exit 1 x3, SIGSEGV in pinObjectInfo, SIGBUS)	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	control (r in the parent's heap): main, procs 4	linux-aarch64	3 right of 3	21.73 s	right (Linux 20 of 20, macOS 6 of 6)	yes
-src-acq	control (r in the parent's heap): main, procs 8	linux-aarch64	3 right of 3	23.00 s	right (Linux 20 of 20, macOS 6 of 6)	yes
-src-acq	group A, debug runtime: main, procs 2	linux-aarch64	2 right of 3; 1 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.)	18.41 s	stops at an assertion (CHUNK_MAGIC or numSuspects; Linux 4 of 4 at procs 2)	yes
+src-acq	group A, release: main, procs 2	linux-aarch64	5 right of 5	14.53 s	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	no (soft): bad>=1
+src-acq	group A, release: main, procs 4	linux-aarch64	0 right of 5; 1 crashed (SIGBUS in Assignable_writeBarrier); 4 wrong	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: main, procs 8	linux-aarch64	0 right of 5; 5 crashed (SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 x2, exit 1, SIGSEGV in pinObjectInfo, SIGABRT)	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	control (r in the parent's heap): main, procs 4	linux-aarch64	3 right of 3	21.51 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	control (r in the parent's heap): main, procs 8	linux-aarch64	3 right of 3	22.97 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	group A, debug runtime: main, procs 2	linux-aarch64	3 right of 3	18.45 s	stops at an assertion (CHUNK_MAGIC or numSuspects; Linux 4 of 4 at procs 2)	no (soft): bad>=1
