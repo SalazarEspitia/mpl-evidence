@@ -35,7 +35,7 @@ and each is the same premise in both.
 
 ### The whole picture
 
-![How the fixes secure the premises of other fixes' proofs](deps-graph.svg)
+<p align="center"><img src="deps-graph.svg" width="100%" alt="How the fixes secure the premises of other fixes' proofs"></p>
 
 The blue arrow: design E's model proves A4, in a different model from the walk model that assumes it. The picture
 is built from [`deps-graph.tex`](deps-graph.tex) (TikZ: `pdflatex`, then `pdftocairo -svg`). The two graphs below
