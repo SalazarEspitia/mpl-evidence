@@ -4,7 +4,7 @@ name: platform
 # darwin-arm64.yml), so that each platform has its own mark: a macOS job stuck in the queue reddens the macOS
 # mark only. Everything it does is ./ev:
 #
-#   index    ./ev index --check: README.md's table matches the manifests.
+#   index    ./ev index --check: findings/README.md's tables match the manifests; on main, tmp/ holds no folder.
 #   plan     ./ev plan --json: the folders to run (the changed ones on a push, all or the named ones on a
 #            dispatch) and the builds they need. Runs on ubuntu-latest whatever the platform.
 #   build    ./ev build, cached by platform, runner image and tree (actions/cache), then handed to the later jobs
@@ -122,7 +122,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   index:
-    name: README index (${{ inputs.platform }})
+    name: index (${{ inputs.platform }})
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -131,8 +131,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: The README's index matches the manifests
+      - name: findings/README.md's index matches the manifests
         run: ./ev index --check
+
+      - name: No temporary folder on main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          left=$(find tmp -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort)
+          if [ -n "$left" ]; then
+            echo "::error::tmp/ holds folders on main (move each to findings/ or delete it):"; echo "$left"; exit 1
+          fi
 
   build:
     name: build ${{ matrix.id }} (${{ inputs.platform }})
@@ -293,10 +301,14 @@ jobs:
         with:
           name: runs-${{ inputs.platform }}-${{ matrix.id }}
           path: |
-            */out/runs/
-            */out/crashes.txt
-            */out/notes.txt
-            */out/builds.txt
+            findings/*/out/runs/
+            findings/*/out/crashes.txt
+            findings/*/out/notes.txt
+            findings/*/out/builds.txt
+            tmp/*/out/runs/
+            tmp/*/out/crashes.txt
+            tmp/*/out/notes.txt
+            tmp/*/out/builds.txt
           if-no-files-found: ignore
 
   suite:

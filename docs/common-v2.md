@@ -4,6 +4,9 @@ Written 2026-11-27, on the branch `common-v2` of the local `mpl-evidence` reposi
 published. The repository was started from the fork's `linux-evidence` branch (245d759c3), with its history;
 `main` is that branch renamed, and has no remote.
 
+Later (2026-12-04): the folders moved into `findings/` (temporary ones into `tmp/`), and the index moved to
+`findings/README.md`; a folder named below as `NAME/` is now `findings/NAME/`. See [`how-it-works.md`](how-it-works.md).
+
 ## What changed from the pack
 
 **Builds (`refs.sh`, `build.sh`).**

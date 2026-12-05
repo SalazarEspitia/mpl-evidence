@@ -1,0 +1,22 @@
+# Read by common/lib.sh (ev_init) and by ./ev. See common/lib.sh for the fields.
+KIND=finding
+GROUP=depth0
+TITLE="The boot thread's depth-0 chunk: upstream main against fork PR 5"
+AREA="GC, scheduler"
+CLAIM="after the boot the program keeps allocating in the never-collected root heap's chunk, so a top-level ref keeps every value stored into it; fork PR 5 moves the thread off that chunk when it first resumes"
+UPSTREAM="issue 115 (related)"
+FORK_PR="5 (branch fix-boot-depth0-chunk)"
+UPSTREAM_PR=""
+BUILDS="main f5"
+PLATFORMS="linux-x86_64 linux-aarch64 darwin-arm64"
+EXPECTED_LINUX="top-ref peak: main 543 MB (procs 1), 566-572 (procs 4); the fix 3-8 MB; 2000 log lines against 0; the stress test as MLton's on both"
+EXPECTED_MACOS="main 546 MB (procs 1), 484-494 (procs 4); the fix 4-8 MB; the rest as on Linux"
+MINUTES="1-3"
+WATCH=yes          # main's rows run on main (the fix is built too: the peak rows compare the two)
+
+# every program prints the right result on both builds
+EXPECT "top-ref, *" 'right=all'
+EXPECT "stress *" 'right=all'
+# main keeps every value, the fix doesn't: not a race, so hard
+EXPECT "top-ref peak memory, *" 'text~fix at most 64 MB: yes' 'text~main above 64 MB: yes'
+EXPECT "remembered downptr 0->1 lines*" 'text~^main [1-9][0-9]*, fix 0$'
