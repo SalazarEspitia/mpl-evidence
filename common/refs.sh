@@ -203,6 +203,7 @@ ev_def pcnolgc 70cec550bc07b3462a7fdde415a2d3384b5d0124 \
 #     (issue 287's program) and against fork PR 57 + fork PR 5 (the compare-and-swap test's later-round refusals).
 ev_def ad12 967196310853d5c1e1a0c3e31143f5326137f405 "up:ad125186b0d759956577a3525c307dd9509d529d" "upstream main ad125186b (PR 280's merge)"
 ev_def acq ddf33b0cb45bfecd0a5058709b52f7e6f2f2cbfc "fork:faf05bc088936abe98eef839e4dd343ea8e75a02" "fix-rb-fastpath-acquire (on ad125186b)"
+ev_def acq2 cfce7e4fc17ad58147542b6864e17c27575c2e74 "fork:d0eca883a3efec2153dbf571425d8798f34edc7b" "fix-rb-fastpath-acquire d0eca883a (+ the native code generators)"
 ev_def p52 944a80b0cfc3f2c89ff57079e334750e9526cac0 "fork:26ac51fac811faf1e46b9169f8401782663e5a44" "fix-src-acq-window (fork PR 52)"
 ev_def p52acq 7534e2267aaf65c084567b232ee4bcbef8fa1276 "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:faf05bc088936abe98eef839e4dd343ea8e75a02" "fork PR 52 + fix-rb-fastpath-acquire"
 ev_def f57b5 6cf8ba5251e176b29fc55088970fd879f4dbf8be "fork:617a1228cfbda809b85cd33dbe40284683186b1c + fork:a0d46dd851aadc753be2c3f4f5156582930eec5c" "fork PR 57 + fork PR 5"

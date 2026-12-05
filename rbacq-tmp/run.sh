@@ -7,12 +7,15 @@
 #            header test, and with which instruction? One row per build and level.
 #   witness  rbrepro.sml wit (10^6 rounds per run), builds alternating: rounds where READER got the new value
 #            through the fast path without the barrier (a "skip", confirmed by a later barriered read).
-# Usage: ./run.sh    Settings: PARTS ("compile witness"), RUNS (witness runs per build, 5), PROCS (2), WIT_ARGS
+#   vibe     the same witness with upstream's experimental native code generator (-codegen vibe-amd64 on x86-64,
+#            vibe-arm64 on aarch64), on main and on the branch's second commit d0eca883a (build acq2, which adds the
+#            primitive to both); rbmp's generated assembly kept, and its acquire loads (aarch64 ldar) counted.
+# Usage: ./run.sh    Settings: PARTS ("vibe"; run 1 was "compile witness"), RUNS (witness runs per build, 5), PROCS (2), WIT_ARGS
 #   ("wit 200 5000"), and those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../common/lib.sh"
-PARTS=${PARTS:-compile witness}
+PARTS=${PARTS:-vibe}
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
 RUNS=${RUNS:-5}
 PROCS=${PROCS:-2}
@@ -146,5 +149,28 @@ if part witness; then
   done
   ev_note "witness: a skip is a round where READER's \`!r\` returned WRITER's new object without the barrier's entangled path (the entanglement count didn't move), while a later read of the same ref counted one."
 fi
-ev_note "Builds: main = upstream ad125186b; acq = fix-rb-fastpath-acquire faf05bc08 (on ad125186b): the fast path's field load is an acquire load (CPointer_loadObjptrAcquire)."
+if part vibe; then
+  case $(uname -m) in x86_64) cg=vibe-amd64 ;; *) cg=vibe-arm64 ;; esac
+  for b in main acq2; do
+    M=$(ev_mpl "$(bld $b)") || exit 1
+    ev_compile "$M" "rbrepro.$b.vibe" "$HERE/rbrepro.mlb" -codegen $cg -detect-entanglement true || { ev_row_text "vibe: $b, compile" "failed" "compiles"; continue; }
+    d=$EV_O/vibe-asm-$b; mkdir -p "$d"; cp "$HERE/rbmp.sml" "$HERE/rbmp.mlb" "$d/"
+    EV_LOCKED=0 EV_CWD=$d ev_exec "$d/compile.log" "$M" -codegen $cg -detect-entanglement true -keep g -output rbmp rbmp.mlb
+    n=$(cat "$d"/rbmp.*.s 2>/dev/null | grep -c -E '^[[:space:]]*ldar[[:space:]]')
+    ev_row_text "vibe: $b, $cg, ldar instructions in rbmp's assembly" "${n:-?}" "$([ $b = main ] && echo 0 || echo 'aarch64: one per fast path; x86-64: 0 (a plain mov)')"
+    mkdir -p "$EV_O/runs/vibe-asm-$b"; cp "$d"/rbmp.*.s "$d/compile.log" "$EV_O/runs/vibe-asm-$b/" 2>/dev/null
+  done
+  # shellcheck disable=SC2086
+  for i in $(seq 1 "$RUNS"); do for b in main acq2; do
+    [ -x "$EV_O/bin/rbrepro.$b.vibe" ] && ev_run "vibe: $b, $cg, rbrepro $WIT_ARGS, procs $PROCS" ' skips 0 confirmed 0 ' "$EV_O/bin/rbrepro.$b.vibe" @mpl procs "$PROCS" -- $WIT_ARGS
+  done; done
+  for b in main acq2; do
+    row="vibe: $b, $cg, rbrepro $WIT_ARGS, procs $PROCS"
+    ev_row "$row" "$([ $b = main ] && echo 'x86-64: as the C build if the load order is the same (unknown); aarch64: rare' || echo 'no skip')"
+    pat=$(echo "$row" | tr -c 'A-Za-z0-9._\n-' '_')
+    sk=$(for f in "$EV_O"/runs/"$pat".*.txt; do sed -n 's/^rbrepro .*: rounds \([0-9]*\) skips \([0-9]*\) confirmed \([0-9]*\) .*/\2 of \1 (\3 confirmed)/p' "$f"; done | tr '\n' ';' | sed 's/;$//; s/;/; /g')
+    ev_row_text "vibe: $b, skips per run" "${sk:-none read}" "-"
+  done
+fi
+ev_note "Builds: main = upstream ad125186b; acq = fix-rb-fastpath-acquire faf05bc08 (on ad125186b): the fast path's field load is an acquire load (CPointer_loadObjptrAcquire); acq2 = its second commit d0eca883a (the native code generators)."
 ev_finish
