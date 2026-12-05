@@ -1,60 +1,60 @@
-pin, debug runtime, before, procs 1	crashed	30449	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	3	134
-pin, debug runtime, before, procs 1	crashed	27950	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	3	134
-pin, debug runtime, before, procs 1	crashed	28107	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	3	134
-pin, debug runtime, before, procs 1	crashed	28178	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	3	134
-pin, debug runtime, before, procs 1	crashed	29564	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	3	134
+pin, debug runtime, before, procs 1	crashed	29383	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	3	134
+pin, debug runtime, before, procs 1	crashed	28069	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	3	134
+pin, debug runtime, before, procs 1	crashed	27719	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	3	134
+pin, debug runtime, before, procs 1	crashed	27528	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	3	134
+pin, debug runtime, before, procs 1	crashed	29152	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	3	134
 markpr, debug runtime, before, procs 1	right	1013		11	0
-markpr, debug runtime, before, procs 1	right	1016		11	0
+markpr, debug runtime, before, procs 1	right	1013		11	0
+markpr, debug runtime, before, procs 1	right	1013		11	0
+markpr, debug runtime, before, procs 1	right	1013		11	0
 markpr, debug runtime, before, procs 1	right	1014		11	0
-markpr, debug runtime, before, procs 1	right	1013		11	0
-markpr, debug runtime, before, procs 1	right	1013		11	0
+pin, debug runtime, before, procs 4	right	14		3	0
+pin, debug runtime, before, procs 4	right	16		3	0
+pin, debug runtime, before, procs 4	right	17		3	0
+pin, debug runtime, before, procs 4	right	13		4	0
 pin, debug runtime, before, procs 4	right	10		3	0
-pin, debug runtime, before, procs 4	right	10		3	0
-pin, debug runtime, before, procs 4	right	10		3	0
-pin, debug runtime, before, procs 4	right	8		3	0
-pin, debug runtime, before, procs 4	right	15		3	0
-markpr, debug runtime, before, procs 4	crashed	28343	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	6	134
-markpr, debug runtime, before, procs 4	crashed	28166	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	6	134
-markpr, debug runtime, before, procs 4	crashed	28126	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	6	134
-markpr, debug runtime, before, procs 4	crashed	28197	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	6	134
-markpr, debug runtime, before, procs 4	crashed	28190	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	9	134
+markpr, debug runtime, before, procs 4	crashed	29838	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	6	134
+markpr, debug runtime, before, procs 4	crashed	27994	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	6	134
+markpr, debug runtime, before, procs 4	crashed	30013	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	6	134
+markpr, debug runtime, before, procs 4	crashed	27997	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	6	134
+markpr, debug runtime, before, procs 4	crashed	29856	SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed.	7	134
+pin, debug runtime, after, procs 1	right	9		3	0
+pin, debug runtime, after, procs 1	right	10		3	0
 pin, debug runtime, after, procs 1	right	9		3	0
 pin, debug runtime, after, procs 1	right	8		3	0
-pin, debug runtime, after, procs 1	right	10		3	0
-pin, debug runtime, after, procs 1	right	8		3	0
-pin, debug runtime, after, procs 1	right	8		3	0
-markpr, debug runtime, after, procs 1	right	1013		11	0
+pin, debug runtime, after, procs 1	right	9		3	0
+markpr, debug runtime, after, procs 1	right	1014		11	0
 markpr, debug runtime, after, procs 1	right	1014		11	0
 markpr, debug runtime, after, procs 1	right	1015		11	0
+markpr, debug runtime, after, procs 1	right	1015		11	0
 markpr, debug runtime, after, procs 1	right	1014		11	0
-markpr, debug runtime, after, procs 1	right	1013		11	0
-pin, debug runtime, after, procs 4	right	13		3	0
 pin, debug runtime, after, procs 4	right	11		3	0
-pin, debug runtime, after, procs 4	right	11		3	0
-pin, debug runtime, after, procs 4	right	10		3	0
 pin, debug runtime, after, procs 4	right	12		3	0
-markpr, debug runtime, after, procs 4	right	380		32	0
-markpr, debug runtime, after, procs 4	right	394		37	0
-markpr, debug runtime, after, procs 4	right	379		34	0
-markpr, debug runtime, after, procs 4	right	408		37	0
-markpr, debug runtime, after, procs 4	right	398		38	0
-pin, debug runtime, main, procs 1	right	9		3	0
+pin, debug runtime, after, procs 4	right	14		4	0
+pin, debug runtime, after, procs 4	right	13		3	0
+pin, debug runtime, after, procs 4	right	15		3	0
+markpr, debug runtime, after, procs 4	right	396		37	0
+markpr, debug runtime, after, procs 4	right	392		34	0
+markpr, debug runtime, after, procs 4	right	397		37	0
+markpr, debug runtime, after, procs 4	right	396		34	0
+markpr, debug runtime, after, procs 4	right	410		37	0
 pin, debug runtime, main, procs 1	right	8		3	0
-pin, debug runtime, main, procs 1	right	9		3	0
+pin, debug runtime, main, procs 1	right	11		3	0
+pin, debug runtime, main, procs 1	right	10		3	0
 pin, debug runtime, main, procs 1	right	8		3	0
 pin, debug runtime, main, procs 1	right	8		3	0
-markpr, debug runtime, main, procs 1	right	910		11	0
-markpr, debug runtime, main, procs 1	right	906		11	0
-markpr, debug runtime, main, procs 1	right	906		11	0
 markpr, debug runtime, main, procs 1	right	913		11	0
-markpr, debug runtime, main, procs 1	right	915		11	0
-pin, debug runtime, main, procs 4	right	13		4	0
+markpr, debug runtime, main, procs 1	right	908		11	0
+markpr, debug runtime, main, procs 1	right	908		11	0
+markpr, debug runtime, main, procs 1	right	907		11	0
+markpr, debug runtime, main, procs 1	right	908		11	0
+pin, debug runtime, main, procs 4	right	15		3	0
+pin, debug runtime, main, procs 4	right	12		3	0
+pin, debug runtime, main, procs 4	right	12		3	0
+pin, debug runtime, main, procs 4	right	13		3	0
 pin, debug runtime, main, procs 4	right	10		3	0
-pin, debug runtime, main, procs 4	right	11		3	0
-pin, debug runtime, main, procs 4	right	9		3	0
-pin, debug runtime, main, procs 4	right	10		3	0
+markpr, debug runtime, main, procs 4	right	381		33	0
+markpr, debug runtime, main, procs 4	right	399		37	0
 markpr, debug runtime, main, procs 4	right	368		33	0
-markpr, debug runtime, main, procs 4	right	393		34	0
-markpr, debug runtime, main, procs 4	right	396		36	0
-markpr, debug runtime, main, procs 4	right	389		32	0
-markpr, debug runtime, main, procs 4	right	384		35	0
+markpr, debug runtime, main, procs 4	right	389		36	0
+markpr, debug runtime, main, procs 4	right	388		34	0

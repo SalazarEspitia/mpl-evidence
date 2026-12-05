@@ -1,6 +1,6 @@
 ### The real-ref CAS fix on Linux with the runner's gcc
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 14:02 UTC, 96 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 14:54 UTC, 103 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -9,8 +9,8 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 
 | real-ref-cas, ad12 | 0 right of 1; 1 crashed (compile fails: 14 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’) | - | compile fails (RefR64_cas or RefR32_cas: __sync_val_compare_and_swap on a real pointer) | yes |
 | realrefpar, ad12 | 0 right of 1; 1 crashed (compile fails: 2 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’) | - | compile fails (RefR64_cas or RefR32_cas: __sync_val_compare_and_swap on a real pointer) | yes |
 | realcas, ad12 | 3 right of 3 | 0.01 s | x86-64 (GCC 15): compile fails (ArrayR64_cas, ArrayR32_cas: fork PR 47's case); aarch64 (GCC 13): right | yes |
-| realref, rr | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
-| realref32, rr | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
+| realref, rr | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
+| realref32, rr | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
 | real-ref-cas, rr | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
 | realrefpar, rr | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
 | realcas, rr | 3 right of 3 | 0.01 s | x86-64 (GCC 15): compile fails (ArrayR64_cas, ArrayR32_cas: fork PR 47's case); aarch64 (GCC 13): right | yes |

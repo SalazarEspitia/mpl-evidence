@@ -1,6 +1,6 @@
 ### toBignum's assertion and an IntInf's pin and mark bits, debug runtime (upstream PR 259, issue 257): before and after the merge, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 14:02 UTC, 338 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 14:58 UTC, 341 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 
 | pin, debug runtime, after, procs 1 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
 | markpr, debug runtime, after, procs 1 | 5 right of 5 | 1.01 s | right: prints 0 | yes |
 | pin, debug runtime, after, procs 4 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, after, procs 4 | 5 right of 5 | 0.39 s | right: prints 0 | yes |
+| markpr, debug runtime, after, procs 4 | 5 right of 5 | 0.40 s | right: prints 0 | yes |
 | pin, debug runtime, main, procs 1 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
 | markpr, debug runtime, main, procs 1 | 5 right of 5 | 0.91 s | right: prints 0 | yes |
 | pin, debug runtime, main, procs 4 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
@@ -26,5 +26,5 @@ Builds:
 - `up-a3c3`: `upstream main a3c3237c8 (before PR 259)` (up:a3c3237c87125e8536f7141bb9550c17591f113c), tree 049f3e4aa, built by common/build.sh (fresh)
 - `up-ddb5`: `upstream main ddb5b5c08 (PR 259's merge; before PR 246)` (up:ddb5b5c08ec0115eddc66a3bfe202469d19f9a5c), tree 8653a8057, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 38; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 37; each run's in runs.tsv.
 

@@ -1,63 +1,63 @@
-group A, release: main, procs 2	right	14151		43	0
-group A, release: p52, procs 2	right	14161		43	0
-group A, release: p52nts, procs 2	right	14164		43	0
-group A, release: main, procs 4	crashed	8843	SIGBUS in forwardHHObjptr < HM_HH_updateValues < foreachObjptrInObject.constprop.0.isra.0 < HM_ensureHierarchicalHeapAssurances	63	135
-group A, release: p52, procs 4	right	14307		84	0
-group A, release: p52nts, procs 4	right	14735		83	0
-group A, release: main, procs 8	crashed	1870	SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7	25	139
-group A, release: p52, procs 8	right	15446		143	0
-group A, release: p52nts, procs 8	right	15775		142	0
-group A, release: main, procs 2	right	14551		43	0
-group A, release: p52, procs 2	right	14060		43	0
-group A, release: p52nts, procs 2	right	14322		43	0
-group A, release: main, procs 4	crashed	7897	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < MLton_threadFunc	63	139
-group A, release: p52, procs 4	right	15288		83	0
-group A, release: p52nts, procs 4	right	14837		83	0
-group A, release: main, procs 8	crashed	2135	SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7	24	139
-group A, release: p52, procs 8	right	16180		123	0
-group A, release: p52nts, procs 8	right	15719		123	0
-group A, release: main, procs 2	crashed	4717	SIGBUS in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	43	135
-group A, release: p52, procs 2	right	15165		43	0
-group A, release: p52nts, procs 2	right	13967		43	0
-group A, release: main, procs 4	wrong	14907	entanglements 5139677 local-gcs 479047 pinned-bytes 1588080	83	0
-group A, release: p52, procs 4	right	15178		84	0
-group A, release: p52nts, procs 4	right	14974		84	0
-group A, release: main, procs 8	crashed	249	SIGSEGV in pinObjectInfo < make_entangled < manage_entangled < Chunk_7	4	139
-group A, release: p52, procs 8	right	16261		143	0
-group A, release: p52nts, procs 8	right	15652		142	0
-group A, release: main, procs 2	right	14579		43	0
-group A, release: p52, procs 2	right	14976		43	0
-group A, release: p52nts, procs 2	right	14938		43	0
-group A, release: main, procs 4	wrong	15341	entanglements 5153048 local-gcs 496175 pinned-bytes 1582032	83	0
-group A, release: p52, procs 4	right	15041		83	0
-group A, release: p52nts, procs 4	right	14930		83	0
-group A, release: main, procs 8	crashed	6655	SIGSEGV in make_entangled < manage_entangled < Chunk_7 < Parallel_run	59	139
-group A, release: p52, procs 8	right	15661		124	0
-group A, release: p52nts, procs 8	right	16561		104	0
-group A, release: main, procs 2	right	14566		43	0
-group A, release: p52, procs 2	right	14708		43	0
-group A, release: p52nts, procs 2	right	14665		43	0
-group A, release: main, procs 4	wrong	15098	entanglements 5337589 local-gcs 480453 pinned-bytes 1590512	83	0
-group A, release: p52, procs 4	right	15009		84	0
-group A, release: p52nts, procs 4	right	14241		83	0
-group A, release: main, procs 8	crashed	3237	SIGSEGV in pinObjectInfo < make_entangled < manage_entangled < Chunk_7	43	139
-group A, release: p52, procs 8	right	16269		123	0
-group A, release: p52nts, procs 8	right	16104		123	0
-control (r in the parent's heap): main, procs 4	right	21202		65	0
-control (r in the parent's heap): p52, procs 4	right	21865		85	0
-control (r in the parent's heap): main, procs 8	right	22303		147	0
-control (r in the parent's heap): p52, procs 8	right	23753		127	0
-control (r in the parent's heap): main, procs 4	right	21516		65	0
-control (r in the parent's heap): p52, procs 4	right	21533		85	0
-control (r in the parent's heap): main, procs 8	right	23326		108	0
-control (r in the parent's heap): p52, procs 8	right	23489		107	0
-control (r in the parent's heap): main, procs 4	right	21298		85	0
-control (r in the parent's heap): p52, procs 4	right	21760		86	0
-control (r in the parent's heap): main, procs 8	right	23377		107	0
-control (r in the parent's heap): p52, procs 8	right	23656		148	0
-group A, debug runtime: main, procs 2	right	18036		20	0
-group A, debug runtime: p52, procs 2	right	17878		20	0
-group A, debug runtime: main, procs 2	right	18557		20	0
-group A, debug runtime: p52, procs 2	right	18481		21	0
-group A, debug runtime: main, procs 2	right	18363		20	0
-group A, debug runtime: p52, procs 2	right	18313		20	0
+group A, release: main, procs 2	right	14336		43	0
+group A, release: p52, procs 2	right	14036		43	0
+group A, release: p52nts, procs 2	right	14333		43	0
+group A, release: main, procs 4	crashed	12001	SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7	83	139
+group A, release: p52, procs 4	right	14576		63	0
+group A, release: p52nts, procs 4	right	14703		83	0
+group A, release: main, procs 8	crashed	9092	SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7	82	139
+group A, release: p52, procs 8	right	15936		83	0
+group A, release: p52nts, procs 8	right	16094		141	0
+group A, release: main, procs 2	right	14548		43	0
+group A, release: p52, procs 2	right	14466		43	0
+group A, release: p52nts, procs 2	right	14632		43	0
+group A, release: main, procs 4	crashed	3300	exit 1	43	1
+group A, release: p52, procs 4	right	14504		83	0
+group A, release: p52nts, procs 4	right	14724		83	0
+group A, release: main, procs 8	crashed	8924	SIGBUS	81	135
+group A, release: p52, procs 8	right	16430		123	0
+group A, release: p52nts, procs 8	right	16010		103	0
+group A, release: main, procs 2	right	14991		43	0
+group A, release: p52, procs 2	right	14869		43	0
+group A, release: p52nts, procs 2	right	14455		43	0
+group A, release: main, procs 4	wrong	15016	entanglements 5320105 local-gcs 476017 pinned-bytes 1586576	83	0
+group A, release: p52, procs 4	right	14754		64	0
+group A, release: p52nts, procs 4	right	14776		83	0
+group A, release: main, procs 8	crashed	3667	SIGSEGV in Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	46	139
+group A, release: p52, procs 8	right	15829		123	0
+group A, release: p52nts, procs 8	right	17090		124	0
+group A, release: main, procs 2	right	14548		43	0
+group A, release: p52, procs 2	right	14830		43	0
+group A, release: p52nts, procs 2	right	14475		43	0
+group A, release: main, procs 4	right	14351		82	0
+group A, release: p52, procs 4	right	15438		83	0
+group A, release: p52nts, procs 4	right	15207		83	0
+group A, release: main, procs 8	crashed	3544	SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7	42	139
+group A, release: p52, procs 8	right	16420		104	0
+group A, release: p52nts, procs 8	right	15984		123	0
+group A, release: main, procs 2	right	14834		43	0
+group A, release: p52, procs 2	right	14692		43	0
+group A, release: p52nts, procs 2	right	15052		43	0
+group A, release: main, procs 4	crashed	3343	exit 1	25	1
+group A, release: p52, procs 4	right	15085		83	0
+group A, release: p52nts, procs 4	right	14788		84	0
+group A, release: main, procs 8	crashed	511	SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7	11	139
+group A, release: p52, procs 8	right	15900		122	0
+group A, release: p52nts, procs 8	right	16385		104	0
+control (r in the parent's heap): main, procs 4	right	21836		85	0
+control (r in the parent's heap): p52, procs 4	right	22041		85	0
+control (r in the parent's heap): main, procs 8	right	22953		107	0
+control (r in the parent's heap): p52, procs 8	right	24554		108	0
+control (r in the parent's heap): main, procs 4	right	21993		85	0
+control (r in the parent's heap): p52, procs 4	right	21965		85	0
+control (r in the parent's heap): main, procs 8	right	22273		127	0
+control (r in the parent's heap): p52, procs 8	right	23565		108	0
+control (r in the parent's heap): main, procs 4	right	21358		85	0
+control (r in the parent's heap): p52, procs 4	right	22268		86	0
+control (r in the parent's heap): main, procs 8	right	22745		108	0
+control (r in the parent's heap): p52, procs 8	right	24622		128	0
+group A, debug runtime: main, procs 2	right	18479		20	0
+group A, debug runtime: p52, procs 2	right	18147		20	0
+group A, debug runtime: main, procs 2	right	18089		20	0
+group A, debug runtime: p52, procs 2	right	17751		20	0
+group A, debug runtime: main, procs 2	right	17848		20	0
+group A, debug runtime: p52, procs 2	right	18015		20	0

@@ -1,15 +1,15 @@
 ### The local collector and PIN_ANY objects make_entangled re-pinned (issue 282): upstream main 8fc581924 against fork PR 45
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 14:53 UTC, 66 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 15:00 UTC, 58 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| t269s vvec1: main, procs 8 | 2 right of 5; 3 crashed (exit 1, SIGSEGV in Chunk_1 x2) | 0.51 s | wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30) | yes |
-| t269s vvec1: fix, procs 8 | 5 right of 5 | 0.56 s | all right (macOS 15 of 15, Linux 30 of 30) | yes |
-| t269s vtup2: main, procs 8 | 2 right of 5; 3 crashed (SIGSEGV in copyStackObject x2, SIGSEGV in makeInitialElem) | 1.03 s | wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30) | yes |
+| t269s vvec1: main, procs 8 | 4 right of 5; 1 crashed (SIGSEGV in copyNonStackObject) | 0.56 s | wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30) | yes |
+| t269s vvec1: fix, procs 8 | 5 right of 5 | 0.53 s | all right (macOS 15 of 15, Linux 30 of 30) | yes |
+| t269s vtup2: main, procs 8 | 0 right of 5; 5 crashed (SIGSEGV in tryAllocateAndAdjustSuperBlocks, SIGSEGV in computeObjectCopyParameters, SIGABRT, SIGSEGV in makeInitialElem, SIGSEGV in markAndAdd) | - | wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30) | yes |
 | t269s vtup2: fix, procs 8 | 5 right of 5 | 1.01 s | all right (macOS 15 of 15, Linux 30 of 30) | yes |
-| t269s vlist: main, procs 8 | 2 right of 5; 3 crashed (SIGSEGV in Chunk_1 x3) | 0.47 s | wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30) | yes |
-| t269s vlist: fix, procs 8 | 5 right of 5 | 0.48 s | all right (macOS 15 of 15, Linux 30 of 30) | yes |
+| t269s vlist: main, procs 8 | 2 right of 5; 3 wrong | 0.51 s | wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30) | yes |
+| t269s vlist: fix, procs 8 | 5 right of 5 | 0.49 s | all right (macOS 15 of 15, Linux 30 of 30) | yes |
 
 Expectations (manifest.sh, finding): 6 of 6 rows match.
 
@@ -19,19 +19,16 @@ Builds:
 - `m8fc`: `upstream main 8fc581924 (PR 278's merge)` (up:8fc5819248dfadc78eabec06a4f8350ad98ddbf3), tree 420e71a5f, built by common/build.sh (fresh)
 - `pin`: `fix-lgc-drop-pin-any (fork PR 45, both commits, on 8fc581924)` (fork:929cfa14d7560d4c16cb4ea0925774216715244e), tree 2dd9ffb37, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 1004; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 986; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (8)</summary>
+<details><summary>Crashes with a backtrace (5)</summary>
 
 ```
-t269s vvec1: main, procs 8 run 3: SIGSEGV, fault address 0x30200135, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-t269s vvec1: main, procs 8 run 5: SIGSEGV, fault address 0x30200135, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-t269s vtup2: main, procs 8 run 1: SIGSEGV, fault address (nil), frames: copyStackObject < relocateObject < markAndAdd < LGC_markAndScan
-t269s vtup2: main, procs 8 run 2: SIGSEGV, fault address 0x1fe701711e811, frames: makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots
-t269s vtup2: main, procs 8 run 3: SIGSEGV, fault address (nil), frames: copyStackObject < relocateObject < markAndAdd < LGC_markAndScan
-t269s vlist: main, procs 8 run 1: SIGSEGV, fault address 0x30200135, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-t269s vlist: main, procs 8 run 2: SIGSEGV, fault address 0x135, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-t269s vlist: main, procs 8 run 4: SIGSEGV, fault address 0x135, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+t269s vvec1: main, procs 8 run 1: SIGSEGV, fault address 0xffa8d0021000, frames: copyNonStackObject < relocateObject < markAndAdd < LGC_markAndScan
+t269s vtup2: main, procs 8 run 1: SIGSEGV, fault address 0x1, frames: tryAllocateAndAdjustSuperBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < HM_allocateChunkWithPurpose
+t269s vtup2: main, procs 8 run 2: SIGSEGV, fault address 0xab1f8c5ad220, frames: computeObjectCopyParameters < relocateObject < markAndAdd < LGC_markAndScan
+t269s vtup2: main, procs 8 run 4: SIGSEGV, fault address 0x1fe14aca60631, frames: makeInitialElem < CC_workList_push < forwardPinned < HM_foreachPrivate
+t269s vtup2: main, procs 8 run 5: SIGSEGV, fault address (nil), frames: markAndAdd < LGC_markAndScan < HM_foreachPrivate < HM_HHC_collectLocal
 ```
 </details>
 

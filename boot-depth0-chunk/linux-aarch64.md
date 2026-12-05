@@ -7,14 +7,14 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 
 | top-ref, main, procs 1 | 3 right of 3 | 0.54 s | right (5050) | yes |
 | top-ref, fix, procs 1 | 3 right of 3 | 0.07 s | right (5050) | yes |
 | top-ref peak memory, procs 1 | main largest 543 MB, fix largest 4 MB; fix at most 64 MB: yes; main above 64 MB: yes | - | main 543-546 MB, the fix 3-4 MB (Linux, macOS) | yes |
-| top-ref, main, procs 4 | 3 right of 3 | 0.25 s | right (5050) | yes |
+| top-ref, main, procs 4 | 3 right of 3 | 0.26 s | right (5050) | yes |
 | top-ref, fix, procs 4 | 3 right of 3 | 0.08 s | right (5050) | yes |
-| top-ref peak memory, procs 4 | main largest 569 MB, fix largest 41 MB; fix at most 64 MB: yes; main above 64 MB: yes | - | procs 4: main 566-572 MB (Linux), 484-494 (macOS); the fix 7-8 MB | yes |
+| top-ref peak memory, procs 4 | main largest 568 MB, fix largest 39 MB; fix at most 64 MB: yes; main above 64 MB: yes | - | procs 4: main 566-572 MB (Linux), 484-494 (macOS); the fix 7-8 MB | yes |
 | remembered downptr 0->1 lines, n 2000, procs 1 | main 2000, fix 0 | - | main 2000, fix 0 (Linux, macOS) | yes |
-| stress 300 rounds, main, procs 1 | 2 right of 2 | 0.75 s | the same as MLton (ref-300.txt) | yes |
+| stress 300 rounds, main, procs 1 | 2 right of 2 | 0.76 s | the same as MLton (ref-300.txt) | yes |
 | stress 300 rounds, fix, procs 1 | 2 right of 2 | 0.32 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
-| stress 300 rounds, main, procs 4 | 2 right of 2 | 0.25 s | the same as MLton (ref-300.txt) | yes |
-| stress 300 rounds, fix, procs 4 | 2 right of 2 | 0.19 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
+| stress 300 rounds, main, procs 4 | 2 right of 2 | 0.26 s | the same as MLton (ref-300.txt) | yes |
+| stress 300 rounds, fix, procs 4 | 2 right of 2 | 0.20 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
 | stress 200 rounds, fix, debug runtime, procs 1 | 0 right of 2; 2 hung | - | the same as MLton, no assertion (Linux: procs 1, 2, 4) | no: right=all |
 | stress 200 rounds, fix, debug runtime, procs 2 | 0 right of 2; 2 hung | - | the same as MLton, no assertion (Linux: procs 1, 2, 4) | no: right=all |
 
@@ -27,5 +27,5 @@ Builds:
 - `f5`: `fix-boot-depth0-chunk (fork PR 5)` (fork:a0d46dd851aadc753be2c3f4f5156582930eec5c), tree a2b33dbd9, built by common/build.sh (fresh)
 - `main`: `upstream main 5677a3830` (up:5677a3830ffc7fd3ce7cf99750b6a89940fee150), tree dcc9ff2ce, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 569; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 568; each run's in runs.tsv.
 

@@ -1,13 +1,13 @@
 boot-depth0-chunk	top-ref, main, procs 1	linux-aarch64	3 right of 3	0.54 s	right (5050)	yes
 boot-depth0-chunk	top-ref, fix, procs 1	linux-aarch64	3 right of 3	0.07 s	right (5050)	yes
 boot-depth0-chunk	top-ref peak memory, procs 1	linux-aarch64	main largest 543 MB, fix largest 4 MB; fix at most 64 MB: yes; main above 64 MB: yes	-	main 543-546 MB, the fix 3-4 MB (Linux, macOS)	yes
-boot-depth0-chunk	top-ref, main, procs 4	linux-aarch64	3 right of 3	0.25 s	right (5050)	yes
+boot-depth0-chunk	top-ref, main, procs 4	linux-aarch64	3 right of 3	0.26 s	right (5050)	yes
 boot-depth0-chunk	top-ref, fix, procs 4	linux-aarch64	3 right of 3	0.08 s	right (5050)	yes
-boot-depth0-chunk	top-ref peak memory, procs 4	linux-aarch64	main largest 569 MB, fix largest 41 MB; fix at most 64 MB: yes; main above 64 MB: yes	-	procs 4: main 566-572 MB (Linux), 484-494 (macOS); the fix 7-8 MB	yes
+boot-depth0-chunk	top-ref peak memory, procs 4	linux-aarch64	main largest 568 MB, fix largest 39 MB; fix at most 64 MB: yes; main above 64 MB: yes	-	procs 4: main 566-572 MB (Linux), 484-494 (macOS); the fix 7-8 MB	yes
 boot-depth0-chunk	remembered downptr 0->1 lines, n 2000, procs 1	linux-aarch64	main 2000, fix 0	-	main 2000, fix 0 (Linux, macOS)	yes
-boot-depth0-chunk	stress 300 rounds, main, procs 1	linux-aarch64	2 right of 2	0.75 s	the same as MLton (ref-300.txt)	yes
+boot-depth0-chunk	stress 300 rounds, main, procs 1	linux-aarch64	2 right of 2	0.76 s	the same as MLton (ref-300.txt)	yes
 boot-depth0-chunk	stress 300 rounds, fix, procs 1	linux-aarch64	2 right of 2	0.32 s	the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16)	yes
-boot-depth0-chunk	stress 300 rounds, main, procs 4	linux-aarch64	2 right of 2	0.25 s	the same as MLton (ref-300.txt)	yes
-boot-depth0-chunk	stress 300 rounds, fix, procs 4	linux-aarch64	2 right of 2	0.19 s	the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16)	yes
+boot-depth0-chunk	stress 300 rounds, main, procs 4	linux-aarch64	2 right of 2	0.26 s	the same as MLton (ref-300.txt)	yes
+boot-depth0-chunk	stress 300 rounds, fix, procs 4	linux-aarch64	2 right of 2	0.20 s	the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16)	yes
 boot-depth0-chunk	stress 200 rounds, fix, debug runtime, procs 1	linux-aarch64	0 right of 2; 2 hung	-	the same as MLton, no assertion (Linux: procs 1, 2, 4)	no: right=all
 boot-depth0-chunk	stress 200 rounds, fix, debug runtime, procs 2	linux-aarch64	0 right of 2; 2 hung	-	the same as MLton, no assertion (Linux: procs 1, 2, 4)	no: right=all

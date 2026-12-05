@@ -1,18 +1,18 @@
 ### F1: the compare-and-swap repair (fork PR 57), with and without a delay
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 14:07 UTC, 512 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 15:02 UTC, 479 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | delay, release: d4352, procs 4 | 0 right of 3; 3 wrong | - | wrong (rounds with a swap reported done and not done) | yes |
-| delay, release: dfold, procs 4 | 3 right of 3 | 3.23 s | right | yes |
-| delay, debug runtime: dfold, procs 4 | 2 right of 2 | 17.05 s | right | yes |
+| delay, release: dfold, procs 4 | 3 right of 3 | 3.22 s | right | yes |
+| delay, debug runtime: dfold, procs 4 | 2 right of 2 | 17.09 s | right | yes |
 | no delay, release: main, procs 4 | 0 right of 3; 3 wrong | - | wrong in round 1 only (the lost store of issue 285, which PR 43 fixes) | yes |
-| no delay, release: f57, procs 4 | 3 right of 3 | 5.79 s | right | yes |
-| issue 287's program, release: f57, procs 4 | 5 right of 5 | 15.73 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
-| issue 287's program, release: f57nts, procs 4 | 5 right of 5 | 15.60 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
-| issue 287's program, release: f57, procs 8 | 5 right of 5 | 16.77 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
-| issue 287's program, release: f57nts, procs 8 | 5 right of 5 | 17.13 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
+| no delay, release: f57, procs 4 | 3 right of 3 | 5.63 s | right | yes |
+| issue 287's program, release: f57, procs 4 | 5 right of 5 | 14.41 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
+| issue 287's program, release: f57nts, procs 4 | 5 right of 5 | 14.29 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
+| issue 287's program, release: f57, procs 8 | 5 right of 5 | 15.54 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
+| issue 287's program, release: f57nts, procs 8 | 5 right of 5 | 15.84 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
 
 Expectations (manifest.sh, finding): 9 of 9 rows match.
 
@@ -24,5 +24,5 @@ Builds:
 - `dfold`: `fork PR 57 + probe-f1-delay (test only)` (fork:617a1228cfbda809b85cd33dbe40284683186b1c + fork:882eaddf80b0312d3584b76a777c78a27aea971f), tree dd72517fa, built by common/build.sh (fresh)
 - `f57`: `fix-cas-forwarded (fork PR 57: PR 43 + PR 52 + the repair)` (fork:617a1228cfbda809b85cd33dbe40284683186b1c), tree 8d1c89d4d, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 162; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 124; each run's in runs.tsv.
 
