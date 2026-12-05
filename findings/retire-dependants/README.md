@@ -52,3 +52,7 @@ the examples the same on both builds.
 **Records.** [`records/`](records/): two Linux runs of `repro/linux-catchup-a.sh` (2026-11-22 and 11-23), with the
 PR merged with the other fork PRs of the time onto ddb5b5c08 (the merge train): it builds, its warnings are main's,
 the examples pass, and issue 229's two alternatives build. The PR alone has no Linux run.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

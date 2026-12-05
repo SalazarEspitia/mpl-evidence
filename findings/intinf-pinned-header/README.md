@@ -52,3 +52,7 @@ of the bug, on Linux): on `before`, pin fails at procs 1 and markpr at procs 4.
 2026-11-21 (`records/`), and the review runs of the notes (`p257-review/`, `p257-notes/`, with a diagnostic build)
 on macOS. This folder's pair is the as-merged one, run first on macOS arm64 on 2026-11-28; CI's tables are on the
 results branch.
+
+---
+
+I used AI coding assistants (large language models) to help build this guard and write this text. I've verified it myself and reviewed it.

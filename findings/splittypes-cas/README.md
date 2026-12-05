@@ -52,3 +52,7 @@ never fails its CI job either way). Main's count is exact, so the weekly watch n
 **Records.** [`records/`](records/): four Linux runs of `repro/verify-prs.sh` (2026-11-16 to 11-18), with the PR's
 first versions on the mains of then (ca16e27ea, 194301ef5); none on the current head. These runs are the Linux
 evidence for t1-t5 only.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

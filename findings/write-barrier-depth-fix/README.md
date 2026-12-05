@@ -21,3 +21,7 @@ with two compile fixes and a safe point in its wait loop, at `max-cc-depth 1`; `
 hangs, memory) except `nofork` on Linux x86-64, which ends there at about 2 GB; the cap is right in every run, on
 macOS arm64, Linux x86-64 (CI and a 16-core machine, procs 2-16) and Linux aarch64 (CI). The programs need
 particular steals, so a run that misses the schedule says so (counted under the table).
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

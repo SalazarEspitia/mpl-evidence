@@ -72,3 +72,7 @@ neither build showed that. It is a separate, uninvestigated problem.
 x86-64, 16 cores / 32 threads), main dc5ddf163 against the fix as it was then (430be9162, then f6aa1b9eb; the PR's
 head 9d284b36d is the same change rebased onto 5677a3830, whose code is dc5ddf163's outside `docs/`). They also
 have parallel-ml-bench's `dedup-entangled` at procs 16 with the same sorted output on both builds.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

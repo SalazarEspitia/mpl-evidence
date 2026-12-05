@@ -49,3 +49,7 @@ on the fix (the same as `main`), and the timing (parallel-ml-bench geometric mea
 **Settings:** `PARTS` (`lost debug`), `SIDES` (`main fix`), `RUNS` (3), `ROUNDS` (20), `PROCS`, `MAIN_BUILD`
 (`up-300a`; `main` runs it on upstream main's head, as the weekly watch would), `MPL_UP_300A` and `MPL_LCW` for compilers already built, `PROCS` (4; 3 under 4
 cores), `LOST_TLIMIT` (seconds before a run counts as hung, 120).
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

@@ -63,3 +63,7 @@ otherwise) asks only that `after` and `main` never show one: every run right. So
 operation counts (`records/`). On macOS: `tests/pr-verify/v-246.zsh` (PR 246's head merged onto ddb5b5c08, its
 tree as merged, 2026-11-27: PASS 18 of 18, with the suite, the examples and every commit built). This folder's pair
 is the as-merged one, run first on macOS arm64 on 2026-11-28; CI's tables are on the results branch.
+
+---
+
+I used AI coding assistants (large language models) to help build this guard and write this text. I've verified it myself and reviewed it.

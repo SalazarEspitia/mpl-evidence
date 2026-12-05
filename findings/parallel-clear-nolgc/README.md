@@ -20,3 +20,7 @@ exit `probe: chunks freed with suspect entries N (entries M)`; N > 0 means the w
 proposal in none, with the probe at 0; debug `main` 4 and 5 of 6 at the `numSuspects` assertion, the proposal 6 of
 6 right. A 32-thread Linux machine: `main` crashed in 21 of 90 runs, the proposal in none. macOS: no crash, but the
 probe fires on `main` in most cells.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

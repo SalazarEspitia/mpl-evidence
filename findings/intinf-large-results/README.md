@@ -78,3 +78,7 @@ build, suite and examples as main's, main 0 of 3 on store and par, the PR and th
 The PR's timing table (`tests/pr247-timing/` of the notes) is a timed run on the owner's machine; it goes with the
 timed tables of a later step. This folder's pair is the as-merged one, run first on macOS arm64 on 2026-11-28; CI's
 tables are on the results branch.
+
+---
+
+I used AI coding assistants (large language models) to help build this guard and write this text. I've verified it myself and reviewed it.

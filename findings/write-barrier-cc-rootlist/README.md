@@ -47,3 +47,7 @@ measured yet).
 
 **Settings:** `RUNS` (20), `PROCS` (`8`), `ARGSETS` (`2 6 200 w|2 6 200 ewr|2 6 1000 ewr`), `WB_TLIMIT` (seconds
 before a run counts as hung, 120), `MPL_CF2_AB300` and `MPL_BFIX_AB300` for compilers already built.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

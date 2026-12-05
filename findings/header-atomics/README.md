@@ -47,3 +47,7 @@ on both Linux runners), the disassembly of the runtime with GCC on Linux and wit
 `mfence` added on x86-64; the added aarch64 orderings per function), and the cost.
 
 **Settings:** `RUNS` (5), `DRUNS` (2), `CRUNS` (2), and those of `common/lib.sh`.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

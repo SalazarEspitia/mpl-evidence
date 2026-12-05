@@ -43,3 +43,7 @@ fix (the same as main), and the timing (not measured yet).
 **Settings:** `SIDES` (`main fix`; `main` alone is the weekly watch's), `RUNS` (5), `PROCS` (`8`), `MODES` (`vvec1
 vtup2 vlist`), `MAIN_BUILD` (`up-300a`), `PIN_TLIMIT` (seconds before a run counts as hung, 120), `MPL_UP_300A`
 and `MPL_PIN` for compilers already built.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

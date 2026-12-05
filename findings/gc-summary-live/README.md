@@ -52,3 +52,7 @@ file that doesn't parse.
 that main) and `repro/round2.sh` on Linux, 2026-11-16 to 11-18 (`records/`), and `tests/json-summary/check.sh` on
 macOS. This folder's pair is the as-merged one, run first on macOS arm64 on 2026-11-28; CI's tables are on the
 results branch.
+
+---
+
+I used AI coding assistants (large language models) to help build this guard and write this text. I've verified it myself and reviewed it.

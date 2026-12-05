@@ -45,3 +45,7 @@ record of the bug): on `before`, every run killed over the cap.
 **What was tested when.** `repro/verify-prs.sh 1` (fork PR 1 merged onto the upstream main of the time, against
 that main), Linux 2026-11-16 (`records/`) and macOS. This folder's pair is the as-merged one, run first on macOS
 arm64 on 2026-11-28; CI's tables are on the results branch.
+
+---
+
+I used AI coding assistants (large language models) to help build this guard and write this text. I've verified it myself and reviewed it.

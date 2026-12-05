@@ -95,3 +95,7 @@ nothing; the script counts those.
 dc5ddf163): `repro/linux-wb270.sh` (2026-11-26: the release hangs and the debug stack) and `repro/linux-wb270b.sh`
 (2026-11-27: the lost-work split, its controls, and the measurement-only probe build `wb270-probe` 12c12cca9, which
 is not pushed and so not run here).
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

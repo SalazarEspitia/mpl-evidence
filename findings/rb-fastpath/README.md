@@ -137,3 +137,7 @@ maintainers); the fast path tests bit 30 without the header's valid bit; an expl
 **Settings:** `PARTS` (`compile witness vibe scan 287`), `RUNS` (witness runs per build, 5), `PROCS` (2),
 `WIT_ARGS` (`wit 200 5000`), `SRUNS` (issue 287's runs per row, 8), `JOBS` (scan compiles at once), `PROGS`, `CGS`
 (`c clang vibe`), `EX_SRC`, and those of `common/lib.sh`.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

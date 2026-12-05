@@ -68,3 +68,7 @@ option 1 0.989-1.013, E 0.996-1.015, Linux, 2026-11-25) are in the records and t
 `repro/linux-d0dbg.sh`, `linux-d0optE.sh`, `linux-d0optEchk.sh`, `linux-d0opt1.sh`, `linux-d0opt1dbg.sh`,
 `verify-115-prs.sh`, and the parallel-ml-bench timings), and, as `history-*`, the runs behind upstream PR 250 (fork
 PR 4) of 2026-11-18.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

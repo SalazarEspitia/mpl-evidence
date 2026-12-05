@@ -15,3 +15,7 @@ doesn't link (`traverseAndCheck` undefined). The fix passes the LCA depth of the
 **Expected:** with the debug runtime, `main` SIGSEGV in every run, the fix right (macOS arm64, Linux x86-64 and
 aarch64); release right on both (the call is debug-only); `-debug true -detect-entanglement false`: `main` fails to
 link, the fix links.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.

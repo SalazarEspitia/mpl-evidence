@@ -49,3 +49,7 @@ power of two. Soft (a record of the bug): on `before`, on Linux x86-64, every pr
 `repro/verify-prs.sh 7` (fork PR 7 merged onto the upstream main of the time, against that main) on Linux,
 2026-11-15 and 11-16 (`records/`), and macOS. This folder's pair is the as-merged one, run first on macOS arm64 on
 2026-11-28; CI's tables are on the results branch.
+
+---
+
+I used AI coding assistants (large language models) to help build this guard and write this text. I've verified it myself and reviewed it.

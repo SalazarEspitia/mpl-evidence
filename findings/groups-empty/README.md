@@ -45,3 +45,7 @@ never fails its CI job either way).
 
 **Records.** [`records/`](records/): two Linux runs (`repro/linux-checks.sh` part 1, 2026-11-19, and
 `repro/linux-next.sh` part GE, 2026-11-22), on earlier mains and the fix's first version.
+
+---
+
+I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.
