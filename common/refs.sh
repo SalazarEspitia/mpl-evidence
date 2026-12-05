@@ -198,6 +198,16 @@ ev_def pcnolgc 70cec550bc07b3462a7fdde415a2d3384b5d0124 \
   "fork:a4e8dce6586f2fa3c41b67c239ab237e2ee38ff8 + fork:12ed1188725bc9bfb20a0ed032fd45576a124fdd" \
   "try-parclear-no-lgc + probe-parclear-count"
 
+# --- rbacq-tmp/, rbacq287-tmp/, sacq-tmp/ (TEMPORARY, branch tmp-rbacq only, not for merging): the read barrier fast
+#     path's acquire field load (fix-rb-fastpath-acquire faf05bc08) against upstream main, against fork PR 52 alone
+#     (issue 287's program) and against fork PR 57 + fork PR 5 (the compare-and-swap test's later-round refusals).
+ev_def ad12 967196310853d5c1e1a0c3e31143f5326137f405 "up:ad125186b0d759956577a3525c307dd9509d529d" "upstream main ad125186b (PR 280's merge)"
+ev_def acq ddf33b0cb45bfecd0a5058709b52f7e6f2f2cbfc "fork:faf05bc088936abe98eef839e4dd343ea8e75a02" "fix-rb-fastpath-acquire (on ad125186b)"
+ev_def p52 944a80b0cfc3f2c89ff57079e334750e9526cac0 "fork:26ac51fac811faf1e46b9169f8401782663e5a44" "fix-src-acq-window (fork PR 52)"
+ev_def p52acq 7534e2267aaf65c084567b232ee4bcbef8fa1276 "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:faf05bc088936abe98eef839e4dd343ea8e75a02" "fork PR 52 + fix-rb-fastpath-acquire"
+ev_def f57b5 6cf8ba5251e176b29fc55088970fd879f4dbf8be "fork:617a1228cfbda809b85cd33dbe40284683186b1c + fork:a0d46dd851aadc753be2c3f4f5156582930eec5c" "fork PR 57 + fork PR 5"
+ev_def f57b5acq 09e48e9503e8ef3c75829e8ef1d170245a415653 "fork:617a1228cfbda809b85cd33dbe40284683186b1c + fork:a0d46dd851aadc753be2c3f4f5156582930eec5c + fork:faf05bc088936abe98eef839e4dd343ea8e75a02" "fork PR 57 + fork PR 5 + fix-rb-fastpath-acquire"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
