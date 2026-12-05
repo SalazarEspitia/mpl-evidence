@@ -198,6 +198,28 @@ ev_def pcnolgc 70cec550bc07b3462a7fdde415a2d3384b5d0124 \
   "fork:a4e8dce6586f2fa3c41b67c239ab237e2ee38ff8 + fork:12ed1188725bc9bfb20a0ed032fd45576a124fdd" \
   "try-parclear-no-lgc + probe-parclear-count"
 
+# --- fork PRs 52-57 (findings/src-acq/, realref-cas/, header-atomics/, walk-list-depth/, root-entry-rfixed/,
+#     cas-forwarded/): upstream main ad125186b and each fork PR's head, pinned (2026-12-05)
+ev_def ad12 967196310853d5c1e1a0c3e31143f5326137f405 "up:ad125186b0d759956577a3525c307dd9509d529d" "upstream main ad125186b (PR 280's merge)"
+ev_def p52 944a80b0cfc3f2c89ff57079e334750e9526cac0 "fork:26ac51fac811faf1e46b9169f8401782663e5a44" "fix-src-acq-window (fork PR 52, on ad125186b)"
+ev_def rr e6bdc9aea450abb1d5fbb1403e6668538f12cd84 "fork:1c608c49844ff90b69bafe0242eb38afc7a4df5b" "fix-realref-cas (fork PR 53, on ad125186b)"
+ev_def rr47 49b136e38ca054018634f8eb2157ca393cd3f67a \
+  "fork:1c608c49844ff90b69bafe0242eb38afc7a4df5b + fork:de7013cb7f74e019f1a4194181d15ab57683addd" \
+  "fix-realref-cas + fix-refp-cas-gcc14 (fork PRs 53 and 47)"
+ev_def hdr f15f152a06320e84c4e2b3836d25fa55fde1a042 "fork:45d94458242f44d9d9625f16500e1cfeaafaab01" "fix-hdr-atomics (fork PR 54, on ad125186b)"
+ev_def hdr52 6de328e751eb1425d14a17234b7987de257d8184 \
+  "fork:45d94458242f44d9d9625f16500e1cfeaafaab01 + fork:26ac51fac811faf1e46b9169f8401782663e5a44" \
+  "fix-hdr-atomics + fix-src-acq-window (fork PRs 54 and 52)"
+ev_def w55 538933301763b212db969ec9ec75ed3e8af4aa65 "fork:c9184d5496f8889047e6013c5db571a90d6981c3" "fix-walk-list-depth (fork PR 55, change (a))"
+ev_def r56 acf1789ea7ed6d2f264009ffff3df7401618a760 "fork:076b8f6c2d4d7e6dd0c6d4366edf7198bcb84698" "fix-root-entry-rfixed (fork PR 56, RFixed)"
+ev_def f57 8d1c89d4d72b4e58ace249c326f544b8bae472fc "fork:617a1228cfbda809b85cd33dbe40284683186b1c" "fix-cas-forwarded (fork PR 57: PR 43 + PR 52 + the repair)"
+ev_def d4352 6418d58961158aa97d556be937dbe06c913e5e89 \
+  "fork:d296d45586ae6ab0cee59e28225dd7eb042dc70a + fork:882eaddf80b0312d3584b76a777c78a27aea971f" \
+  "PR 43 + PR 52 (no repair) + probe-f1-delay (test only)"
+ev_def dfold dd72517fa547c212719acbefdb434a8b77f0e5b4 \
+  "fork:617a1228cfbda809b85cd33dbe40284683186b1c + fork:882eaddf80b0312d3584b76a777c78a27aea971f" \
+  "fork PR 57 + probe-f1-delay (test only)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
