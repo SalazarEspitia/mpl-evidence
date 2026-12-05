@@ -11,7 +11,7 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
-PARTS=${PARTS:-peak stress}
+PARTS=${PARTS:-dbgtime}   # TEMPORARY (branch tmp-f5-dbgtime): only the debug timing part
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
 RUNS=${RUNS:-3}; SRUNS=${SRUNS:-2}
 if [ -z "${P4:-}" ]; then if [ "$(ev_cores)" -ge 4 ]; then P4=4; else P4=3; fi; fi
@@ -26,6 +26,13 @@ for b in main fix; do
   part stress && { ev_compile "$m" "stress.$b" "$HERE/stress.mlb" -default-type int64 || exit 1; }
 done
 part stress && { ev_compile "$FIX" stress.fixdbg "$HERE/stress.mlb" -default-type int64 -debug-runtime true || exit 1; }
+if part dbgtime; then   # TEMPORARY (branch tmp-f5-dbgtime)
+  for b in main fix; do
+    m=$MAIN; [ $b = fix ] && m=$FIX
+    ev_compile "$m" "stress.$b" "$HERE/stress.mlb" -default-type int64 || exit 1
+    ev_compile "$m" "stress.${b}dbg" "$HERE/stress.mlb" -default-type int64 -debug-runtime true || exit 1
+  done
+fi
 
 # maxpeak ROW: the largest peak (MB) of ROW's runs
 maxpeak() { awk -F'\t' -v r="$1" '$1 == r { if ($5 + 0 > m) m = $5 + 0 } END { print m + 0 }' "$EV_O/runs.tsv"; }
@@ -68,5 +75,20 @@ if part stress; then
     ev_row "stress 200 rounds, fix, debug runtime, procs $p" "the same as MLton, no assertion (Linux: procs 1, 2, 4)"
   done
   ev_note "stress: the fork PR's stress test (a growing live structure at the top level, refs and arrays updated with fresh data, par phases reading it), \`stress N\`, against the reference output for N (ref-N.txt, MLton's, from the owner's repro/cases/fork5); $SRUNS runs per row. A wrong result here would mean the fix lost an object it moved."
+fi
+# TEMPORARY (branch tmp-f5-dbgtime): is the fix's debug stress slow or hung on Linux CI? Main's debug runtime
+# alongside, with a longer limit (DBG_TLIMIT, 1800 s), and the release builds for the ratio. One run per row.
+if part dbgtime; then
+  ok_200="^$(cat "$HERE/ref-200.txt")\$"
+  for b in main fix; do ev_run "dbgtime: stress 200 rounds, $b, release, procs 1" "$ok_200" "$EV_O/bin/stress.$b" @mpl procs 1 -- 200
+    ev_row "dbgtime: stress 200 rounds, $b, release, procs 1" "the same as MLton"; done
+  EV_TLIMIT=${DBG_TLIMIT:-1800}
+  for p in 1 2; do
+    for b in main fix; do
+      ev_run "dbgtime: stress 200 rounds, $b, debug runtime, procs $p" "$ok_200" "$EV_O/bin/stress.${b}dbg" @mpl procs "$p" -- 200
+      ev_row "dbgtime: stress 200 rounds, $b, debug runtime, procs $p" "the same as MLton within ${EV_TLIMIT} s"
+    done
+  done
+  ev_note "TEMPORARY (branch tmp-f5-dbgtime): the stress test at 200 rounds, release and debug runtime, main (ad125186b... as main) and the fix (f5), one run per row, debug runs limited to ${EV_TLIMIT} s: whether the fix's debug runs that hit the 120 s limit on Linux CI are slow or hung."
 fi
 ev_finish
