@@ -1,0 +1,19 @@
+witness: rbrepro wit 200 5000, procs 2	right	1083		8	0
+witness: rbrepro wit 200 5000, procs 2	right	1033		8	0
+witness: rbrepro wit 200 5000, procs 2	right	1003		8	0
+hw: plain, ldr, same, spin	wrong	595	writer=plain reader=ldr layout=same mode=spin rounds=5000 trials=10240000 seen_new=10240000 bad=5251	2	0
+hw: plain, ldar, same, spin	wrong	606	writer=plain reader=ldar layout=same mode=spin rounds=5000 trials=10240000 seen_new=10240000 bad=81	2	0
+hw: plain, ldapr, same, spin	wrong	616	writer=plain reader=ldapr layout=same mode=spin rounds=5000 trials=10240000 seen_new=10240000 bad=11	2	0
+hw: plain, dep, same, spin	wrong	611	writer=plain reader=dep layout=same mode=spin rounds=5000 trials=10240000 seen_new=10240000 bad=252	2	0
+hw: rmw, ldr, same, spin	right	1088		2	0
+hw: rmw, ldar, same, spin	right	1112		2	0
+hw: rmw, ldapr, same, spin	right	1105		2	0
+hw: rmw, dep, same, spin	right	1081		2	0
+hw: plain, ldr, split, spin	wrong	596	writer=plain reader=ldr layout=split mode=spin rounds=5000 trials=10240000 seen_new=10239999 bad=797	2	0
+hw: plain, ldar, split, spin	wrong	590	writer=plain reader=ldar layout=split mode=spin rounds=5000 trials=10240000 seen_new=10240000 bad=17	2	0
+hw: plain, ldapr, split, spin	wrong	586	writer=plain reader=ldapr layout=split mode=spin rounds=5000 trials=10240000 seen_new=10240000 bad=3	2	0
+hw: plain, dep, split, spin	wrong	598	writer=plain reader=dep layout=split mode=spin rounds=5000 trials=10240000 seen_new=10240000 bad=340	2	0
+hw: rmw, ldr, split, spin	right	1051		2	0
+hw: rmw, ldar, split, spin	right	1064		2	0
+hw: rmw, ldapr, split, spin	right	1047		2	0
+hw: rmw, dep, split, spin	right	1050		2	0
