@@ -1,0 +1,12 @@
+main: wnull2, debug runtime	crashed	27368	SIGSEGV	4	139
+main: wnull2, release	right	7		6	0
+main: wnull2, debug runtime	crashed	25525	SIGSEGV	5	139
+main: wnull2, release	right	13		5	0
+main: wnull2, debug runtime	crashed	24501	SIGSEGV in traverseAndCheck < Assignable_writeBarrier < Chunk_3 < MLton_trampoline	4	139
+main: wnull2, release	right	7		5	0
+fix: wnull2, debug runtime	right	103		8	0
+fix: wnull2, release	right	12		6	0
+fix: wnull2, debug runtime	right	28		6	0
+fix: wnull2, release	right	8		6	0
+fix: wnull2, debug runtime	right	111		9	0
+fix: wnull2, release	right	12		6	0

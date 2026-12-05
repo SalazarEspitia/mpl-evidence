@@ -1,0 +1,30 @@
+t269s vvec1: main, procs 8	crashed	2503	SIGABRT	428	134
+t269s vvec1: fix, procs 8	right	916		678	0
+t269s vvec1: fix, procs 8	right	851		632	0
+t269s vvec1: main, procs 8	crashed	1491	SIGABRT	240	134
+t269s vvec1: main, procs 8	crashed	756	exit 1	709	1
+t269s vvec1: fix, procs 8	right	921		678	0
+t269s vvec1: fix, procs 8	right	910		633	0
+t269s vvec1: main, procs 8	right	822		749	0
+t269s vvec1: main, procs 8	crashed	4166	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	679	139
+t269s vvec1: fix, procs 8	right	856		644	0
+t269s vtup2: main, procs 8	crashed	5042	SIGABRT	786	134
+t269s vtup2: fix, procs 8	right	1561		888	0
+t269s vtup2: fix, procs 8	right	1598		932	0
+t269s vtup2: main, procs 8	crashed	5105	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	809	139
+t269s vtup2: main, procs 8	crashed	4851	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	767	139
+t269s vtup2: fix, procs 8	right	1455		829	0
+t269s vtup2: fix, procs 8	right	1479		859	0
+t269s vtup2: main, procs 8	crashed	2826	SIGSEGV in copyStackObject < relocateObject < markAndAdd < LGC_markAndScan	469	139
+t269s vtup2: main, procs 8	crashed	5255	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	822	139
+t269s vtup2: fix, procs 8	right	1575		920	0
+t269s vlist: main, procs 8	crashed	1823	SIGABRT	298	134
+t269s vlist: fix, procs 8	right	936		657	0
+t269s vlist: fix, procs 8	right	701		611	0
+t269s vlist: main, procs 8	crashed	2418	SIGABRT	425	134
+t269s vlist: main, procs 8	crashed	4251	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	731	139
+t269s vlist: fix, procs 8	right	801		654	0
+t269s vlist: fix, procs 8	right	835		670	0
+t269s vlist: main, procs 8	crashed	4503	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	784	139
+t269s vlist: main, procs 8	crashed	4588	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	786	139
+t269s vlist: fix, procs 8	right	1061		652	0

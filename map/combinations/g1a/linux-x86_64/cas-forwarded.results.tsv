@@ -1,0 +1,9 @@
+cas-forwarded	delay, release: d4352, procs 4	linux-x86_64	0 right of 3; 3 wrong	-	wrong (rounds with a swap reported done and not done)	yes
+cas-forwarded	delay, release: dfold, procs 4	linux-x86_64	3 right of 3	3.39 s	right	yes
+cas-forwarded	delay, debug runtime: dfold, procs 4	linux-x86_64	2 right of 2	19.00 s	right	yes
+cas-forwarded	no delay, release: main, procs 4	linux-x86_64	0 right of 3; 3 wrong	-	wrong in round 1 only (the lost store of issue 285, which PR 43 fixes)	yes
+cas-forwarded	no delay, release: f57, procs 4	linux-x86_64	3 right of 3	6.67 s	right	yes
+cas-forwarded	issue 287's program, release: f57, procs 4	linux-x86_64	5 right of 5	16.15 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	-
+cas-forwarded	issue 287's program, release: f57nts, procs 4	linux-x86_64	5 right of 5	16.36 s	right (f57 with -cc-opt -fno-tree-sink)	yes
+cas-forwarded	issue 287's program, release: f57, procs 8	linux-x86_64	5 right of 5	18.72 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	-
+cas-forwarded	issue 287's program, release: f57nts, procs 8	linux-x86_64	5 right of 5	18.83 s	right (f57 with -cc-opt -fno-tree-sink)	yes

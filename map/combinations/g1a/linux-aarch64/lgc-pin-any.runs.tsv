@@ -1,0 +1,30 @@
+t269s vvec1: main, procs 8	crashed	521	exit 1	736	1
+t269s vvec1: fix, procs 8	right	546		726	0
+t269s vvec1: fix, procs 8	right	544		729	0
+t269s vvec1: main, procs 8	crashed	3883	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	670	139
+t269s vvec1: main, procs 8	right	530		753	0
+t269s vvec1: fix, procs 8	right	550		718	0
+t269s vvec1: fix, procs 8	right	604		749	0
+t269s vvec1: main, procs 8	crashed	4216	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	742	139
+t269s vvec1: main, procs 8	crashed	3922	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	693	139
+t269s vvec1: fix, procs 8	right	547		704	0
+t269s vtup2: main, procs 8	crashed	4660	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	813	139
+t269s vtup2: fix, procs 8	right	1032		964	0
+t269s vtup2: fix, procs 8	right	1038		975	0
+t269s vtup2: main, procs 8	crashed	2143	SIGSEGV	384	139
+t269s vtup2: main, procs 8	crashed	4891	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	840	139
+t269s vtup2: fix, procs 8	right	1072		964	0
+t269s vtup2: fix, procs 8	right	1043		944	0
+t269s vtup2: main, procs 8	crashed	1226	SIGSEGV in copyStackObject < relocateObject < markAndAdd < LGC_markAndScan	192	139
+t269s vtup2: main, procs 8	crashed	3366	SIGSEGV in copyStackObject < relocateObject < markAndAdd < LGC_markAndScan	449	139
+t269s vtup2: fix, procs 8	right	1049		956	0
+t269s vlist: main, procs 8	right	487		755	0
+t269s vlist: fix, procs 8	right	535		749	0
+t269s vlist: fix, procs 8	right	488		734	0
+t269s vlist: main, procs 8	right	473		747	0
+t269s vlist: main, procs 8	right	501		795	0
+t269s vlist: fix, procs 8	right	533		773	0
+t269s vlist: fix, procs 8	right	578		786	0
+t269s vlist: main, procs 8	crashed	3844	SIGSEGV in Chunk_1 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	699	139
+t269s vlist: main, procs 8	crashed	4158	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	755	139
+t269s vlist: fix, procs 8	right	672		788	0

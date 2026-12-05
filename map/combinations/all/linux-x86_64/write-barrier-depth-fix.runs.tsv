@@ -1,0 +1,63 @@
+main: wb217, debug runtime	hung	30000	killed at 30 s	21	137
+main: wb217, debug runtime	hung	30000	killed at 30 s	21	137
+main: wb217, debug runtime	hung	30000	killed at 30 s	19	137
+main: wb217b nowrite, release (control)	right	1678		26	0
+main: wb217b write, release	hung	30000	killed at 30 s	44	137
+main: forkleftgc write, release	hung	30000	killed at 30 s	30	137
+main: join write, release, max-cc-depth 1	hung	30000	killed at 30 s	16	137
+main: wb217b nowrite, release (control)	right	1676		26	0
+main: wb217b write, release	hung	30000	killed at 30 s	44	137
+main: forkleftgc write, release	hung	30000	killed at 30 s	30	137
+main: join write, release, max-cc-depth 1	hung	30000	killed at 30 s	17	137
+main: wb217b nowrite, release (control)	right	1674		26	0
+main: wb217b write, release	hung	30000	killed at 30 s	46	137
+main: forkleftgc write, release	hung	30000	killed at 30 s	24	137
+main: join write, release, max-cc-depth 1	hung	30000	killed at 30 s	17	137
+main: wb217b nowrite, release (control)	right	1672		27	0
+main: wb217b write, release	hung	30000	killed at 30 s	44	137
+main: forkleftgc write, release	hung	30000	killed at 30 s	30	137
+main: join write, release, max-cc-depth 1	hung	30000	killed at 30 s	17	137
+main: wb217b nowrite, release (control)	right	1673		28	0
+main: wb217b write, release	crashed	1819	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	41	139
+main: forkleftgc write, release	hung	30000	killed at 30 s	31	137
+main: join write, release, max-cc-depth 1	hung	30000	killed at 30 s	17	137
+main: nofork write, release	crashed	2000	killed over 3000 MB	3203	137
+main: gcbefore write, release	hung	30000	killed at 30 s	45	137
+main: join nowrite, release, max-cc-depth 1 (control)	right	15		10	0
+main: nofork write, release	crashed	2000	killed over 3000 MB	3236	137
+main: gcbefore write, release	crashed	277	SIGSEGV in HM_storeInChunkListWithPurpose < tryUnpinOrKeepPinned < HM_foreachPrivate < HM_HHC_collectLocal	14	139
+main: join nowrite, release, max-cc-depth 1 (control)	right	14		10	0
+cap: wb217, debug runtime	right	145		17	0
+cap: wb217, debug runtime	right	158		14	0
+cap: wb217, debug runtime	right	155		14	0
+cap: wb217b nowrite, release (control)	right	1675		26	0
+cap: wb217b write, release	right	1675		27	0
+cap: forkleftgc write, release	right	1638		26	0
+cap: join write, release, max-cc-depth 1	right	17		10	0
+cap: wb217b nowrite, release (control)	right	1674		26	0
+cap: wb217b write, release	right	1672		26	0
+cap: forkleftgc write, release	right	1635		19	0
+cap: join write, release, max-cc-depth 1	right	16		10	0
+cap: wb217b nowrite, release (control)	right	1674		27	0
+cap: wb217b write, release	right	1674		27	0
+cap: forkleftgc write, release	right	1633		20	0
+cap: join write, release, max-cc-depth 1	right	14		10	0
+cap: wb217b nowrite, release (control)	right	1674		27	0
+cap: wb217b write, release	right	1673		26	0
+cap: forkleftgc write, release	right	1634		20	0
+cap: join write, release, max-cc-depth 1	right	18		10	0
+cap: wb217b nowrite, release (control)	right	1676		26	0
+cap: wb217b write, release	right	1673		26	0
+cap: forkleftgc write, release	right	1632		20	0
+cap: join write, release, max-cc-depth 1	right	14		10	0
+cap: nofork write, release	right	2679		33	0
+cap: gcbefore write, release	right	1673		28	0
+cap: join nowrite, release, max-cc-depth 1 (control)	right	17		9	0
+cap: nofork write, release	right	2673		33	0
+cap: gcbefore write, release	right	1684		24	0
+cap: join nowrite, release, max-cc-depth 1 (control)	right	15		9	0
+cap: forkleftgc write, release, procs 2	right	1627		20	0
+cap: forkleftgc write, release, procs 2	right	1628		19	0
+cap: forkleftgc write, release, procs 2	right	1627		20	0
+cap: forkleftgc write, debug runtime	right	1652		20	0
+cap: forkleftgc write, debug runtime	right	1643		27	0

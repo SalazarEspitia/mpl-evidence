@@ -1,0 +1,30 @@
+t269s vvec1: main, procs 8	right	390		706	0
+t269s vvec1: fix, procs 8	right	468		799	0
+t269s vvec1: fix, procs 8	right	482		741	0
+t269s vvec1: main, procs 8	right	424		762	0
+t269s vvec1: main, procs 8	right	478		752	0
+t269s vvec1: fix, procs 8	right	460		700	0
+t269s vvec1: fix, procs 8	right	457		734	0
+t269s vvec1: main, procs 8	crashed	2532	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	678	139
+t269s vvec1: main, procs 8	crashed	402	exit 1	682	1
+t269s vvec1: fix, procs 8	right	478		717	0
+t269s vtup2: main, procs 8	crashed	3217	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	828	139
+t269s vtup2: fix, procs 8	right	819		957	0
+t269s vtup2: fix, procs 8	right	872		964	0
+t269s vtup2: main, procs 8	crashed	2995	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	756	139
+t269s vtup2: main, procs 8	crashed	3326	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	789	139
+t269s vtup2: fix, procs 8	right	898		975	0
+t269s vtup2: fix, procs 8	right	875		1010	0
+t269s vtup2: main, procs 8	crashed	957	SIGSEGV in markAndAdd < LGC_markAndScan < HM_foreachPrivate < HM_HHC_collectLocal	232	139
+t269s vtup2: main, procs 8	crashed	2965	SIGSEGV in copyNonStackObject < relocateObject < markAndAdd < LGC_markAndScan	500	139
+t269s vtup2: fix, procs 8	right	842		970	0
+t269s vlist: main, procs 8	right	378		726	0
+t269s vlist: fix, procs 8	right	418		724	0
+t269s vlist: fix, procs 8	right	410		730	0
+t269s vlist: main, procs 8	crashed	2555	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	740	139
+t269s vlist: main, procs 8	crashed	2763	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	724	139
+t269s vlist: fix, procs 8	right	413		765	0
+t269s vlist: fix, procs 8	right	474		814	0
+t269s vlist: main, procs 8	right	367		719	0
+t269s vlist: main, procs 8	crashed	2606	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	720	139
+t269s vlist: fix, procs 8	right	457		737	0

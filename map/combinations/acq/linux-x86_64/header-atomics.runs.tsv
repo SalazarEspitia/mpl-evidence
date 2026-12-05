@@ -1,0 +1,78 @@
+group A, release: main, procs 2	right	16162		43	0
+group A, release: hdr, procs 2	right	16455		43	0
+group A, release: hdr52, procs 2	right	17527		43	0
+group A, release: hdr52nts, procs 2	right	17304		43	0
+group A, release: main, procs 4	crashed	9739	SIGSEGV	82	139
+group A, release: hdr, procs 4	right	15664		84	0
+group A, release: hdr52, procs 4	right	16226		82	0
+group A, release: hdr52nts, procs 4	right	16244		84	0
+group A, release: main, procs 8	crashed	5481	SIGSEGV in Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	62	139
+group A, release: hdr, procs 8	right	18366		122	0
+group A, release: hdr52, procs 8	right	18948		103	0
+group A, release: hdr52nts, procs 8	right	18711		102	0
+group A, release: main, procs 2	right	15365		43	0
+group A, release: hdr, procs 2	right	17034		43	0
+group A, release: hdr52, procs 2	right	14852		43	0
+group A, release: hdr52nts, procs 2	right	16190		43	0
+group A, release: main, procs 4	crashed	4755	SIGSEGV	63	139
+group A, release: hdr, procs 4	right	16777		84	0
+group A, release: hdr52, procs 4	right	15462		64	0
+group A, release: hdr52nts, procs 4	right	16576		84	0
+group A, release: main, procs 8	crashed	331	exit 1	5	1
+group A, release: hdr, procs 8	right	19224		103	0
+group A, release: hdr52, procs 8	right	19443		119	0
+group A, release: hdr52nts, procs 8	right	18083		123	0
+group A, release: main, procs 2	right	16392		43	0
+group A, release: hdr, procs 2	right	16200		43	0
+group A, release: hdr52, procs 2	right	16647		43	0
+group A, release: hdr52nts, procs 2	right	16488		43	0
+group A, release: main, procs 4	crashed	5123	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	63	139
+group A, release: hdr, procs 4	right	16653		63	0
+group A, release: hdr52, procs 4	right	16949		64	0
+group A, release: hdr52nts, procs 4	right	16195		84	0
+group A, release: main, procs 8	crashed	5187	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	42	139
+group A, release: hdr, procs 8	right	18677		83	0
+group A, release: hdr52, procs 8	right	19899		141	0
+group A, release: hdr52nts, procs 8	right	18552		141	0
+group A, release: main, procs 2	right	15887		43	0
+group A, release: hdr, procs 2	right	17028		43	0
+group A, release: hdr52, procs 2	right	15857		43	0
+group A, release: hdr52nts, procs 2	right	16475		43	0
+group A, release: main, procs 4	crashed	8391	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	65	139
+group A, release: hdr, procs 4	right	16124		83	0
+group A, release: hdr52, procs 4	right	17360		83	0
+group A, release: hdr52nts, procs 4	right	16088		83	0
+group A, release: main, procs 8	crashed	11125	exit 1	44	1
+group A, release: hdr, procs 8	right	18846		142	0
+group A, release: hdr52, procs 8	right	18992		121	0
+group A, release: hdr52nts, procs 8	right	18702		104	0
+group A, release: main, procs 2	crashed	3615	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	43	139
+group A, release: hdr, procs 2	right	17907		43	0
+group A, release: hdr52, procs 2	right	15958		43	0
+group A, release: hdr52nts, procs 2	right	16551		43	0
+group A, release: main, procs 4	crashed	206	SIGSEGV	4	139
+group A, release: hdr, procs 4	right	15185		64	0
+group A, release: hdr52, procs 4	right	16395		84	0
+group A, release: hdr52nts, procs 4	right	16602		84	0
+group A, release: main, procs 8	crashed	418	exit 1	5	1
+group A, release: hdr, procs 8	right	18692		103	0
+group A, release: hdr52, procs 8	right	19490		85	0
+group A, release: hdr52nts, procs 8	right	18576		102	0
+control (r in the parent's heap): main, procs 4	right	19891		85	0
+control (r in the parent's heap): hdr, procs 4	right	19905		85	0
+control (r in the parent's heap): hdr52, procs 4	right	20606		65	0
+control (r in the parent's heap): main, procs 8	right	22703		108	0
+control (r in the parent's heap): hdr, procs 8	right	24570		108	0
+control (r in the parent's heap): hdr52, procs 8	right	24496		88	0
+control (r in the parent's heap): main, procs 4	right	20006		65	0
+control (r in the parent's heap): hdr, procs 4	right	20212		86	0
+control (r in the parent's heap): hdr52, procs 4	right	20342		86	0
+control (r in the parent's heap): main, procs 8	right	22058		148	0
+control (r in the parent's heap): hdr, procs 8	right	24190		108	0
+control (r in the parent's heap): hdr52, procs 8	right	24207		107	0
+group A, debug runtime: main, procs 2	right	21608		21	0
+group A, debug runtime: hdr, procs 2	right	20925		21	0
+group A, debug runtime: hdr52, procs 2	right	21069		21	0
+group A, debug runtime: main, procs 2	crashed	24007	SIGABRT: Assertion !hasFwdPtr(objptrToPointer(new_ptr, NULL)) failed.	4	134
+group A, debug runtime: hdr, procs 2	right	21615		21	0
+group A, debug runtime: hdr52, procs 2	right	20887		21	0

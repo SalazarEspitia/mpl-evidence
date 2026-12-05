@@ -1,0 +1,78 @@
+group A, release: main, procs 2	right	17489		43	0
+group A, release: hdr, procs 2	right	19272		43	0
+group A, release: hdr52, procs 2	right	19733		43	0
+group A, release: hdr52nts, procs 2	right	19174		43	0
+group A, release: main, procs 4	wrong	17715	entanglements 5663769 local-gcs 563884 pinned-bytes 1588464	83	0
+group A, release: hdr, procs 4	right	19381		83	0
+group A, release: hdr52, procs 4	right	19540		83	0
+group A, release: hdr52nts, procs 4	right	19605		84	0
+group A, release: main, procs 8	crashed	2335	exit 1	24	1
+group A, release: hdr, procs 8	right	21154		104	0
+group A, release: hdr52, procs 8	right	21083		85	0
+group A, release: hdr52nts, procs 8	right	21165		123	0
+group A, release: main, procs 2	right	18186		43	0
+group A, release: hdr, procs 2	right	19290		43	0
+group A, release: hdr52, procs 2	right	19476		43	0
+group A, release: hdr52nts, procs 2	right	19496		43	0
+group A, release: main, procs 4	wrong	17277	entanglements 5610525 local-gcs 553725 pinned-bytes 1564816	83	0
+group A, release: hdr, procs 4	right	19697		83	0
+group A, release: hdr52, procs 4	right	19661		84	0
+group A, release: hdr52nts, procs 4	right	20097		83	0
+group A, release: main, procs 8	crashed	2596	exit 1	23	1
+group A, release: hdr, procs 8	right	21485		124	0
+group A, release: hdr52, procs 8	right	21361		123	0
+group A, release: hdr52nts, procs 8	right	21572		123	0
+group A, release: main, procs 2	right	17942		43	0
+group A, release: hdr, procs 2	right	19978		43	0
+group A, release: hdr52, procs 2	right	19413		43	0
+group A, release: hdr52nts, procs 2	right	20692		43	0
+group A, release: main, procs 4	crashed	14350	SIGBUS	81	135
+group A, release: hdr, procs 4	right	19328		83	0
+group A, release: hdr52, procs 4	right	20126		83	0
+group A, release: hdr52nts, procs 4	right	21211		83	0
+group A, release: main, procs 8	crashed	4245	SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7	41	139
+group A, release: hdr, procs 8	right	21276		104	0
+group A, release: hdr52, procs 8	right	22431		84	0
+group A, release: hdr52nts, procs 8	right	22676		103	0
+group A, release: main, procs 2	crashed	10649	exit 1	43	1
+group A, release: hdr, procs 2	right	19523		43	0
+group A, release: hdr52, procs 2	right	19567		43	0
+group A, release: hdr52nts, procs 2	right	20730		43	0
+group A, release: main, procs 4	crashed	17095	SIGSEGV	83	139
+group A, release: hdr, procs 4	right	19997		83	0
+group A, release: hdr52, procs 4	right	19734		84	0
+group A, release: hdr52nts, procs 4	right	19751		83	0
+group A, release: main, procs 8	crashed	247	SIGSEGV in Chunk_7 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	5	139
+group A, release: hdr, procs 8	right	21289		142	0
+group A, release: hdr52, procs 8	right	21472		142	0
+group A, release: hdr52nts, procs 8	right	22032		122	0
+group A, release: main, procs 2	right	18063		43	0
+group A, release: hdr, procs 2	right	19665		43	0
+group A, release: hdr52, procs 2	right	19617		43	0
+group A, release: hdr52nts, procs 2	right	19861		43	0
+group A, release: main, procs 4	wrong	17910	entanglements 5559724 local-gcs 569163 pinned-bytes 1591280	83	0
+group A, release: hdr, procs 4	right	19954		83	0
+group A, release: hdr52, procs 4	right	19883		83	0
+group A, release: hdr52nts, procs 4	right	19797		83	0
+group A, release: main, procs 8	crashed	2488	SIGSEGV in Chunk_7 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	23	139
+group A, release: hdr, procs 8	right	22549		123	0
+group A, release: hdr52, procs 8	right	21738		104	0
+group A, release: hdr52nts, procs 8	right	22171		103	0
+control (r in the parent's heap): main, procs 4	right	28174		66	0
+control (r in the parent's heap): hdr, procs 4	right	27391		85	0
+control (r in the parent's heap): hdr52, procs 4	right	27771		85	0
+control (r in the parent's heap): main, procs 8	right	29668		147	0
+control (r in the parent's heap): hdr, procs 8	right	30606		128	0
+control (r in the parent's heap): hdr52, procs 8	right	31424		88	0
+control (r in the parent's heap): main, procs 4	right	27654		85	0
+control (r in the parent's heap): hdr, procs 4	right	27915		65	0
+control (r in the parent's heap): hdr52, procs 4	right	27910		85	0
+control (r in the parent's heap): main, procs 8	right	30083		88	0
+control (r in the parent's heap): hdr, procs 8	right	30742		128	0
+control (r in the parent's heap): hdr52, procs 8	right	30357		127	0
+group A, debug runtime: main, procs 2	right	32214		20	0
+group A, debug runtime: hdr, procs 2	right	33502		20	0
+group A, debug runtime: hdr52, procs 2	right	32552		20	0
+group A, debug runtime: main, procs 2	right	32880		20	0
+group A, debug runtime: hdr, procs 2	right	33301		20	0
+group A, debug runtime: hdr52, procs 2	right	30799		20	0

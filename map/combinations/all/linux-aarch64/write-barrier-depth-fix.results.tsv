@@ -1,0 +1,18 @@
+write-barrier-depth-fix	main: wb217, debug runtime	linux-aarch64	0 right of 3; 3 crashed (SIGABRT: Assertion depth <= thread->currentDepth failed. x3)	-	main: the assertion depth <= thread->currentDepth; the cap: end (macOS arm64: 2 of 2 / 3 of 3)	yes
+write-barrier-depth-fix	main: wb217b nowrite, release (control)	linux-aarch64	5 right of 5	1.67 s	right	yes
+write-barrier-depth-fix	main: wb217b write, release	linux-aarch64	0 right of 5; 5 hung	-	main: crashes or hangs; the cap: right (macOS: 3 of 3 fail / 5 of 5 right)	yes
+write-barrier-depth-fix	main: forkleftgc write, release	linux-aarch64	0 right of 5; 5 hung	-	main: the join is lost (hangs) or crashes; the cap: right (macOS: 3 of 3 hung / 9 of 9 right)	yes
+write-barrier-depth-fix	main: nofork write, release	linux-aarch64	0 right of 2; 2 crashed (killed over 3000 MB x2)	-	main: grows without a collection on E (macOS: past 3 GB); the cap: right	yes
+write-barrier-depth-fix	main: gcbefore write, release	linux-aarch64	0 right of 2; 1 crashed (SIGSEGV in HM_storeInChunkListWithPurpose); 1 hung	-	main: crashes (macOS: 2 of 2 SIGSEGV); the cap: right	yes
+write-barrier-depth-fix	main: join write, release, max-cc-depth 1	linux-aarch64	0 right of 5; 5 hung	-	main: crashes or hangs; the cap: right (macOS: 3 of 3 fail / 5 of 5 right)	yes
+write-barrier-depth-fix	main: join nowrite, release, max-cc-depth 1 (control)	linux-aarch64	2 right of 2	0.01 s	right	yes
+write-barrier-depth-fix	cap: wb217, debug runtime	linux-aarch64	3 right of 3	0.15 s	main: the assertion depth <= thread->currentDepth; the cap: end (macOS arm64: 2 of 2 / 3 of 3)	yes
+write-barrier-depth-fix	cap: wb217b nowrite, release (control)	linux-aarch64	5 right of 5	1.67 s	right	yes
+write-barrier-depth-fix	cap: wb217b write, release	linux-aarch64	5 right of 5	1.67 s	main: crashes or hangs; the cap: right (macOS: 3 of 3 fail / 5 of 5 right)	yes
+write-barrier-depth-fix	cap: forkleftgc write, release	linux-aarch64	5 right of 5	1.63 s	main: the join is lost (hangs) or crashes; the cap: right (macOS: 3 of 3 hung / 9 of 9 right)	yes
+write-barrier-depth-fix	cap: nofork write, release	linux-aarch64	2 right of 2	2.67 s	main: grows without a collection on E (macOS: past 3 GB); the cap: right	yes
+write-barrier-depth-fix	cap: gcbefore write, release	linux-aarch64	2 right of 2	1.67 s	main: crashes (macOS: 2 of 2 SIGSEGV); the cap: right	yes
+write-barrier-depth-fix	cap: join write, release, max-cc-depth 1	linux-aarch64	5 right of 5	0.01 s	main: crashes or hangs; the cap: right (macOS: 3 of 3 fail / 5 of 5 right)	yes
+write-barrier-depth-fix	cap: join nowrite, release, max-cc-depth 1 (control)	linux-aarch64	2 right of 2	0.01 s	right	yes
+write-barrier-depth-fix	cap: forkleftgc write, release, procs 2	linux-aarch64	3 right of 3	1.63 s	right	yes
+write-barrier-depth-fix	cap: forkleftgc write, debug runtime	linux-aarch64	2 right of 2	1.65 s	right (macOS: 2 of 2)	yes

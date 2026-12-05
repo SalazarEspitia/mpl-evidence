@@ -1,0 +1,32 @@
+t269, main, procs 4, n 20000	right	11		7	0
+t269, fix, procs 4, n 20000	right	9		6	0
+t269, main, procs 4, n 20000	right	11		8	0
+t269, fix, procs 4, n 20000	right	9		6	0
+t269, main, procs 4, n 20000	right	12		7	0
+t269, fix, procs 4, n 20000	right	10		5	0
+t269, main, procs 4, n 100000	right	24		24	0
+t269, fix, procs 4, n 100000	right	21		16	0
+t269, main, procs 4, n 100000	right	24		22	0
+t269, fix, procs 4, n 100000	right	22		16	0
+t269, main, procs 4, n 100000	right	25		28	0
+t269, fix, procs 4, n 100000	right	19		18	0
+t269, main, procs 4, n 500000	crashed	308	SIGSEGV	60	139
+t269, fix, procs 4, n 500000	right	86		70	0
+t269, main, procs 4, n 500000	crashed	496	SIGSEGV	67	139
+t269, fix, procs 4, n 500000	right	105		89	0
+t269, main, procs 4, n 500000	crashed	270	SIGSEGV	51	139
+t269, fix, procs 4, n 500000	right	75		60	0
+t269 debug runtime, fix, procs 4, n 20000	right	7431		11	0
+t269 debug runtime, fix, procs 4, n 20000	right	4185		10	0
+wide vlist, main, procs 4	right	95		107	0
+wide vlist, fix, procs 4	right	108		101	0
+wide vlist, main, procs 4	right	95		109	0
+wide vlist, fix, procs 4	right	122		107	0
+wide vtup2, main, procs 4	right	163		136	0
+wide vtup2, fix, procs 4	right	155		136	0
+wide vtup2, main, procs 4	right	143		128	0
+wide vtup2, fix, procs 4	right	128		124	0
+wide vvec1, main, procs 4	crashed	449	SIGSEGV in make_entangled < foreachObjptrInObject.constprop.0.isra.0 < make_entangled < foreachObjptrInObject.constprop.0.isra.0	82	139
+wide vvec1, fix, procs 4	right	346		391	0
+wide vvec1, main, procs 4	right	280		383	0
+wide vvec1, fix, procs 4	right	310		363	0

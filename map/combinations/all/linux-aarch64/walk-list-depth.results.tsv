@@ -1,0 +1,18 @@
+walk-list-depth	walkclear, release: main, procs 4	linux-aarch64	0 right of 3; 3 wrong	-	wrong (writes lost)	yes
+walk-list-depth	walkgap, release: main, procs 4, rd 2	linux-aarch64	0 right of 3; 3 wrong	-	wrong (writes lost)	yes
+walk-list-depth	walkclear, release: main, procs 8	linux-aarch64	0 right of 3; 3 wrong	-	wrong (writes lost)	yes
+walk-list-depth	walkgap, release: main, procs 8, rd 2	linux-aarch64	0 right of 3; 3 wrong	-	wrong (writes lost)	yes
+walk-list-depth	walkgap, release: main, procs 4, rd 1	linux-aarch64	0 right of 3; 3 wrong	-	wrong (writes lost)	yes
+walk-list-depth	walkclear, debug runtime: main, procs 4	linux-aarch64	0 right of 2; 1 crashed (SIGSEGV in Chunk_17); 1 wrong	-	wrong (writes lost), no assertion	yes
+walk-list-depth	walkgap, debug runtime: main, procs 4, rd 2	linux-aarch64	0 right of 2; 2 wrong	-	wrong (writes lost), no assertion	yes
+walk-list-depth	control (no walk): walkclear, main, procs 4	linux-aarch64	1 right of 1	0.21 s	right	yes
+walk-list-depth	control (no walk): walkgap, main, procs 4	linux-aarch64	1 right of 1	0.21 s	right	yes
+walk-list-depth	walkclear, release: w55, procs 4	linux-aarch64	3 right of 3	0.21 s	right (0 lost)	yes
+walk-list-depth	walkgap, release: w55, procs 4, rd 2	linux-aarch64	3 right of 3	0.21 s	right (0 lost)	yes
+walk-list-depth	walkclear, release: w55, procs 8	linux-aarch64	3 right of 3	0.23 s	right (0 lost)	yes
+walk-list-depth	walkgap, release: w55, procs 8, rd 2	linux-aarch64	3 right of 3	0.24 s	right (0 lost)	yes
+walk-list-depth	walkgap, release: w55, procs 4, rd 1	linux-aarch64	3 right of 3	0.21 s	right (0 lost)	yes
+walk-list-depth	walkclear, debug runtime: w55, procs 4	linux-aarch64	2 right of 2	4.17 s	right, no assertion	yes
+walk-list-depth	walkgap, debug runtime: w55, procs 4, rd 2	linux-aarch64	2 right of 2	4.22 s	right, no assertion	yes
+walk-list-depth	control (no walk): walkclear, w55, procs 4	linux-aarch64	1 right of 1	0.20 s	right	yes
+walk-list-depth	control (no walk): walkgap, w55, procs 4	linux-aarch64	1 right of 1	0.21 s	right	yes
