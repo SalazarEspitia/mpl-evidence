@@ -1,6 +1,6 @@
 # The local collector and PIN_ANY objects that make_entangled re-pinned
 
-**Upstream (MPLLang/mpl):** [issue 282](https://github.com/MPLLang/mpl/issues/282); upstream PR: none yet (held: the change touches the local collector's remembered-set policy). **Fork PR
+**Upstream (MPLLang/mpl):** [issue 282](https://github.com/MPLLang/mpl/issues/282); upstream PR: 296 (open). **Fork PR
 (SalazarEspitia/mpl):** [PR 45](https://github.com/SalazarEspitia/mpl/pull/45) (branch `fix-lgc-drop-pin-any`).
 
 **Run:** `./ev run lgc-pin-any` (or `./run.sh` here). It builds upstream `main` 8fc581924 and fork PR 45's head (929cfa14d: both commits, rebased onto 8fc581924) if they aren't built yet, then prints the table and writes it to `out/results.md`. The records and the table below are from the first commit on 300aaf276 (aa12b62d2); the fork PR's text has the runs of both commits on 8fc581924.

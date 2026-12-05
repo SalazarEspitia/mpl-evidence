@@ -1,7 +1,7 @@
 # EBR memory ordering: `ebr.c` under stress on hardware
 
 **Upstream (MPLLang/mpl):** no issue; the `hmEBR` part was mentioned in a
-[comment on issue 274](https://github.com/MPLLang/mpl/issues/274#issuecomment-7317123341); upstream PR: to be opened.
+[comment on issue 274](https://github.com/MPLLang/mpl/issues/274#issuecomment-7317123341); upstream PR: 298 (open).
 **Fork PR (SalazarEspitia/mpl):** [PR 51](https://github.com/SalazarEspitia/mpl/pull/51) (branch `fix-ebr-ordering`,
 953e54630 on upstream `main` ad125186b; the same tree as its earlier head 852739f23, which the records name). **The
 model:** [`proofs/ebr-genmc/`](../../proofs/ebr-genmc/), a GenMC model of the same code under RC11, TSO and ARMv8.
