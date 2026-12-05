@@ -1,6 +1,6 @@
 % The picture in map/README.md (deps-graph.svg). Build: pdflatex deps-graph.tex, then
 % pdftocairo -svg deps-graph.pdf deps-graph.svg, then set the svg element's width to 980 and its height to
-% match, keeping viewBox (README.md shows it at the page width). Arrow marks: solid = [P] or [M], dashed = weaker.
+% match, keeping viewBox (README.md shows it at the page width). Arrow marks: solid = [P] or [M], dashed = weaker; mid-gray lines, seen on light and dark pages.
 \documentclass[border=6pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -18,8 +18,8 @@
   prem/.style={draw, fill=gray!8, text width=3.6cm, align=center, minimum height=0.8cm, inner sep=2pt},
   bad/.style={prem, draw=red!70!black, very thick},
   res/.style={draw, rounded corners=6pt, fill=green!8, text width=3.2cm, align=center, minimum height=1.0cm, inner sep=2pt},
-  pr/.style={-{Stealth[length=2mm]}, thick},
-  ar/.style={-{Stealth[length=2mm]}, thick, dashed},
+  pr/.style={-{Stealth[length=2mm]}, thick, black!45},
+  ar/.style={-{Stealth[length=2mm]}, thick, dashed, black!45},
   lbl/.style={fill=white, inner sep=1pt, font=\tiny, align=center, text=black!75},
   ]
 % fixes (left)
