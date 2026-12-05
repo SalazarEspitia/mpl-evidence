@@ -473,6 +473,12 @@ def x86_sim(block):
                 rec["dst"] = [x86_reg(dst)]
             elif dstmem is not None and dstmem[1] is not None:
                 mem.pop(dstmem, None)
+        elif mn.startswith("call"):
+            # System V x86-64: a call clobbers the caller-saved registers and may write any memory; the callee-saved
+            # ones (rbx, rbp, rsp, r12-r15) keep their values (x86_path_classify follows paths through slow-path calls)
+            for r in ("rax", "rcx", "rdx", "rsi", "rdi", "r8", "r9", "r10", "r11"):
+                val[r] = (f"call{i}:{r}", 0)
+            mem.clear()
         elif len(parts) == 1 and parts[0].startswith("%") and not is_branch(mn, "x86_64"):
             val[x86_reg(parts[0])] = (f"op{i}", 0)
         out.append(rec)
@@ -494,24 +500,21 @@ def x86_preds(blocks):
     return preds
 
 
-def x86_path_classify(blocks, preds, block, hi, depth=2):
+def x86_path_classify(blocks, preds, block, hi, depth=4):
     """A fast path whose field load isn't in the header test's own block: x86-64 has no acquire instruction to mark
-    it, so follow every path into the block (up to DEPTH blocks back): the path's instructions (after its last call,
-    which clobbers registers) followed by the block's, simulated as one sequence, so that the object pointer is
-    tracked through registers and stack slots across the jump. FIELD_FIRST_PATHS if on every path a load of the same
-    object's field comes before the header load; else HEADER_FIRST."""
+    it, so follow every path into the block (up to DEPTH blocks back): the path's instructions followed by the
+    block's, simulated as one sequence, so that the object pointer is
+    tracked through registers and stack slots across the jump (a call on the path clobbers the caller-saved registers
+    and forgets memory, x86_sim). FIELD_FIRST_PATHS if on every path a load of the same object's field comes before
+    the header load; else HEADER_FIRST."""
     ps = preds.get(block[0][0], [])
     if not ps or depth == 0:
         return False
     for bi, ii in ps:
-        pre = blocks[bi][: ii + 1]
-        calls = [k for k, x in enumerate(pre) if x[1].startswith("call")]
-        if calls:
-            pre = pre[calls[-1] + 1:]
-        seq = pre + block[: hi + 1]
+        seq = blocks[bi][: ii + 1] + block[: hi + 1]
         if x86_classify(x86_sim(seq), len(seq) - 1) == "FIELD_FIRST":
             continue
-        if not calls and x86_path_classify(blocks, preds, seq, len(seq) - 1, depth - 1) is True:
+        if x86_path_classify(blocks, preds, seq, len(seq) - 1, depth - 1) is True:
             continue
         return False
     return True
