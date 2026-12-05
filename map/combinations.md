@@ -219,8 +219,10 @@ Two kinds of rows in `boot-depth0-chunk` fail on `rest` and `all`. Neither comes
   finish in 300 s, with one thread at full CPU (runs
   [47572260325](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47572260325) /
   [47572262435](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47572262435)). So these rows say
-  something about the debug runtime on Linux CI, not about fork PR 5 or the combinations; it is being looked into
-  separately.
+  something about the debug runtime on Linux CI, not about fork PR 5 or the combinations. The cause, found later:
+  at every heartbeat (500 microseconds by default) the debug runtime walks the whole stack to check the promotion
+  stack's answer (`findPromotableFrame`, assertions only), and this test's stack is 20,000 frames deep. With
+  `@mpl heartbeat-us 50000` the rows finish on CI, and the folder now runs them that way (its README explains).
 
 ## Summary
 
