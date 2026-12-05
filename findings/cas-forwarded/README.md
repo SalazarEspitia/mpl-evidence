@@ -1,0 +1,59 @@
+# F1: a compare-and-swap reported done that wasn't (an object forwarded, its field not yet written back)
+
+**Upstream (MPLLang/mpl):** no issue or PR yet; the change is stacked on the fixes for
+[issue 285](https://github.com/MPLLang/mpl/issues/285) (upstream PR [291](https://github.com/MPLLang/mpl/pull/291))
+and [issue 287](https://github.com/MPLLang/mpl/issues/287). **Fork PR (SalazarEspitia/mpl):**
+[PR 57](https://github.com/SalazarEspitia/mpl/pull/57) (branch `fix-cas-forwarded`: fork PR 43 and fork PR 52 merged,
+plus two commits).
+
+**Run:** `./ev run cas-forwarded` (or `./run.sh` here). It builds upstream `main` ad125186b, fork PR 57's head
+617a1228c, and two test-only builds with a delay probe (below), if they aren't built yet, then prints the table and
+writes it to `out/results.md`.
+
+**Claim.** `MLton.Parallel.compareAndSwap` on a field that holds a boxed value can report a swap as done (its result
+equals the expected value) when it wasn't, and the program loses the new value. PR 57's repair makes every such swap
+either done or reported refused.
+
+**How it happens** (fork PR 57's "Problem"). A local collection copies object A to A' and forwards A before it
+writes A' into the fields that held A. A task whose entangled read goes through the read barrier gets A'. Its
+compare-and-swap expecting A' finds A, so the hardware swap fails; the result is then managed as an entangled read,
+which follows the forwarding pointer and returns A', the expected value. The repair (in fork PR 52's
+`Assignable_casObjptr`, inside the window PR 52 opens) swaps again over the older address when the value found
+resolves to the expected object. It is correct only with PR 43's write-back by compare-and-swap.
+
+**The program** `lostcas-stress.sml` (`lostcas-stress.mlb`): one task fills an array with one object and another
+swaps a fresh value into every slot while local collections run; the summary line counts rounds with a swap reported
+done and not done (claimed-lost) and with one done and reported refused (done-refused). A row is right when both are 0
+(refused swaps in round 1 are issue 285's lost store, not F1, and are not read). Arguments: `ROUNDS N WARM`.
+
+The window is narrow, so two builds add the delay probe `probe-f1-delay` (fork 882eaddf8, test only, never for
+merging): with `MPL_F1_DELAY=2000` it spins before each first-phase write-back.
+
+| build | what |
+|---|---|
+| `d4352` | fork PR 43 + fork PR 52, without the repair, + the delay probe |
+| `dfold` | fork PR 57 + the delay probe |
+| `f57` | fork PR 57 (no probe) |
+| `main` | upstream ad125186b |
+
+The folder also runs issue 287's program (`../src-acq/srcacq.mlb`, `arr 10 5000 700 1000 1 8 0 0`) on PR 57, since
+the repair sits inside PR 52's window; `f57nts` is the same build with `-cc-opt -fno-tree-sink`.
+
+**Expected:**
+
+| | without the repair | PR 57 |
+|---|---|---|
+| GitHub's Linux x86-64 and aarch64 runners (2026-12-04, two runs), with the delay | `d4352`: 85-93 of 100 rounds claimed-lost, every run | `dfold`: 0 of 100, release 6 of 6, debug 4 of 4 |
+| the same, no delay | `main`: wrong in round 1 only (issue 285's lost store, which PR 43 fixes) | `f57`: right, 3 of 3 |
+| issue 287's program | | aarch64 16 of 16 right; x86-64 12 of 16, and 10 of 10 with `-fno-tree-sink` |
+| the owner's Mac (2026-12-04), with the delay | 97 of 100 rounds, each of 3 runs | 0 of 100, release 3 of 3, debug 3 of 3 |
+
+The x86-64 wrong runs of issue 287's program are not this repair's: GCC's `-ftree-sink` moves the read barrier's
+inlined header test ahead of the read, so the barrier is skipped (see `../src-acq/` and `../header-atomics/`). That
+row is held to "all right" only on aarch64 and in the `-fno-tree-sink` build.
+
+**Not here** (in fork PR 57): the GenMC model of the repair and of the done-reported-refused case (seen only there),
+the probe that ties each claimed-lost swap to the interleaving above, runs without the delay on a loaded machine,
+MLton's regression suite and MPL's examples on the fix (the same as `main` on both Linux runners), and the cost.
+
+**Settings:** `RUNS` (3), `DRUNS` (2), `SRUNS` (5), and those of `common/lib.sh`.
