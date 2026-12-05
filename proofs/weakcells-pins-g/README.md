@@ -324,8 +324,7 @@ the check takes about 5 s. `make check` prints "closed under the global context:
 
 ## Review status
 
-Machine-checked by Rocq: the theorems hold of the model as stated. Made on 2026-11-29 with an AI assistant (Claude
-Code). Reviewed on 2026-12-01 by a second, independent AI reviewer, who rebuilt it from clean (22 of 22 closed
+Machine-checked by Rocq: the theorems hold of the model as stated. Made on 2026-11-29. Reviewed on 2026-12-01 by a second, independent AI reviewer, who rebuilt it from clean (22 of 22 closed
 then; 29 of 29 with `Cap.v`), read the model and every statement against the code at a10b92dc1 and at 358949955,
 added `Cap.v`, and wrote the sections on the counterexample and the gaps. Nobody outside this work has reviewed
 it, the MaPLe maintainers included, and the model was checked against the C only by reading the cited lines.
@@ -335,3 +334,7 @@ it, the MaPLe maintainers included, and the model was checked against the C only
 `Pins.v` and `PinsRuns.v` add remembered sets and both pin kinds, prove G with fork PR 45's rule and a fixed root rule, and give the runs where it fails (issue 282; the walk root's missing entry). See `G-NOTES.md`.
 
 **Update, 2026-12-04.** The walk root's missing entry has been reproduced in an MPL program, and the fixed root rule is now a fork branch, [fork PR 56](https://github.com/SalazarEspitia/mpl/pull/56) (`fix-root-entry-rfixed`). Its first commit is the rule `RFixed`; its review led to a guard, modelled as a third rule `RGuard`. G holds for any root rule but the code's (`RCode`), so for both; two theorems are new (`guard_adds_b`, `guard_root_heap`), 62 in all, closed under the global context. See `G-NOTES.md`, section "RGuard".
+
+---
+
+I used AI coding assistants (large language models) to help make the model and write this text. I've verified it myself and reviewed it.

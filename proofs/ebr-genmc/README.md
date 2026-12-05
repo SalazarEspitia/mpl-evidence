@@ -489,4 +489,6 @@ order needed on `hhEBR`; the longer `patch-hh` horizon; and smaller ones (the th
 accesses, the TSO step, `chunk.c`'s lines, the "unordered writes" warning, the AArch64 path in gap 4, the
 reader's precondition in gap 6). `np3-patch-hh` under TSO was run after it.
 
-The model and both reviews were done with an AI assistant (Claude).
+---
+
+I used AI coding assistants (large language models) to help make the model and write this text, and for both reviews. I've verified it myself and reviewed it.

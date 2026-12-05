@@ -308,5 +308,7 @@ collect depth 1: an entry deeper than its object).
   the gaps table with its kinds, and the three items marked (iii). It removed one unused dictionary from
   `check.py`'s search (no change in any result) and replaced machine-specific paths in the scripts.
 - **Not reviewed by the maintainers**, and not checked line by line against the C by a second person.
-- The models and this text were written with AI coding assistants (large language models); the repository's
-  owner reviews them before they are published.
+
+---
+
+I used AI coding assistants (large language models) to help make the models and write this text. I've verified them myself and reviewed them.
