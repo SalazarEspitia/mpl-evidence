@@ -58,8 +58,12 @@ collector, and how much a run keeps depends on the host. On the Mac and a 16-cor
 at 8 MB in every run. On GitHub's 4-core runners most runs stay under 64 MB, but on some hosts (AWS, Intel Xeon) 40
 to 60% of the runs keep 100-405 MB; main keeps 558-582 MB in every run. So the hard expectation at
 procs 4 is that every run of the fix stays below every run of main (the largest fix run seen on CI was 405 MB, the
-smallest main run 558), and the fix's median at most 64 MB is soft. The upstream PR reports this spread too; its cause
-isn't known yet.
+smallest main run 558), and the fix's median at most 64 MB is soft. The spread follows CPU contention. With nothing beside it, the fix
+stays at 9 MB at procs 4 on every runner tried, and the harness's own memory sampler beside a procs-4 program on a
+4-CPU runner is enough to bring the high runs back ([`map/combinations/f5-load/`](../../map/combinations/f5-load/)).
+Upstream main spreads the same way when its garbage is at depth 1
+([`map/combinations/f5-late/`](../../map/combinations/f5-late/)). So this folder's procs-4 rows, which run through
+the harness, measure the fix with the sampler beside it.
 
 **The debug rows' heartbeat period.** At every heartbeat the scheduler asks the runtime for the oldest promotable
 frame, which the promotion stack answers in constant time. With assertions on, the runtime also walks the whole
