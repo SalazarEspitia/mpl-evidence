@@ -47,6 +47,7 @@ All compiled with `-default-type int64`.
 | top-ref peak, procs 1 | main 543 MB, the fix 3.4 MB | main 546 MB, the fix 3-4 MB |
 | top-ref peak, procs 4 | main 566-572 MB, the fix 7.4-8.2 MB (10 of 10) | main 484-494 MB, the fix 8 MB (36 of 36) |
 | top-ref peak, procs 4, GitHub's 4-core runners (2026-12-05, 30-40 runs per host) | main 558-582 MB in every run; the fix a median of 14-43 MB on most hosts; on AWS Intel hosts 14-24 of 30-40 runs over 64 MB, largest 405 | - |
+| the same since the harness runs nothing beside the program (2026-12-06, 40 runs per host, seven hosts) | main 557-580 MB in every run; the fix a median of 9 MB on every host; 1 run of 280 over 64 MB (175, on an AWS Intel host) | - |
 | `remembered downptr 0->1` lines, n 2000 | main 2000, the fix 0 | the same |
 | stress, 300 rounds | the fix as MLton at procs 1, 4, 8, 16 (3 runs each) | as MLton, release and debug |
 | stress, debug runtime, 200 rounds | the fix as MLton at procs 1, 2, 4, no assertion (default heartbeat) | as MLton (default heartbeat: 61-90 s) |
@@ -59,11 +60,15 @@ at 8 MB in every run. On GitHub's 4-core runners most runs stay under 64 MB, but
 to 60% of the runs keep 100-405 MB; main keeps 558-582 MB in every run. So the hard expectation at
 procs 4 is that every run of the fix stays below every run of main (the largest fix run seen on CI was 405 MB, the
 smallest main run 558), and the fix's median at most 64 MB is soft. The spread follows CPU contention. With nothing beside it, the fix
-stays at 9 MB at procs 4 on every runner tried, and the harness's own memory sampler beside a procs-4 program on a
-4-CPU runner is enough to bring the high runs back ([`map/combinations/f5-load/`](../../map/combinations/f5-load/)).
+stays at 9 MB at procs 4 on every runner tried, and the harness's own memory sampler, as it then was, beside a
+procs-4 program on a 4-CPU runner is enough to bring the high runs back
+([`map/combinations/f5-load/`](../../map/combinations/f5-load/)).
 Upstream main spreads the same way when its garbage is at depth 1
 ([`map/combinations/f5-late/`](../../map/combinations/f5-late/)). So this folder's procs-4 rows, which run through
-the harness, measure the fix with the sampler beside it.
+the harness, measured the fix with the sampler beside it. The harness now starts no process beside a run on Linux
+([`map/combinations/f5-harness/`](../../map/combinations/f5-harness/)), and with that the fix's median is 9 MB on
+every runner tried. The expectations stay as they are: a run can still be high when something else on the machine
+takes a CPU.
 
 **The debug rows' heartbeat period.** At every heartbeat the scheduler asks the runtime for the oldest promotable
 frame, which the promotion stack answers in constant time. With assertions on, the runtime also walks the whole

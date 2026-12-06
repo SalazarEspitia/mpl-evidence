@@ -199,6 +199,10 @@ here on both platforms. The (E) and (U) mismatches are the same as above.
     created after a large array) stays at 28 MB with nothing beside it and goes above 64 MB in 17-32 of 40 runs per
     host with two busy loops beside it, on `main` as with fork PR 5. Tables:
     [`combinations/f5-late/`](combinations/f5-late/).
+  - The harness has since stopped running processes beside a program (`common/lib.sh`, "Watching a run without
+    disturbing it"). Through the changed harness fork PR 5 peaks as it does with nothing beside it: 0 of 280 runs
+    above 64 MB on seven runner hosts, where the old watch loop gave 63 of 280. Tables:
+    [`combinations/f5-harness/`](combinations/f5-harness/).
   - Two later probes on upstream `main` alone: a sequential program at procs 4 confined to 2 CPUs, or with two busy
     loops beside it, keeps up to 3-4 GB in its long runs (15-28 MB alone); and the debug runtime doesn't finish a
     recursion 100,000 frames deep at the default heartbeat period. Tables:
