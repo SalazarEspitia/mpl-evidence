@@ -204,7 +204,8 @@ here on both platforms. The (E) and (U) mismatches are the same as above.
     above 64 MB on seven runner hosts, where the old watch loop gave 63 of 280. Tables:
     [`combinations/f5-harness/`](combinations/f5-harness/).
   - Two later probes on upstream `main` alone: a sequential program at procs 4 confined to 2 CPUs, or with two busy
-    loops beside it, keeps up to 3-4 GB in its long runs (15-28 MB alone); and the debug runtime doesn't finish a
+    loops beside it, keeps up to 3-4 GB in its long runs (15-28 MB alone); with a large live structure, even alone
+    on 4 free CPUs, procs 4 keeps 2-4 times procs 1's peak; and the debug runtime doesn't finish a
     recursion 100,000 frames deep at the default heartbeat period. Tables:
     [`combinations/main-seq-deep/`](combinations/main-seq-deep/).
   - The folder's limit, 64 MB at procs 4, was too tight for GitHub's runners even for fork PR 5 alone: its row
