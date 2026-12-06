@@ -1,0 +1,16 @@
+boot-depth0-chunk	upstream: host	linux-aarch64	7.0.0-1020-azure; Neoverse-N2; 4 CPUs (4 cores, up to 1 thread(s) each); the two CPUs used: 0,1; upstream main ad125186b	-	-	-
+boot-depth0-chunk	seq: procs 1	linux-aarch64	40 right of 40; median 9 MB, largest 9 MB, over 64 MB in 0 of 40; median 78 ms; collections finished 98 (mean)	-	-	-
+boot-depth0-chunk	seq: procs 4, 4 CPUs	linux-aarch64	40 right of 40; median 28 MB, largest 28 MB, over 64 MB in 0 of 40; median 82 ms; collections finished 98 (mean)	-	-	-
+boot-depth0-chunk	seq: procs 4, 2 CPUs (taskset)	linux-aarch64	40 right of 40; median 28 MB, largest 69 MB, over 64 MB in 1 of 40; median 96 ms; collections finished 98 (mean)	-	-	-
+boot-depth0-chunk	seq: procs 2, 2 CPUs (taskset)	linux-aarch64	40 right of 40; median 16 MB, largest 16 MB, over 64 MB in 0 of 40; median 76 ms; collections finished 98 (mean)	-	-	-
+boot-depth0-chunk	seq: procs 8, 4 CPUs	linux-aarch64	40 right of 40; median 52 MB, largest 181 MB, over 64 MB in 1 of 40; median 113 ms; collections finished 97 (mean)	-	-	-
+boot-depth0-chunk	seq: procs 4, 4 CPUs, two busy loops	linux-aarch64	40 right of 40; median 31 MB, largest 126 MB, over 64 MB in 11 of 40; median 93 ms; collections finished 93 (mean)	-	-	-
+boot-depth0-chunk	seq: plain program, procs 4, 4 CPUs	linux-aarch64	40 right of 40; median 15 MB, largest 15 MB, over 64 MB in 0 of 40; median 65 ms	-	-	-
+boot-depth0-chunk	seq: plain program, procs 4, 2 CPUs (taskset)	linux-aarch64	40 right of 40; median 15 MB, largest 85 MB, over 64 MB in 1 of 40; median 83 ms	-	-	-
+boot-depth0-chunk	seq: long, procs 1	linux-aarch64	20 right of 20; median 9 MB, largest 9 MB, over 64 MB in 0 of 20; median 737 ms; collections finished 979 (mean)	-	-	-
+boot-depth0-chunk	seq: long, procs 4, 4 CPUs	linux-aarch64	20 right of 20; median 28 MB, largest 28 MB, over 64 MB in 0 of 20; median 675 ms; collections finished 979 (mean)	-	-	-
+boot-depth0-chunk	seq: long, procs 4, 2 CPUs (taskset)	linux-aarch64	20 right of 20; median 28 MB, largest 1511 MB, over 64 MB in 7 of 20; median 743 ms; collections finished 941 (mean)	-	-	-
+boot-depth0-chunk	deep: depth 1000 (2000 times)	linux-aarch64	release 11 ms (walked 0); debug, default heartbeat: 12 ms (walked 746); debug, heartbeat-us 5000: 12 ms (walked 1); debug, heartbeat-us 50000: 12 ms (walked 0)	-	-	-
+boot-depth0-chunk	deep: depth 5000 (400 times)	linux-aarch64	release 11 ms (walked 0); debug, default heartbeat: 13 ms (walked 3969); debug, heartbeat-us 5000: 12 ms (walked 3938); debug, heartbeat-us 50000: 12 ms (walked 0)	-	-	-
+boot-depth0-chunk	deep: depth 20000 (100 times)	linux-aarch64	release 12 ms (walked 0); debug, default heartbeat: not finished in 60 s; debug, heartbeat-us 5000: 12 ms (walked 10210); debug, heartbeat-us 50000: 12 ms (walked 0)	-	-	-
+boot-depth0-chunk	deep: depth 100000 (20 times)	linux-aarch64	release 12 ms (walked 0); debug, default heartbeat: not finished in 60 s; debug, heartbeat-us 5000: 12 ms (walked 1); debug, heartbeat-us 50000: 13 ms (walked 0)	-	-	-

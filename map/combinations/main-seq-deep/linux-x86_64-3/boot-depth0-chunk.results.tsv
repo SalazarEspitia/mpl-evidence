@@ -1,0 +1,16 @@
+boot-depth0-chunk	upstream: host	linux-x86_64	7.0.0-1020-azure; AMD EPYC 7763 64-Core Processor; 4 CPUs (2 cores, up to 2 thread(s) each); the two CPUs used: 0,2; upstream main ad125186b	-	-	-
+boot-depth0-chunk	seq: procs 1	linux-x86_64	40 right of 40; median 9 MB, largest 10 MB, over 64 MB in 0 of 40; median 64 ms; collections finished 98 (mean)	-	-	-
+boot-depth0-chunk	seq: procs 4, 4 CPUs	linux-x86_64	40 right of 40; median 28 MB, largest 28 MB, over 64 MB in 0 of 40; median 87 ms; collections finished 98 (mean)	-	-	-
+boot-depth0-chunk	seq: procs 4, 2 CPUs (taskset)	linux-x86_64	40 right of 40; median 28 MB, largest 70 MB, over 64 MB in 1 of 40; median 83 ms; collections finished 98 (mean)	-	-	-
+boot-depth0-chunk	seq: procs 2, 2 CPUs (taskset)	linux-x86_64	40 right of 40; median 16 MB, largest 16 MB, over 64 MB in 0 of 40; median 66 ms; collections finished 98 (mean)	-	-	-
+boot-depth0-chunk	seq: procs 8, 4 CPUs	linux-x86_64	40 right of 40; median 52 MB, largest 53 MB, over 64 MB in 0 of 40; median 136 ms; collections finished 98 (mean)	-	-	-
+boot-depth0-chunk	seq: procs 4, 4 CPUs, two busy loops	linux-x86_64	40 right of 40; median 71 MB, largest 410 MB, over 64 MB in 26 of 40; median 162 ms; collections finished 81 (mean)	-	-	-
+boot-depth0-chunk	seq: plain program, procs 4, 4 CPUs	linux-x86_64	40 right of 40; median 15 MB, largest 16 MB, over 64 MB in 0 of 40; median 78 ms	-	-	-
+boot-depth0-chunk	seq: plain program, procs 4, 2 CPUs (taskset)	linux-x86_64	40 right of 40; median 16 MB, largest 50 MB, over 64 MB in 0 of 40; median 76 ms	-	-	-
+boot-depth0-chunk	seq: long, procs 1	linux-x86_64	20 right of 20; median 9 MB, largest 10 MB, over 64 MB in 0 of 20; median 550 ms; collections finished 979 (mean)	-	-	-
+boot-depth0-chunk	seq: long, procs 4, 4 CPUs	linux-x86_64	20 right of 20; median 28 MB, largest 28 MB, over 64 MB in 0 of 20; median 632 ms; collections finished 979 (mean)	-	-	-
+boot-depth0-chunk	seq: long, procs 4, 2 CPUs (taskset)	linux-x86_64	20 right of 20; median 28 MB, largest 1335 MB, over 64 MB in 5 of 20; median 539 ms; collections finished 945 (mean)	-	-	-
+boot-depth0-chunk	deep: depth 1000 (2000 times)	linux-x86_64	release 11 ms (walked 0); debug, default heartbeat: 16 ms (walked 820); debug, heartbeat-us 5000: 13 ms (walked 0); debug, heartbeat-us 50000: 15 ms (walked 0)	-	-	-
+boot-depth0-chunk	deep: depth 5000 (400 times)	linux-x86_64	release 12 ms (walked 0); debug, default heartbeat: 14 ms (walked 4589); debug, heartbeat-us 5000: 13 ms (walked 0); debug, heartbeat-us 50000: 13 ms (walked 0)	-	-	-
+boot-depth0-chunk	deep: depth 20000 (100 times)	linux-x86_64	release 11 ms (walked 0); debug, default heartbeat: not finished in 60 s; debug, heartbeat-us 5000: 13 ms (walked 0); debug, heartbeat-us 50000: 13 ms (walked 0)	-	-	-
+boot-depth0-chunk	deep: depth 100000 (20 times)	linux-x86_64	release 12 ms (walked 0); debug, default heartbeat: not finished in 60 s; debug, heartbeat-us 5000: 18 ms (walked 89506); debug, heartbeat-us 50000: 13 ms (walked 0)	-	-	-

@@ -1,0 +1,281 @@
+label	rc	right	ms	peak_mb	user_s	sys_s	vol_cs	invol_cs	minflt	extra
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.1	0.01	3243	2	6635	STATS allocMB=458 lgc=3013 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=35 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	123	28	0.1	0.01	2225	137	6703	STATS allocMB=458 lgc=2122 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=27 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	111	52	0.26	0.02	7633	468	12860	STATS allocMB=459 lgc=7292 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=18 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	88	28	0.11	0.01	2316	264	6630	STATS allocMB=458 lgc=2182 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 1	0	yes	77	9	0.07	0	3	4	1941	STATS allocMB=458 lgc=0 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=1 ccmaxproc=98 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0.01	3233	3	6631	STATS allocMB=458 lgc=3008 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=35 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	88	28	0.11	0.01	2152	110	6703	STATS allocMB=458 lgc=2054 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	111	52	0.26	0.03	7473	452	12859	STATS allocMB=459 lgc=7154 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	90	32	0.1	0.02	2394	277	7661	STATS allocMB=458 lgc=2261 lgcMB=0 lgcus=0 cc=98 ccMB=457 ccscopeMB=534 ccus=9000 ccprocs=4 ccmaxproc=27 susp=1 suspclr=0
+fixseq: ad12, procs 1	0	yes	76	9	0.07	0	3	4	1943	STATS allocMB=458 lgc=0 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=1 ccmaxproc=98 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3275	2	6632	STATS allocMB=459 lgc=3017 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	91	28	0.12	0.01	2206	143	6707	STATS allocMB=458 lgc=2093 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=27 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	109	52	0.26	0.02	7330	371	12862	STATS allocMB=459 lgc=7030 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	113	89	0.12	0.04	3197	585	22247	STATS allocMB=458 lgc=3037 lgcMB=0 lgcus=0 cc=80 ccMB=458 ccscopeMB=531 ccus=30000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 1	0	yes	75	9	0.06	0	3	2	1942	STATS allocMB=458 lgc=0 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=1 ccmaxproc=98 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0	3204	2	6630	STATS allocMB=459 lgc=3020 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=32 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	91	28	0.11	0.01	2256	151	6706	STATS allocMB=458 lgc=2131 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	108	52	0.24	0.03	7032	376	12859	STATS allocMB=459 lgc=6755 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=18 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	128	117	0.13	0.04	3956	1190	29518	STATS allocMB=459 lgc=3782 lgcMB=0 lgcus=0 cc=82 ccMB=454 ccscopeMB=528 ccus=25000 ccprocs=4 ccmaxproc=22 susp=1 suspclr=0
+fixseq: ad12, procs 1	0	yes	75	9	0.06	0	3	8	1940	STATS allocMB=458 lgc=0 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=1 ccmaxproc=98 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0.01	3233	1	6632	STATS allocMB=458 lgc=3021 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	92	28	0.11	0.01	2202	137	6705	STATS allocMB=458 lgc=2096 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	108	52	0.26	0.02	7242	373	12864	STATS allocMB=459 lgc=6898 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=1000 ccprocs=8 ccmaxproc=19 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	124	107	0.13	0.04	3614	915	26875	STATS allocMB=459 lgc=3366 lgcMB=0 lgcus=0 cc=84 ccMB=455 ccscopeMB=530 ccus=23000 ccprocs=4 ccmaxproc=27 susp=1 suspclr=0
+fixseq: ad12, procs 1	0	yes	74	9	0.06	0	3	1	1942	STATS allocMB=458 lgc=0 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=1 ccmaxproc=98 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	27	0.11	0.01	3200	4	6631	STATS allocMB=459 lgc=3014 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=32 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	91	28	0.11	0.01	2166	123	6709	STATS allocMB=458 lgc=2041 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	114	52	0.28	0.02	6917	352	12860	STATS allocMB=459 lgc=6626 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=16 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	105	66	0.12	0.02	2877	341	16359	STATS allocMB=458 lgc=2699 lgcMB=0 lgcus=0 cc=91 ccMB=453 ccscopeMB=528 ccus=11000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 1	0	yes	77	9	0.07	0	3	1	1944	STATS allocMB=458 lgc=0 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=1 ccmaxproc=98 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0	3205	5	6630	STATS allocMB=459 lgc=3026 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	84	28	0.1	0.01	2271	155	6704	STATS allocMB=458 lgc=2166 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=4 ccmaxproc=33 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	108	52	0.25	0.03	7150	334	12857	STATS allocMB=459 lgc=6835 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=15 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	85	29	0.1	0.01	2283	229	6885	STATS allocMB=458 lgc=2159 lgcMB=0 lgcus=0 cc=98 ccMB=455 ccscopeMB=531 ccus=8000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 1	0	yes	77	9	0.07	0	3	2	1942	STATS allocMB=458 lgc=0 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=1 ccmaxproc=98 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3266	4	6631	STATS allocMB=459 lgc=3071 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	90	28	0.11	0.01	2298	155	6706	STATS allocMB=458 lgc=2168 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	108	52	0.26	0.02	7051	328	12861	STATS allocMB=459 lgc=6738 lgcMB=0 lgcus=1000 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=15 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	93	32	0.11	0.01	2673	414	7660	STATS allocMB=458 lgc=2541 lgcMB=0 lgcus=0 cc=97 ccMB=450 ccscopeMB=525 ccus=9000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 1	0	yes	74	9	0.06	0	3	1	1942	STATS allocMB=458 lgc=0 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=1 ccmaxproc=98 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3209	4	6631	STATS allocMB=458 lgc=3019 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	91	28	0.11	0.01	2187	154	6707	STATS allocMB=458 lgc=2086 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	111	52	0.26	0.02	7574	512	12863	STATS allocMB=459 lgc=7240 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	87	31	0.11	0.01	2365	222	7532	STATS allocMB=458 lgc=2265 lgcMB=0 lgcus=0 cc=98 ccMB=457 ccscopeMB=533 ccus=7000 ccprocs=4 ccmaxproc=32 susp=1 suspclr=0
+fixseq: ad12, procs 1	0	yes	77	9	0.07	0	3	1	1942	STATS allocMB=458 lgc=0 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=1 ccmaxproc=98 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.12	0	3260	4	6629	STATS allocMB=458 lgc=3004 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	93	28	0.11	0.01	2363	195	6705	STATS allocMB=458 lgc=2240 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	106	52	0.24	0.02	6903	346	12861	STATS allocMB=459 lgc=6630 lgcMB=0 lgcus=1000 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=18 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	91	35	0.1	0.02	2465	286	8438	STATS allocMB=458 lgc=2339 lgcMB=0 lgcus=0 cc=97 ccMB=456 ccscopeMB=531 ccus=10000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 1	0	yes	73	9	0.06	0	3	0	1942	STATS allocMB=458 lgc=0 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=1 ccmaxproc=98 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3225	2	6629	STATS allocMB=459 lgc=3033 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	91	28	0.12	0.01	2129	99	6705	STATS allocMB=458 lgc=2031 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	113	52	0.26	0.03	7785	520	12859	STATS allocMB=459 lgc=7460 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=8 ccmaxproc=18 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	124	111	0.13	0.04	3625	908	27889	STATS allocMB=459 lgc=3402 lgcMB=0 lgcus=0 cc=82 ccMB=417 ccscopeMB=491 ccus=22000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0.01	3228	1	6630	STATS allocMB=459 lgc=2981 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=33 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	89	28	0.11	0.01	2173	127	6707	STATS allocMB=458 lgc=2049 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	112	52	0.26	0.02	7624	421	12864	STATS allocMB=459 lgc=7284 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=8 ccmaxproc=14 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	94	34	0.11	0.02	2675	389	8183	STATS allocMB=458 lgc=2518 lgcMB=0 lgcus=0 cc=96 ccMB=453 ccscopeMB=528 ccus=11000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0.01	3223	1	6633	STATS allocMB=458 lgc=3013 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	92	28	0.11	0.01	2234	142	6703	STATS allocMB=458 lgc=2125 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	108	52	0.25	0.03	7063	397	12864	STATS allocMB=459 lgc=6758 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	88	28	0.1	0.01	2434	330	6630	STATS allocMB=458 lgc=2330 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.04	0.08	3148	3	6632	STATS allocMB=458 lgc=2945 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	84	28	0.1	0	2153	142	6705	STATS allocMB=458 lgc=2043 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	109	52	0.26	0.02	7580	539	12861	STATS allocMB=459 lgc=7239 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	88	28	0.11	0.01	2484	320	6627	STATS allocMB=458 lgc=2370 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=25 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0.01	3244	2	6630	STATS allocMB=458 lgc=2993 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	91	28	0.11	0.01	2123	110	6707	STATS allocMB=458 lgc=2024 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	109	52	0.26	0.02	7134	403	12856	STATS allocMB=459 lgc=6796 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=2000 ccprocs=8 ccmaxproc=20 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	108	70	0.11	0.03	3081	580	17375	STATS allocMB=458 lgc=2927 lgcMB=0 lgcus=0 cc=90 ccMB=418 ccscopeMB=492 ccus=15000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3263	3	6631	STATS allocMB=458 lgc=2995 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=33 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	84	28	0.1	0.01	2129	122	6702	STATS allocMB=458 lgc=2017 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=32 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	109	52	0.26	0.02	7398	390	12863	STATS allocMB=459 lgc=7131 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=1000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	91	40	0.11	0.01	2437	259	9853	STATS allocMB=458 lgc=2318 lgcMB=0 lgcus=0 cc=95 ccMB=455 ccscopeMB=529 ccus=14000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	81	28	0.12	0.01	3229	2	6628	STATS allocMB=459 lgc=3034 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=27 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	84	28	0.1	0.01	2248	157	6702	STATS allocMB=458 lgc=2123 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	110	52	0.26	0.03	7322	375	12859	STATS allocMB=459 lgc=7005 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=16 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	105	68	0.11	0.03	3189	729	16941	STATS allocMB=458 lgc=2991 lgcMB=0 lgcus=0 cc=91 ccMB=453 ccscopeMB=528 ccus=15000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3283	6	6631	STATS allocMB=459 lgc=3080 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=27 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	93	28	0.12	0.01	2317	160	6704	STATS allocMB=458 lgc=2202 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	108	52	0.25	0.03	7061	311	12863	STATS allocMB=459 lgc=6766 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=2000 ccprocs=8 ccmaxproc=15 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	106	73	0.12	0.02	2885	374	18238	STATS allocMB=458 lgc=2731 lgcMB=0 lgcus=0 cc=88 ccMB=454 ccscopeMB=527 ccus=16000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0.01	3202	4	6631	STATS allocMB=458 lgc=2998 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=33 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	85	28	0.1	0.01	2218	119	6707	STATS allocMB=458 lgc=2120 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	107	52	0.25	0.02	7142	330	12863	STATS allocMB=459 lgc=6799 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	123	93	0.14	0.04	3448	572	23356	STATS allocMB=458 lgc=3307 lgcMB=0 lgcus=1000 cc=78 ccMB=456 ccscopeMB=530 ccus=29000 ccprocs=4 ccmaxproc=21 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3245	3	6631	STATS allocMB=459 lgc=3047 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=27 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	90	28	0.11	0.01	2189	159	6703	STATS allocMB=458 lgc=2059 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	112	52	0.27	0.02	7434	337	12862	STATS allocMB=459 lgc=7139 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=8 ccmaxproc=15 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	88	32	0.1	0.01	2497	332	7789	STATS allocMB=458 lgc=2377 lgcMB=0 lgcus=0 cc=97 ccMB=453 ccscopeMB=529 ccus=8000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	81	28	0.11	0.01	3240	5	6632	STATS allocMB=458 lgc=3028 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	94	28	0.11	0.02	2275	137	6707	STATS allocMB=458 lgc=2156 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=27 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	113	52	0.27	0.02	7734	493	12861	STATS allocMB=459 lgc=7407 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=16 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	113	76	0.12	0.03	3263	729	18933	STATS allocMB=458 lgc=3094 lgcMB=0 lgcus=0 cc=88 ccMB=457 ccscopeMB=531 ccus=21000 ccprocs=4 ccmaxproc=25 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0.01	3211	0	6630	STATS allocMB=458 lgc=3028 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=35 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	88	28	0.11	0.01	2181	131	6710	STATS allocMB=458 lgc=2085 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=34 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	115	52	0.27	0.02	7976	599	12859	STATS allocMB=459 lgc=7605 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=2000 ccprocs=8 ccmaxproc=16 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	90	28	0.11	0.01	2351	278	6630	STATS allocMB=458 lgc=2250 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	81	28	0.11	0.01	3281	2	6629	STATS allocMB=459 lgc=3043 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	90	28	0.11	0.01	2264	127	6708	STATS allocMB=458 lgc=2149 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	108	52	0.25	0.03	7157	357	12864	STATS allocMB=459 lgc=6845 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	86	28	0.1	0.01	2331	263	6627	STATS allocMB=458 lgc=2199 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3209	2	6630	STATS allocMB=458 lgc=3003 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=34 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	85	28	0.1	0.01	2285	146	6705	STATS allocMB=458 lgc=2149 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=25 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	118	52	0.26	0.04	8026	566	12862	STATS allocMB=459 lgc=7652 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=8 ccmaxproc=16 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	90	28	0.11	0.01	2388	246	6758	STATS allocMB=458 lgc=2277 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=531 ccus=6000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3239	2	6631	STATS allocMB=459 lgc=3047 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	97	28	0.12	0.01	2317	161	6706	STATS allocMB=458 lgc=2206 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=27 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	112	52	0.26	0.03	7309	343	12866	STATS allocMB=459 lgc=7003 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=15 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	88	33	0.1	0.01	2447	225	7943	STATS allocMB=458 lgc=2293 lgcMB=0 lgcus=0 cc=97 ccMB=454 ccscopeMB=529 ccus=9000 ccprocs=4 ccmaxproc=41 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0.01	3230	3	6632	STATS allocMB=458 lgc=3007 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	96	28	0.12	0.01	2465	274	6704	STATS allocMB=458 lgc=2323 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	113	52	0.26	0.03	7393	432	12865	STATS allocMB=459 lgc=7081 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=18 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	94	37	0.1	0.02	2486	310	8991	STATS allocMB=458 lgc=2362 lgcMB=0 lgcus=0 cc=97 ccMB=458 ccscopeMB=533 ccus=11000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.09	0.03	3194	0	6631	STATS allocMB=458 lgc=2998 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	94	28	0.12	0.01	2351	151	6707	STATS allocMB=458 lgc=2238 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	115	52	0.27	0.03	7543	488	12864	STATS allocMB=459 lgc=7206 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=18 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	90	28	0.11	0.01	2428	317	6758	STATS allocMB=458 lgc=2303 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=531 ccus=7000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3262	1	6631	STATS allocMB=458 lgc=3001 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=33 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	87	28	0.1	0.02	2263	163	6704	STATS allocMB=458 lgc=2138 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	109	52	0.25	0.02	6979	355	12862	STATS allocMB=459 lgc=6642 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	90	28	0.1	0.01	2428	277	6757	STATS allocMB=458 lgc=2291 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=531 ccus=6000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	81	28	0.07	0.06	3247	5	6631	STATS allocMB=459 lgc=3008 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	91	28	0.11	0.01	2119	101	6705	STATS allocMB=458 lgc=2019 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=33 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	109	52	0.26	0.02	7441	458	12861	STATS allocMB=459 lgc=7110 lgcMB=0 lgcus=1000 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=18 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	88	34	0.1	0.01	2504	348	8175	STATS allocMB=458 lgc=2386 lgcMB=0 lgcus=0 cc=97 ccMB=454 ccscopeMB=530 ccus=10000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3258	4	6632	STATS allocMB=459 lgc=3047 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=27 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	91	28	0.11	0.01	2191	132	6705	STATS allocMB=458 lgc=2087 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	111	52	0.25	0.03	7407	447	12859	STATS allocMB=459 lgc=7079 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	151	134	0.17	0.04	4520	1315	33924	STATS allocMB=459 lgc=4151 lgcMB=0 lgcus=0 cc=56 ccMB=412 ccscopeMB=484 ccus=41000 ccprocs=4 ccmaxproc=19 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3239	2	6631	STATS allocMB=459 lgc=3062 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	93	28	0.11	0.01	2338	205	6704	STATS allocMB=458 lgc=2217 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	113	52	0.26	0.03	7430	386	12865	STATS allocMB=459 lgc=7099 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=8 ccmaxproc=16 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	119	86	0.13	0.03	3420	596	21589	STATS allocMB=458 lgc=3203 lgcMB=0 lgcus=0 cc=81 ccMB=454 ccscopeMB=528 ccus=21000 ccprocs=4 ccmaxproc=23 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3257	2	6629	STATS allocMB=458 lgc=2990 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	85	28	0.09	0.02	2143	112	6706	STATS allocMB=458 lgc=2016 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=4 ccmaxproc=32 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	122	52	0.3	0.03	7471	522	12859	STATS allocMB=459 lgc=7110 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=8 ccmaxproc=18 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	93	34	0.11	0.01	2536	339	8180	STATS allocMB=458 lgc=2413 lgcMB=0 lgcus=0 cc=96 ccMB=453 ccscopeMB=528 ccus=11000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	81	27	0.11	0.01	3272	3	6635	STATS allocMB=459 lgc=3036 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	93	28	0.11	0.01	2262	145	6704	STATS allocMB=458 lgc=2150 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	111	52	0.26	0.03	7568	382	12862	STATS allocMB=459 lgc=7260 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=8 ccmaxproc=18 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	128	108	0.14	0.04	3724	934	27113	STATS allocMB=459 lgc=3566 lgcMB=0 lgcus=0 cc=85 ccMB=457 ccscopeMB=533 ccus=25000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3224	2	6632	STATS allocMB=458 lgc=3008 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	91	28	0.11	0.01	2161	132	6706	STATS allocMB=458 lgc=2073 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=26 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	108	52	0.26	0.02	7310	358	12859	STATS allocMB=459 lgc=6951 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=3000 ccprocs=8 ccmaxproc=16 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	104	68	0.12	0.02	2957	332	16825	STATS allocMB=458 lgc=2839 lgcMB=0 lgcus=0 cc=91 ccMB=455 ccscopeMB=530 ccus=12000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3228	0	6631	STATS allocMB=458 lgc=3012 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	94	28	0.11	0.02	2349	209	6705	STATS allocMB=458 lgc=2213 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=32 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	117	52	0.28	0.02	8292	685	12863	STATS allocMB=459 lgc=7894 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=8 ccmaxproc=15 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	138	134	0.15	0.05	3891	1083	33865	STATS allocMB=459 lgc=3716 lgcMB=0 lgcus=0 cc=72 ccMB=457 ccscopeMB=531 ccus=36000 ccprocs=4 ccmaxproc=25 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0.01	3268	2	6635	STATS allocMB=458 lgc=3023 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	93	28	0.11	0.01	2221	157	6704	STATS allocMB=458 lgc=2095 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	107	52	0.25	0.03	7099	342	12863	STATS allocMB=459 lgc=6816 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	117	88	0.13	0.03	3350	440	22086	STATS allocMB=458 lgc=3161 lgcMB=0 lgcus=0 cc=80 ccMB=457 ccscopeMB=532 ccus=25000 ccprocs=4 ccmaxproc=22 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3243	2	6630	STATS allocMB=459 lgc=3061 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	94	28	0.11	0.01	2282	146	6705	STATS allocMB=458 lgc=2154 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=32 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	108	52	0.25	0.03	7337	380	12860	STATS allocMB=459 lgc=7000 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=8 ccmaxproc=19 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	109	78	0.12	0.03	3027	352	19586	STATS allocMB=458 lgc=2888 lgcMB=0 lgcus=0 cc=81 ccMB=456 ccscopeMB=529 ccus=24000 ccprocs=4 ccmaxproc=21 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	80	28	0.11	0.01	3240	2	6630	STATS allocMB=459 lgc=3066 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=27 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	91	28	0.11	0.01	2111	105	6703	STATS allocMB=458 lgc=1984 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=31 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	108	52	0.25	0.02	7161	370	12861	STATS allocMB=459 lgc=6796 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=2000 ccprocs=8 ccmaxproc=17 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	91	32	0.11	0.01	2440	287	7661	STATS allocMB=458 lgc=2316 lgcMB=0 lgcus=0 cc=98 ccMB=458 ccscopeMB=534 ccus=7000 ccprocs=4 ccmaxproc=29 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.1	0.01	3235	4	6630	STATS allocMB=458 lgc=2981 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=32 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	86	28	0.1	0.01	2208	110	6704	STATS allocMB=458 lgc=2100 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=4 ccmaxproc=28 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	108	52	0.25	0.02	7079	389	12863	STATS allocMB=459 lgc=6793 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=4000 ccprocs=8 ccmaxproc=16 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	87	28	0.1	0.01	2328	254	6627	STATS allocMB=458 lgc=2195 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=32 susp=1 suspclr=0
+fixseq: ad12, procs 4, 4 CPUs	0	yes	79	28	0.11	0.01	3197	3	6632	STATS allocMB=458 lgc=2980 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=5000 ccprocs=4 ccmaxproc=32 susp=1 suspclr=0
+fixseq: ad12, procs 4, 2 CPUs (taskset)	0	yes	83	28	0.1	0.01	2217	171	6705	STATS allocMB=458 lgc=2106 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=6000 ccprocs=4 ccmaxproc=30 susp=1 suspclr=0
+fixseq: ad12, procs 8, 4 CPUs	0	yes	116	52	0.29	0.02	7282	377	12860	STATS allocMB=459 lgc=6990 lgcMB=0 lgcus=0 cc=98 ccMB=454 ccscopeMB=530 ccus=2000 ccprocs=8 ccmaxproc=15 susp=1 suspclr=0
+fixseq: ad12, procs 4, two busy loops	0	yes	140	119	0.15	0.04	4104	1154	29879	STATS allocMB=459 lgc=3896 lgcMB=0 lgcus=0 cc=69 ccMB=457 ccscopeMB=531 ccus=33000 ccprocs=4 ccmaxproc=21 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	664	28	1.1	0.02	28717	10	6631	STATS allocMB=4582 lgc=27185 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=68000 ccprocs=4 ccmaxproc=295 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	708	28	0.97	0.05	19645	1280	6709	STATS allocMB=4581 lgc=18707 lgcMB=1 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=67000 ccprocs=4 ccmaxproc=263 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	1319	1127	1.58	0.47	40806	10048	288020	STATS allocMB=4582 lgc=38854 lgcMB=3 lgcus=14000 cc=634 ccMB=4454 ccscopeMB=5185 ccus=424000 ccprocs=4 ccmaxproc=166 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	555	15	0.33	0.6	23789	20	3427	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	850	559	1.06	0.22	24655	3202	142800	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	663	28	1.08	0.04	28469	33	6632	STATS allocMB=4582 lgc=27101 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=68000 ccprocs=4 ccmaxproc=291 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	708	28	0.99	0.03	19587	1240	6707	STATS allocMB=4581 lgc=18621 lgcMB=1 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=69000 ccprocs=4 ccmaxproc=255 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	989	234	1.42	0.14	28748	9949	59513	STATS allocMB=4581 lgc=27186 lgcMB=2 lgcus=12000 cc=656 ccMB=4555 ccscopeMB=5276 ccus=444000 ccprocs=4 ccmaxproc=179 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	551	15	0.91	0.01	23845	7	3429	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	632	15	0.87	0.04	17711	1704	3502	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	667	28	1.1	0.02	28842	14	6633	STATS allocMB=4582 lgc=27155 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=68000 ccprocs=4 ccmaxproc=260 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	703	28	0.97	0.05	19903	1344	6708	STATS allocMB=4581 lgc=18981 lgcMB=1 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=67000 ccprocs=4 ccmaxproc=266 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	824	181	1.08	0.12	24223	4216	45849	STATS allocMB=4581 lgc=22995 lgcMB=2 lgcus=8000 cc=925 ccMB=4579 ccscopeMB=5333 ccus=134000 ccprocs=4 ccmaxproc=251 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	562	15	0.93	0.02	24198	16	3430	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	654	37	0.89	0.05	17928	1774	9025	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	659	28	1.08	0.02	28524	8	6632	STATS allocMB=4582 lgc=26683 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=67000 ccprocs=4 ccmaxproc=315 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	702	28	0.96	0.06	19434	1367	6707	STATS allocMB=4581 lgc=18473 lgcMB=1 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=67000 ccprocs=4 ccmaxproc=263 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	870	223	1.14	0.13	25199	4601	56679	STATS allocMB=4581 lgc=23852 lgcMB=2 lgcus=8000 cc=894 ccMB=4580 ccscopeMB=5331 ccus=162000 ccprocs=4 ccmaxproc=246 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	560	15	0.93	0.02	24245	8	3426	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	791	391	1.01	0.18	22743	3010	99689	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	672	28	1.12	0.02	29024	7	6634	STATS allocMB=4582 lgc=27416 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=70000 ccprocs=4 ccmaxproc=254 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	694	28	0.96	0.04	19222	1250	6706	STATS allocMB=4581 lgc=18236 lgcMB=1 lgcus=6000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=65000 ccprocs=4 ccmaxproc=271 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	1062	371	1.53	0.16	31608	10793	94481	STATS allocMB=4581 lgc=30054 lgcMB=2 lgcus=12000 cc=606 ccMB=4580 ccscopeMB=5299 ccus=489000 ccprocs=4 ccmaxproc=161 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	550	15	0.92	0.01	23670	4	3427	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	635	44	0.86	0.04	17245	1636	10984	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	670	28	1.1	0.03	28938	10	6634	STATS allocMB=4582 lgc=26948 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=69000 ccprocs=4 ccmaxproc=321 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	699	28	0.96	0.05	19554	1309	6707	STATS allocMB=4581 lgc=18524 lgcMB=1 lgcus=7000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=66000 ccprocs=4 ccmaxproc=269 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	942	302	1.26	0.16	27698	6442	76809	STATS allocMB=4581 lgc=26261 lgcMB=2 lgcus=11000 cc=788 ccMB=4581 ccscopeMB=5308 ccus=298000 ccprocs=4 ccmaxproc=209 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	553	15	0.92	0.01	23848	6	3429	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	670	112	0.88	0.09	18359	1870	28110	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	664	28	1.09	0.03	29270	7	6634	STATS allocMB=4582 lgc=26895 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=69000 ccprocs=4 ccmaxproc=329 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	700	28	0.97	0.04	19131	1163	6707	STATS allocMB=4581 lgc=18250 lgcMB=1 lgcus=7000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=66000 ccprocs=4 ccmaxproc=263 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	989	308	1.36	0.16	29693	8588	78364	STATS allocMB=4581 lgc=28147 lgcMB=2 lgcus=10000 cc=704 ccMB=4578 ccscopeMB=5302 ccus=374000 ccprocs=4 ccmaxproc=195 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	552	15	0.92	0.01	23653	4	3428	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	630	17	0.87	0.03	17498	1591	3893	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	665	28	1.09	0.04	28762	15	6633	STATS allocMB=4582 lgc=27055 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=69000 ccprocs=4 ccmaxproc=265 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	705	28	0.97	0.05	19796	1408	6706	STATS allocMB=4581 lgc=18750 lgcMB=1 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=67000 ccprocs=4 ccmaxproc=264 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	857	236	1.12	0.15	24646	4789	59904	STATS allocMB=4581 lgc=23185 lgcMB=2 lgcus=8000 cc=873 ccMB=4579 ccscopeMB=5326 ccus=186000 ccprocs=4 ccmaxproc=240 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	552	15	0.91	0.02	23721	7	3429	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	672	98	0.91	0.07	18173	1787	24773	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	664	28	1.1	0.02	29008	9	6635	STATS allocMB=4582 lgc=27196 lgcMB=2 lgcus=9000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=67000 ccprocs=4 ccmaxproc=259 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	702	28	0.97	0.05	19735	1372	6709	STATS allocMB=4581 lgc=18745 lgcMB=1 lgcus=7000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=66000 ccprocs=4 ccmaxproc=257 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	954	273	1.29	0.16	28501	8441	69258	STATS allocMB=4581 lgc=26996 lgcMB=2 lgcus=10000 cc=760 ccMB=4521 ccscopeMB=5261 ccus=324000 ccprocs=4 ccmaxproc=207 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	548	15	0.89	0.04	23785	6	3425	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	641	43	0.88	0.04	17746	1793	10552	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	658	28	1.09	0.02	28784	5	6633	STATS allocMB=4582 lgc=26909 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=69000 ccprocs=4 ccmaxproc=294 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	680	28	0.93	0.05	19087	1242	6706	STATS allocMB=4581 lgc=18021 lgcMB=1 lgcus=4000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=64000 ccprocs=4 ccmaxproc=267 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	866	249	1.12	0.15	25617	5220	63262	STATS allocMB=4581 lgc=24273 lgcMB=2 lgcus=9000 cc=886 ccMB=4578 ccscopeMB=5321 ccus=181000 ccprocs=4 ccmaxproc=248 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	558	15	0.92	0.02	24157	9	3429	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	638	38	0.88	0.04	17598	1719	9279	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	662	28	1.09	0.02	29019	12	6632	STATS allocMB=4582 lgc=26990 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=66000 ccprocs=4 ccmaxproc=318 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	692	28	0.95	0.05	19108	1168	6708	STATS allocMB=4581 lgc=18141 lgcMB=1 lgcus=5000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=66000 ccprocs=4 ccmaxproc=264 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	1058	677	1.33	0.28	31726	7132	172986	STATS allocMB=4582 lgc=29868 lgcMB=2 lgcus=11000 cc=728 ccMB=4578 ccscopeMB=5310 ccus=327000 ccprocs=4 ccmaxproc=199 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	549	15	0.9	0.02	23959	35	3430	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	634	35	0.85	0.05	17478	1674	8587	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	665	28	1.09	0.03	28909	17	6633	STATS allocMB=4582 lgc=26790 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=68000 ccprocs=4 ccmaxproc=318 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	684	28	0.94	0.05	19297	1252	6705	STATS allocMB=4581 lgc=18264 lgcMB=1 lgcus=5000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=66000 ccprocs=4 ccmaxproc=263 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	1258	1263	1.52	0.47	39205	10086	322808	STATS allocMB=4582 lgc=37276 lgcMB=2 lgcus=13000 cc=571 ccMB=4576 ccscopeMB=5292 ccus=444000 ccprocs=4 ccmaxproc=166 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	542	15	0.89	0.02	23802	23	3433	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	679	142	0.91	0.08	18882	1860	35917	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	658	28	1.1	0.02	28665	7	6631	STATS allocMB=4582 lgc=26893 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=68000 ccprocs=4 ccmaxproc=281 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	685	28	0.94	0.05	19006	1161	6706	STATS allocMB=4581 lgc=17871 lgcMB=1 lgcus=5000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=66000 ccprocs=4 ccmaxproc=268 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	979	323	1.38	0.16	28737	9609	82224	STATS allocMB=4581 lgc=27116 lgcMB=2 lgcus=10000 cc=676 ccMB=4553 ccscopeMB=5277 ccus=405000 ccprocs=4 ccmaxproc=194 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	570	15	0.6	0.37	24216	60	3429	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	680	132	0.93	0.07	18596	1930	33420	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	658	28	1.08	0.03	28489	12	6761	STATS allocMB=4582 lgc=26919 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=67000 ccprocs=4 ccmaxproc=256 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	691	28	0.96	0.04	19179	1207	6705	STATS allocMB=4581 lgc=18224 lgcMB=1 lgcus=4000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=66000 ccprocs=4 ccmaxproc=259 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	927	250	1.27	0.14	27287	6599	63572	STATS allocMB=4581 lgc=25871 lgcMB=2 lgcus=10000 cc=783 ccMB=4516 ccscopeMB=5256 ccus=270000 ccprocs=4 ccmaxproc=212 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	551	15	0.91	0.02	23926	9	3428	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	642	64	0.85	0.07	17803	1812	15916	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	664	28	1.1	0.02	28695	14	6630	STATS allocMB=4582 lgc=26821 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=69000 ccprocs=4 ccmaxproc=276 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	687	28	0.95	0.04	18943	1110	6706	STATS allocMB=4581 lgc=17978 lgcMB=1 lgcus=4000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=65000 ccprocs=4 ccmaxproc=263 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	1083	692	1.38	0.29	34106	9579	176805	STATS allocMB=4582 lgc=32157 lgcMB=2 lgcus=11000 cc=692 ccMB=4577 ccscopeMB=5306 ccus=342000 ccprocs=4 ccmaxproc=203 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	549	15	0.9	0.02	23919	17	3428	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	624	15	0.86	0.04	17186	1692	3501	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	666	28	1.11	0.02	28521	37	6633	STATS allocMB=4582 lgc=26889 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=70000 ccprocs=4 ccmaxproc=261 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	685	28	0.94	0.05	18870	1142	6706	STATS allocMB=4581 lgc=17843 lgcMB=1 lgcus=6000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=64000 ccprocs=4 ccmaxproc=280 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	906	268	1.21	0.15	27023	6251	68170	STATS allocMB=4581 lgc=25705 lgcMB=2 lgcus=10000 cc=830 ccMB=4577 ccscopeMB=5317 ccus=240000 ccprocs=4 ccmaxproc=224 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	550	15	0.91	0.02	23885	17	3429	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	648	72	0.87	0.06	17690	1750	18007	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	664	28	1.09	0.03	28721	17	6634	STATS allocMB=4582 lgc=26885 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=67000 ccprocs=4 ccmaxproc=297 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	689	28	0.95	0.05	19174	1196	6707	STATS allocMB=4581 lgc=18298 lgcMB=1 lgcus=5000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=65000 ccprocs=4 ccmaxproc=267 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	900	239	1.21	0.14	26898	6550	60817	STATS allocMB=4581 lgc=25423 lgcMB=2 lgcus=9000 cc=823 ccMB=4580 ccscopeMB=5320 ccus=253000 ccprocs=4 ccmaxproc=240 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	550	16	0.91	0.01	23570	9	3558	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	727	93	0.97	0.07	20304	1927	23474	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	657	28	1.09	0.02	28343	14	6632	STATS allocMB=4582 lgc=26547 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=72000 ccprocs=4 ccmaxproc=279 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	684	28	0.95	0.03	19010	1207	6709	STATS allocMB=4581 lgc=17952 lgcMB=1 lgcus=5000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=64000 ccprocs=4 ccmaxproc=261 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	1044	653	1.33	0.26	31885	6870	166719	STATS allocMB=4582 lgc=30248 lgcMB=2 lgcus=11000 cc=722 ccMB=4579 ccscopeMB=5306 ccus=328000 ccprocs=4 ccmaxproc=196 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	558	15	0.49	0.44	23863	43	3429	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	639	51	0.88	0.04	17908	1782	12566	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	661	28	1.09	0.03	28447	19	6633	STATS allocMB=4582 lgc=26782 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=68000 ccprocs=4 ccmaxproc=279 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	691	28	0.95	0.05	18977	1154	6707	STATS allocMB=4581 lgc=17908 lgcMB=1 lgcus=4000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=66000 ccprocs=4 ccmaxproc=257 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	796	173	1.06	0.1	23193	3998	43708	STATS allocMB=4581 lgc=21992 lgcMB=1 lgcus=8000 cc=912 ccMB=4577 ccscopeMB=5328 ccus=151000 ccprocs=4 ccmaxproc=248 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	556	15	0.92	0.01	23861	14	3428	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	831	515	1.05	0.22	23955	3572	131480	
+fixseq: ad12, long, procs 4, 4 CPUs	0	yes	656	28	1.09	0.02	28416	17	6634	STATS allocMB=4582 lgc=26891 lgcMB=2 lgcus=8000 cc=979 ccMB=4579 ccscopeMB=5340 ccus=68000 ccprocs=4 ccmaxproc=260 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, 2 CPUs (taskset)	0	yes	697	28	0.94	0.07	19473	1343	6707	STATS allocMB=4581 lgc=18414 lgcMB=1 lgcus=7000 cc=979 ccMB=4579 ccscopeMB=5341 ccus=64000 ccprocs=4 ccmaxproc=273 susp=1 suspclr=0
+fixseq: ad12, long, procs 4, two busy loops	0	yes	748	87	1	0.08	22182	3120	21719	STATS allocMB=4581 lgc=20911 lgcMB=1 lgcus=8000 cc=964 ccMB=4581 ccscopeMB=5335 ccus=94000 ccprocs=4 ccmaxproc=260 susp=1 suspclr=0
+fixseq: ad12, plain program, long, procs 4, 4 CPUs	0	yes	545	15	0.9	0.02	23857	5	3428	
+fixseq: ad12, plain program, long, procs 4, 2 CPUs (taskset)	0	yes	650	75	0.88	0.06	18061	1875	18812	
+fixdbg: release, ad12, depth 1000	0	yes	11	2	0	0	3	0	228	WALKED 0
+fixdbg: debug, ad12, depth 1000	0	yes	12	3	0	0	3	0	227	WALKED 994
+fixdbg: release, ad12, depth 5000	0	yes	11	3	0	0	3	0	252	WALKED 0
+fixdbg: debug, ad12, depth 5000	0	yes	14	3	0.01	0	3	1	253	WALKED 4624
+fixdbg: release, ad12, depth 20000	0	yes	12	3	0	0	3	1	336	WALKED 0
+fixdbg: debug, ad12, depth 20000	124	no	60004	10	59.98	0.01	4	471	1841	
+fixdbg: release, ad12, depth 100000	0	yes	12	4	0.01	0	3	2	712	WALKED 0
+fixdbg: debug, ad12, depth 100000	124	no	60004	6	59.98	0.01	4	430	863	
+fixdbg: release, ad12, depth 1000000	0	yes	19	19	0	0	3	3	4514	WALKED 0
+fixdbg: debug, ad12, depth 1000000	124	no	60004	8	59.98	0.01	4	431	1450	
