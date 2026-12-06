@@ -1,0 +1,20 @@
+boot-depth0-chunk	top-ref, main, procs 1	linux-x86_64	3 right of 3	0.53 s	right (5050)	yes
+boot-depth0-chunk	top-ref, fix, procs 1	linux-x86_64	3 right of 3	0.05 s	right (5050)	yes
+boot-depth0-chunk	top-ref peak memory, procs 1	linux-x86_64	main largest 544 MB, fix largest 4 MB; fix at most 64 MB: yes; main above 64 MB: yes	-	main 543-546 MB, the fix 3-4 MB (Linux, macOS)	yes
+boot-depth0-chunk	top-ref, main, procs 4	linux-x86_64	40 right of 40	0.24 s	right (5050)	yes
+boot-depth0-chunk	top-ref, fix, procs 4	linux-x86_64	40 right of 40	0.05 s	right (5050)	yes
+boot-depth0-chunk	top-ref peak memory, procs 4	linux-x86_64	main 557-568 MB, fix median 9 MB, largest 175 MB, over 64 MB in 1 of 40; every fix run below every main run: yes; fix median at most 64 MB: yes	-	procs 4: main 558-582 MB (Linux CI), 484-494 (macOS); the fix 7-8 MB on the Mac and a 16-core Linux machine; on GitHub's 4-core runners a median of 14-43 MB on most hosts, but on AWS Intel hosts 40-60% of the runs keep 100-405 MB	yes
+boot-depth0-chunk	remembered downptr 0->1 lines, n 2000, procs 1	linux-x86_64	main 2000, fix 0	-	main 2000, fix 0 (Linux, macOS)	yes
+boot-depth0-chunk	harness: host	linux-x86_64	7.0.0-1018-aws; Intel(R) Xeon(R) 6975P-C; 4 CPUs (2 cores, up to 2 thread(s) each); bash 5.3.9(1)-release; reads /proc with builtins: yes; waits without sleep: yes	-	-	-
+boot-depth0-chunk	harness: one look at a running program	linux-x86_64	old: 12.2 ms and about 13 processes started; new: 210 us and 0 processes (the new look reported 7860 KB in use for the sleeping process)	-	-	-
+boot-depth0-chunk	harness: ev_exec's self-test	linux-x86_64	true: exit rc 0, 2 MB (time); exit 3: exit rc 3, 2 MB (time); SIGSEGV: signal SIGSEGV rc 139, 10 MB (time); sleep 30 under a 1 s limit: hung rc 137, 13 MB (sampled), 1000 ms; 400 MB under a 100 MB cap: memory rc 137, 356 MB (sampled); the same in a child process: memory rc 137, 345 MB (sampled); 300 MB for 1 s: exit rc 0, 309 MB (time); the same without time: exit rc 0, 314 MB (sampled); test programs left running: 0	-	-	-
+boot-depth0-chunk	harness: 100,000 updates, quiet	linux-x86_64	40 right of 40; median 9 MB, largest 9 MB, over 16 MB in 0, over 64 MB in 0 of 40; collections finished 543, involuntary context switches 2 (means)	-	-	-
+boot-depth0-chunk	harness: 100,000 updates, old	linux-x86_64	40 right of 40; median 321 MB, largest 424 MB, over 16 MB in 37, over 64 MB in 37 of 40; collections finished 101, involuntary context switches 74 (means)	-	-	-
+boot-depth0-chunk	harness: 100,000 updates, new	linux-x86_64	40 right of 40; median 9 MB, largest 388 MB, over 16 MB in 1, over 64 MB in 1 of 40; collections finished 530, involuntary context switches 5 (means)	-	-	-
+boot-depth0-chunk	harness: top-ref-stats, fad, 100,000 updates, procs 4, through ev_run	linux-x86_64	40 right of 40	0.05 s	right (5050)	-
+boot-depth0-chunk	harness: 100,000 updates, through ev_run (the changed harness)	linux-x86_64	40 right of 40; median 9 MB, largest 9 MB, over 16 MB in 0, over 64 MB in 0 of 40; median 54 ms	-	-	-
+boot-depth0-chunk	harness: 1,000,000 updates, quiet	linux-x86_64	20 right of 20; median 9 MB, largest 1830 MB, over 16 MB in 2, over 64 MB in 2 of 20; collections finished 5289, involuntary context switches 8 (means)	-	-	-
+boot-depth0-chunk	harness: 1,000,000 updates, old	linux-x86_64	20 right of 20; median 3624 MB, largest 4607 MB, over 16 MB in 20, over 64 MB in 20 of 20; collections finished 600, involuntary context switches 527 (means)	-	-	-
+boot-depth0-chunk	harness: 1,000,000 updates, new	linux-x86_64	20 right of 20; median 9 MB, largest 1292 MB, over 16 MB in 2, over 64 MB in 2 of 20; collections finished 5309, involuntary context switches 10 (means)	-	-	-
+boot-depth0-chunk	harness: top-ref-stats, fad, 1,000,000 updates, procs 4, through ev_run	linux-x86_64	20 right of 20	0.47 s	right (5050)	-
+boot-depth0-chunk	harness: 1,000,000 updates, through ev_run (the changed harness)	linux-x86_64	20 right of 20; median 9 MB, largest 1957 MB, over 16 MB in 4, over 64 MB in 4 of 20; median 473 ms	-	-	-
