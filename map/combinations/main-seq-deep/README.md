@@ -4,6 +4,9 @@ Two probes on upstream `main` (`ad125186b`), with no fork change in the builds m
 [`f5-load/`](../f5-load/) and [`f5-late/`](../f5-late/), which found that fork PR 5's spread at procs 4 comes from
 other processes taking CPU time, and that `main` does the same.
 
+Reported upstream: the sequential program, both cases, as `MPLLang/mpl#300`; the debug runtime on deep stacks as
+`MPLLang/mpl#299`.
+
 - **A sequential program at procs 4 with fewer free CPUs than processors.** Alone on 4 CPUs it peaks at 15 MB (28 MB
   for the variant with counters). Confined to 2 CPUs with `taskset`, or with two busy loops beside it, some runs keep
   far more: in the long runs up to 3,456 MB on 2 CPUs and 4,185 MB with two busy loops, and on two Intel hosts the
