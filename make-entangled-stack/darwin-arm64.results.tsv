@@ -1,13 +1,13 @@
-make-entangled-stack	t269, main, procs 3, n 20000	darwin-arm64	3 right of 3	0.04 s	right (Linux 5 of 5 at procs 4; macOS 20 of 20)	-
-make-entangled-stack	t269, fix, procs 3, n 20000	darwin-arm64	3 right of 3	0.04 s	all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10)	yes
-make-entangled-stack	t269, main, procs 3, n 100000	darwin-arm64	0 right of 3; 3 crashed (SIGSEGV, SIGILL x2)	-	right on Linux at procs 4 (9 of 10; it crashes at procs 16); on macOS's 512 KiB worker stacks some runs overflow (procs 8: 4 of 10 right)	-
-make-entangled-stack	t269, fix, procs 3, n 100000	darwin-arm64	3 right of 3	0.05 s	all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10)	yes
-make-entangled-stack	t269, main, procs 3, n 500000	darwin-arm64	0 right of 3; 3 crashed (SIGSEGV, SIGILL x2)	-	crashes on Linux (procs 4: 0 of 5, SIGSEGV, the stack guard); macOS procs 8: 1 of 10 right (SIGBUS)	yes
-make-entangled-stack	t269, fix, procs 3, n 500000	darwin-arm64	3 right of 3	0.17 s	all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10)	yes
-make-entangled-stack	t269 debug runtime, fix, procs 3, n 20000	darwin-arm64	2 right of 2	9.22 s	all right, no assertion (Linux 3 of 3 at procs 4; macOS 5 of 5)	yes
+make-entangled-stack	t269, main, procs 3, n 20000	darwin-arm64	3 right of 3	0.02 s	right (Linux 5 of 5 at procs 4; macOS 20 of 20)	-
+make-entangled-stack	t269, fix, procs 3, n 20000	darwin-arm64	3 right of 3	0.02 s	all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10)	yes
+make-entangled-stack	t269, main, procs 3, n 100000	darwin-arm64	0 right of 3; 3 crashed (SIGILL x3)	-	right on Linux at procs 4 (9 of 10; it crashes at procs 16); on macOS's 512 KiB worker stacks some runs overflow (procs 8: 4 of 10 right)	-
+make-entangled-stack	t269, fix, procs 3, n 100000	darwin-arm64	3 right of 3	0.02 s	all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10)	yes
+make-entangled-stack	t269, main, procs 3, n 500000	darwin-arm64	0 right of 3; 3 crashed (SIGILL x3)	-	crashes on Linux (procs 4: 0 of 5, SIGSEGV, the stack guard); macOS procs 8: 1 of 10 right (SIGBUS)	yes
+make-entangled-stack	t269, fix, procs 3, n 500000	darwin-arm64	3 right of 3	0.06 s	all right (Linux 5 of 5 in every cell up to procs 16; macOS 10 of 10)	yes
+make-entangled-stack	t269 debug runtime, fix, procs 3, n 20000	darwin-arm64	2 right of 2	6.58 s	all right, no assertion (Linux 3 of 3 at procs 4; macOS 5 of 5)	yes
 make-entangled-stack	wide vlist, main, procs 3	darwin-arm64	0 right of 2; 2 crashed (SIGILL x2)	-	macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size	yes
-make-entangled-stack	wide vlist, fix, procs 3	darwin-arm64	2 right of 2	0.11 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes
+make-entangled-stack	wide vlist, fix, procs 3	darwin-arm64	2 right of 2	0.07 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes
 make-entangled-stack	wide vtup2, main, procs 3	darwin-arm64	0 right of 2; 2 crashed (SIGILL x2)	-	macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size	yes
-make-entangled-stack	wide vtup2, fix, procs 3	darwin-arm64	2 right of 2	0.24 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes
+make-entangled-stack	wide vtup2, fix, procs 3	darwin-arm64	2 right of 2	0.12 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes
 make-entangled-stack	wide vvec1, main, procs 3	darwin-arm64	0 right of 2; 2 crashed (SIGILL x2)	-	macOS: about half the runs overflow the C stack (procs 4); Linux (8 MiB stacks): not run at this size	yes
-make-entangled-stack	wide vvec1, fix, procs 3	darwin-arm64	2 right of 2	0.36 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes
+make-entangled-stack	wide vvec1, fix, procs 3	darwin-arm64	2 right of 2	0.25 s	all right (macOS: 51 of 51 over every layout and both patterns, procs 4 and 8)	yes

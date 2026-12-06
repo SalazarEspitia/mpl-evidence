@@ -1,32 +1,32 @@
-t269, main, procs 3, n 20000	right	74		4	0
-t269, fix, procs 3, n 20000	right	30		4	0
-t269, main, procs 3, n 20000	right	35		4	0
-t269, fix, procs 3, n 20000	right	47		6	0
-t269, main, procs 3, n 20000	right	36		4	0
-t269, fix, procs 3, n 20000	right	45		4	0
-t269, main, procs 3, n 100000	crashed	41	SIGSEGV	17	139
-t269, fix, procs 3, n 100000	right	37		19	0
-t269, main, procs 3, n 100000	crashed	48	SIGILL	12	132
-t269, fix, procs 3, n 100000	right	54		15	0
-t269, main, procs 3, n 100000	crashed	45	SIGILL	8	132
-t269, fix, procs 3, n 100000	right	57		17	0
-t269, main, procs 3, n 500000	crashed	59	SIGSEGV	22	139
-t269, fix, procs 3, n 500000	right	198		157	0
-t269, main, procs 3, n 500000	crashed	102	SIGILL	45	132
-t269, fix, procs 3, n 500000	right	168		149	0
-t269, main, procs 3, n 500000	crashed	84	SIGILL	31	132
-t269, fix, procs 3, n 500000	right	147		65	0
-t269 debug runtime, fix, procs 3, n 20000	right	9905		9	0
-t269 debug runtime, fix, procs 3, n 20000	right	8531		10	0
-wide vlist, main, procs 3	crashed	42	SIGILL	25	132
-wide vlist, fix, procs 3	right	103		99	0
-wide vlist, main, procs 3	crashed	35	SIGILL	28	132
-wide vlist, fix, procs 3	right	114		98	0
-wide vtup2, main, procs 3	crashed	33	SIGILL	10	132
-wide vtup2, fix, procs 3	right	185		113	0
-wide vtup2, main, procs 3	crashed	58	SIGILL	36	132
-wide vtup2, fix, procs 3	right	288		115	0
-wide vvec1, main, procs 3	crashed	217	SIGILL	167	132
-wide vvec1, fix, procs 3	right	370		337	0
-wide vvec1, main, procs 3	crashed	40	SIGILL	47	132
-wide vvec1, fix, procs 3	right	344		310	0
+t269, main, procs 3, n 20000	right	15		4	0
+t269, fix, procs 3, n 20000	right	21		5	0
+t269, main, procs 3, n 20000	right	23		4	0
+t269, fix, procs 3, n 20000	right	19		5	0
+t269, main, procs 3, n 20000	right	20		4	0
+t269, fix, procs 3, n 20000	right	19		6	0
+t269, main, procs 3, n 100000	crashed	22	SIGILL	10	132
+t269, fix, procs 3, n 100000	right	24		20	0
+t269, main, procs 3, n 100000	crashed	19	SIGILL	13	132
+t269, fix, procs 3, n 100000	right	18		10	0
+t269, main, procs 3, n 100000	crashed	23	SIGILL	16	132
+t269, fix, procs 3, n 100000	right	19		19	0
+t269, main, procs 3, n 500000	crashed	20	SIGILL	13	132
+t269, fix, procs 3, n 500000	right	58		92	0
+t269, main, procs 3, n 500000	crashed	36	SIGILL	29	132
+t269, fix, procs 3, n 500000	right	60		90	0
+t269, main, procs 3, n 500000	crashed	20	SIGILL	6	132
+t269, fix, procs 3, n 500000	right	60		70	0
+t269 debug runtime, fix, procs 3, n 20000	right	10045		10	0
+t269 debug runtime, fix, procs 3, n 20000	right	3110		9	0
+wide vlist, main, procs 3	crashed	30	SIGILL	38	132
+wide vlist, fix, procs 3	right	73		101	0
+wide vlist, main, procs 3	crashed	32	SIGILL	36	132
+wide vlist, fix, procs 3	right	68		95	0
+wide vtup2, main, procs 3	crashed	23	SIGILL	15	132
+wide vtup2, fix, procs 3	right	122		117	0
+wide vtup2, main, procs 3	crashed	26	SIGILL	14	132
+wide vtup2, fix, procs 3	right	129		114	0
+wide vvec1, main, procs 3	crashed	30	SIGILL	48	132
+wide vvec1, fix, procs 3	right	252		309	0
+wide vvec1, main, procs 3	crashed	31	SIGILL	49	132
+wide vvec1, fix, procs 3	right	253		313	0

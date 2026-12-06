@@ -1,15 +1,15 @@
 ### The GC task handed over without pinning (upstream PR 248, issue 236): before and after the merge, and main
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 16:04 UTC, 260 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-06 04:20 UTC, 257 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | gc-task-pins, before | 0 right of 2; 2 hung | - | right (prints ok) | - |
-| gc-task-pins, before: pinned after the last collection | concurrent collections per run: 24935 23136; pinned after the last: 24934 23135 | - | one GC task left pinned per concurrent collection (Linux: 1,704-1,920 after the last; macOS: 7,150-14,077) | yes |
-| gc-task-pins, after | 2 right of 2 | 1.19 s | right (prints ok) | yes |
-| gc-task-pins, after: pinned after the last collection | concurrent collections per run: 2310 2357; pinned after the last: 0 0 | - | 0 pinned after every concurrent collection | yes |
-| gc-task-pins, main | 2 right of 2 | 1.17 s | right (prints ok) | yes |
-| gc-task-pins, main: pinned after the last collection | concurrent collections per run: 2304 2273; pinned after the last: 0 0 | - | 0 pinned after every concurrent collection | yes |
+| gc-task-pins, before: pinned after the last collection | concurrent collections per run: 26750 24412; pinned after the last: 26749 24411 | - | one GC task left pinned per concurrent collection (Linux: 1,704-1,920 after the last; macOS: 7,150-14,077) | yes |
+| gc-task-pins, after | 2 right of 2 | 1.13 s | right (prints ok) | yes |
+| gc-task-pins, after: pinned after the last collection | concurrent collections per run: 2189 2212; pinned after the last: 0 0 | - | 0 pinned after every concurrent collection | yes |
+| gc-task-pins, main | 2 right of 2 | 1.11 s | right (prints ok) | yes |
+| gc-task-pins, main: pinned after the last collection | concurrent collections per run: 2161 2179; pinned after the last: 0 0 | - | 0 pinned after every concurrent collection | yes |
 
 Expectations (manifest.sh, guard): 5 of 5 rows match.
 
@@ -20,5 +20,5 @@ Builds:
 - `up-1943`: `upstream main 194301ef5 (before PR 248)` (up:194301ef5260b7585e758707e1dec9a2cb865c15), tree eb3a2436f, built by common/build.sh (reused)
 - `up-f1d7`: `upstream main f1d78f463 (PR 248's merge; before PR 245)` (up:f1d78f463634d9fe9b0f11e43688e2ed31ccb24e), tree 6a89bec6a, built by common/build.sh (reused)
 
-Peak memory per run (MB, from /usr/bin/time -l): largest 508; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -l): largest 460; each run's in runs.tsv.
 

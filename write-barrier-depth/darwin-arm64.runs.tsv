@@ -1,22 +1,22 @@
-wb217, debug runtime	crashed	268	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	13	134
-wb217, debug runtime	crashed	213	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	12	134
-wb217, debug runtime	crashed	194	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	14	134
-wb217b nowrite, release (control)	right	1727		26	0
-wb217b write, release	hung	60000	killed at 60 s	44	137
-wb217b nowrite, release (control)	right	1723		28	0
-wb217b write, release	hung	60000	killed at 60 s	47	137
-wb217b nowrite, release (control)	right	1795		26	0
-wb217b write, release	crashed	216	SIGSEGV in Chunk_121 < Parallel_run < MLton_threadFunc < _pthread_start	26	139
-wb217b nowrite, release (control)	right	1780		25	0
-wb217b write, release	crashed	208	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	19	139
-wb217b nowrite, release (control)	right	1723		26	0
-wb217b write, release	crashed	245	SIGSEGV in Chunk_121 < Parallel_run < MLton_threadFunc < _pthread_start	20	139
+wb217, debug runtime	crashed	206	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	12	134
+wb217, debug runtime	crashed	223	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	16	134
+wb217, debug runtime	crashed	201	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	12	134
+wb217b nowrite, release (control)	right	1730		26	0
+wb217b write, release	crashed	234	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	18	139
+wb217b nowrite, release (control)	right	2031		26	0
+wb217b write, release	crashed	591	SIGSEGV in Chunk_121 < Parallel_run < MLton_threadFunc < _pthread_start	28	139
+wb217b nowrite, release (control)	right	1766		22	0
+wb217b write, release	crashed	291	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	25	139
+wb217b nowrite, release (control)	right	1758		26	0
+wb217b write, release	hung	60000	killed at 60 s	46	137
+wb217b nowrite, release (control)	right	1712		28	0
+wb217b write, release	crashed	397	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	33	139
+lost work: forkleftgc, release (the left branch collects)	crashed	3486	SIGSEGV in Chunk_1 < Chunk_1 < Parallel_run < MLton_threadFunc	19	139
+lost work: forkrightgc, release (the right branch collects)	right	4475		16	0
+lost work: forkpure, release (no collection in the fork)	right	1607		15	0
 lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	29	137
-lost work: forkrightgc, release (the right branch collects)	right	1674		15	0
-lost work: forkpure, release (no collection in the fork)	right	1392		14	0
-lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	16	137
-lost work: forkrightgc, release (the right branch collects)	right	1917		15	0
-lost work: forkpure, release (no collection in the fork)	hung	20000	killed at 20 s	18	137
-lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	28	137
-lost work: forkrightgc, release (the right branch collects)	right	1658		15	0
-lost work: forkpure, release (no collection in the fork)	right	1417		14	0
+lost work: forkrightgc, release (the right branch collects)	right	2911		16	0
+lost work: forkpure, release (no collection in the fork)	right	1847		15	0
+lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	29	137
+lost work: forkrightgc, release (the right branch collects)	right	4097		15	0
+lost work: forkpure, release (no collection in the fork)	right	2158		14	0

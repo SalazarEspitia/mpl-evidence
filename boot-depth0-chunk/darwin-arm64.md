@@ -1,22 +1,22 @@
 ### The boot thread's depth-0 chunk: upstream main against fork PR 5
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-05 23:58 UTC, 82 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-06 03:31 UTC, 56 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| top-ref, main, procs 1 | 3 right of 3 | 0.90 s | right (5050) | yes |
-| top-ref, fix, procs 1 | 3 right of 3 | 0.09 s | right (5050) | yes |
+| top-ref, main, procs 1 | 3 right of 3 | 0.51 s | right (5050) | yes |
+| top-ref, fix, procs 1 | 3 right of 3 | 0.06 s | right (5050) | yes |
 | top-ref peak memory, procs 1 | main largest 546 MB, fix largest 4 MB; fix at most 64 MB: yes; main above 64 MB: yes | - | main 543-546 MB, the fix 3-4 MB (Linux, macOS) | yes |
-| top-ref, main, procs 3 | 9 right of 9 | 0.16 s | right (5050) | yes |
-| top-ref, fix, procs 3 | 9 right of 9 | 0.08 s | right (5050) | yes |
-| top-ref peak memory, procs 3 | main 484-496 MB, fix median 7 MB, largest 288 MB, over 64 MB in 1 of 9; every fix run below every main run: yes; fix median at most 64 MB: yes | - | procs 4: main 558-582 MB (Linux CI), 484-494 (macOS); the fix 7-8 MB on the Mac and a 16-core Linux machine; on GitHub's 4-core runners a median of 14-43 MB on most hosts, but on AWS Intel hosts 40-60% of the runs keep 100-405 MB | yes |
+| top-ref, main, procs 3 | 9 right of 9 | 0.10 s | right (5050) | yes |
+| top-ref, fix, procs 3 | 9 right of 9 | 0.07 s | right (5050) | yes |
+| top-ref peak memory, procs 3 | main 484-495 MB, fix median 7 MB, largest 53 MB, over 64 MB in 0 of 9; every fix run below every main run: yes; fix median at most 64 MB: yes | - | procs 4: main 558-582 MB (Linux CI), 484-494 (macOS); the fix 7-8 MB on the Mac and a 16-core Linux machine; on GitHub's 4-core runners a median of 14-43 MB on most hosts, but on AWS Intel hosts 40-60% of the runs keep 100-405 MB | yes |
 | remembered downptr 0->1 lines, n 2000, procs 1 | main 2000, fix 0 | - | main 2000, fix 0 (Linux, macOS) | yes |
-| stress 300 rounds, main, procs 1 | 2 right of 2 | 1.15 s | the same as MLton (ref-300.txt) | yes |
-| stress 300 rounds, fix, procs 1 | 2 right of 2 | 0.35 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
-| stress 300 rounds, main, procs 3 | 2 right of 2 | 0.53 s | the same as MLton (ref-300.txt) | yes |
-| stress 300 rounds, fix, procs 3 | 2 right of 2 | 0.35 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
-| stress 200 rounds, fix, debug runtime, procs 1 | 2 right of 2 | 7.52 s | the same as MLton, no assertion, heartbeat-us 50000 (Linux: procs 1, 2, 4) | yes |
-| stress 200 rounds, fix, debug runtime, procs 2 | 2 right of 2 | 5.40 s | the same as MLton, no assertion, heartbeat-us 50000 (Linux: procs 1, 2, 4) | yes |
+| stress 300 rounds, main, procs 1 | 2 right of 2 | 0.54 s | the same as MLton (ref-300.txt) | yes |
+| stress 300 rounds, fix, procs 1 | 2 right of 2 | 0.27 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
+| stress 300 rounds, main, procs 3 | 2 right of 2 | 0.26 s | the same as MLton (ref-300.txt) | yes |
+| stress 300 rounds, fix, procs 3 | 2 right of 2 | 0.24 s | the same as MLton (Linux: 3 of 3 at procs 1, 4, 8, 16) | yes |
+| stress 200 rounds, fix, debug runtime, procs 1 | 2 right of 2 | 4.93 s | the same as MLton, no assertion, heartbeat-us 50000 (Linux: procs 1, 2, 4) | yes |
+| stress 200 rounds, fix, debug runtime, procs 2 | 2 right of 2 | 4.72 s | the same as MLton, no assertion, heartbeat-us 50000 (Linux: procs 1, 2, 4) | yes |
 
 Expectations (manifest.sh, finding): 13 of 13 rows match.
 

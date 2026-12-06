@@ -1,4 +1,4 @@
 lost-store	lost.sml, main, procs 3	darwin-arm64	0 right of 3; 3 wrong	-	wrong in every run: stores lost in most rounds (macOS procs 4: release 58 of 60 rounds, debug 60 of 60)	yes
-lost-store	lost.sml, fix, procs 3	darwin-arm64	3 right of 3	0.47 s	all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug)	yes
+lost-store	lost.sml, fix, procs 3	darwin-arm64	3 right of 3	0.46 s	all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug)	yes
 lost-store	lost.sml debug runtime, main, procs 3	darwin-arm64	0 right of 3; 3 wrong	-	wrong in every run: stores lost in most rounds (macOS procs 4: release 58 of 60 rounds, debug 60 of 60)	yes
-lost-store	lost.sml debug runtime, fix, procs 3	darwin-arm64	3 right of 3	1.23 s	all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug)	yes
+lost-store	lost.sml debug runtime, fix, procs 3	darwin-arm64	3 right of 3	1.12 s	all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug)	yes
