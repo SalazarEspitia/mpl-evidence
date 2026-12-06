@@ -1,32 +1,32 @@
-t269, main, procs 4, n 20000	right	13		5	0
-t269, fix, procs 4, n 20000	right	13		6	0
-t269, main, procs 4, n 20000	right	12		6	0
-t269, fix, procs 4, n 20000	right	13		6	0
-t269, main, procs 4, n 20000	right	14		6	0
-t269, fix, procs 4, n 20000	right	13		7	0
-t269, main, procs 4, n 100000	right	28		25	0
-t269, fix, procs 4, n 100000	right	40		18	0
-t269, main, procs 4, n 100000	right	37		27	0
-t269, fix, procs 4, n 100000	right	30		18	0
-t269, main, procs 4, n 100000	right	33		19	0
-t269, fix, procs 4, n 100000	right	35		18	0
-t269, main, procs 4, n 500000	crashed	453	SIGSEGV	56	139
-t269, fix, procs 4, n 500000	right	159		72	0
-t269, main, procs 4, n 500000	crashed	379	SIGSEGV	40	139
-t269, fix, procs 4, n 500000	right	98		70	0
-t269, main, procs 4, n 500000	crashed	417	SIGSEGV	58	139
-t269, fix, procs 4, n 500000	right	128		67	0
-t269 debug runtime, fix, procs 4, n 20000	right	8737		9	0
-t269 debug runtime, fix, procs 4, n 20000	right	1949		9	0
-wide vlist, main, procs 4	right	141		112	0
-wide vlist, fix, procs 4	right	137		104	0
-wide vlist, main, procs 4	right	139		108	0
-wide vlist, fix, procs 4	right	154		112	0
-wide vtup2, main, procs 4	right	209		121	0
-wide vtup2, fix, procs 4	right	227		129	0
-wide vtup2, main, procs 4	right	217		126	0
-wide vtup2, fix, procs 4	right	228		124	0
-wide vvec1, main, procs 4	right	391		357	0
-wide vvec1, fix, procs 4	right	504		350	0
-wide vvec1, main, procs 4	right	479		374	0
-wide vvec1, fix, procs 4	right	495		362	0
+t269, main, procs 4, n 20000	right	7		8	0
+t269, fix, procs 4, n 20000	right	7		5	0
+t269, main, procs 4, n 20000	right	7		7	0
+t269, fix, procs 4, n 20000	right	6		6	0
+t269, main, procs 4, n 20000	right	7		7	0
+t269, fix, procs 4, n 20000	right	7		6	0
+t269, main, procs 4, n 100000	right	22		35	0
+t269, fix, procs 4, n 100000	right	20		17	0
+t269, main, procs 4, n 100000	right	17		24	0
+t269, fix, procs 4, n 100000	right	18		16	0
+t269, main, procs 4, n 100000	right	16		29	0
+t269, fix, procs 4, n 100000	right	15		17	0
+t269, main, procs 4, n 500000	crashed	296	SIGSEGV	52	139
+t269, fix, procs 4, n 500000	right	84		71	0
+t269, main, procs 4, n 500000	crashed	340	SIGSEGV	79	139
+t269, fix, procs 4, n 500000	right	82		70	0
+t269, main, procs 4, n 500000	crashed	286	SIGSEGV	55	139
+t269, fix, procs 4, n 500000	right	73		70	0
+t269 debug runtime, fix, procs 4, n 20000	right	3850		10	0
+t269 debug runtime, fix, procs 4, n 20000	right	517		8	0
+wide vlist, main, procs 4	right	84		103	0
+wide vlist, fix, procs 4	right	82		105	0
+wide vlist, main, procs 4	right	96		102	0
+wide vlist, fix, procs 4	right	82		97	0
+wide vtup2, main, procs 4	right	148		124	0
+wide vtup2, fix, procs 4	right	134		123	0
+wide vtup2, main, procs 4	right	137		133	0
+wide vtup2, fix, procs 4	right	153		125	0
+wide vvec1, main, procs 4	crashed	545	SIGSEGV in tryMarkAndAddToWorkList < forwardPinned < HM_foreachPrivate < CC_collectWithRoots	93	139
+wide vvec1, fix, procs 4	right	352		376	0
+wide vvec1, main, procs 4	right	321		359	0
+wide vvec1, fix, procs 4	right	354		361	0

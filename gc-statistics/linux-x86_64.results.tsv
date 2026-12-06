@@ -1,26 +1,26 @@
-gc-statistics	PR 24 currentHeapSize: check1, procs 1	linux-x86_64	1 right of 1	3.53 s	runs right	yes
-gc-statistics	PR 24 currentHeapSize: check1, procs 1, the figure	linux-x86_64	current 455.8 MiB after the build; peak memory 691 MB; between the tree's 305.2 MiB and the peak: yes	-	macOS: 412-420 MiB, between 305 and the peak (607-759)	yes
-gc-statistics	PR 24 currentHeapSize: check1, procs 4	linux-x86_64	1 right of 1	0.93 s	runs right	yes
-gc-statistics	PR 24 currentHeapSize: check1, procs 4, the figure	linux-x86_64	current 475.3 MiB after the build; peak memory 861 MB; between the tree's 305.2 MiB and the peak: yes	-	macOS: 412-420 MiB, between 305 and the peak (607-759)	yes
-gc-statistics	PR 25 maxHeapSize: heapsize, procs 1	linux-x86_64	1 right of 1	4.31 s	runs right	yes
-gc-statistics	PR 25 maxHeapSize: heapsize, procs 1, the figures	linux-x86_64	maxHeapSize 696.8 MiB, peak memory 705 MB: at most it and within 20%: yes; the reader's min 455.7 MiB, not below the tree (455.7): yes	-	macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size	yes
-gc-statistics	PR 25 maxHeapSize: heapsize, procs 4	linux-x86_64	1 right of 1	1.41 s	runs right	yes
-gc-statistics	PR 25 maxHeapSize: heapsize, procs 4, the figures	linux-x86_64	maxHeapSize 874.3 MiB, peak memory 912 MB: at most it and within 20%: yes; the reader's min 482.2 MiB, not below the tree (482.2): yes	-	macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size	yes
-gc-statistics	PR 26 gc-summary heap lines: heapsize, procs 1	linux-x86_64	1 right of 1	4.17 s	runs right	yes
-gc-statistics	PR 26 gc-summary heap lines: heapsize, procs 1, the figures	linux-x86_64	maxHeapSize 699.0 MiB, peak memory 708 MB: at most it and within 20%: yes; the reader's min 455.7 MiB, not below the tree (455.7): yes; gc-summary's Heap section, peak 733003776 bytes, within 20% of the peak memory: yes	-	macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size	yes
-gc-statistics	PR 26 gc-summary heap lines: heapsize, procs 4	linux-x86_64	1 right of 1	1.37 s	runs right	yes
-gc-statistics	PR 26 gc-summary heap lines: heapsize, procs 4, the figures	linux-x86_64	maxHeapSize 867.9 MiB, peak memory 903 MB: at most it and within 20%: yes; the reader's min 477.0 MiB, not below the tree (477.0): yes; gc-summary's Heap section, peak 910028800 bytes, within 20% of the peak memory: yes	-	macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size	yes
+gc-statistics	PR 24 currentHeapSize: check1, procs 1	linux-x86_64	1 right of 1	3.55 s	runs right	yes
+gc-statistics	PR 24 currentHeapSize: check1, procs 1, the figure	linux-x86_64	current 453.3 MiB after the build; peak memory 693 MB; between the tree's 305.2 MiB and the peak: yes	-	macOS: 412-420 MiB, between 305 and the peak (607-759)	yes
+gc-statistics	PR 24 currentHeapSize: check1, procs 4	linux-x86_64	1 right of 1	0.97 s	runs right	yes
+gc-statistics	PR 24 currentHeapSize: check1, procs 4, the figure	linux-x86_64	current 452.4 MiB after the build; peak memory 519 MB; between the tree's 305.2 MiB and the peak: yes	-	macOS: 412-420 MiB, between 305 and the peak (607-759)	yes
+gc-statistics	PR 25 maxHeapSize: heapsize, procs 1	linux-x86_64	1 right of 1	4.15 s	runs right	yes
+gc-statistics	PR 25 maxHeapSize: heapsize, procs 1, the figures	linux-x86_64	maxHeapSize 751.2 MiB, peak memory 760 MB: at most it and within 20%: yes; the reader's min 455.6 MiB, not below the tree (455.6): yes	-	macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size	yes
+gc-statistics	PR 25 maxHeapSize: heapsize, procs 4	linux-x86_64	1 right of 1	1.29 s	runs right	yes
+gc-statistics	PR 25 maxHeapSize: heapsize, procs 4, the figures	linux-x86_64	maxHeapSize 856.6 MiB, peak memory 928 MB: at most it and within 20%: yes; the reader's min 466.8 MiB, not below the tree (466.8): yes	-	macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size	yes
+gc-statistics	PR 26 gc-summary heap lines: heapsize, procs 1	linux-x86_64	1 right of 1	4.11 s	runs right	yes
+gc-statistics	PR 26 gc-summary heap lines: heapsize, procs 1, the figures	linux-x86_64	maxHeapSize 700.6 MiB, peak memory 709 MB: at most it and within 20%: yes; the reader's min 455.6 MiB, not below the tree (455.5): yes; gc-summary's Heap section, peak 734650368 bytes, within 20% of the peak memory: yes	-	macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size	yes
+gc-statistics	PR 26 gc-summary heap lines: heapsize, procs 4	linux-x86_64	1 right of 1	1.52 s	runs right	yes
+gc-statistics	PR 26 gc-summary heap lines: heapsize, procs 4, the figures	linux-x86_64	maxHeapSize 858.0 MiB, peak memory 872 MB: at most it and within 20%: yes; the reader's min 453.8 MiB, not below the tree (453.8): yes; gc-summary's Heap section, peak 899674112 bytes, within 20% of the peak memory: yes	-	macOS: the peak 1.2-1.8% below the peak memory; the reader's min the tree's size	yes
 gc-statistics	check5, main, procs 1	linux-x86_64	1 right of 1	4.72 s	runs right, the tree's two sums agree	yes
-gc-statistics	check5, pr27, procs 1	linux-x86_64	1 right of 1	4.74 s	runs right, the tree's two sums agree	yes
-gc-statistics	check5, pr29, procs 1	linux-x86_64	1 right of 1	4.72 s	runs right, the tree's two sums agree	yes
-gc-statistics	PR 27 CPU time: check5, procs 1	linux-x86_64	1 local and 1 concurrent CPU-time lines for 1 processors: yes; largest GC share 77.7%, at most 100%: yes	-	one of each per processor; GC share at most 100% (one processor's total time can read 'not recorded', by design)	yes
-gc-statistics	PR 29 bytes in scope: check5, procs 1	linux-x86_64	summed over the local collections: main 338.01 GB, PR 29 0.91 GB; smaller: yes	-	macOS: main 615 GB at procs 1 and 54 GB at procs 4, PR 29 about 1.2 GB (about 2.9 GB allocated)	yes
-gc-statistics	check5, main, procs 4	linux-x86_64	1 right of 1	1.51 s	runs right, the tree's two sums agree	yes
-gc-statistics	check5, pr27, procs 4	linux-x86_64	1 right of 1	1.53 s	runs right, the tree's two sums agree	yes
-gc-statistics	check5, pr29, procs 4	linux-x86_64	1 right of 1	1.75 s	runs right, the tree's two sums agree	yes
-gc-statistics	PR 27 CPU time: check5, procs 4	linux-x86_64	4 local and 4 concurrent CPU-time lines for 4 processors: yes; largest GC share 75.7%, at most 100%: yes	-	one of each per processor; GC share at most 100% (one processor's total time can read 'not recorded', by design)	yes
-gc-statistics	PR 29 bytes in scope: check5, procs 4	linux-x86_64	summed over the local collections: main 1.67 GB, PR 29 1.14 GB; smaller: yes	-	macOS: main 615 GB at procs 1 and 54 GB at procs 4, PR 29 about 1.2 GB (about 2.9 GB allocated)	yes
+gc-statistics	check5, pr27, procs 1	linux-x86_64	1 right of 1	4.72 s	runs right, the tree's two sums agree	yes
+gc-statistics	check5, pr29, procs 1	linux-x86_64	1 right of 1	4.65 s	runs right, the tree's two sums agree	yes
+gc-statistics	PR 27 CPU time: check5, procs 1	linux-x86_64	1 local and 1 concurrent CPU-time lines for 1 processors: yes; largest GC share 78.4%, at most 100%: yes	-	one of each per processor; GC share at most 100% (one processor's total time can read 'not recorded', by design)	yes
+gc-statistics	PR 29 bytes in scope: check5, procs 1	linux-x86_64	summed over the local collections: main 333.62 GB, PR 29 0.90 GB; smaller: yes	-	macOS: main 615 GB at procs 1 and 54 GB at procs 4, PR 29 about 1.2 GB (about 2.9 GB allocated)	yes
+gc-statistics	check5, main, procs 4	linux-x86_64	1 right of 1	1.40 s	runs right, the tree's two sums agree	yes
+gc-statistics	check5, pr27, procs 4	linux-x86_64	1 right of 1	1.58 s	runs right, the tree's two sums agree	yes
+gc-statistics	check5, pr29, procs 4	linux-x86_64	1 right of 1	1.31 s	runs right, the tree's two sums agree	yes
+gc-statistics	PR 27 CPU time: check5, procs 4	linux-x86_64	4 local and 4 concurrent CPU-time lines for 4 processors: yes; largest GC share 50.7%, at most 100%: yes	-	one of each per processor; GC share at most 100% (one processor's total time can read 'not recorded', by design)	yes
+gc-statistics	PR 29 bytes in scope: check5, procs 4	linux-x86_64	summed over the local collections: main 2.22 GB, PR 29 1.22 GB; smaller: yes	-	macOS: main 615 GB at procs 1 and 54 GB at procs 4, PR 29 about 1.2 GB (about 2.9 GB allocated)	yes
 gc-statistics	PR 28 removed statistics: check4-removed	linux-x86_64	with PR 28: does not compile; with main: compiles	-	with PR 28: does not compile (bytesPromoted is gone); with main: compiles	yes
-gc-statistics	check4, main, JSON summary	linux-x86_64	1 right of 1	0.08 s	runs right, 8 of 8 statistics printed	yes
-gc-statistics	check4, pr28, JSON summary	linux-x86_64	1 right of 1	0.07 s	runs right, 8 of 8 statistics printed	yes
+gc-statistics	check4, main, JSON summary	linux-x86_64	1 right of 1	0.06 s	runs right, 8 of 8 statistics printed	yes
+gc-statistics	check4, pr28, JSON summary	linux-x86_64	1 right of 1	0.06 s	runs right, 8 of 8 statistics printed	yes
 gc-statistics	PR 28 removed statistics: check4's JSON	linux-x86_64	fields per thread: main 17, PR 28 4; the JSON parses and has fewer: yes	-	main 17, PR 28 4	yes

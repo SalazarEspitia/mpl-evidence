@@ -1,33 +1,33 @@
-realref, ad12	crashed	3552	compile fails: 1 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1009	1
-realref32, ad12	crashed	2823	compile fails: 1 error(s); first: error: operand type ‘Real32 *’ {aka ‘float *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1009	1
-real-ref-cas, ad12	crashed	2752	compile fails: 14 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1010	1
-realrefpar, ad12	crashed	2624	compile fails: 2 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1011	1
-realcas, ad12	crashed	2875	compile fails: 6 error(s), at ArrayR32_cas x3, ArrayR64_cas x3; first: error: passing argument 1 of ‘ArrayR64_cas’ from incompatible pointer type 	1007	1
-realref, rr	right	8		3	0
-realref, rr	right	11		4	0
-realref, rr	right	10		4	0
-realref32, rr	right	11		3	0
-realref32, rr	right	11		4	0
-realref32, rr	right	8		4	0
-real-ref-cas, rr	right	10		4	0
-real-ref-cas, rr	right	11		4	0
-real-ref-cas, rr	right	8		4	0
-realrefpar, rr	right	9		4	0
+realref, ad12	crashed	5142	compile fails: 1 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1009	1
+realref32, ad12	crashed	3517	compile fails: 1 error(s); first: error: operand type ‘Real32 *’ {aka ‘float *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1009	1
+real-ref-cas, ad12	crashed	3521	compile fails: 14 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1010	1
+realrefpar, ad12	crashed	3654	compile fails: 2 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1011	1
+realcas, ad12	crashed	3592	compile fails: 6 error(s), at ArrayR32_cas x3, ArrayR64_cas x3; first: error: passing argument 1 of ‘ArrayR64_cas’ from incompatible pointer type 	1007	1
+realref, rr	right	5		4	0
+realref, rr	right	6		4	0
+realref, rr	right	6		4	0
+realref32, rr	right	6		4	0
+realref32, rr	right	5		4	0
+realref32, rr	right	5		4	0
+real-ref-cas, rr	right	6		4	0
+real-ref-cas, rr	right	6		4	0
+real-ref-cas, rr	right	5		4	0
+realrefpar, rr	right	5		4	0
 realrefpar, rr	right	6		4	0
-realrefpar, rr	right	10		4	0
-realcas, rr	crashed	2819	compile fails: 6 error(s), at ArrayR32_cas x3, ArrayR64_cas x3; first: error: passing argument 1 of ‘ArrayR64_cas’ from incompatible pointer type 	1007	1
-realref, rr47	right	9		3	0
-realref, rr47	right	11		4	0
-realref, rr47	right	11		4	0
-realref32, rr47	right	8		3	0
-realref32, rr47	right	8		3	0
-realref32, rr47	right	7		4	0
-real-ref-cas, rr47	right	11		4	0
-real-ref-cas, rr47	right	10		4	0
-real-ref-cas, rr47	right	11		4	0
-realrefpar, rr47	right	9		4	0
-realrefpar, rr47	right	11		4	0
+realrefpar, rr	right	6		4	0
+realcas, rr	crashed	3592	compile fails: 6 error(s), at ArrayR32_cas x3, ArrayR64_cas x3; first: error: passing argument 1 of ‘ArrayR64_cas’ from incompatible pointer type 	1007	1
+realref, rr47	right	5		4	0
+realref, rr47	right	5		4	0
+realref, rr47	right	5		4	0
+realref32, rr47	right	5		4	0
+realref32, rr47	right	5		4	0
+realref32, rr47	right	6		4	0
+real-ref-cas, rr47	right	6		4	0
+real-ref-cas, rr47	right	6		4	0
+real-ref-cas, rr47	right	6		4	0
+realrefpar, rr47	right	5		4	0
+realrefpar, rr47	right	5		4	0
 realrefpar, rr47	right	6		4	0
-realcas, rr47	right	10		4	0
-realcas, rr47	right	8		4	0
-realcas, rr47	right	10		4	0
+realcas, rr47	right	5		4	0
+realcas, rr47	right	5		4	0
+realcas, rr47	right	6		4	0

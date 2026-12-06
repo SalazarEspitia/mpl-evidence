@@ -1,100 +1,100 @@
-ccscope: main, procs 4	crashed	1237	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	19	139
-ccscope: a, procs 4	right	3667		31	0
-ccscope: b, procs 4	right	3579		26	0
-ccscope: ab, procs 4	right	3564		24	0
-ccscope: main, procs 4	right	3610		20	0
-ccscope: a, procs 4	right	3617		26	0
-ccscope: b, procs 4	right	3572		22	0
-ccscope: ab, procs 4	right	3593		30	0
-ccscope: main, procs 4	right	3603		31	0
-ccscope: a, procs 4	right	3608		27	0
-ccscope: b, procs 4	right	3564		21	0
-ccscope: ab, procs 4	right	3567		29	0
-ccscope: main, procs 4	right	3596		27	0
-ccscope: a, procs 4	right	3578		21	0
-ccscope: b, procs 4	crashed	3167	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	21	139
-ccscope: ab, procs 4	right	3613		21	0
-ccscope: main, procs 4	right	3578		25	0
-ccscope: a, procs 4	right	3584		20	0
-ccscope: b, procs 4	right	3587		28	0
-ccscope: ab, procs 4	right	3565		27	0
-ccscope: main, procs 4	crashed	2998	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	22	139
-ccscope: a, procs 4	right	3582		23	0
-ccscope: b, procs 4	right	3588		23	0
-ccscope: ab, procs 4	right	3554		23	0
-ccscope: main, procs 4	crashed	2976	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	21	139
-ccscope: a, procs 4	right	3585		25	0
-ccscope: b, procs 4	right	3556		24	0
-ccscope: ab, procs 4	right	3549		27	0
-ccscope: main, procs 4	right	3569		24	0
-ccscope: a, procs 4	right	3836		27	0
-ccscope: b, procs 4	right	3655		24	0
-ccscope: ab, procs 4	right	3566		26	0
-ccscope: main, procs 4	right	3566		23	0
-ccscope: a, procs 4	right	3590		23	0
-ccscope: b, procs 4	right	3558		26	0
-ccscope: ab, procs 4	right	3556		24	0
-ccscope: main, procs 4	right	3586		27	0
-ccscope: a, procs 4	right	3579		28	0
-ccscope: b, procs 4	right	3552		22	0
-ccscope: ab, procs 4	right	3553		26	0
-ccscope: main, procs 4	right	3612		31	0
-ccscope: a, procs 4	right	3584		24	0
-ccscope: b, procs 4	right	3558		26	0
-ccscope: ab, procs 4	right	3562		23	0
-ccscope: main, procs 4	crashed	2115	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	24	139
-ccscope: a, procs 4	right	3585		24	0
-ccscope: b, procs 4	right	3941		30	0
-ccscope: ab, procs 4	right	3562		23	0
-ccscope: main, procs 4	right	3589		37	0
-ccscope: a, procs 4	right	3576		26	0
-ccscope: b, procs 4	right	3556		29	0
-ccscope: ab, procs 4	right	3559		24	0
-ccscope: main, procs 4	right	3583		24	0
-ccscope: a, procs 4	right	3577		26	0
-ccscope: b, procs 4	right	3558		22	0
-ccscope: ab, procs 4	right	3552		25	0
-ccscope: main, procs 4	right	3579		22	0
-ccscope: a, procs 4	right	3613		24	0
-ccscope: b, procs 4	right	3562		21	0
-ccscope: ab, procs 4	right	3564		30	0
-ccscope: main, procs 4	right	3624		27	0
-ccscope: a, procs 4	right	3639		26	0
-ccscope: b, procs 4	crashed	3373	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	20	139
-ccscope: ab, procs 4	right	3581		24	0
-ccscope: main, procs 4	right	3598		25	0
-ccscope: a, procs 4	right	3583		22	0
-ccscope: b, procs 4	right	3576		31	0
-ccscope: ab, procs 4	right	3561		25	0
-ccscope: main, procs 4	right	3583		28	0
-ccscope: a, procs 4	right	3573		22	0
-ccscope: b, procs 4	right	3555		26	0
-ccscope: ab, procs 4	right	3562		25	0
-ccscope: main, procs 4	right	3572		24	0
-ccscope: a, procs 4	right	3582		23	0
-ccscope: b, procs 4	right	3558		25	0
-ccscope: ab, procs 4	right	3546		24	0
-ccscope: main, procs 4	right	3580		23	0
-ccscope: a, procs 4	right	3635		24	0
-ccscope: b, procs 4	right	3807		23	0
-ccscope: ab, procs 4	right	3616		23	0
-wcspace: main, deep, procs 4	right	13619		1459	0
-wcspace: a, deep, procs 4	right	13530		1463	0
-wcspace: b, deep, procs 4	right	14256		1913	0
-wcspace: lgc, deep, procs 4	right	13694		2506	0
-wcspace: lgc, deep, procs 4	crashed	225	SIGSEGV in CC < collecting < pinned < segvbtHandler	8	139
-wcspace: b, deep, procs 4	right	13865		1624	0
-wcspace: a, deep, procs 4	right	13589		1808	0
-wcspace: main, deep, procs 4	crashed	13551	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < allocateSmallSequence	1059	139
-wcspace: main, deep, procs 4	crashed	16424	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	1285	139
-wcspace: a, deep, procs 4	right	13564		1400	0
-wcspace: b, deep, procs 4	right	14452		1720	0
-wcspace: lgc, deep, procs 4	right	13699		1563	0
-wcspace: lgc, deep, procs 4	crashed	13502	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	989	139
-wcspace: b, deep, procs 4	right	14284		2416	0
-wcspace: a, deep, procs 4	right	14099		1300	0
-wcspace: main, deep, procs 4	right	14158		1243	0
-wcspace: main, deep, procs 4	crashed	19212	SIGSEGV in CC < collecting < pinned < pinned	1400	139
-wcspace: a, deep, procs 4	crashed	14312	SIGSEGV in localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList.part.0	1435	139
-wcspace: b, deep, procs 4	right	14187		1642	0
-wcspace: lgc, deep, procs 4	crashed	256	SIGSEGV in pinned < segvbtHandler < libc.so.6+0x47dd0 < HM_foreachPublic	11	139
+ccscope: main, procs 4	right	2538		23	0
+ccscope: a, procs 4	right	2551		23	0
+ccscope: b, procs 4	right	2568		26	0
+ccscope: ab, procs 4	right	2548		19	0
+ccscope: main, procs 4	right	2545		22	0
+ccscope: a, procs 4	right	2619		30	0
+ccscope: b, procs 4	right	2538		28	0
+ccscope: ab, procs 4	right	2541		22	0
+ccscope: main, procs 4	right	2539		23	0
+ccscope: a, procs 4	right	2556		19	0
+ccscope: b, procs 4	right	2547		23	0
+ccscope: ab, procs 4	right	2601		23	0
+ccscope: main, procs 4	right	2535		23	0
+ccscope: a, procs 4	right	2553		27	0
+ccscope: b, procs 4	right	2548		28	0
+ccscope: ab, procs 4	right	2556		22	0
+ccscope: main, procs 4	right	2556		24	0
+ccscope: a, procs 4	right	2544		22	0
+ccscope: b, procs 4	right	2548		23	0
+ccscope: ab, procs 4	right	2536		25	0
+ccscope: main, procs 4	right	2541		24	0
+ccscope: a, procs 4	right	2558		24	0
+ccscope: b, procs 4	right	2561		26	0
+ccscope: ab, procs 4	right	2530		24	0
+ccscope: main, procs 4	right	2569		22	0
+ccscope: a, procs 4	right	2567		23	0
+ccscope: b, procs 4	right	2560		23	0
+ccscope: ab, procs 4	right	2545		24	0
+ccscope: main, procs 4	right	2540		22	0
+ccscope: a, procs 4	right	2549		29	0
+ccscope: b, procs 4	crashed	2764	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	20	139
+ccscope: ab, procs 4	right	2551		25	0
+ccscope: main, procs 4	right	2558		25	0
+ccscope: a, procs 4	right	2582		25	0
+ccscope: b, procs 4	right	2546		22	0
+ccscope: ab, procs 4	right	2534		21	0
+ccscope: main, procs 4	right	2552		29	0
+ccscope: a, procs 4	right	2542		30	0
+ccscope: b, procs 4	right	2544		23	0
+ccscope: ab, procs 4	right	2544		24	0
+ccscope: main, procs 4	right	2552		26	0
+ccscope: a, procs 4	right	2550		23	0
+ccscope: b, procs 4	right	2547		22	0
+ccscope: ab, procs 4	right	2551		20	0
+ccscope: main, procs 4	right	2545		21	0
+ccscope: a, procs 4	right	2541		23	0
+ccscope: b, procs 4	right	2535		24	0
+ccscope: ab, procs 4	right	2537		24	0
+ccscope: main, procs 4	right	2535		26	0
+ccscope: a, procs 4	right	2530		21	0
+ccscope: b, procs 4	right	2539		22	0
+ccscope: ab, procs 4	right	2560		28	0
+ccscope: main, procs 4	right	2533		20	0
+ccscope: a, procs 4	right	2529		27	0
+ccscope: b, procs 4	right	2550		23	0
+ccscope: ab, procs 4	right	2535		22	0
+ccscope: main, procs 4	right	2583		20	0
+ccscope: a, procs 4	right	2541		24	0
+ccscope: b, procs 4	right	2533		23	0
+ccscope: ab, procs 4	right	2534		22	0
+ccscope: main, procs 4	right	2541		29	0
+ccscope: a, procs 4	right	2533		22	0
+ccscope: b, procs 4	crashed	1488	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	19	139
+ccscope: ab, procs 4	right	2534		21	0
+ccscope: main, procs 4	right	2528		23	0
+ccscope: a, procs 4	right	2538		27	0
+ccscope: b, procs 4	right	2540		23	0
+ccscope: ab, procs 4	right	2544		26	0
+ccscope: main, procs 4	right	2537		22	0
+ccscope: a, procs 4	right	2539		23	0
+ccscope: b, procs 4	right	2531		25	0
+ccscope: ab, procs 4	right	2546		26	0
+ccscope: main, procs 4	crashed	841	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	18	139
+ccscope: a, procs 4	right	2535		25	0
+ccscope: b, procs 4	right	2526		22	0
+ccscope: ab, procs 4	right	2541		26	0
+ccscope: main, procs 4	right	2555		24	0
+ccscope: a, procs 4	right	2543		25	0
+ccscope: b, procs 4	right	2580		33	0
+ccscope: ab, procs 4	right	2620		30	0
+wcspace: main, deep, procs 4	crashed	16078	SIGSEGV in CC < collecting < segvbtHandler < libc.so.6+0x47dd0	2082	139
+wcspace: a, deep, procs 4	right	10745		1199	0
+wcspace: b, deep, procs 4	right	11109		2643	0
+wcspace: lgc, deep, procs 4	crashed	4415	SIGSEGV in tryUnpinOrKeepPinned < HM_foreachPrivate < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	583	139
+wcspace: lgc, deep, procs 4	crashed	7607	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	1191	139
+wcspace: b, deep, procs 4	right	10481		1032	0
+wcspace: a, deep, procs 4	right	10943		1497	0
+wcspace: main, deep, procs 4	right	10760		905	0
+wcspace: main, deep, procs 4	right	10971		1072	0
+wcspace: a, deep, procs 4	right	10911		1133	0
+wcspace: b, deep, procs 4	right	10897		1790	0
+wcspace: lgc, deep, procs 4	crashed	10902	SIGSEGV in pinned < segvbtHandler < libc.so.6+0x47dd0 < HM_foreachPublic	1619	139
+wcspace: lgc, deep, procs 4	crashed	15408	SIGSEGV in 3: < 3: < 3: < 3:	1709	139
+wcspace: b, deep, procs 4	crashed	6755	SIGSEGV in tryUnpinOrKeepPinned < HM_foreachPrivate < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	1059	139
+wcspace: a, deep, procs 4	right	11519		1547	0
+wcspace: main, deep, procs 4	right	10596		1133	0
+wcspace: main, deep, procs 4	right	11205		1020	0
+wcspace: a, deep, procs 4	right	10808		2265	0
+wcspace: b, deep, procs 4	crashed	1813	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < allocateSmallSequence	281	139
+wcspace: lgc, deep, procs 4	right	10861		1898	0

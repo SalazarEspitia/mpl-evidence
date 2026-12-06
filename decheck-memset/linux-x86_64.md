@@ -1,6 +1,6 @@
 ### The debug runtime's synch-depths table without a memset (upstream PR 245): before and after the merge, and main
 
-Platform: `linux-x86_64` (Linux 7.0.0-1018-aws x86_64, 4 cores), 2026-12-05 15:04 UTC, 19 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-06 03:40 UTC, 15 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Platform: `linux-x86_64` (Linux 7.0.0-1018-aws x86_64, 4 cores), 2026-12-05 15:0
 
 Expectations (manifest.sh, guard): 3 of 3 rows match.
 
-- before: peak memory per run (MB): 1116, 1104, 1049.
+- before: peak memory per run (MB): 1026, 1006, 1173.
 - after: peak memory per run (MB): 3, 3, 3.
 - main: peak memory per run (MB): 3, 3, 3.
 - `trivial a b` compiled with `-debug-runtime true`, run at `@mpl procs 2`, 3 runs per side, under a 1000 MB cap on the process tree (sampled every 0.05 s). Right: exit 0 and the arguments printed.
@@ -20,5 +20,5 @@ Builds:
 - `up-f1d7`: `upstream main f1d78f463 (PR 248's merge; before PR 245)` (up:f1d78f463634d9fe9b0f11e43688e2ed31ccb24e), tree 6a89bec6a, built by common/build.sh (fresh)
 - `up-f541`: `upstream main f541b82d5 (PR 245's merge; before PR 251)` (up:f541b82d53a2cd498288fcbd0f30a18d6acf3bc5), tree 2af54e920, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 1116; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 1173; each run's in runs.tsv.
 

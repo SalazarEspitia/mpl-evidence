@@ -1,21 +1,21 @@
 ### HM_HH_freeAllDependants always retires (issue 229): upstream main against fork PR 18
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-05 15:27 UTC, 426 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-06 03:42 UTC, 369 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| deps N=200000 R=1, rel, procs 4, main | 2 right of 2 | 0.02 s | right (macOS: every configuration) | yes |
-| deps N=200000 R=1, rel, procs 4, fix | 2 right of 2 | 0.02 s | right, the same sum as main | yes |
-| deps N=200000 R=4, rel, procs 4, main | 2 right of 2 | 0.04 s | right (macOS: every configuration) | yes |
-| deps N=200000 R=4, rel, procs 4, fix | 2 right of 2 | 0.04 s | right, the same sum as main | yes |
-| deps N=200000 R=16, rel, procs 4, main | 2 right of 2 | 0.12 s | right (macOS: every configuration) | yes |
-| deps N=200000 R=16, rel, procs 4, fix | 2 right of 2 | 0.12 s | right, the same sum as main | yes |
-| deps N=200000 R=4, rel, procs 1, main | 2 right of 2 | 0.05 s | right (macOS: every configuration) | yes |
-| deps N=200000 R=4, rel, procs 1, fix | 2 right of 2 | 0.05 s | right, the same sum as main | yes |
-| deps N=50000 R=2, dbg, procs 1, main | 2 right of 2 | 0.34 s | right (macOS: every configuration) | yes |
-| deps N=50000 R=2, dbg, procs 1, fix | 2 right of 2 | 0.29 s | right, the same sum as main | yes |
-| deps N=50000 R=2, dbg, procs 4, main | 2 right of 2 | 0.33 s | right (macOS: every configuration) | yes |
-| deps N=50000 R=2, dbg, procs 4, fix | 2 right of 2 | 0.32 s | right, the same sum as main | yes |
+| deps N=200000 R=1, rel, procs 4, main | 2 right of 2 | 0.01 s | right (macOS: every configuration) | yes |
+| deps N=200000 R=1, rel, procs 4, fix | 2 right of 2 | 0.01 s | right, the same sum as main | yes |
+| deps N=200000 R=4, rel, procs 4, main | 2 right of 2 | 0.03 s | right (macOS: every configuration) | yes |
+| deps N=200000 R=4, rel, procs 4, fix | 2 right of 2 | 0.03 s | right, the same sum as main | yes |
+| deps N=200000 R=16, rel, procs 4, main | 2 right of 2 | 0.07 s | right (macOS: every configuration) | yes |
+| deps N=200000 R=16, rel, procs 4, fix | 2 right of 2 | 0.07 s | right, the same sum as main | yes |
+| deps N=200000 R=4, rel, procs 1, main | 2 right of 2 | 0.04 s | right (macOS: every configuration) | yes |
+| deps N=200000 R=4, rel, procs 1, fix | 2 right of 2 | 0.04 s | right, the same sum as main | yes |
+| deps N=50000 R=2, dbg, procs 1, main | 2 right of 2 | 0.15 s | right (macOS: every configuration) | yes |
+| deps N=50000 R=2, dbg, procs 1, fix | 2 right of 2 | 0.15 s | right, the same sum as main | yes |
+| deps N=50000 R=2, dbg, procs 4, main | 2 right of 2 | 0.09 s | right (macOS: every configuration) | yes |
+| deps N=50000 R=2, dbg, procs 4, fix | 2 right of 2 | 0.09 s | right, the same sum as main | yes |
 | examples, main | 52 right of 52 | 0.01 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
 | examples, fix | 52 right of 52 | 0.01 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
 | examples, main against the fix, run by run | identical, run by run (52 runs) | - | identical | yes |
@@ -29,5 +29,5 @@ Builds:
 - `main`: `upstream main 5677a3830` (up:5677a3830ffc7fd3ce7cf99750b6a89940fee150), tree dcc9ff2ce, built by common/build.sh (fresh)
 - `rd`: `hh-retire-dependants (fork PR 18)` (fork:e93f529c8e1b0e461367a725d76c2c68799bdba7), tree 274381e1e, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 25; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 20; each run's in runs.tsv.
 

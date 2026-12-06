@@ -1,19 +1,19 @@
 ### restrictAllocInBlock and big static transfers: upstream main against fork PR 21
 
-Platform: `linux-x86_64` (Linux 7.0.0-1018-aws x86_64, 4 cores), 2026-12-05 15:01 UTC, 27 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-06 03:30 UTC, 27 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| shift 24191 bits, main | 1 right of 1 | 0.00 s | compiles and prints 24191 | yes |
-| shift 24191 bits, fix | 1 right of 1 | 0.00 s | compiles and prints 24191 | yes |
+| shift 24191 bits, main | 1 right of 1 | 0.01 s | compiles and prints 24191 | yes |
+| shift 24191 bits, fix | 1 right of 1 | 0.01 s | compiles and prints 24191 | yes |
 | shift 24192 bits, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: LimitCheck.restrictAllocInBlock: groups empty (Linux and macOS) | yes |
-| shift 24192 bits, fix | 1 right of 1 | 0.00 s | compiles and prints 24192 | yes |
+| shift 24192 bits, fix | 1 right of 1 | 0.01 s | compiles and prints 24192 | yes |
 | shift 24223 bits, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: LimitCheck.restrictAllocInBlock: groups empty (Linux and macOS) | yes |
-| shift 24223 bits, fix | 1 right of 1 | 0.00 s | compiles and prints 24223 | yes |
+| shift 24223 bits, fix | 1 right of 1 | 0.01 s | compiles and prints 24223 | yes |
 | shift 25600 bits, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: LimitCheck.restrictAllocInBlock: groups empty (Linux and macOS) | yes |
-| shift 25600 bits, fix | 1 right of 1 | 0.00 s | compiles and prints 25600 | yes |
+| shift 25600 bits, fix | 1 right of 1 | 0.01 s | compiles and prints 25600 | yes |
 | regression test int-inf.const-shift, main | 0 right of 1; 1 crashed (compile fails: restrictAllocInBlock: groups empty) | - | compile fails: groups empty | yes |
-| regression test int-inf.const-shift, fix | 1 right of 1 | 0.00 s | compiles and prints its .ok (24223) | yes |
+| regression test int-inf.const-shift, fix | 1 right of 1 | 0.01 s | compiles and prints its .ok (24223) | yes |
 
 Expectations (manifest.sh, finding): 10 of 10 rows match.
 
