@@ -13,7 +13,7 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
-PARTS=${PARTS:-fixseq fixdbg}   # TEMPORARY (branch tmp-f5s-fixes): the two prototypes against upstream main
+PARTS=${PARTS:-fixseq}   # TEMPORARY (branch tmp-seqcc-v2b): two versions of the collection-policy fix against upstream main
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
 RUNS=${RUNS:-3}; RUNS4=${RUNS4:-9}; SRUNS=${SRUNS:-2}
 # The debug runtime checks the promotion stack's answer at every heartbeat by walking the whole stack
@@ -188,18 +188,23 @@ fi
 #   fixdbg  dbgfix = probe-debug-promo-walk (e460b0045): the debug runtime's stack walks on a budget. deep.sml by
 #           depth at the default heartbeat on ad12 and dbgfix; and the folder's own debug rows at the default
 #           heartbeat on fork PR 5 (f5ad) and on fork PR 5 with the prototype (f5ad-dbgfix).
+# TEMPORARY (branch tmp-seqcc-v2b). fixseq: two versions of the collection-policy fix against upstream main
+# ad125186b (ad12), interleaved: seq2 = fork branch probe-seq-cc-v2 (47fcbd086: a leaf is late when it has grown
+# as large as what the CCs still in progress were handed, and then the thread waits for its CC); seqb = fork branch
+# probe-seq-cc-b (791ff6086: in sequential code the thread always waits for its CC).
 if part fixseq; then
-  FRUNS=${FRUNS:-40}; FLONG=${FLONG:-20}
-  SEQFIX=$(ev_mpl seqfix) || exit 1
-  for b in ad12 seqfix; do
-    case $b in ad12) m=$AD12 ;; seqfix) m=$SEQFIX ;; esac
+  FRUNS=${FRUNS:-40}; FLONG=${FLONG:-20}; FB="ad12 seq2 seqb"
+  SEQ2=$(ev_mpl seq2) || exit 1; SEQB=$(ev_mpl seqb) || exit 1
+  for b in $FB; do
+    case $b in ad12) m=$AD12 ;; seq2) m=$SEQ2 ;; seqb) m=$SEQB ;; esac
     ev_compile "$m" "late-stats.$b" "$HERE/top-ref-late-stats.mlb" -default-type int64 || exit 1
     ev_compile "$m" "late.$b" "$HERE/top-ref-late.mlb" || exit 1
+    [ "$b" = ad12 ] && continue
+    ev_compile "$m" "stress.$b" "$HERE/stress.mlb" -default-type int64 || exit 1
+    ev_compile "$m" "stress.${b}dbg" "$HERE/stress.mlb" -default-type int64 -debug-runtime true || exit 1
   done
-  ev_compile "$SEQFIX" stress.seqfix "$HERE/stress.mlb" -default-type int64 || exit 1
-  ev_compile "$SEQFIX" stress.seqfixdbg "$HERE/stress.mlb" -default-type int64 -debug-runtime true || exit 1
   for i in $(seq 1 "$FRUNS"); do
-    for b in ad12 seqfix; do
+    for b in $FB; do
       S=$EV_O/bin/late-stats.$b
       urun "fixseq: $b, procs 4, 4 CPUs"           '^5050$' 300 0 "$S" @mpl procs 4 -- 100000
       urun "fixseq: $b, procs 4, 2 CPUs (taskset)" '^5050$' 300 0 taskset -c "$TWO" "$S" @mpl procs 4 -- 100000
@@ -209,33 +214,41 @@ if part fixseq; then
     done
   done
   for i in $(seq 1 "$FLONG"); do
-    for b in ad12 seqfix; do
+    for b in $FB; do
       S=$EV_O/bin/late-stats.$b; P=$EV_O/bin/late.$b
       urun "fixseq: $b, long, procs 4, 4 CPUs"           '^5050$' 300 0 "$S" @mpl procs 4 -- 1000000
       urun "fixseq: $b, long, procs 4, 2 CPUs (taskset)" '^5050$' 300 0 taskset -c "$TWO" "$S" @mpl procs 4 -- 1000000
+      urun "fixseq: $b, long, procs 8, 4 CPUs"           '^5050$' 300 0 "$S" @mpl procs 8 -- 1000000
       urun "fixseq: $b, long, procs 4, two busy loops"   '^5050$' 300 2 "$S" @mpl procs 4 -- 1000000
       urun "fixseq: $b, plain program, long, procs 4, 4 CPUs"           '^5050$' 300 0 "$P" @mpl procs 4 -- 1000000
       urun "fixseq: $b, plain program, long, procs 4, 2 CPUs (taskset)" '^5050$' 300 0 taskset -c "$TWO" "$P" @mpl procs 4 -- 1000000
+      [ "$i" -le 5 ] && urun "fixseq: $b, long, procs 1" '^5050$' 300 0 "$S" @mpl procs 1 -- 1000000
     done
   done
-  for l in "procs 1" "procs 4, 4 CPUs" "procs 4, 2 CPUs (taskset)" "procs 8, 4 CPUs" "procs 4, two busy loops" "long, procs 4, 4 CPUs" \
-           "long, procs 4, 2 CPUs (taskset)" "long, procs 4, two busy loops" "plain program, long, procs 4, 4 CPUs" "plain program, long, procs 4, 2 CPUs (taskset)"; do
-    for b in ad12 seqfix; do ev_row_text "fixseq: $b, $l" "$(usum "fixseq: $b, $l")" "-"; done
+  for l in "procs 1" "procs 4, 4 CPUs" "procs 4, 2 CPUs (taskset)" "procs 8, 4 CPUs" "procs 4, two busy loops" "long, procs 1" "long, procs 4, 4 CPUs" \
+           "long, procs 4, 2 CPUs (taskset)" "long, procs 8, 4 CPUs" "long, procs 4, two busy loops" "plain program, long, procs 4, 4 CPUs" "plain program, long, procs 4, 2 CPUs (taskset)"; do
+    for b in $FB; do ev_row_text "fixseq: $b, $l" "$(usum "fixseq: $b, $l")" "-"; done
   done
   ok_300="^$(cat "$HERE/ref-300.txt")\$"; ok_200="^$(cat "$HERE/ref-200.txt")\$"
   for i in 1 2 3; do
-    urun "fixseq: stress 300 rounds, seqfix, procs 1" "$ok_300" 300 0 "$EV_O/bin/stress.seqfix" @mpl procs 1 -- 300
-    urun "fixseq: stress 300 rounds, seqfix, procs 4" "$ok_300" 300 0 "$EV_O/bin/stress.seqfix" @mpl procs 4 -- 300
-    urun "fixseq: stress 300 rounds, seqfix, procs 4, two busy loops" "$ok_300" 300 2 "$EV_O/bin/stress.seqfix" @mpl procs 4 -- 300
-    urun "fixseq: stress 300 rounds, seqfix, procs 4, 2 CPUs (taskset)" "$ok_300" 300 0 taskset -c "$TWO" "$EV_O/bin/stress.seqfix" @mpl procs 4 -- 300
+    for b in seq2 seqb; do
+      urun "fixseq: stress 300 rounds, $b, procs 1" "$ok_300" 300 0 "$EV_O/bin/stress.$b" @mpl procs 1 -- 300
+      urun "fixseq: stress 300 rounds, $b, procs 4" "$ok_300" 300 0 "$EV_O/bin/stress.$b" @mpl procs 4 -- 300
+      urun "fixseq: stress 300 rounds, $b, procs 4, two busy loops" "$ok_300" 300 2 "$EV_O/bin/stress.$b" @mpl procs 4 -- 300
+      urun "fixseq: stress 300 rounds, $b, procs 4, 2 CPUs (taskset)" "$ok_300" 300 0 taskset -c "$TWO" "$EV_O/bin/stress.$b" @mpl procs 4 -- 300
+    done
   done
-  urun "fixseq: stress 200 rounds, seqfix, debug runtime, heartbeat-us 50000, procs 2" "$ok_200" 300 0 "$EV_O/bin/stress.seqfixdbg" @mpl procs 2 heartbeat-us 50000 -- 200
-  urun "fixseq: stress 200 rounds, seqfix, debug runtime, heartbeat-us 50000, procs 4, two busy loops" "$ok_200" 300 2 "$EV_O/bin/stress.seqfixdbg" @mpl procs 4 heartbeat-us 50000 -- 200
-  for l in "stress 300 rounds, seqfix, procs 1" "stress 300 rounds, seqfix, procs 4" "stress 300 rounds, seqfix, procs 4, two busy loops" "stress 300 rounds, seqfix, procs 4, 2 CPUs (taskset)" \
-           "stress 200 rounds, seqfix, debug runtime, heartbeat-us 50000, procs 2" "stress 200 rounds, seqfix, debug runtime, heartbeat-us 50000, procs 4, two busy loops"; do
-    ev_row_text "fixseq: $l" "$(usum "fixseq: $l")" "-"
+  for b in seq2 seqb; do
+    urun "fixseq: stress 200 rounds, $b, debug runtime, heartbeat-us 50000, procs 2" "$ok_200" 300 0 "$EV_O/bin/stress.${b}dbg" @mpl procs 2 heartbeat-us 50000 -- 200
+    urun "fixseq: stress 200 rounds, $b, debug runtime, heartbeat-us 50000, procs 4, two busy loops" "$ok_200" 300 2 "$EV_O/bin/stress.${b}dbg" @mpl procs 4 heartbeat-us 50000 -- 200
   done
-  ev_note "TEMPORARY (branch tmp-f5s-fixes): fixseq: ad12 = upstream main ad125186b; seqfix = fork branch probe-seq-cc-late (a9a480bbe) on it. top-ref-late with MPL.GC's counters (-default-type int64), $FRUNS runs per setting and build for 100,000 updates (10 at procs 1) and $FLONG for 1,000,000 ('long'); 'plain program' is top-ref-late without the counters, compiled with no option. The stress rows are the folder's stress test on seqfix: right means the same as MLton's output (ref-300.txt, ref-200.txt) with exit status 0, so no assertion in the debug rows."
+  for b in seq2 seqb; do
+    for l in "stress 300 rounds, $b, procs 1" "stress 300 rounds, $b, procs 4" "stress 300 rounds, $b, procs 4, two busy loops" "stress 300 rounds, $b, procs 4, 2 CPUs (taskset)" \
+             "stress 200 rounds, $b, debug runtime, heartbeat-us 50000, procs 2" "stress 200 rounds, $b, debug runtime, heartbeat-us 50000, procs 4, two busy loops"; do
+      ev_row_text "fixseq: $l" "$(usum "fixseq: $l")" "-"
+    done
+  done
+  ev_note "TEMPORARY (branch tmp-seqcc-v2b): fixseq: ad12 = upstream main ad125186b; seq2 = fork branch probe-seq-cc-v2 (47fcbd086), seqb = fork branch probe-seq-cc-b (791ff6086), both on it. top-ref-late with MPL.GC's counters (-default-type int64), $FRUNS runs per setting and build for 100,000 updates (10 at procs 1) and $FLONG for 1,000,000 ('long'; 5 at procs 1); 'plain program' is top-ref-late without the counters, compiled with no option. The stress rows are the folder's stress test on seq2 and seqb: right means the same as MLton's output (ref-300.txt, ref-200.txt) with exit status 0, so no assertion in the debug rows."
 fi
 if part fixdbg; then
   DBGFIX=$(ev_mpl dbgfix) || exit 1; F5AD=$(ev_mpl f5ad) || exit 1; F5ADD=$(ev_mpl f5ad-dbgfix) || exit 1
