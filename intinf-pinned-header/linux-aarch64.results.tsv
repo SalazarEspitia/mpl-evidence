@@ -1,12 +1,12 @@
 intinf-pinned-header	pin, debug runtime, before, procs 1	linux-aarch64	0 right of 5; 5 crashed (SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed. x5)	-	toBignum's assertion fails (Linux: the pin bits)	yes
-intinf-pinned-header	markpr, debug runtime, before, procs 1	linux-aarch64	5 right of 5	1.01 s	right (Linux)	-
+intinf-pinned-header	markpr, debug runtime, before, procs 1	linux-aarch64	5 right of 5	1.59 s	right (Linux)	-
 intinf-pinned-header	pin, debug runtime, before, procs 4	linux-aarch64	5 right of 5	0.01 s	right on Linux at procs 4; macOS: the assertion (5 of 5)	-
 intinf-pinned-header	markpr, debug runtime, before, procs 4	linux-aarch64	0 right of 5; 5 crashed (SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed. x5)	-	toBignum's assertion fails (Linux: 3 of 3 at procs 4; the mark bit)	yes
 intinf-pinned-header	pin, debug runtime, after, procs 1	linux-aarch64	5 right of 5	0.01 s	right: prints 2^100 + 2	yes
-intinf-pinned-header	markpr, debug runtime, after, procs 1	linux-aarch64	5 right of 5	1.01 s	right: prints 0	yes
+intinf-pinned-header	markpr, debug runtime, after, procs 1	linux-aarch64	5 right of 5	1.60 s	right: prints 0	yes
 intinf-pinned-header	pin, debug runtime, after, procs 4	linux-aarch64	5 right of 5	0.01 s	right: prints 2^100 + 2	yes
-intinf-pinned-header	markpr, debug runtime, after, procs 4	linux-aarch64	5 right of 5	0.40 s	right: prints 0	yes
+intinf-pinned-header	markpr, debug runtime, after, procs 4	linux-aarch64	5 right of 5	0.57 s	right: prints 0	yes
 intinf-pinned-header	pin, debug runtime, main, procs 1	linux-aarch64	5 right of 5	0.01 s	right: prints 2^100 + 2	yes
-intinf-pinned-header	markpr, debug runtime, main, procs 1	linux-aarch64	5 right of 5	0.91 s	right: prints 0	yes
+intinf-pinned-header	markpr, debug runtime, main, procs 1	linux-aarch64	5 right of 5	1.35 s	right: prints 0	yes
 intinf-pinned-header	pin, debug runtime, main, procs 4	linux-aarch64	5 right of 5	0.01 s	right: prints 2^100 + 2	yes
-intinf-pinned-header	markpr, debug runtime, main, procs 4	linux-aarch64	5 right of 5	0.39 s	right: prints 0	yes
+intinf-pinned-header	markpr, debug runtime, main, procs 4	linux-aarch64	5 right of 5	0.53 s	right: prints 0	yes

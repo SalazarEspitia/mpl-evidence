@@ -1,37 +1,37 @@
-realref, ad12	crashed	5642	compile fails: 1 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1008	1
-realref32, ad12	crashed	3759	compile fails: 1 error(s); first: error: operand type ‘Real32 *’ {aka ‘float *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1008	1
-real-ref-cas, ad12	crashed	4048	compile fails: 14 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1009	1
-realrefpar, ad12	crashed	4145	compile fails: 2 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1010	1
+realref, ad12	crashed	4647	compile fails: 1 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1008	1
+realref32, ad12	crashed	3968	compile fails: 1 error(s); first: error: operand type ‘Real32 *’ {aka ‘float *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1008	1
+real-ref-cas, ad12	crashed	4100	compile fails: 14 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1009	1
+realrefpar, ad12	crashed	4218	compile fails: 2 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’	1010	1
 realcas, ad12	right	5		3	0
-realcas, ad12	right	6		3	0
-realcas, ad12	right	7		3	0
-realref, rr	right	6		3	0
+realcas, ad12	right	4		3	0
+realcas, ad12	right	5		3	0
+realref, rr	right	4		3	0
+realref, rr	right	4		3	0
 realref, rr	right	5		3	0
-realref, rr	right	6		3	0
 realref32, rr	right	5		3	0
-realref32, rr	right	6		3	0
+realref32, rr	right	4		3	0
 realref32, rr	right	5		3	0
 real-ref-cas, rr	right	5		3	0
-real-ref-cas, rr	right	6		3	0
-real-ref-cas, rr	right	7		3	0
-realrefpar, rr	right	7		3	0
+real-ref-cas, rr	right	5		3	0
+real-ref-cas, rr	right	5		3	0
 realrefpar, rr	right	5		3	0
+realrefpar, rr	right	4		3	0
 realrefpar, rr	right	5		3	0
 realcas, rr	right	5		3	0
-realcas, rr	right	6		3	0
-realcas, rr	right	6		3	0
+realcas, rr	right	4		3	0
+realcas, rr	right	4		3	0
+realref, rr47	right	4		3	0
 realref, rr47	right	5		3	0
-realref, rr47	right	6		3	0
-realref, rr47	right	6		3	0
-realref32, rr47	right	5		3	0
-realref32, rr47	right	5		3	0
-realref32, rr47	right	5		3	0
+realref, rr47	right	5		3	0
+realref32, rr47	right	4		3	0
+realref32, rr47	right	4		3	0
+realref32, rr47	right	4		3	0
+real-ref-cas, rr47	right	4		3	0
 real-ref-cas, rr47	right	5		3	0
-real-ref-cas, rr47	right	6		3	0
-real-ref-cas, rr47	right	5		3	0
+real-ref-cas, rr47	right	4		3	0
+realrefpar, rr47	right	4		3	0
+realrefpar, rr47	right	4		3	0
 realrefpar, rr47	right	5		3	0
-realrefpar, rr47	right	5		3	0
-realrefpar, rr47	right	7		3	0
-realcas, rr47	right	6		3	0
+realcas, rr47	right	4		3	0
+realcas, rr47	right	4		3	0
 realcas, rr47	right	5		3	0
-realcas, rr47	right	7		3	0

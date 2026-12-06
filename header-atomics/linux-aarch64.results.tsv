@@ -1,21 +1,21 @@
-header-atomics	group A, release: main, procs 2	linux-aarch64	5 right of 5	12.69 s	fails some runs (287's window)	no (soft): bad>=1
-header-atomics	group A, release: hdr, procs 2	linux-aarch64	5 right of 5	13.25 s	fails some runs, as main (the branch doesn't touch the window)	no (soft): bad>=1
-header-atomics	group A, release: hdr52, procs 2	linux-aarch64	5 right of 5	13.35 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
-header-atomics	group A, release: hdr52nts, procs 2	linux-aarch64	5 right of 5	13.37 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
-header-atomics	group A, release: main, procs 4	linux-aarch64	0 right of 5; 5 crashed (SIGSEGV in make_entangled, SIGBUS, SIGBUS in forwardHHObjptr, SIGSEGV in isObjptrInToSpace, SIGSEGV in Chunk_7)	-	fails some runs (287's window)	yes
-header-atomics	group A, release: hdr, procs 4	linux-aarch64	0 right of 5; 2 crashed (exit 1, SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0); 3 wrong	-	fails some runs, as main (the branch doesn't touch the window)	yes
-header-atomics	group A, release: hdr52, procs 4	linux-aarch64	5 right of 5	13.20 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
-header-atomics	group A, release: hdr52nts, procs 4	linux-aarch64	5 right of 5	13.18 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
-header-atomics	group A, release: main, procs 8	linux-aarch64	0 right of 5; 5 crashed (SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 x4, SIGSEGV in make_entangled)	-	fails some runs (287's window)	yes
-header-atomics	group A, release: hdr, procs 8	linux-aarch64	0 right of 5; 5 crashed (SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 x5)	-	fails some runs, as main (the branch doesn't touch the window)	yes
-header-atomics	group A, release: hdr52, procs 8	linux-aarch64	5 right of 5	14.09 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
-header-atomics	group A, release: hdr52nts, procs 8	linux-aarch64	5 right of 5	13.91 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
-header-atomics	control (r in the parent's heap): main, procs 4	linux-aarch64	2 right of 2	14.42 s	right	yes
-header-atomics	control (r in the parent's heap): hdr, procs 4	linux-aarch64	2 right of 2	15.31 s	right	yes
-header-atomics	control (r in the parent's heap): hdr52, procs 4	linux-aarch64	2 right of 2	15.21 s	right	yes
-header-atomics	control (r in the parent's heap): main, procs 8	linux-aarch64	2 right of 2	15.36 s	right	yes
-header-atomics	control (r in the parent's heap): hdr, procs 8	linux-aarch64	2 right of 2	16.01 s	right	yes
-header-atomics	control (r in the parent's heap): hdr52, procs 8	linux-aarch64	2 right of 2	16.22 s	right	yes
-header-atomics	group A, debug runtime: main, procs 2	linux-aarch64	2 right of 2	11.48 s	stops at an assertion in some runs	-
-header-atomics	group A, debug runtime: hdr, procs 2	linux-aarch64	1 right of 2; 1 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed.)	11.57 s	stops at an assertion in some runs	-
-header-atomics	group A, debug runtime: hdr52, procs 2	linux-aarch64	2 right of 2	11.88 s	right (x86-64: a wrong run, as in release)	yes
+header-atomics	group A, release: main, procs 2	linux-aarch64	5 right of 5	14.33 s	fails some runs (287's window)	no (soft): bad>=1
+header-atomics	group A, release: hdr, procs 2	linux-aarch64	4 right of 5; 1 crashed (SIGBUS in forwardHHObjptr)	15.80 s	fails some runs, as main (the branch doesn't touch the window)	yes
+header-atomics	group A, release: hdr52, procs 2	linux-aarch64	5 right of 5	15.18 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
+header-atomics	group A, release: hdr52nts, procs 2	linux-aarch64	5 right of 5	15.68 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
+header-atomics	group A, release: main, procs 4	linux-aarch64	0 right of 5; 4 crashed (SIGSEGV in make_entangled, SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0, SIGSEGV in pinObjectInfo, SIGSEGV); 1 wrong	-	fails some runs (287's window)	yes
+header-atomics	group A, release: hdr, procs 4	linux-aarch64	2 right of 5; 2 crashed (SIGBUS, SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0); 1 wrong	16.31 s	fails some runs, as main (the branch doesn't touch the window)	yes
+header-atomics	group A, release: hdr52, procs 4	linux-aarch64	5 right of 5	15.68 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
+header-atomics	group A, release: hdr52nts, procs 4	linux-aarch64	5 right of 5	16.05 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
+header-atomics	group A, release: main, procs 8	linux-aarch64	0 right of 5; 5 crashed (SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 x3, exit 1 x2)	-	fails some runs (287's window)	yes
+header-atomics	group A, release: hdr, procs 8	linux-aarch64	0 right of 5; 5 crashed (exit 1 x2, SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 x2, SIGSEGV in isObjptrInToSpace)	-	fails some runs, as main (the branch doesn't touch the window)	yes
+header-atomics	group A, release: hdr52, procs 8	linux-aarch64	5 right of 5	16.47 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
+header-atomics	group A, release: hdr52nts, procs 8	linux-aarch64	5 right of 5	16.36 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
+header-atomics	control (r in the parent's heap): main, procs 4	linux-aarch64	2 right of 2	21.93 s	right	yes
+header-atomics	control (r in the parent's heap): hdr, procs 4	linux-aarch64	2 right of 2	22.08 s	right	yes
+header-atomics	control (r in the parent's heap): hdr52, procs 4	linux-aarch64	2 right of 2	22.39 s	right	yes
+header-atomics	control (r in the parent's heap): main, procs 8	linux-aarch64	2 right of 2	22.06 s	right	yes
+header-atomics	control (r in the parent's heap): hdr, procs 8	linux-aarch64	2 right of 2	23.24 s	right	yes
+header-atomics	control (r in the parent's heap): hdr52, procs 8	linux-aarch64	2 right of 2	23.35 s	right	yes
+header-atomics	group A, debug runtime: main, procs 2	linux-aarch64	2 right of 2	17.68 s	stops at an assertion in some runs	-
+header-atomics	group A, debug runtime: hdr, procs 2	linux-aarch64	2 right of 2	18.50 s	stops at an assertion in some runs	-
+header-atomics	group A, debug runtime: hdr52, procs 2	linux-aarch64	2 right of 2	18.13 s	right (x86-64: a wrong run, as in release)	yes

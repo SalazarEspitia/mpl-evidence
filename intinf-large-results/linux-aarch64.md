@@ -1,11 +1,11 @@
 ### IntInf results larger than a block (upstream PR 247, issue 126): before and after the merge, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 14:57 UTC, 171 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-06 03:47 UTC, 183 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | intinf-store, before, procs 1 | 0 right of 3; 3 crashed (SIGSEGV in Assignable_writeBarrier x3) | - | crashes (macOS: bus error, 0 of 3; Linux: segfault) | yes |
-| intinf-par, before, procs 4 | 0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x3) | - | crashes (macOS: bus error, 0 of 3; Linux: segfault) | yes |
+| intinf-par, before, procs 4 | 0 right of 3; 3 crashed (SIGSEGV x2, SIGSEGV in forwardHHObjptr) | - | crashes (macOS: bus error, 0 of 3; Linux: segfault) | yes |
 | intinf-bitops, before, procs 1 | 3 right of 3 | 0.02 s | right (macOS 3 of 3): it checks that the fix keeps the bitwise operations right (fork PR 3's first version broke them) | - |
 | top-shift, before, procs 1 | 3 right of 3 | 0.01 s | right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation | - |
 | top-shift, before, procs 4 | 3 right of 3 | 0.02 s | right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation | - |
@@ -41,9 +41,9 @@ Peak memory per run (MB, from /usr/bin/time -v): largest 36; each run's in runs.
 intinf-store, before, procs 1 run 1: SIGSEGV, fault address 0x1, frames: Assignable_writeBarrier < Chunk_5 < MLton_threadFunc < MLton_main
 intinf-store, before, procs 1 run 2: SIGSEGV, fault address 0x1, frames: Assignable_writeBarrier < Chunk_5 < MLton_threadFunc < MLton_main
 intinf-store, before, procs 1 run 3: SIGSEGV, fault address 0x1, frames: Assignable_writeBarrier < Chunk_5 < MLton_threadFunc < MLton_main
-intinf-par, before, procs 4 run 1: SIGSEGV, fault address (nil), frames: forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+intinf-par, before, procs 4 run 1: SIGSEGV, fault address (nil), frames: none
 intinf-par, before, procs 4 run 2: SIGSEGV, fault address (nil), frames: forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-intinf-par, before, procs 4 run 3: SIGSEGV, fault address (nil), frames: forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+intinf-par, before, procs 4 run 3: SIGSEGV, fault address (nil), frames: none
 ```
 </details>
 

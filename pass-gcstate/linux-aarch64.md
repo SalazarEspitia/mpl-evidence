@@ -1,30 +1,30 @@
 ### The GC_state passed, not looked up (upstream PRs 263-266, issue 256): before and after the merges, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-05 15:06 UTC, 452 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-06 04:05 UTC, 740 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | parallel lock, before, opt, procs 1 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, before, opt, procs 4 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
-| parallel lock, before, dbg, procs 1 | 2 right of 2 | 0.23 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
-| parallel lock, before, dbg, procs 4 | 2 right of 2 | 0.09 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
+| parallel lock, before, dbg, procs 1 | 2 right of 2 | 0.27 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
+| parallel lock, before, dbg, procs 4 | 2 right of 2 | 0.10 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, before, nodetect, procs 1 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, before, nodetect, procs 4 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, after, opt, procs 1 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, after, opt, procs 4 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
-| parallel lock, after, dbg, procs 1 | 2 right of 2 | 0.22 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
-| parallel lock, after, dbg, procs 4 | 2 right of 2 | 0.08 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
+| parallel lock, after, dbg, procs 1 | 2 right of 2 | 0.26 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
+| parallel lock, after, dbg, procs 4 | 2 right of 2 | 0.10 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, after, nodetect, procs 1 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, after, nodetect, procs 4 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, main, opt, procs 1 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, main, opt, procs 4 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
-| parallel lock, main, dbg, procs 1 | 2 right of 2 | 0.22 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
-| parallel lock, main, dbg, procs 4 | 2 right of 2 | 0.08 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
+| parallel lock, main, dbg, procs 1 | 2 right of 2 | 0.27 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
+| parallel lock, main, dbg, procs 4 | 2 right of 2 | 0.11 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, main, nodetect, procs 1 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
 | parallel lock, main, nodetect, procs 4 | 2 right of 2 | 0.01 s | right (macOS, on ddb5b5c08 and with the four merged: 3 of 3 at procs 1, 4 and 20) | yes |
-| examples, before | 52 right of 52 | 0.00 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
-| examples, after | 52 right of 52 | 0.00 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
-| examples, main | 52 right of 52 | 0.00 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
+| examples, before | 52 right of 52 | 0.01 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
+| examples, after | 52 right of 52 | 0.01 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
+| examples, main | 52 right of 52 | 0.01 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
 | examples, before against after, run by run | identical, run by run (52 runs) | - | identical | yes |
 
 Expectations (manifest.sh, guard): 22 of 22 rows match.
