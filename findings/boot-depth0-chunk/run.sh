@@ -13,7 +13,7 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
-PARTS=${PARTS:-fixseq}   # TEMPORARY (branch tmp-seqcc-v2b): two versions of the collection-policy fix against upstream main
+PARTS=${PARTS:-fixseq bigheap}   # TEMPORARY (branch tmp-seqb-more): version B of the collection-policy fix against upstream main, more runners and a large live heap
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
 RUNS=${RUNS:-3}; RUNS4=${RUNS4:-9}; SRUNS=${SRUNS:-2}
 # The debug runtime checks the promotion stack's answer at every heartbeat by walking the whole stack
@@ -100,7 +100,7 @@ fi
 #          with no option, as someone would try it.
 #   deep   a recursion DEPTH frames deep under the debug runtime (deep.sml), the same number of calls in all at
 #          each depth, at the default heartbeat period and at 5000 microseconds, against the release runtime
-if part seq || part deep || part fixseq || part fixdbg; then
+if part seq || part deep || part fixseq || part fixdbg || part bigheap; then
   AD12=$(ev_mpl ad12) || exit 1
   UT=$EV_O/runs/upstream.tsv; mkdir -p "$EV_O/runs"
   printf 'label\trc\tright\tms\tpeak_mb\tuser_s\tsys_s\tvol_cs\tinvol_cs\tminflt\textra\n' > "$UT"
@@ -188,15 +188,14 @@ fi
 #   fixdbg  dbgfix = probe-debug-promo-walk (e460b0045): the debug runtime's stack walks on a budget. deep.sml by
 #           depth at the default heartbeat on ad12 and dbgfix; and the folder's own debug rows at the default
 #           heartbeat on fork PR 5 (f5ad) and on fork PR 5 with the prototype (f5ad-dbgfix).
-# TEMPORARY (branch tmp-seqcc-v2b). fixseq: two versions of the collection-policy fix against upstream main
-# ad125186b (ad12), interleaved: seq2 = fork branch probe-seq-cc-v2 (47fcbd086: a leaf is late when it has grown
-# as large as what the CCs still in progress were handed, and then the thread waits for its CC); seqb = fork branch
-# probe-seq-cc-b (791ff6086: in sequential code the thread always waits for its CC).
+# TEMPORARY (branch tmp-seqb-more). fixseq: version B of the collection-policy fix against upstream main
+# ad125186b (ad12), interleaved: seqb = fork branch probe-seq-cc-b (791ff6086: in sequential code the thread always
+# waits for its CC).
 if part fixseq; then
-  FRUNS=${FRUNS:-40}; FLONG=${FLONG:-20}; FB="ad12 seq2 seqb"
-  SEQ2=$(ev_mpl seq2) || exit 1; SEQB=$(ev_mpl seqb) || exit 1
+  FRUNS=${FRUNS:-20}; FLONG=${FLONG:-10}; FB="ad12 seqb"
+  SEQB=$(ev_mpl seqb) || exit 1
   for b in $FB; do
-    case $b in ad12) m=$AD12 ;; seq2) m=$SEQ2 ;; seqb) m=$SEQB ;; esac
+    case $b in ad12) m=$AD12 ;; seqb) m=$SEQB ;; esac
     ev_compile "$m" "late-stats.$b" "$HERE/top-ref-late-stats.mlb" -default-type int64 || exit 1
     ev_compile "$m" "late.$b" "$HERE/top-ref-late.mlb" || exit 1
     [ "$b" = ad12 ] && continue
@@ -231,24 +230,48 @@ if part fixseq; then
   done
   ok_300="^$(cat "$HERE/ref-300.txt")\$"; ok_200="^$(cat "$HERE/ref-200.txt")\$"
   for i in 1 2 3; do
-    for b in seq2 seqb; do
+    for b in seqb; do
       urun "fixseq: stress 300 rounds, $b, procs 1" "$ok_300" 300 0 "$EV_O/bin/stress.$b" @mpl procs 1 -- 300
       urun "fixseq: stress 300 rounds, $b, procs 4" "$ok_300" 300 0 "$EV_O/bin/stress.$b" @mpl procs 4 -- 300
       urun "fixseq: stress 300 rounds, $b, procs 4, two busy loops" "$ok_300" 300 2 "$EV_O/bin/stress.$b" @mpl procs 4 -- 300
       urun "fixseq: stress 300 rounds, $b, procs 4, 2 CPUs (taskset)" "$ok_300" 300 0 taskset -c "$TWO" "$EV_O/bin/stress.$b" @mpl procs 4 -- 300
     done
   done
-  for b in seq2 seqb; do
+  for b in seqb; do
     urun "fixseq: stress 200 rounds, $b, debug runtime, heartbeat-us 50000, procs 2" "$ok_200" 300 0 "$EV_O/bin/stress.${b}dbg" @mpl procs 2 heartbeat-us 50000 -- 200
     urun "fixseq: stress 200 rounds, $b, debug runtime, heartbeat-us 50000, procs 4, two busy loops" "$ok_200" 300 2 "$EV_O/bin/stress.${b}dbg" @mpl procs 4 heartbeat-us 50000 -- 200
   done
-  for b in seq2 seqb; do
+  for b in seqb; do
     for l in "stress 300 rounds, $b, procs 1" "stress 300 rounds, $b, procs 4" "stress 300 rounds, $b, procs 4, two busy loops" "stress 300 rounds, $b, procs 4, 2 CPUs (taskset)" \
              "stress 200 rounds, $b, debug runtime, heartbeat-us 50000, procs 2" "stress 200 rounds, $b, debug runtime, heartbeat-us 50000, procs 4, two busy loops"; do
       ev_row_text "fixseq: $l" "$(usum "fixseq: $l")" "-"
     done
   done
-  ev_note "TEMPORARY (branch tmp-seqcc-v2b): fixseq: ad12 = upstream main ad125186b; seq2 = fork branch probe-seq-cc-v2 (47fcbd086), seqb = fork branch probe-seq-cc-b (791ff6086), both on it. top-ref-late with MPL.GC's counters (-default-type int64), $FRUNS runs per setting and build for 100,000 updates (10 at procs 1) and $FLONG for 1,000,000 ('long'; 5 at procs 1); 'plain program' is top-ref-late without the counters, compiled with no option. The stress rows are the folder's stress test on seq2 and seqb: right means the same as MLton's output (ref-300.txt, ref-200.txt) with exit status 0, so no assertion in the debug rows."
+  ev_note "TEMPORARY (branch tmp-seqb-more): fixseq: ad12 = upstream main ad125186b; seqb = fork branch probe-seq-cc-b (791ff6086), on it. top-ref-late with MPL.GC's counters (-default-type int64), $FRUNS runs per setting and build for 100,000 updates (10 at procs 1) and $FLONG for 1,000,000 ('long'; 5 at procs 1); 'plain program' is top-ref-late without the counters, compiled with no option. The stress rows are the folder's stress test on seqb: right means the same as MLton's output (ref-300.txt, ref-200.txt) with exit status 0, so no assertion in the debug rows."
+fi
+# TEMPORARY (branch tmp-seqb-more). bigheap: a large live structure at depth 1 (big-live.sml: LIVE_MB of 100-element
+# lists kept in an array, then N = 2,000,000 fresh lists through a ref), on ad12 and seqb, at procs 4 on the 4 CPUs
+# and at procs 1: version B makes the thread wait for each concurrent collection, which traces the live structure.
+if part bigheap; then
+  BRUNS=${BRUNS:-10}
+  SEQB=${SEQB:-$(ev_mpl seqb)} || exit 1
+  for b in ad12 seqb; do
+    case $b in ad12) m=$AD12 ;; seqb) m=$SEQB ;; esac
+    ev_compile "$m" "big.$b" "$HERE/big-live.mlb" -default-type int64 || exit 1
+  done
+  big_ok() { case $1 in 16) echo '^2477261050$' ;; 64) echo '^39230691050$' ;; 256) echo '^626046815450$' ;; esac; }
+  for i in $(seq 1 "$BRUNS"); do
+    for L in 16 64 256; do
+      for b in ad12 seqb; do
+        urun "bigheap: $b, live $L MB, procs 4" "$(big_ok $L)" 600 0 "$EV_O/bin/big.$b" @mpl procs 4 -- "$L" 2000000
+        [ "$i" -le 3 ] && urun "bigheap: $b, live $L MB, procs 1" "$(big_ok $L)" 600 0 "$EV_O/bin/big.$b" @mpl procs 1 -- "$L" 2000000
+      done
+    done
+  done
+  for L in 16 64 256; do for p in 4 1; do for b in ad12 seqb; do
+    ev_row_text "bigheap: $b, live $L MB, procs $p" "$(usum "bigheap: $b, live $L MB, procs $p")" "-"
+  done; done; done
+  ev_note "TEMPORARY (branch tmp-seqb-more): bigheap: big-live.sml (LIVE_MB of 100-element lists kept live in an array at depth 1, then 2,000,000 fresh 100-element lists through a ref; MPL.GC's counters), -default-type int64, on ad12 = upstream main ad125186b and seqb = fork branch probe-seq-cc-b (791ff6086), $BRUNS runs per size at procs 4 and 3 at procs 1, interleaved, nothing beside it. Times are wall clock of the whole program."
 fi
 if part fixdbg; then
   DBGFIX=$(ev_mpl dbgfix) || exit 1; F5AD=$(ev_mpl f5ad) || exit 1; F5ADD=$(ev_mpl f5ad-dbgfix) || exit 1
