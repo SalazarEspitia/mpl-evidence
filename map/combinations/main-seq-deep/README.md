@@ -9,6 +9,10 @@ other processes taking CPU time, and that `main` does the same.
   far more: in the long runs up to 3,456 MB on 2 CPUs and 4,185 MB with two busy loops, and on two Intel hosts the
   median of the plain program's long runs on 2 CPUs is 858 and 2,488 MB. Every output was right. With procs 2 on the same 2 CPUs, or at procs 1, no run went above
   16 MB.
+- **A sequential program with a large live structure, at procs 4 on 4 free CPUs** (third set). With nothing beside
+  it, every run kept 2-4 times the peak of procs 1: with 16 MB of live lists 969-1,198 MB against 273 MB (median per
+  host), with 64 MB 3,796-4,198 against 1,065, with 256 MB 8,037-11,422 against 4,232. At 16 MB procs 4 was faster than
+  procs 1 on every host.
 - **A deep recursion under the debug runtime** (`-debug-runtime true`). At the default heartbeat period (500
   microseconds) a recursion 100,000 frames deep doesn't finish in 60 s on any host, and 20,000 frames deep doesn't on
   some; with `@mpl heartbeat-us 5000` every depth takes 9-20 ms. The release runtime takes 7-23 ms at every depth.
@@ -33,6 +37,13 @@ except where a row says so.
 `main` `ad125186b` with the plain program's long runs and long runs with two busy loops added. That run also measured
 other builds; only `main`'s rows are stored here, in [`second-set/`](second-set/).
 
+**A third set** (temporary branch `tmp-seqb-more`, commit ace8b6dc3, not merged, 2026-12-06) ran the `seq` settings
+again (20 runs per setting, 10 long) and a new program on `main` `ad125186b`:
+[`probe/big-live.sml`](probe/big-live.sml) keeps LIVE_MB of 100-element lists in an array (after a 100,000-element
+array, as the others), then gives a ref 2,000,000 fresh 100-element lists, then prints `MPL.GC`'s counters; compiled
+with `-default-type int64`. LIVE_MB 16, 64 and 256; 10 runs per size at procs 4 and 3 at procs 1, with nothing beside
+it. That run also measured another build; only `main`'s rows are stored here, in [`third-set/`](third-set/).
+
 ## Hosts
 
 Every host has 4 CPUs. The x86-64 hosts are 2 cores with 2 threads each; the aarch64 host is 4 cores.
@@ -49,6 +60,14 @@ Every host has 4 CPUs. The x86-64 hosts are 2 cores with 2 threads each; the aar
 | [`second-set/linux-x86_64-3`](second-set/linux-x86_64-3/) | [47599439674](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47599439674) | Intel Xeon 6975P-C |
 | [`second-set/linux-x86_64-4`](second-set/linux-x86_64-4/) | [47599441860](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47599441860) | Intel Xeon Platinum 8370C |
 | [`second-set/linux-aarch64`](second-set/linux-aarch64/) | [47599443988](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47599443988) | Neoverse-N2 |
+| [`third-set/linux-x86_64-1`](third-set/linux-x86_64-1/) | [47607890792](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47607890792) | AMD EPYC 7763 |
+| [`third-set/linux-x86_64-2`](third-set/linux-x86_64-2/) | [47607892509](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47607892509) | AMD EPYC 9V74 |
+| [`third-set/linux-x86_64-3`](third-set/linux-x86_64-3/) | [47607894654](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47607894654) | AMD EPYC 7763 |
+| [`third-set/linux-x86_64-4`](third-set/linux-x86_64-4/) | [47607896522](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47607896522) | AMD EPYC 7763 |
+| [`third-set/linux-x86_64-5`](third-set/linux-x86_64-5/) | [47607898324](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47607898324) | Intel Xeon 6975P-C |
+| [`third-set/linux-x86_64-6`](third-set/linux-x86_64-6/) | [47607900585](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47607900585) | AMD EPYC 9V74 |
+| [`third-set/linux-x86_64-7`](third-set/linux-x86_64-7/) | [47607902556](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47607902556) | Intel Xeon Platinum 8573C |
+| [`third-set/linux-aarch64`](third-set/linux-aarch64/) | [47607904639](https://github.com/SalazarEspitia/mpl-evidence/actions/runs/47607904639) | Neoverse-N2 |
 
 ## A sequential program with fewer free CPUs than processors
 
@@ -92,6 +111,30 @@ The second set:
 - **Concurrent collections:** in the first set with two busy loops, the runs above 64 MB completed 65 on average and the
   others 98 (a quiet run: 98), and each collection was handed 8.3 MB against 5.4 (means per run). The counters are in the `extra` column of each
   host's `load.tsv`.
+
+## A large live structure, with free CPUs (third set)
+
+Median peak in MB / median time in seconds per host, procs 4 on the host's 4 CPUs or procs 1, nothing beside it.
+Every output was right.
+
+| host | 16 MB, procs 1 | 16 MB, procs 4 | 64 MB, procs 1 | 64 MB, procs 4 | 256 MB, procs 1 | 256 MB, procs 4 |
+|---|---|---|---|---|---|---|
+| x86-64-1 | 273 / 3.3 | 1,106 / 2.5 | 1,065 / 3.8 | 4,131 / 4.3 | 4,232 / 6.0 | 11,422 / 9.2 |
+| x86-64-2 | 273 / 3.4 | 1,090 / 2.4 | 1,065 / 3.9 | 4,132 / 3.9 | 4,232 / 5.9 | 8,039 / 6.3 |
+| x86-64-3 | 273 / 3.3 | 1,097 / 2.6 | 1,065 / 3.8 | 4,184 / 4.4 | 4,232 / 6.2 | 8,037 / 7.2 |
+| x86-64-4 | 273 / 3.2 | 1,109 / 2.5 | 1,065 / 3.8 | 4,113 / 4.3 | 4,232 / 6.0 | 11,410 / 9.2 |
+| x86-64-5 | 273 / 3.6 | 1,198 / 2.0 | 1,065 / 4.0 | 4,198 / 2.9 | 4,232 / 5.6 | 11,394 / 5.0 |
+| x86-64-6 | 273 / 3.4 | 1,095 / 2.4 | 1,065 / 3.8 | 4,167 / 3.9 | 4,232 / 5.8 | 8,047 / 6.1 |
+| x86-64-7 | 273 / 4.8 | 1,107 / 3.0 | 1,065 / 5.1 | 4,157 / 4.4 | 4,232 / 7.1 | 11,412 / 7.8 |
+| aarch64 | 273 / 4.1 | 969 / 2.7 | 1,065 / 4.3 | 3,796 / 3.4 | 4,232 / 5.8 | 11,421 / 5.4 |
+
+- **At procs 4 every run kept 2-4 times procs 1's peak** (largest 1,231, 4,336 and 11,580 MB). Fewer concurrent
+  collections finish the more live data there is (44-50 per run at 16 MB, 14-15 at 64 MB, 6 at 256 MB), and the
+  program allocates beside each.
+- **Time:** at 16 MB procs 4 was faster than procs 1 on every host; at 64 and 256 MB it depends on the host.
+- **The `seq` settings again:** the same picture as the first two sets. With two busy loops the long runs went above
+  64 MB in 78 of 80 (median per host 235-2,809 MB); with procs 4 or 8 alone on the 4 CPUs, 0 and 31 of 80. The rows
+  are `fixseq: ad12, ...` in each `load.tsv`.
 
 ## The debug runtime on a deep stack
 
