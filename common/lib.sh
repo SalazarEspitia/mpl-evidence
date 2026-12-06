@@ -45,8 +45,20 @@
 # macOS: the footprint and its lifetime peak, from footprint.c). The memory cap uses the current value, summed
 # over the process tree (on macOS the larger of footprint and RSS).
 #
+# Watching a run without disturbing it: while a program runs, ev_exec looks at it every EV_POLL seconds, for the
+# time limit and the memory cap. On a machine with as many CPUs as the program has processors, anything that runs
+# beside the program takes CPU time from it, and for an MPL program that can change the result being measured:
+# peaks of 9 MB became 100-440 MB in some runs when each look started pgrep, awk and others
+# (map/combinations/f5-load/). So:
+# - with /usr/bin/time, the first look comes after EV_POLL seconds, not at the start: a run shorter than that has
+#   nothing beside it;
+# - on Linux a look reads /proc with the shell's own builtins and starts no process (when the kernel gives
+#   /proc/PID/task/TID/children; else pgrep and awk, as before);
+# - the wait between looks starts no process either, where the shell can do it (bash 4.1 or later).
+# On macOS a look still starts ps and the footprint tool.
+#
 # Settings: EV_OUT (output folder; default FOLDER/out), EV_TLIMIT (s per run, 120), EV_MEM_MB (memory cap per
-# run, 5000), EV_POLL (s between samples, 0.2), EV_KEEP (all: keep every run's output, the default; failed: only
+# run, 5000), EV_POLL (s between looks at a running program, 0.2), EV_KEEP (all: keep every run's output, the default; failed: only
 # the runs that weren't right), EV_LOCK (the lock folder that keeps MPL programs one at a time, shared with
 # other scripts on the machine: unset, empty or "none" for no lock, as on CI, where a runner runs one job; the
 # owner's machines set it to their shared lock, repro/out/.lock), EV_PLATFORM (the platform's label in the
@@ -118,6 +130,52 @@ fi
 ev__tree() { local p; for p in $(pgrep -P "$1" 2>/dev/null); do echo "$p"; ev__tree "$p"; done; }
 ev__kill_tree() { local p; for p in $(ev__tree "$1"); do kill -9 "$p" 2>/dev/null; done; kill -9 "$1" 2>/dev/null; }
 
+# ev__look PID: one look at a running program. Sets EV__NOW and EV__HWM: the memory in use now and the largest so
+# far (KB), summed over PID and its descendants. With EV__PROC=1 (Linux with /proc/PID/task/TID/children) it reads
+# /proc with builtins only and starts no process; else it is ev_mem over ev__tree.
+EV__PROC=0
+[ -r "/proc/$$/task/$$/children" ] && [ -r "/proc/$$/status" ] && EV__PROC=1
+ev__proc_tree() {   # appends PID and its descendants to EV__PIDS
+  local f kids c
+  EV__PIDS="$EV__PIDS $1"
+  for f in "/proc/$1"/task/*/children; do
+    kids=""; { read -r kids < "$f" || true; } 2>/dev/null   # no newline at its end, so read says 1
+    for c in $kids; do ev__proc_tree "$c"; done
+  done
+}
+ev__look() {
+  local p k v rss hwm m
+  if [ "$EV__PROC" != 1 ]; then
+    m=$(ev_mem "$(echo "$1" $(ev__tree "$1") | tr ' ' ',')")
+    EV__NOW=${m% *}; EV__HWM=${m#* }
+    return
+  fi
+  EV__PIDS=""; ev__proc_tree "$1"
+  EV__NOW=0; EV__HWM=0
+  for p in $EV__PIDS; do
+    rss=0; hwm=0
+    { while read -r k v _; do
+        case $k in VmHWM:) hwm=$v ;; VmRSS:) rss=$v; break ;; esac
+      done < "/proc/$p/status"; } 2>/dev/null
+    EV__NOW=$((EV__NOW + rss)); EV__HWM=$((EV__HWM + hwm))
+  done
+}
+# ev__nap SECONDS: wait. With bash 4.1 or later it is a timed read on a pipe nobody writes to, which starts no
+# process; else sleep. The check makes sure the read really waits (a read that returned at once would spin).
+EV__NAPFD=""
+if [ "${BASH_VERSINFO[0]:-0}" -gt 4 ] || { [ "${BASH_VERSINFO[0]:-0}" = 4 ] && [ "${BASH_VERSINFO[1]:-0}" -ge 1 ]; }; then
+  { exec {EV__NAPFD}<> <(:); } 2>/dev/null || EV__NAPFD=""
+  if [ -n "$EV__NAPFD" ]; then
+    if read -r -t 0.01 -u "$EV__NAPFD" _ 2>/dev/null; then ev__rc=0; else ev__rc=$?; fi
+    [ "$ev__rc" -gt 128 ] || { exec {EV__NAPFD}>&-; EV__NAPFD=""; }
+    unset ev__rc
+  fi
+fi
+ev__nap() {
+  if [ -n "$EV__NAPFD" ]; then read -r -t "$1" -u "$EV__NAPFD" _ 2>/dev/null || true
+  else sleep "$1"; fi
+}
+
 ev__signame() {  # SIGBUS is 7 on Linux and 10 on macOS
   local bus=7; [ "$(uname -s)" = Darwin ] && bus=10
   case $1 in
@@ -136,7 +194,7 @@ ev__stop() { [ -n "$EV__PID" ] && ev__kill_tree "$EV__PID"; lock_release; exit "
 
 ev_exec() {
   local out=$1; shift
-  local tf rcf pid s0 status="" now=0 peak=0 m n p rc ms tpk locked=0
+  local tf rcf pid s0 status="" now=0 peak=0 n p rc ms tpk locked=0
   case $out in /*) ;; *) out=$(pwd)/$out ;; esac
   tf=$out.time; rcf=$out.rc
   rm -f "$tf" "$tf.err" "$rcf"
@@ -145,6 +203,7 @@ ev_exec() {
   fi
   # shellcheck disable=SC2086
   (
+    [ -n "$EV__NAPFD" ] && exec {EV__NAPFD}>&-   # the program doesn't inherit ev__nap's pipe
     if [ -n "${EV_CWD:-}" ]; then cd "$EV_CWD" || { echo "127 0" > "$rcf"; exit 1; }; fi
     t0=$(ev_now_ms)
     if [ -n "$EV__TIME" ]; then
@@ -155,22 +214,23 @@ ev_exec() {
     rc=$?; t1=$(ev_now_ms)
     echo "$rc $((t1 - t0))" > "$rcf"
   ) 2>/dev/null &
-  pid=$!; EV__PID=$pid; s0=$(date +%s)
+  pid=$!; EV__PID=$pid; s0=$SECONDS
   [ "$locked" = 1 ] && lock_add_pid "$pid"
+  # With /usr/bin/time the peak doesn't depend on these looks, so the first one waits: see "Watching a run" above.
+  [ -n "$EV__TIME" ] && ev__nap "$EV_POLL"
   while kill -0 "$pid" 2>/dev/null; do
-    m=$(ev_mem "$(echo $pid $(ev__tree "$pid") | tr ' ' ',')")
-    n=${m% *}; p=${m#* }
+    ev__look "$pid"; n=$EV__NOW; p=$EV__HWM
     [ "${n:-0}" -gt "$now" ] 2>/dev/null && now=$n
     [ "${p:-0}" -gt "$peak" ] 2>/dev/null && peak=$p
-    if [ $(( $(date +%s) - s0 )) -ge "$EV_TLIMIT" ]; then status=hung
+    if [ $((SECONDS - s0)) -ge "$EV_TLIMIT" ]; then status=hung
     elif [ "${n:-0}" -gt $((EV_MEM_MB * 1024)) ] 2>/dev/null; then status=memory; fi
     if [ -n "$status" ]; then ev__kill_tree "$pid"; break; fi
-    sleep "$EV_POLL"
+    ev__nap "$EV_POLL"
   done
   wait "$pid" 2>/dev/null
   EV__PID=""
   [ "$locked" = 1 ] && lock_release
-  { read -r rc ms < "$rcf"; } 2>/dev/null || { rc=137; ms=$(( ($(date +%s) - s0) * 1000 )); }
+  { read -r rc ms < "$rcf"; } 2>/dev/null || { rc=137; ms=$(( (SECONDS - s0) * 1000 )); }
   rm -f "$rcf"
   [ "$now" -gt "$peak" ] && peak=$now
   EV_PEAK_SRC=sampled
