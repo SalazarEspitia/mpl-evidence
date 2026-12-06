@@ -231,3 +231,9 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
+# TEMPORARY (branch tmp-f5s-fixes): two prototypes on upstream ad125186b (fork branches probe-seq-cc-late and
+# probe-debug-promo-walk), fork PR 5 on ad125186b, and that with the debug prototype
+ev_def seqfix 96ccabd679a3ea4eea698e04cf088a7c11b5ac33 "fork:a9a480bbe8dc98b50f345365a72d0c83152145d7" "probe-seq-cc-late on upstream ad125186b (prototype, temporary)"
+ev_def dbgfix d9d97f56fac58d8dd4cf6f174a49ede1ec298794 "fork:e460b004568b7970209c1965f4e8656007820bdc" "probe-debug-promo-walk on upstream ad125186b (prototype, temporary)"
+ev_def f5ad 504b3a1aae3c9520ec70a4da70ff0f7507b48443 "up:ad125186b0d759956577a3525c307dd9509d529d + fork:a0d46dd851aadc753be2c3f4f5156582930eec5c" "upstream main ad125186b + fork PR 5 (temporary control)"
+ev_def f5ad-dbgfix 05b763abc0a5c3d5e12ee2763d3e99abab4e117e "up:ad125186b0d759956577a3525c307dd9509d529d + fork:a0d46dd851aadc753be2c3f4f5156582930eec5c + fork:e460b004568b7970209c1965f4e8656007820bdc" "fork PR 5 on ad125186b with probe-debug-promo-walk (temporary)"

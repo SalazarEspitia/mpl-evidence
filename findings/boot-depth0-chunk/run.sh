@@ -13,7 +13,7 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
-PARTS=${PARTS:-seq deep}   # TEMPORARY (branch tmp-f5s-upstream): two probes on upstream main alone
+PARTS=${PARTS:-fixseq fixdbg}   # TEMPORARY (branch tmp-f5s-fixes): the two prototypes against upstream main
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
 RUNS=${RUNS:-3}; RUNS4=${RUNS4:-9}; SRUNS=${SRUNS:-2}
 # The debug runtime checks the promotion stack's answer at every heartbeat by walking the whole stack
@@ -100,7 +100,7 @@ fi
 #          with no option, as someone would try it.
 #   deep   a recursion DEPTH frames deep under the debug runtime (deep.sml), the same number of calls in all at
 #          each depth, at the default heartbeat period and at 5000 microseconds, against the release runtime
-if part seq || part deep; then
+if part seq || part deep || part fixseq || part fixdbg; then
   AD12=$(ev_mpl ad12) || exit 1
   UT=$EV_O/runs/upstream.tsv; mkdir -p "$EV_O/runs"
   printf 'label\trc\tright\tms\tpeak_mb\tuser_s\tsys_s\tvol_cs\tinvol_cs\tminflt\textra\n' > "$UT"
@@ -177,5 +177,95 @@ if part deep; then
     ev_row_text "deep: depth $d ($((2000000 / d)) times)" "release $(dcell "deep: release, depth $d"); debug, default heartbeat: $(dcell "deep: debug, depth $d, default heartbeat"); debug, heartbeat-us 5000: $(dcell "deep: debug, depth $d, heartbeat-us 5000"); debug, heartbeat-us 50000: $(dcell "deep: debug, depth $d, heartbeat-us 50000")" "-"
   done
   ev_note "TEMPORARY (branch tmp-f5s-upstream): deep: upstream main ad125186b alone, at procs 1. deep.sml calls a function that recurses DEPTH frames deep (not a tail call) 2,000,000 / DEPTH times, so every row makes the same 2,000,000 calls; then prints MPL.GC.maxStackFramesWalkedForHeartbeat, which the runtime only counts with assertions on ('walked'). One run per cell, limit $DLIM s. release = the default runtime; debug = -debug-runtime true, at the default heartbeat period (500 microseconds) and with @mpl heartbeat-us 5000 and 50000."
+fi
+# TEMPORARY (branch tmp-f5s-fixes). The two prototypes against upstream main ad125186b, on the conditions that showed
+# each problem (tmp-f5s-upstream), each run under GNU time -v, interleaved.
+#   fixseq  seqfix = fork branch probe-seq-cc-late (a9a480bbe): in sequential code a thread waits for its collection
+#           when the collector is behind on its heap. top-ref-late with the counters on ad12 and seqfix: 4 CPUs,
+#           2 CPUs (taskset), procs 8, two busy loops, procs 1; 100,000 updates (FRUNS, 40) and 1,000,000 (FLONG,
+#           20). The plain program's long run on both (for the issue's reproducer). The folder's stress test on
+#           seqfix against MLton's output, alone and with two busy loops, and its debug runtime.
+#   fixdbg  dbgfix = probe-debug-promo-walk (e460b0045): the debug runtime's stack walks on a budget. deep.sml by
+#           depth at the default heartbeat on ad12 and dbgfix; and the folder's own debug rows at the default
+#           heartbeat on fork PR 5 (f5ad) and on fork PR 5 with the prototype (f5ad-dbgfix).
+if part fixseq; then
+  FRUNS=${FRUNS:-40}; FLONG=${FLONG:-20}
+  SEQFIX=$(ev_mpl seqfix) || exit 1
+  for b in ad12 seqfix; do
+    case $b in ad12) m=$AD12 ;; seqfix) m=$SEQFIX ;; esac
+    ev_compile "$m" "late-stats.$b" "$HERE/top-ref-late-stats.mlb" -default-type int64 || exit 1
+    ev_compile "$m" "late.$b" "$HERE/top-ref-late.mlb" || exit 1
+  done
+  ev_compile "$SEQFIX" stress.seqfix "$HERE/stress.mlb" -default-type int64 || exit 1
+  ev_compile "$SEQFIX" stress.seqfixdbg "$HERE/stress.mlb" -default-type int64 -debug-runtime true || exit 1
+  for i in $(seq 1 "$FRUNS"); do
+    for b in ad12 seqfix; do
+      S=$EV_O/bin/late-stats.$b
+      urun "fixseq: $b, procs 4, 4 CPUs"           '^5050$' 300 0 "$S" @mpl procs 4 -- 100000
+      urun "fixseq: $b, procs 4, 2 CPUs (taskset)" '^5050$' 300 0 taskset -c "$TWO" "$S" @mpl procs 4 -- 100000
+      urun "fixseq: $b, procs 8, 4 CPUs"           '^5050$' 300 0 "$S" @mpl procs 8 -- 100000
+      urun "fixseq: $b, procs 4, two busy loops"   '^5050$' 300 2 "$S" @mpl procs 4 -- 100000
+      [ "$i" -le 10 ] && urun "fixseq: $b, procs 1" '^5050$' 300 0 "$S" @mpl procs 1 -- 100000
+    done
+  done
+  for i in $(seq 1 "$FLONG"); do
+    for b in ad12 seqfix; do
+      S=$EV_O/bin/late-stats.$b; P=$EV_O/bin/late.$b
+      urun "fixseq: $b, long, procs 4, 4 CPUs"           '^5050$' 300 0 "$S" @mpl procs 4 -- 1000000
+      urun "fixseq: $b, long, procs 4, 2 CPUs (taskset)" '^5050$' 300 0 taskset -c "$TWO" "$S" @mpl procs 4 -- 1000000
+      urun "fixseq: $b, long, procs 4, two busy loops"   '^5050$' 300 2 "$S" @mpl procs 4 -- 1000000
+      urun "fixseq: $b, plain program, long, procs 4, 4 CPUs"           '^5050$' 300 0 "$P" @mpl procs 4 -- 1000000
+      urun "fixseq: $b, plain program, long, procs 4, 2 CPUs (taskset)" '^5050$' 300 0 taskset -c "$TWO" "$P" @mpl procs 4 -- 1000000
+    done
+  done
+  for l in "procs 1" "procs 4, 4 CPUs" "procs 4, 2 CPUs (taskset)" "procs 8, 4 CPUs" "procs 4, two busy loops" "long, procs 4, 4 CPUs" \
+           "long, procs 4, 2 CPUs (taskset)" "long, procs 4, two busy loops" "plain program, long, procs 4, 4 CPUs" "plain program, long, procs 4, 2 CPUs (taskset)"; do
+    for b in ad12 seqfix; do ev_row_text "fixseq: $b, $l" "$(usum "fixseq: $b, $l")" "-"; done
+  done
+  ok_300="^$(cat "$HERE/ref-300.txt")\$"; ok_200="^$(cat "$HERE/ref-200.txt")\$"
+  for i in 1 2 3; do
+    urun "fixseq: stress 300 rounds, seqfix, procs 1" "$ok_300" 300 0 "$EV_O/bin/stress.seqfix" @mpl procs 1 -- 300
+    urun "fixseq: stress 300 rounds, seqfix, procs 4" "$ok_300" 300 0 "$EV_O/bin/stress.seqfix" @mpl procs 4 -- 300
+    urun "fixseq: stress 300 rounds, seqfix, procs 4, two busy loops" "$ok_300" 300 2 "$EV_O/bin/stress.seqfix" @mpl procs 4 -- 300
+    urun "fixseq: stress 300 rounds, seqfix, procs 4, 2 CPUs (taskset)" "$ok_300" 300 0 taskset -c "$TWO" "$EV_O/bin/stress.seqfix" @mpl procs 4 -- 300
+  done
+  urun "fixseq: stress 200 rounds, seqfix, debug runtime, heartbeat-us 50000, procs 2" "$ok_200" 300 0 "$EV_O/bin/stress.seqfixdbg" @mpl procs 2 heartbeat-us 50000 -- 200
+  urun "fixseq: stress 200 rounds, seqfix, debug runtime, heartbeat-us 50000, procs 4, two busy loops" "$ok_200" 300 2 "$EV_O/bin/stress.seqfixdbg" @mpl procs 4 heartbeat-us 50000 -- 200
+  for l in "stress 300 rounds, seqfix, procs 1" "stress 300 rounds, seqfix, procs 4" "stress 300 rounds, seqfix, procs 4, two busy loops" "stress 300 rounds, seqfix, procs 4, 2 CPUs (taskset)" \
+           "stress 200 rounds, seqfix, debug runtime, heartbeat-us 50000, procs 2" "stress 200 rounds, seqfix, debug runtime, heartbeat-us 50000, procs 4, two busy loops"; do
+    ev_row_text "fixseq: $l" "$(usum "fixseq: $l")" "-"
+  done
+  ev_note "TEMPORARY (branch tmp-f5s-fixes): fixseq: ad12 = upstream main ad125186b; seqfix = fork branch probe-seq-cc-late (a9a480bbe) on it. top-ref-late with MPL.GC's counters (-default-type int64), $FRUNS runs per setting and build for 100,000 updates (10 at procs 1) and $FLONG for 1,000,000 ('long'); 'plain program' is top-ref-late without the counters, compiled with no option. The stress rows are the folder's stress test on seqfix: right means the same as MLton's output (ref-300.txt, ref-200.txt) with exit status 0, so no assertion in the debug rows."
+fi
+if part fixdbg; then
+  DBGFIX=$(ev_mpl dbgfix) || exit 1; F5AD=$(ev_mpl f5ad) || exit 1; F5ADD=$(ev_mpl f5ad-dbgfix) || exit 1
+  ev_compile "$AD12" deep.rel "$HERE/deep.mlb" || exit 1
+  ev_compile "$AD12" deep.dbg "$HERE/deep.mlb" -debug-runtime true || exit 1
+  ev_compile "$DBGFIX" deep.fixdbg "$HERE/deep.mlb" -debug-runtime true || exit 1
+  ev_compile "$DBGFIX" deep.fixrel "$HERE/deep.mlb" || exit 1
+  ev_compile "$F5AD" stress.f5dbg "$HERE/stress.mlb" -default-type int64 -debug-runtime true || exit 1
+  ev_compile "$F5ADD" stress.f5fixdbg "$HERE/stress.mlb" -default-type int64 -debug-runtime true || exit 1
+  DLIM=${DLIM:-60}
+  for d in 1000 5000 20000 100000 1000000; do
+    r=$((2000000 / d)); okv="^$((d * r))\$"
+    urun "fixdbg: release, ad12, depth $d" "$okv" "$DLIM" 0 "$EV_O/bin/deep.rel" @mpl procs 1 -- "$d" "$r"
+    urun "fixdbg: release, dbgfix, depth $d" "$okv" "$DLIM" 0 "$EV_O/bin/deep.fixrel" @mpl procs 1 -- "$d" "$r"
+    urun "fixdbg: debug, ad12, depth $d" "$okv" "$DLIM" 0 "$EV_O/bin/deep.dbg" @mpl procs 1 -- "$d" "$r"
+    for i in 1 2 3; do urun "fixdbg: debug, dbgfix, depth $d" "$okv" "$DLIM" 0 "$EV_O/bin/deep.fixdbg" @mpl procs 1 -- "$d" "$r"; done
+  done
+  dcell() { awk -F'\t' -v l="$1" -v lim="$DLIM" '$1 == l { if (n++) printf ", "; if ($2 == 124) printf "not finished in %d s", lim; else if ($3 == "yes") printf "%d ms", $4; else printf "rc %s", $2; w = $11; sub(/^WALKED /, "", w); if (w != "") printf " (walked %s)", w }' "$UT"; }
+  for d in 1000 5000 20000 100000 1000000; do
+    ev_row_text "fixdbg: depth $d ($((2000000 / d)) times), default heartbeat" "release: ad12 $(dcell "fixdbg: release, ad12, depth $d"), dbgfix $(dcell "fixdbg: release, dbgfix, depth $d"); debug: ad12 $(dcell "fixdbg: debug, ad12, depth $d"); dbgfix $(dcell "fixdbg: debug, dbgfix, depth $d")" "-"
+  done
+  ok_200="^$(cat "$HERE/ref-200.txt")\$"
+  for p in 1 2; do
+    urun "fixdbg: stress 200 rounds, f5ad, debug runtime, default heartbeat, procs $p" "$ok_200" 120 0 "$EV_O/bin/stress.f5dbg" @mpl procs "$p" -- 200
+    urun "fixdbg: stress 200 rounds, f5ad-dbgfix, debug runtime, default heartbeat, procs $p" "$ok_200" 300 0 "$EV_O/bin/stress.f5fixdbg" @mpl procs "$p" -- 200
+  done
+  for p in 1 2; do for b in f5ad f5ad-dbgfix; do
+    l="fixdbg: stress 200 rounds, $b, debug runtime, default heartbeat, procs $p"
+    ev_row_text "$l" "$(awk -F'\t' -v l="$l" '$1 == l { if ($2 == 124) printf "not finished (limit)"; else if ($3 == "yes") printf "the same as MLton, %d ms, %d MB", $4, $5; else printf "rc %s", $2 }' "$UT")" "-"
+  done; done
+  ev_note "TEMPORARY (branch tmp-f5s-fixes): fixdbg: ad12 = upstream main ad125186b; dbgfix = fork branch probe-debug-promo-walk (e460b0045) on it. deep.sml (a recursion DEPTH frames deep, 2,000,000 calls in all) at procs 1 and the default heartbeat period, limit $DLIM s; 'walked' is MPL.GC.maxStackFramesWalkedForHeartbeat (counted with assertions on). One run per cell, three of the dbgfix debug cell. The stress rows are the folder's debug rows at the default heartbeat period: f5ad = fork PR 5 on ad125186b (limit 120 s), f5ad-dbgfix = the same with the prototype (limit 300 s)."
 fi
 ev_finish
