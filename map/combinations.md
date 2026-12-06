@@ -199,6 +199,10 @@ here on both platforms. The (E) and (U) mismatches are the same as above.
     created after a large array) stays at 28 MB with nothing beside it and goes above 64 MB in 17-32 of 40 runs per
     host with two busy loops beside it, on `main` as with fork PR 5. Tables:
     [`combinations/f5-late/`](combinations/f5-late/).
+  - Two later probes on upstream `main` alone: a sequential program at procs 4 confined to 2 CPUs, or with two busy
+    loops beside it, keeps up to 3-4 GB in its long runs (15-28 MB alone); and the debug runtime doesn't finish a
+    recursion 100,000 frames deep at the default heartbeat period. Tables:
+    [`combinations/main-seq-deep/`](combinations/main-seq-deep/).
   - The folder's limit, 64 MB at procs 4, was too tight for GitHub's runners even for fork PR 5 alone: its row
     failed when any of its 3 runs passed 64 MB, and fork PR 5 alone did in 1 to 14 runs of 30 here. The folder's
     check has since changed: at procs 4, every run of the fix must stay below every run of `main`, and a median of at
