@@ -1,20 +1,20 @@
 # Upstream `main` alone: a sequential program with more processors than free CPUs, and the debug runtime on deep stacks
 
 Two probes on upstream `main` (`ad125186b`), with no fork change in the builds measured here. They grew out of
-[`f5-load/`](../f5-load/) and [`f5-late/`](../f5-late/), which found that fork PR 5's spread at procs 4 comes from
-other processes taking CPU time, and that `main` does the same.
+[`f5-load/`](../f5-load/) and [`f5-late/`](../f5-late/), which traced a spread in peak memory at procs 4 to other
+processes taking CPU time, on `main` as well.
 
 Reported upstream: the sequential program, both cases, as `MPLLang/mpl#300`; the debug runtime on deep stacks as
 `MPLLang/mpl#299`.
 
-- **A sequential program at procs 4 with fewer free CPUs than processors.** Alone on 4 CPUs it peaks at 15 MB (28 MB
+- **A sequential program at procs 4 with fewer free CPUs than processors.** Alone on 4 CPUs it peaks at 15 MiB (28 MiB
   for the variant with counters). Confined to 2 CPUs with `taskset`, or with two busy loops beside it, some runs keep
-  far more: in the long runs up to 3,456 MB on 2 CPUs and 4,185 MB with two busy loops, and on two Intel hosts the
-  median of the plain program's long runs on 2 CPUs is 858 and 2,488 MB. Every output was right. With procs 2 on the same 2 CPUs, or at procs 1, no run went above
-  16 MB.
+  far more: in the long runs up to 3,456 MiB on 2 CPUs and 4,185 MiB with two busy loops, and on two Intel hosts the
+  median of the plain program's long runs on 2 CPUs is 858 and 2,488 MiB. Every output was right. With procs 2 on the
+  same 2 CPUs, or at procs 1, no run went above 16 MiB.
 - **A sequential program with a large live structure, at procs 4 on 4 free CPUs** (third set). With nothing beside
-  it, every run kept 2-4 times the peak of procs 1: with 16 MB of live lists 969-1,198 MB against 273 MB (median per
-  host), with 64 MB 3,796-4,198 against 1,065, with 256 MB 8,037-11,422 against 4,232. At 16 MB procs 4 was faster than
+  it, every run kept 1.9-4.5 times the peak of procs 1: with 16 MiB of live lists 969-1,198 MiB against 273 MiB (median per
+  host), with 64 MiB 3,796-4,198 against 1,065, with 256 MiB 8,037-11,422 against 4,232. At 16 MiB procs 4 was faster than
   procs 1 on every host.
 - **A deep recursion under the debug runtime** (`-debug-runtime true`). At the default heartbeat period (500
   microseconds) a recursion 100,000 frames deep doesn't finish in 60 s on any host, and 20,000 frames deep doesn't on
@@ -42,7 +42,7 @@ other builds; only `main`'s rows are stored here, in [`second-set/`](second-set/
 
 **A third set** (temporary branch `tmp-seqb-more`, commit ace8b6dc3, not merged, 2026-12-06) ran the `seq` settings
 again (20 runs per setting, 10 long) and a new program on `main` `ad125186b`:
-[`probe/big-live.sml`](probe/big-live.sml) keeps LIVE_MB of 100-element lists in an array (after a 100,000-element
+[`probe/big-live.sml`](probe/big-live.sml) keeps LIVE_MB MiB of 100-element lists in an array (after a 100,000-element
 array, as the others), then gives a ref 2,000,000 fresh 100-element lists, then prints `MPL.GC`'s counters; compiled
 with `-default-type int64`. LIVE_MB 16, 64 and 256; 10 runs per size at procs 4 and 3 at procs 1, with nothing beside
 it. That run also measured another build; only `main`'s rows are stored here, in [`third-set/`](third-set/).
@@ -74,7 +74,7 @@ Every host has 4 CPUs. The x86-64 hosts are 2 cores with 2 threads each; the aar
 
 ## A sequential program with fewer free CPUs than processors
 
-Runs above 64 MB, with the median and the largest peak in MB in brackets (the median is the lower one for an even
+Runs above 64 MiB, with the median and the largest peak in MiB in brackets (the median is the lower one for an even
 count). Every output was right.
 
 | setting | x86-64-1 | x86-64-2 | x86-64-3 | x86-64-4 | aarch64 |
@@ -106,21 +106,21 @@ The second set:
 | plain program, long, procs 4, 4 CPUs | 1 (15/92) | 0 (15/16) | 0 (15/15) | 1 (15/535) | 0 (15/16) |
 | plain program, long, procs 4, 2 CPUs (taskset) | 11 (70/2061) | 12 (83/850) | 12 (858/3449) | 18 (2488/3456) | 10 (64/559) |
 
-- **Alone,** at procs 1 or with procs equal to the free CPUs, no run of 1,000 in the first set went above 64 MB except
-  one long run at 67 MB; procs 2 on 2 CPUs stayed at 16 MB.
-- **With more processors than free CPUs,** some runs go high. The plain program's long runs on 2 CPUs went above 64 MB
-  in 63 of 100 runs, and on the two Intel hosts the median itself was 858 and 2,488 MB.
-- **With two busy loops** the long runs went above 64 MB in 95 of 100 (second set).
-- **Concurrent collections:** in the first set with two busy loops, the runs above 64 MB completed 65 on average and the
-  others 98 (a quiet run: 98), and each collection was handed 8.3 MB against 5.4 (means per run). The counters are in the `extra` column of each
+- **Alone,** at procs 1 or with procs equal to the free CPUs, no run of 1,000 in the first set went above 64 MiB except
+  one long run at 67 MiB; procs 2 on 2 CPUs stayed at 16 MiB.
+- **With more processors than free CPUs,** some runs go high. The plain program's long runs on 2 CPUs went above 64 MiB
+  in 63 of 100 runs, and on the two Intel hosts the median itself was 858 and 2,488 MiB.
+- **With two busy loops** the long runs went above 64 MiB in 95 of 100 (second set).
+- **Concurrent collections:** in the first set with two busy loops, the runs above 64 MiB completed 65 on average and the
+  others 98 (a quiet run: 98), and each collection was handed 8.3 MiB against 5.4 (means per run). The counters are in the `extra` column of each
   host's `load.tsv`.
 
 ## A large live structure, with free CPUs (third set)
 
-Median peak in MB / median time in seconds per host, procs 4 on the host's 4 CPUs or procs 1, nothing beside it.
+Median peak in MiB / median time in seconds per host, procs 4 on the host's 4 CPUs or procs 1, nothing beside it.
 Every output was right.
 
-| host | 16 MB, procs 1 | 16 MB, procs 4 | 64 MB, procs 1 | 64 MB, procs 4 | 256 MB, procs 1 | 256 MB, procs 4 |
+| host | 16 MiB, procs 1 | 16 MiB, procs 4 | 64 MiB, procs 1 | 64 MiB, procs 4 | 256 MiB, procs 1 | 256 MiB, procs 4 |
 |---|---|---|---|---|---|---|
 | x86-64-1 | 273 / 3.3 | 1,106 / 2.5 | 1,065 / 3.8 | 4,131 / 4.3 | 4,232 / 6.0 | 11,422 / 9.2 |
 | x86-64-2 | 273 / 3.4 | 1,090 / 2.4 | 1,065 / 3.9 | 4,132 / 3.9 | 4,232 / 5.9 | 8,039 / 6.3 |
@@ -131,12 +131,12 @@ Every output was right.
 | x86-64-7 | 273 / 4.8 | 1,107 / 3.0 | 1,065 / 5.1 | 4,157 / 4.4 | 4,232 / 7.1 | 11,412 / 7.8 |
 | aarch64 | 273 / 4.1 | 969 / 2.7 | 1,065 / 4.3 | 3,796 / 3.4 | 4,232 / 5.8 | 11,421 / 5.4 |
 
-- **At procs 4 every run kept 2-4 times procs 1's peak** (largest 1,231, 4,336 and 11,580 MB). Fewer concurrent
-  collections finish the more live data there is (44-50 per run at 16 MB, 14-15 at 64 MB, 6 at 256 MB), and the
+- **At procs 4 every run kept 1.9-4.5 times procs 1's peak** (largest 1,231, 4,336 and 11,580 MiB). Fewer concurrent
+  collections finish the more live data there is (44-50 per run at 16 MiB, 13-15 at 64 MiB, 5-6 at 256 MiB), and the
   program allocates beside each.
-- **Time:** at 16 MB procs 4 was faster than procs 1 on every host; at 64 and 256 MB it depends on the host.
+- **Time:** at 16 MiB procs 4 was faster than procs 1 on every host; at 64 and 256 MiB it depends on the host.
 - **The `seq` settings again:** the same picture as the first two sets. With two busy loops the long runs went above
-  64 MB in 78 of 80 (median per host 235-2,809 MB); with procs 4 or 8 alone on the 4 CPUs, 0 and 31 of 80. The rows
+  64 MiB in 78 of 80 (median per host 235-2,809 MiB); with procs 4 or 8 alone on the 4 CPUs, 0 and 31 of 80. The rows
   are `fixseq: ad12, ...` in each `load.tsv`.
 
 ## The debug runtime on a deep stack
