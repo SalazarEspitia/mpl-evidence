@@ -228,6 +228,12 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-seqcopy, not for merging): upstream main 3c6935eb2, and fork PR 60's branch
+#     fix-seqcopy-barrier be0a84d49 (GC_sequenceCopy copies pointers through the read and write barriers, and the
+#     regression test regression/array-copy-par), for tmp/seqcopy-suite/
+ev_def m3c 18d92b55f2ee657019221b71999bc3ef00244bac "up:3c6935eb242af6738fb0cd3eee1ead9aff36e1dc" "upstream main 3c6935eb2 (PR 295's merge)"
+ev_def sqc c1b9b698a9f1181ce8caa4bb95df5fee5e00cdd8 "fork:be0a84d49e30b42042c06b78f0e3be8553ec9111" "fix-seqcopy-barrier be0a84d49 (fork PR 60, temporary)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi

@@ -89,7 +89,10 @@ reg_run() {
     d=$out/$f; rm -rf "$d"; mkdir -p "$d"
     cp "$sml" "$d/"
     for x in "$src/$f".*; do case "$x" in *.sml) ;; *) cp -R "$x" "$d/" ;; esac; done
-    printf '%s\n' '$(SML_LIB)/basis/basis.mlb' '$(SML_LIB)/basis/mlton.mlb' '$(SML_LIB)/basis/sml-nj.mlb' 'ann' \
+    # array-copy-par forks: bin/regression gives it fork-join.mlb (fork PR 60, fix-seqcopy-barrier)
+    extra_mlb=(); [ "$f" = array-copy-par ] && extra_mlb=('$(SML_LIB)/basis/fork-join.mlb')
+    printf '%s\n' '$(SML_LIB)/basis/basis.mlb' '$(SML_LIB)/basis/mlton.mlb' '$(SML_LIB)/basis/sml-nj.mlb' \
+      ${extra_mlb[@]+"${extra_mlb[@]}"} 'ann' \
       '  "allowFFI true" "allowOverload true" "allowExtendedTextConsts true"' \
       '  "nonexhaustiveBind ignore" "nonexhaustiveMatch ignore" "redundantBind ignore" "redundantMatch ignore"' \
       "in $f.sml" 'end' > "$d/$f.mlb"
