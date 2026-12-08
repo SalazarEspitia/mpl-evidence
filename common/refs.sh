@@ -228,6 +228,11 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-n4, not for merging): the atomics version test on upstream main 10112587c
+ev_def up-1011 e23490d0ade3433644177239a55b8b1a6f5fcc64 "up:10112587ce05b4c2d0eeee37ff002a373960927d" "upstream main 10112587c"
+ev_def n4 2689ae6350255694248dd408fe7a1146e28620f8 "fork:bc0f96c37b9a4c96f0a082dd17355f993a4de126" \
+  "fix-atomics-version-test bc0f96c37 on 10112587c (cenv.h picks the __atomic helpers for current GCC and clang; temporary)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
