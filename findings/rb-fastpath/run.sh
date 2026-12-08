@@ -228,7 +228,7 @@ low-d-decomp max-indep-set mcss msort-strings nearest-nbrs ocaml-binarytrees5 oc
 raytracer suffix-array tinykaboom triangle-count wc"
   c=$(ev_cores); JOBS=${JOBS:-$([ "$c" -gt 4 ] && echo 4 || echo "$c")}
   # MPL's examples: the build's src/examples (common/build.sh keeps them), or beside a compiler given by the caller
-  M=$(ev_mpl ad12) || exit 1
+  M=$(ev_mpl "$(bld main)") || exit 1   # TEMPORARY (tmp-rbrebase): was ad12
   bd=$(cd "$(dirname "$M")/.." && pwd)
   EXD=${EX_SRC:-}
   if [ -z "$EXD" ]; then
@@ -284,8 +284,8 @@ raytracer suffix-array tinykaboom triangle-count wc"
     # the header tests), or in the native assembly (header tests of 0x40000000; arm64 with the fix: ldar)
     if [ "$cg" = vibe ]; then
       n=$(cat "$d/$name".[0-9]*.s 2>/dev/null | grep -c -E '(#0x40000000|\$1073741824|\$0x40000000)([^0-9a-fx]|$)')
-      [ "$key" = rbf ] && [ $ARCH = arm64 ] && n=$(grep -c -E '[[:space:]]ldar[[:space:]]' "$d/$name.odis")
-    elif [ "$key" = rbf ]; then
+      [ "$key" = "$(bld fix)" ] && [ $ARCH = arm64 ] && n=$(grep -c -E '[[:space:]]ldar[[:space:]]' "$d/$name.odis")
+    elif [ "$key" = "$(bld fix)" ]; then
       n=$(cat "$d/$name".[0-9]*.c 2>/dev/null | grep -c 'CPointer_loadObjptrAcquire (')
     else
       n=$(cat "$d/$name".[0-9]*.c 2>/dev/null | grep -c -E 'Word64_andb \(O\(Word64, .*, -8\), (\(Word64\)\()?0x40000000')
