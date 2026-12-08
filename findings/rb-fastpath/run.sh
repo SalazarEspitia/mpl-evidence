@@ -29,14 +29,14 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
-PARTS=${PARTS:-compile witness vibe scan 287}
+PARTS=${PARTS:-compile witness vibe scan}   # TEMPORARY (tmp-rbrebase): 287 left out, its builds are on ad125186b
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
 RUNS=${RUNS:-5}
 PROCS=${PROCS:-2}
 WIT_ARGS=${WIT_ARGS:-wit 200 5000}
 SRUNS=${SRUNS:-8}
 NAMES="main fix"
-bld() { case $1 in main) echo ad12 ;; fix) echo rbf ;; esac; }
+bld() { case $1 in main) echo up-1011 ;; fix) echo rb59 ;; esac; }   # TEMPORARY (tmp-rbrebase)
 CC=(-cc-opt -Wno-error=incompatible-pointer-types)
 case $(uname -m) in x86_64|amd64) VIBE=vibe-amd64; ARCH=x86_64 ;; *) VIBE=vibe-arm64; ARCH=arm64 ;; esac
 
@@ -378,5 +378,5 @@ if part 287; then
   EV_TLIMIT=120
 fi
 
-ev_note "Builds: main = upstream ad125186b; fix = fix-rb-fastpath-acquire d5ba2d9c3 (fork PR 58, on ad125186b): the fast path's field load is an acquire load (CPointer_loadObjptrAcquire in C; ldar in vibe-arm64; a plain mov in vibe-amd64); p52 = fix-src-acq-window 26ac51fac (fork PR 52); p52+fix = p52 with d5ba2d9c3 merged in."
+ev_note "Builds (TEMPORARY, branch tmp-rbrebase): main = upstream 10112587c (up-1011); fix = fix-rb-fastpath-release 254e24b25 merged onto 10112587c (rb59: fork PR 58's acquire field load + fork PR 59's release store, as the two upstream PRs will be)."
 ev_finish

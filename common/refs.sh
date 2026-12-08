@@ -228,6 +228,16 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-rbrebase, not for merging): fork PRs 58 and 59 on upstream main 10112587c, the base
+#     their upstream PRs will have (a clean merge; the trees are those of the branches rebased onto 10112587c)
+ev_def up-1011 e23490d0ade3433644177239a55b8b1a6f5fcc64 "up:10112587ce05b4c2d0eeee37ff002a373960927d" "upstream main 10112587c (#302's merge; #284, #295 merged)"
+ev_def rb58 b67700776e4a104ad57d7726c5a865a8a53b24da \
+  "up:10112587ce05b4c2d0eeee37ff002a373960927d + fork:803e1be09eaa160e7cc284a87ba378706a7ff834" \
+  "fix-rb-fastpath-acquire 803e1be09 on 10112587c (fork PR 58, temporary)"
+ev_def rb59 e5cd1e640f2f9ff5b6c5791771a70789e405d6f0 \
+  "up:10112587ce05b4c2d0eeee37ff002a373960927d + fork:254e24b25d79c9f41345bd5cf0d3a1871f05ecb9" \
+  "fix-rb-fastpath-release 254e24b25 on 10112587c (fork PRs 58 and 59, temporary)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
