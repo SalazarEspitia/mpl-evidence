@@ -1,7 +1,7 @@
 # Read by common/lib.sh (ev_init) and by ./ev. See common/lib.sh for the fields. TEMPORARY folder (branch
 # tmp-mm1), not for merging.
 KIND=finding
-TITLE="fix-lgc-chunk-move-release 081bc6178 (the LGC's release store of the new to-space node when it moves a single-object chunk) on upstream main 10112587c: MLton's regression suite and MPL's examples against upstream main 10112587c"
+TITLE="fix-lgc-chunk-move-release efca52cf1 (the LGC's release store of the new to-space node when it moves a single-object chunk) on upstream main 10112587c: MLton's regression suite and MPL's examples against upstream main 10112587c"
 AREA="regression"
 CLAIM="the suite gives the same results as main test by test, and the 13 examples pass, the same run by run"
 UPSTREAM=""

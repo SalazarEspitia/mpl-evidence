@@ -236,10 +236,10 @@ ev_def n4 2689ae6350255694248dd408fe7a1146e28620f8 "fork:bc0f96c37b9a4c96f0a082d
 # --- TEMPORARY (branch tmp-mm1, not for merging): plan 2 phase 1's memory-model branches on upstream main 10112587c
 ev_def mm1a 8c8af1892bc92ff5835663347fa60b183f8195bd "fork:d02d6f95216294cd332ef0440738e384e5704715" \
   "fix-cc-state-atomics d02d6f952 on 10112587c (CC state: relaxed atomic ccstate accesses, the survivor count's release, relaxed loads of the deque's top; temporary)"
-ev_def mm1b ef13de78683b93e917f06fa8eaf19e0249db577c "fork:f6309a787abfce1f7ba47c3d770a166beff8dca6" \
-  "fix-levelhead-depth-atomics f6309a787 on 10112587c (relaxed atomic accesses to chunk->levelHead (union-find) and to heap records' depth; temporary)"
-ev_def mm1bp baa9f43da164416c49808f91699a195ecabbf1ec "fork:081bc6178f77eed6b501ebe89278cbefd4584ac0" \
-  "fix-lgc-chunk-move-release 081bc6178 on 10112587c (the LGC's release store of the new to-space node when it moves a single-object chunk; temporary)"
+ev_def mm1b 753e149b0c30c9c51b0735e26a42318460b603ee "fork:bb9f43dbe91de5d746705f0435a8e9d87e1bf929" \
+  "fix-levelhead-depth-atomics bb9f43dbe on 10112587c (relaxed atomic accesses to chunk->levelHead (union-find) and to heap records' depth; temporary)"
+ev_def mm1bp baa9f43da164416c49808f91699a195ecabbf1ec "fork:efca52cf1f543b86553147963e2dafa105d8c15c" \
+  "fix-lgc-chunk-move-release efca52cf1 on 10112587c (the LGC's release store of the new to-space node when it moves a single-object chunk; temporary)"
 ev_def mm1c 523a31a2e00f49fe94cab825f749c0fbc5adf2d8 "fork:e85ebad8d7f68286c368869538ae075bd5004576" \
   "fix-make-entangled-writeback-atomic e85ebad8d on 10112587c (make_entangled's relaxed atomic write-back and callIfIsObjptr's relaxed load; temporary)"
 ev_def mm1n5 c7570a8c2bcc209a56d80d035ed1e41252c8261e "fork:04b367cf26886d771dccfce9364fe7b30a95e364" \

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TEMPORARY (branch tmp-mm1, not for merging): fix-levelhead-depth-atomics f6309a787 on upstream main 10112587c (build mm1b,
+# TEMPORARY (branch tmp-mm1, not for merging): fix-levelhead-depth-atomics bb9f43dbe on upstream main 10112587c (build mm1b,
 # defined in common/refs.sh on this branch: relaxed atomic accesses to chunk->levelHead (union-find) and to heap records' depth; contract rows C-4, U-2), against upstream main 10112587c
 # (build up-1011, "main"). Modelled on tmp-n4's tmp/n4-suite.
 #   examples  MPL's 13 examples (common/examples.sh), release and debug runtimes, procs 1 and 4, on both, and main
@@ -63,5 +63,5 @@ if part suite; then
   ev_note "suite: MLton's regression suite (common/regsuite.sh pair up-1011 mm1b, flags ${REG_FLAGS:-none}${REG_TESTS:+, tests $REG_TESTS}); each side's results.txt and the comparison in out/runs/suite/."
 fi
 
-ev_note "Builds (TEMPORARY, branch tmp-mm1): main = upstream 10112587c (up-1011); fix = fix-levelhead-depth-atomics f6309a787 (mm1b), 2 commits on 10112587c."
+ev_note "Builds (TEMPORARY, branch tmp-mm1): main = upstream 10112587c (up-1011); fix = fix-levelhead-depth-atomics bb9f43dbe (mm1b), 2 commits on 10112587c."
 ev_finish
