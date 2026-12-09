@@ -233,6 +233,18 @@ ev_def up-1011 e23490d0ade3433644177239a55b8b1a6f5fcc64 "up:10112587ce05b4c2d0ee
 ev_def n4 2689ae6350255694248dd408fe7a1146e28620f8 "fork:bc0f96c37b9a4c96f0a082dd17355f993a4de126" \
   "fix-atomics-version-test bc0f96c37 on 10112587c (cenv.h picks the __atomic helpers for current GCC and clang; temporary)"
 
+# --- TEMPORARY (branch tmp-mm1, not for merging): plan 2 phase 1's memory-model branches on upstream main 10112587c
+ev_def mm1a 67782036158ef4f838670eadafa843f8c5e37f5f "fork:1cb278c1089530dae435b50f7475df718ec24e26" \
+  "fix-cc-state-atomics 1cb278c10 on 10112587c (CC state: atomic loads and stores of ccstate, the survivor count's release, relaxed loads of the deque's top; temporary)"
+ev_def mm1b ef13de78683b93e917f06fa8eaf19e0249db577c "fork:f6309a787abfce1f7ba47c3d770a166beff8dca6" \
+  "fix-levelhead-depth-atomics f6309a787 on 10112587c (relaxed atomic accesses to chunk->levelHead (union-find) and to heap records' depth; temporary)"
+ev_def mm1bp baa9f43da164416c49808f91699a195ecabbf1ec "fork:081bc6178f77eed6b501ebe89278cbefd4584ac0" \
+  "fix-lgc-chunk-move-release 081bc6178 on 10112587c (the LGC's release store of the new to-space node when it moves a single-object chunk; temporary)"
+ev_def mm1c 88cc03f9be336b26751939480c8bda76b7a88c0c "fork:8471d85e202f883622e55dba9effff5274964c65" \
+  "fix-make-entangled-writeback-atomic 8471d85e2 on 10112587c (make_entangled's relaxed atomic write-back and callIfIsObjptr's relaxed load; temporary)"
+ev_def mm1n5 98ddde2b8a87a6c3b4641a8bb346580951e2fed6 "fork:95648f254ccc7a55e3c414293617aaacf2c836f5" \
+  "fix-fsa-freelist-atomics 95648f254 on 10112587c (relaxed atomic loads of the fixed-size allocator's shared free list; temporary)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi

@@ -1,33 +1,24 @@
 #!/usr/bin/env bash
-# TEMPORARY (branch tmp-n4, not for merging): fix-atomics-version-test bc0f96c37 on upstream main 10112587c (build n4,
-# defined in common/refs.sh on this branch: runtime/cenv.h picks the __atomic helpers for current GCC and clang),
-# against upstream main 10112587c (build up-1011, "main"). Modelled on tmp-rbrebase's tmp/rb58-suite.
-#   header    which atomics header the runner's gcc gets from main's version test and from the branch's
+# TEMPORARY (branch tmp-mm1, not for merging): fix-fsa-freelist-atomics 95648f254 on upstream main 10112587c (build mm1n5,
+# defined in common/refs.sh on this branch: relaxed atomic loads of the fixed-size allocator's shared free list; contract rows N-5), against upstream main 10112587c
+# (build up-1011, "main"). Modelled on tmp-n4's tmp/n4-suite.
 #   examples  MPL's 13 examples (common/examples.sh), release and debug runtimes, procs 1 and 4, on both, and main
 #             against the fix run by run
-#   suite     MLton's regression suite on both, compared test by test (common/regsuite.sh pair up-1011 n4), with
+#   suite     MLton's regression suite on both, compared test by test (common/regsuite.sh pair up-1011 mm1n5), with
 #             REG_FLAGS (default "-type-check true", as upstream's CI)
 # Usage: ./run.sh    Settings: PARTS ("examples suite"), and those of common/lib.sh, common/examples.sh (EX_*) and
 # common/regsuite.sh (REG_*).
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
-PARTS=${PARTS:-header examples suite}
-for p in $PARTS; do case $p in header|examples|suite) ;; *) ev_say "unknown part $p (header, examples, suite)"; exit 2 ;; esac; done
+PARTS=${PARTS:-examples suite}
+for p in $PARTS; do case $p in examples|suite) ;; *) ev_say "unknown part $p (examples, suite)"; exit 2 ;; esac; done
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
 export REG_FLAGS=${REG_FLAGS--type-check true}
-build_of() { case $1 in main) echo up-1011 ;; fix) echo n4 ;; esac; }
+build_of() { case $1 in main) echo up-1011 ;; fix) echo mm1n5 ;; esac; }
 
-ev_init n4-suite "the atomics version test (fix-atomics-version-test) on 10112587c: header choice, MPL's examples and the regression suite against main"
+ev_init mm1n5-suite "fix-fsa-freelist-atomics (N-5) on 10112587c: MPL's examples and the regression suite against main"
 
-if part header; then
-  # main's test and the branch's, as in runtime/cenv.h, evaluated by the C compiler the builds use
-  pick=$(printf '%s\n' '#if ((__GNUC__ >= 4) && (__GNUC_MINOR__ >= 8))' 'main=gte48' '#else' 'main=lt48' '#endif' \
-    '#if (defined (__clang__) || (__GNUC__ > 4) || ((__GNUC__ == 4) && (__GNUC_MINOR__ >= 8)))' 'fix=gte48' '#else' 'fix=lt48' '#endif' \
-    | ${CC:-gcc} -E -P - 2>&1 | grep -E '^(main|fix)=' | tr '\n' ' ')
-  ver=$(${CC:-gcc} -dumpfullversion 2>/dev/null || ${CC:-gcc} -dumpversion)
-  ev_row_text "atomics header, ${CC:-gcc} $ver" "${pick% }" "main=lt48 fix=gte48"
-fi
 
 if part examples; then
   for s in main fix; do
@@ -49,7 +40,7 @@ if part examples; then
 fi
 
 if part suite; then
-  "$EV_ROOT/common/regsuite.sh" pair up-1011 n4 "$EV_O/suite" > "$EV_O/suite.log" 2>&1; rc=$?
+  "$EV_ROOT/common/regsuite.sh" pair up-1011 mm1n5 "$EV_O/suite" > "$EV_O/suite.log" 2>&1; rc=$?
   for s in main fix; do
     d=$(ls -d "$EV_O"/suite/$([ $s = main ] && echo A || echo B)-* 2>/dev/null | head -1)
     if [ -n "$d" ] && [ -r "$d/results.txt" ]; then
@@ -69,8 +60,8 @@ if part suite; then
   mkdir -p "$EV_O/runs/suite"; cp "$EV_O/suite.log" "$EV_O/runs/"
   for f in "$EV_O"/suite/compare.txt "$EV_O"/suite/*/results.txt "$EV_O"/suite/*/results.tsv "$EV_O"/suite/*/info.txt; do
     [ -r "$f" ] && cp "$f" "$EV_O/runs/suite/$(basename "$(dirname "$f")").$(basename "$f")"; done
-  ev_note "suite: MLton's regression suite (common/regsuite.sh pair up-1011 n4, flags ${REG_FLAGS:-none}${REG_TESTS:+, tests $REG_TESTS}); each side's results.txt and the comparison in out/runs/suite/."
+  ev_note "suite: MLton's regression suite (common/regsuite.sh pair up-1011 mm1n5, flags ${REG_FLAGS:-none}${REG_TESTS:+, tests $REG_TESTS}); each side's results.txt and the comparison in out/runs/suite/."
 fi
 
-ev_note "Builds (TEMPORARY, branch tmp-n4): main = upstream 10112587c (up-1011); fix = fix-atomics-version-test bc0f96c37 (n4), one commit on 10112587c."
+ev_note "Builds (TEMPORARY, branch tmp-mm1): main = upstream 10112587c (up-1011); fix = fix-fsa-freelist-atomics 95648f254 (mm1n5), 1 commit on 10112587c."
 ev_finish
