@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# TEMPORARY (branch tmp-mm1, not for merging): fix-cc-state-atomics 1cb278c10 on upstream main 10112587c (build mm1a,
-# defined in common/refs.sh on this branch: CC state: atomic loads and stores of ccstate, the survivor count's release, relaxed loads of the deque's top; contract rows S-2, S-4, S-5), against upstream main 10112587c
+# TEMPORARY (branch tmp-mm1, not for merging): fix-cc-state-atomics d02d6f952 on upstream main 10112587c (build mm1a,
+# defined in common/refs.sh on this branch: CC state: relaxed atomic ccstate accesses, the survivor count's release, relaxed loads of the deque's top; contract rows S-2, S-4, S-5), against upstream main 10112587c
 # (build up-1011, "main"). Modelled on tmp-n4's tmp/n4-suite.
 #   examples  MPL's 13 examples (common/examples.sh), release and debug runtimes, procs 1 and 4, on both, and main
 #             against the fix run by run
@@ -63,5 +63,5 @@ if part suite; then
   ev_note "suite: MLton's regression suite (common/regsuite.sh pair up-1011 mm1a, flags ${REG_FLAGS:-none}${REG_TESTS:+, tests $REG_TESTS}); each side's results.txt and the comparison in out/runs/suite/."
 fi
 
-ev_note "Builds (TEMPORARY, branch tmp-mm1): main = upstream 10112587c (up-1011); fix = fix-cc-state-atomics 1cb278c10 (mm1a), 3 commits on 10112587c."
+ev_note "Builds (TEMPORARY, branch tmp-mm1): main = upstream 10112587c (up-1011); fix = fix-cc-state-atomics d02d6f952 (mm1a), 3 commits on 10112587c."
 ev_finish

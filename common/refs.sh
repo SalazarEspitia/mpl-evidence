@@ -234,8 +234,8 @@ ev_def n4 2689ae6350255694248dd408fe7a1146e28620f8 "fork:bc0f96c37b9a4c96f0a082d
   "fix-atomics-version-test bc0f96c37 on 10112587c (cenv.h picks the __atomic helpers for current GCC and clang; temporary)"
 
 # --- TEMPORARY (branch tmp-mm1, not for merging): plan 2 phase 1's memory-model branches on upstream main 10112587c
-ev_def mm1a 67782036158ef4f838670eadafa843f8c5e37f5f "fork:1cb278c1089530dae435b50f7475df718ec24e26" \
-  "fix-cc-state-atomics 1cb278c10 on 10112587c (CC state: atomic loads and stores of ccstate, the survivor count's release, relaxed loads of the deque's top; temporary)"
+ev_def mm1a 8c8af1892bc92ff5835663347fa60b183f8195bd "fork:d02d6f95216294cd332ef0440738e384e5704715" \
+  "fix-cc-state-atomics d02d6f952 on 10112587c (CC state: relaxed atomic ccstate accesses, the survivor count's release, relaxed loads of the deque's top; temporary)"
 ev_def mm1b ef13de78683b93e917f06fa8eaf19e0249db577c "fork:f6309a787abfce1f7ba47c3d770a166beff8dca6" \
   "fix-levelhead-depth-atomics f6309a787 on 10112587c (relaxed atomic accesses to chunk->levelHead (union-find) and to heap records' depth; temporary)"
 ev_def mm1bp baa9f43da164416c49808f91699a195ecabbf1ec "fork:081bc6178f77eed6b501ebe89278cbefd4584ac0" \

@@ -1,7 +1,7 @@
 # Read by common/lib.sh (ev_init) and by ./ev. See common/lib.sh for the fields. TEMPORARY folder (branch
 # tmp-mm1), not for merging.
 KIND=finding
-TITLE="fix-cc-state-atomics 1cb278c10 (CC state: atomic loads and stores of ccstate, the survivor count's release, relaxed loads of the deque's top) on upstream main 10112587c: MLton's regression suite and MPL's examples against upstream main 10112587c"
+TITLE="fix-cc-state-atomics d02d6f952 (CC state: relaxed atomic ccstate accesses, the survivor count's release, relaxed loads of the deque's top) on upstream main 10112587c: MLton's regression suite and MPL's examples against upstream main 10112587c"
 AREA="regression"
 CLAIM="the suite gives the same results as main test by test, and the 13 examples pass, the same run by run"
 UPSTREAM=""
