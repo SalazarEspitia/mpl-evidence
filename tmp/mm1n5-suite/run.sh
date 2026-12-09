@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TEMPORARY (branch tmp-mm1, not for merging): fix-fsa-freelist-atomics 95648f254 on upstream main 10112587c (build mm1n5,
+# TEMPORARY (branch tmp-mm1, not for merging): fix-fsa-freelist-atomics 04b367cf2 on upstream main 10112587c (build mm1n5,
 # defined in common/refs.sh on this branch: relaxed atomic loads of the fixed-size allocator's shared free list; contract rows N-5), against upstream main 10112587c
 # (build up-1011, "main"). Modelled on tmp-n4's tmp/n4-suite.
 #   examples  MPL's 13 examples (common/examples.sh), release and debug runtimes, procs 1 and 4, on both, and main
@@ -63,5 +63,5 @@ if part suite; then
   ev_note "suite: MLton's regression suite (common/regsuite.sh pair up-1011 mm1n5, flags ${REG_FLAGS:-none}${REG_TESTS:+, tests $REG_TESTS}); each side's results.txt and the comparison in out/runs/suite/."
 fi
 
-ev_note "Builds (TEMPORARY, branch tmp-mm1): main = upstream 10112587c (up-1011); fix = fix-fsa-freelist-atomics 95648f254 (mm1n5), 1 commit on 10112587c."
+ev_note "Builds (TEMPORARY, branch tmp-mm1): main = upstream 10112587c (up-1011); fix = fix-fsa-freelist-atomics 04b367cf2 (mm1n5), 1 commit on 10112587c."
 ev_finish

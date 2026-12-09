@@ -240,10 +240,10 @@ ev_def mm1b ef13de78683b93e917f06fa8eaf19e0249db577c "fork:f6309a787abfce1f7ba47
   "fix-levelhead-depth-atomics f6309a787 on 10112587c (relaxed atomic accesses to chunk->levelHead (union-find) and to heap records' depth; temporary)"
 ev_def mm1bp baa9f43da164416c49808f91699a195ecabbf1ec "fork:081bc6178f77eed6b501ebe89278cbefd4584ac0" \
   "fix-lgc-chunk-move-release 081bc6178 on 10112587c (the LGC's release store of the new to-space node when it moves a single-object chunk; temporary)"
-ev_def mm1c 88cc03f9be336b26751939480c8bda76b7a88c0c "fork:8471d85e202f883622e55dba9effff5274964c65" \
-  "fix-make-entangled-writeback-atomic 8471d85e2 on 10112587c (make_entangled's relaxed atomic write-back and callIfIsObjptr's relaxed load; temporary)"
-ev_def mm1n5 98ddde2b8a87a6c3b4641a8bb346580951e2fed6 "fork:95648f254ccc7a55e3c414293617aaacf2c836f5" \
-  "fix-fsa-freelist-atomics 95648f254 on 10112587c (relaxed atomic loads of the fixed-size allocator's shared free list; temporary)"
+ev_def mm1c 523a31a2e00f49fe94cab825f749c0fbc5adf2d8 "fork:e85ebad8d7f68286c368869538ae075bd5004576" \
+  "fix-make-entangled-writeback-atomic e85ebad8d on 10112587c (make_entangled's relaxed atomic write-back and callIfIsObjptr's relaxed load; temporary)"
+ev_def mm1n5 c7570a8c2bcc209a56d80d035ed1e41252c8261e "fork:04b367cf26886d771dccfce9364fe7b30a95e364" \
+  "fix-fsa-freelist-atomics 04b367cf2 on 10112587c (relaxed atomic loads of the fixed-size allocator's shared free list; temporary)"
 
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
