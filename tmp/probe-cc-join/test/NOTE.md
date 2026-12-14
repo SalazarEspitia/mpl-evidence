@@ -74,6 +74,7 @@ local collections leave A's depth-2 heap alone), `uaf`. Output `out/runs.tsv`, `
 | mode | outcome | probe |
 |---|---|---|
 | off | right (`wrong 0`, `end`) | no line |
+| otheroff | right (`ccjoin other`, probe off: the control for other and uaf) | no line |
 | same | right | forced 1, joins 1, pushes >= 1, other 0, freed 1, timeouts 0 (verdict `hit`) |
 | other | right | forced 1, joins 1, other >= 1, freed 1, timeouts 0 (`hit`); `not exercised` if B was not stolen |
 | uaf | SIGSEGV after `uaf push resumes, list freed 1` (`crash-after-free`): `CC_stack_push` on the NULL `rootList` | none (crash) |
@@ -92,3 +93,13 @@ MP+ctrl shape.
 - The probe's `atexit` report assumes MPL exits through `exit()`.
 - In the outstanding-CC branch the CC chain keeps its depth (no `setCCChainDepth`, `:414-504`) while hh's
   drops: a barrier in hh over an old value in that chain then fails the depth test. Not studied.
+
+## First CI run (2026-12-13, mpl-evidence `tmp-review3`, x86-64 49214850573, aarch64 49214853157; builds pccjd, pccj)
+
+Same on both builds (as expected under SC): off 20 of 20 right per platform; same right and `hit` in every release
+run (debug: aarch64 10 of 10, x86-64 HUNG at the 60 s limit, 10 of 10); uaf: SIGSEGV after the free in 20 of 20 per
+platform (the entangled writer's push against `mergeCompletedCCs`'s free: the hazard is real). **other: unexpected**
+crashes on both builds: release SIGSEGV with no output (x86-64 6 of 10, aarch64 9 of 10), debug every run but one
+`HM_updateChunkFrontierInList: Assertion HM_getChunkStart(chunk) <= newFrontier` (`chunk.c:601`), all `miss`. Off
+ran the `same` program, so the `other` program had no control; added mode `otheroff` (the `other` program, probe
+off) and a debug time limit (TLIM_DBG, 3 x TLIM) for a second run.

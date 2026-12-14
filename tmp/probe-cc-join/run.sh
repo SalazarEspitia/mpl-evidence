@@ -15,7 +15,7 @@ BUILDS="d02=$md rel=$mr" DEBUG=1 "$HERE/test/run.sh" > "$EV_O/ccjoin.log" 2>&1; 
 cp -R "$HERE/test/out/." "$EV_O/runs/" 2>/dev/null
 t=$HERE/test/out/runs.tsv
 if [ -r "$t" ]; then
-  for m in off same other uaf; do
+  for m in off otheroff same other uaf; do
     ev_row_text "probe, mode $m" "$(awk -F'\t' -v m=$m '$2 == m { k = $1 " " $4 "/" $15; c[k]++ } END { for (k in c) printf "%s x%d; ", k, c[k] }' "$t" | sed 's/; $//')" "-"
   done
 else ev_row_text "probe" "no runs.tsv (exit $rc; ccjoin.log)" "-"; fi
