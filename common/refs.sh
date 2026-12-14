@@ -228,6 +228,15 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-mm2, not for merging): fork PRs 70, 71, 72 at their heads (2026-12-14) on upstream main 10112587c
+ev_def up-1011 e23490d0ade3433644177239a55b8b1a6f5fcc64 "up:10112587ce05b4c2d0eeee37ff002a373960927d" "upstream main 10112587c"
+ev_def mm2a a228716f0894b2f81cfb0a6795d3fa6030d7e5c0 "fork:ade6213b3ff9f9995931b88fa003f04cd32b0f05" \
+  "fix-cc-state-atomics ade6213b3 on 10112587c (fork PR 70's head; temporary)"
+ev_def mm2b 6cc78786cd4099b24c68430d0cf256b3fdaab3d3 "fork:a0504130c2d9db39b8e9062ac925690670b0b954" \
+  "fix-levelhead-depth-atomics a0504130c on 10112587c (fork PR 71's head; temporary)"
+ev_def mm2c a200f0fbbf4384c20d804b122b789d43f62500e3 "fork:7ce611d3fa439918d18056a10bef82fcdc146ac7" \
+  "fix-make-entangled-writeback-atomic 7ce611d3f on 10112587c (fork PR 72's head; temporary)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
