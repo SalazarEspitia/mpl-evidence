@@ -55,18 +55,31 @@ Provenance: `t269.sml` and `.mlb` are `repro/cases/issue269/` of the owner's not
 | t269, main, n 500000 | procs 4: 0 of 5 (SIGSEGV) | procs 8: 1 of 10 right |
 | t269, fix | all right (every cell, procs 4 and 16, n up to 500000) | all right |
 | t269 debug runtime, fix | right (3 of 3 at procs 4, n 20000; 1 of 1 at procs 8, n 100000) | right (5 of 5) |
-| wide, main | not run on Linux at this size (an 8 MiB stack holds it) | about half the runs overflow at procs 4 |
-| wide, fix | not run on Linux at this size | all right (51 of 51 over every layout, both patterns, procs 4 and 8) |
+| wide, main | no overflow (an 8 MiB stack holds it); vvec1 crashes now and then (see below) | about half the runs overflow at procs 4 |
+| wide, fix | right, but vvec1 crashes now and then (see below) | all right (51 of 51 over every layout, both patterns, procs 4 and 8) |
 
 **What EXPECT means here** (`manifest.sh`). A finding never fails its CI job. The fix's rows are expected right
 in every run. Main's crashes depend on the stack size and on how the race goes, so they are soft expectations:
 main at n 500000 should crash at least once on every platform, and the wide rows only on macOS, whose worker
-stacks are 512 KiB. A run of main that is right proves nothing either way.
+stacks are 512 KiB. A run of main that is right proves nothing either way. The fix's `wide vvec1` row is soft on
+Linux only, for the crash below.
 
 **Also seen with the wide test, not part of this finding.** At procs 8 and more, with very wide payloads (W 2000),
 main and the fix alike give wrong results or crash (Linux, `repro/out/linux-entangle-wrong/20261127-220752/` of the
-notes; macOS, `tests/issue269-wide/NOTE.md`, "Found along the way"). The rows here stay at procs 4 and W 16, where
-neither build showed that. It is a separate, uninvestigated problem.
+notes; macOS, `tests/issue269-wide/NOTE.md`, "Found along the way"). It is a separate, uninvestigated problem. The
+rows here stay at procs 4 and W 16, where it was first not seen, but CI on `main` shows it there too, in the
+`vvec1` layout on Linux: one run of two crashes (SIGSEGV, in `Chunk_1` or `makeInitialElem`, the concurrent
+collector's work list on a garbage header). Results on the `results` branch up to 2026-12-14, 2 runs each:
+
+| row | Linux x86-64 | Linux aarch64 | macOS arm64 |
+|---|---|---|---|
+| wide vvec1, main | a crash in 8 of 30 results | 0 of 31 | (overflows, as above) |
+| wide vvec1, fix | a crash in 5 of 30 | a crash in 6 of 31 | 0 of 29 |
+| wide vlist and vtup2, fix | 0 of 30 | 0 of 31 | 0 of 29 |
+
+On x86-64 both builds crash; on aarch64 only the fix has, so far. That difference isn't explained: the crash's
+signature is the same on both builds, but these counts can't rule out that the fix's explicit stack changes how
+often it shows there.
 
 **Records.** [`records/`](records/): the two Linux runs of `repro/linux-269.sh` (2026-11-27 06:23 and 10:22, WSL2
 x86-64, 16 cores / 32 threads), main dc5ddf163 against the fix as it was then (430be9162, then f6aa1b9eb; the PR's
