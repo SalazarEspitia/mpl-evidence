@@ -293,3 +293,5 @@ ev_def pctac 31eff2f2c35486feb7f7efbe259d328a98a86913 "fork:207f67df06f6af611708
   "fix-cc-stack-lifetime 8a3be480f + probe-cc-join f9329f760 + probe-tac (depth, new-heap and ancestor-store log; merged; test only)"
 ev_def m1928f5 7aa6fd84e3a1abc42aba9ecb04623d0552107a4f "up:1928961be293dae5ab22f3c00dd9f38a3a93d07c + fork:2ce57177095ff78a09ea61d8bab865167aa08d3c" \
   "upstream main 1928961be + fix-boot-depth0-chunk (fork PR 5, 2ce571770; temporary)"
+ev_def pcp5 cb58270ba21cbccea1df184dd42b1c5c2d5ea4d4 "fork:751db04061fb905ae76478639ef70e7ef58cd152" \
+  "fix-cc-stack-lifetime 8a3be480f + probe-cc-join + probe-tac (prints only) + fork PR 5 2ce571770 (merged; test only)"
