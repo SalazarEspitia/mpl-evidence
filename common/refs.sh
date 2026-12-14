@@ -263,3 +263,9 @@ ev_def lhplain 95f5199d8a7cb0459901aa3c30706dd2f63bc3de "fork:fe9104409642f6add5
   "probe-lh-race fe9104409 on bb9f43dbe (fork PR 71 before its CAS: plain store; test only)"
 ev_def lhcas f1324217414caeb6692ba12eb181241d00104dcc "fork:a0504130c2d9db39b8e9062ac925690670b0b954 + fork:fe9104409642f6add51b0c4e1f15c8dc34e1c50b" \
   "fix-levelhead-depth-atomics a0504130c + probe-lh-race fe9104409 (test only)"
+ev_def ccsl 6f0d9aa07ff47d6a001b7e73598c5ae6093024c9 "fork:7f0976470afa09456d42de8cdace312b25474e3a" \
+  "fix-cc-stack-lifetime 7f0976470 on 1928961be (the CC root list closed at merge, freed with the heap record; temporary)"
+ev_def pccm f397f622b10759ccad2e996b7ea1e5dc3367d2e9 "up:1928961be293dae5ab22f3c00dd9f38a3a93d07c + fork:f9329f760a2c6d8e1149a29a30160b38e5ddddd8" \
+  "upstream main 1928961be + probe-cc-join f9329f760 (which brings fork PR 70's d02d6f952; test only)"
+ev_def pccsl ecb8d76c912e49bf3b7926afdb997124dff7e23e "fork:7f0976470afa09456d42de8cdace312b25474e3a + fork:f9329f760a2c6d8e1149a29a30160b38e5ddddd8" \
+  "fix-cc-stack-lifetime 7f0976470 + probe-cc-join f9329f760 (test only)"
