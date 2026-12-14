@@ -1,480 +1,120 @@
-off: main	right	51		14	0
-off: pr79	right	49		10	0
-off: main-5w-dbg	right	687		13	0
-off: pr79-5w-dbg	right	762		15	0
-otheroff: main	right	60		12	0
-otheroff: pr79	right	59		12	0
-otheroff: main-5w-dbg	right	895		13	0
-otheroff: pr79-5w-dbg	right	877		13	0
-same: main	right	78		25	0
-same: pr79	right	80		26	0
-same: main-5w-dbg	right	9818		34	0
-same: pr79-5w-dbg	right	12505		36	0
-other: main	right	77		30	0
-other: pr79	right	75		28	0
-other: main-5w-dbg	crashed	25690	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-other: pr79-5w-dbg	right	1568		20	0
-other: main-dbg	crashed	25541	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-other: pr79-dbg	crashed	25720	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	22	134
-uaf: main	crashed	338	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	31	139
-uaf: pr79	right	87		19	0
-uaf: main-5w-dbg	crashed	25279	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-5w-dbg	right	1854		21	0
-uaf: main-dbg	crashed	25630	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	21	139
-uaf: pr79-dbg	crashed	25373	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-off: pr79	right	55		11	0
-off: main	right	49		11	0
-off: pr79-5w-dbg	right	710		14	0
-off: main-5w-dbg	right	669		14	0
-otheroff: pr79	right	59		12	0
-otheroff: main	right	59		13	0
-otheroff: pr79-5w-dbg	right	881		13	0
-otheroff: main-5w-dbg	right	865		14	0
-same: pr79	right	80		28	0
-same: main	right	79		25	0
-same: pr79-5w-dbg	right	11288		35	0
-same: main-5w-dbg	right	10825		33	0
-other: pr79	right	76		30	0
-other: main	right	76		30	0
-other: pr79-5w-dbg	right	1601		20	0
-other: main-5w-dbg	crashed	25526	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-other: pr79-dbg	crashed	25611	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-other: main-dbg	crashed	26144	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-uaf: pr79	right	75		29	0
-uaf: main	crashed	335	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	30	139
-uaf: pr79-5w-dbg	right	1605		20	0
-uaf: main-5w-dbg	crashed	25145	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	21	139
-uaf: pr79-dbg	crashed	25917	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-uaf: main-dbg	crashed	26021	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	21	139
-off: main	right	51		18	0
-off: pr79	right	49		10	0
-off: main-5w-dbg	right	705		12	0
-off: pr79-5w-dbg	right	696		14	0
-otheroff: main	right	59		12	0
-otheroff: pr79	right	60		15	0
-otheroff: main-5w-dbg	right	909		13	0
-otheroff: pr79-5w-dbg	right	888		14	0
-same: main	right	82		24	0
-same: pr79	right	78		26	0
-same: main-5w-dbg	right	13770		36	0
-same: pr79-5w-dbg	right	9684		34	0
-other: main	crashed	329	SIGSEGV in localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < HM_storeInChunkListWithPurpose	29	139
-other: pr79	right	106		38	0
-other: main-5w-dbg	crashed	25642	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-other: pr79-5w-dbg	right	1550		20	0
-other: main-dbg	crashed	25187	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-other: pr79-dbg	crashed	25736	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	21	134
-uaf: main	crashed	353	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	32	139
-uaf: pr79	right	108		32	0
-uaf: main-5w-dbg	crashed	25751	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	21	139
-uaf: pr79-5w-dbg	right	1794		22	0
-uaf: main-dbg	crashed	25635	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	23	139
-uaf: pr79-dbg	crashed	25643	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-off: pr79	right	62		12	0
-off: main	right	50		10	0
-off: pr79-5w-dbg	right	692		15	0
-off: main-5w-dbg	right	699		12	0
-otheroff: pr79	right	59		12	0
-otheroff: main	right	59		12	0
-otheroff: pr79-5w-dbg	right	861		11	0
-otheroff: main-5w-dbg	right	908		11	0
-same: pr79	right	80		27	0
-same: main	right	79		28	0
-same: pr79-5w-dbg	right	10745		33	0
-same: main-5w-dbg	right	13551		37	0
-other: pr79	right	78		29	0
-other: main	right	84		32	0
-other: pr79-5w-dbg	right	1689		20	0
-other: main-5w-dbg	crashed	25144	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	21	134
-other: pr79-dbg	right	1594		19	0
-other: main-dbg	crashed	25024	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-uaf: pr79	right	96		23	0
-uaf: main	crashed	335	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	29	139
-uaf: pr79-5w-dbg	right	1935		22	0
-uaf: main-5w-dbg	crashed	25171	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	19	139
-uaf: pr79-dbg	crashed	25326	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	21	134
-uaf: main-dbg	crashed	25695	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-off: main	right	60		15	0
-off: pr79	right	50		12	0
-off: main-5w-dbg	right	708		11	0
-off: pr79-5w-dbg	right	659		14	0
-otheroff: main	right	60		14	0
-otheroff: pr79	right	59		11	0
-otheroff: main-5w-dbg	right	849		13	0
-otheroff: pr79-5w-dbg	right	929		15	0
-same: main	right	82		26	0
-same: pr79	right	81		29	0
-same: main-5w-dbg	right	12611		35	0
-same: pr79-5w-dbg	right	11898		34	0
-other: main	right	78		30	0
-other: pr79	right	75		30	0
-other: main-5w-dbg	crashed	25112	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-other: pr79-5w-dbg	right	1677		20	0
-other: main-dbg	crashed	25416	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-other: pr79-dbg	crashed	25196	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	21	134
-uaf: main	crashed	335	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	26	139
-uaf: pr79	right	100		37	0
-uaf: main-5w-dbg	crashed	25207	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-5w-dbg	right	1668		20	0
-uaf: main-dbg	crashed	25267	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	22	139
-uaf: pr79-dbg	crashed	25463	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-off: pr79	right	60		13	0
-off: main	right	49		11	0
-off: pr79-5w-dbg	right	702		12	0
-off: main-5w-dbg	right	667		14	0
-otheroff: pr79	right	59		14	0
-otheroff: main	right	58		13	0
-otheroff: pr79-5w-dbg	right	885		15	0
-otheroff: main-5w-dbg	right	880		13	0
-same: pr79	right	79		25	0
-same: main	right	80		29	0
-same: pr79-5w-dbg	right	11622		33	0
-same: main-5w-dbg	right	13283		36	0
-other: pr79	right	74		29	0
-other: main	right	76		29	0
-other: pr79-5w-dbg	right	1692		20	0
-other: main-5w-dbg	crashed	25224	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-other: pr79-dbg	crashed	25460	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-other: main-dbg	crashed	25493	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-uaf: pr79	right	105		26	0
-uaf: main	crashed	315	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	28	139
-uaf: pr79-5w-dbg	right	1648		19	0
-uaf: main-5w-dbg	crashed	25389	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-dbg	crashed	25667	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	21	134
-uaf: main-dbg	crashed	25285	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-off: main	right	63		16	0
+off: main	right	50		15	0
 off: pr79	right	48		11	0
-off: main-5w-dbg	right	718		14	0
-off: pr79-5w-dbg	right	685		13	0
-otheroff: main	right	58		13	0
+off: main-5w-dbg	right	719		12	0
+off: pr79-5w-dbg	right	721		16	0
+otheroff: main	right	60		13	0
+otheroff: pr79	right	59		12	0
+otheroff: main-5w-dbg	right	873		12	0
+otheroff: pr79-5w-dbg	right	950		13	0
+same: main	right	79		27	0
+same: pr79	right	78		28	0
+same: main-5w-dbg	right	11908		34	0
+same: pr79-5w-dbg	right	11701		36	0
+other: main	right	75		30	0
+other: pr79	right	75		31	0
+other: main-5w-dbg	crashed	25532	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	21	134
+other: pr79-5w-dbg	right	2033		22	0
+other: main-dbg	crashed	25257	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	18	134
+other: pr79-dbg	crashed	25515	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
+uaf: main	crashed	334	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	31	139
+uaf: pr79	right	89		24	0
+uaf: main-5w-dbg	crashed	25476	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
+uaf: pr79-5w-dbg	right	1647		21	0
+uaf: main-dbg	crashed	25197	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
+uaf: pr79-dbg	crashed	25594	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	22	134
+off: pr79	right	59		13	0
+off: main	right	51		16	0
+off: pr79-5w-dbg	right	705		12	0
+off: main-5w-dbg	right	692		12	0
 otheroff: pr79	right	58		12	0
-otheroff: main-5w-dbg	right	934		13	0
-otheroff: pr79-5w-dbg	right	912		13	0
-same: main	right	79		28	0
-same: pr79	right	80		25	0
-same: main-5w-dbg	right	9332		35	0
-same: pr79-5w-dbg	right	10717		34	0
-other: main	crashed	320	SIGSEGV in localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < HM_storeInChunkListWithPurpose	29	139
-other: pr79	right	83		33	0
-other: main-5w-dbg	crashed	24990	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-other: pr79-5w-dbg	right	1482		20	0
-other: main-dbg	crashed	25174	SIGABRT: Assertion chunk->frontier <= chunk->limit failed.	19	134
-other: pr79-dbg	crashed	25625	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	21	134
-uaf: main	crashed	342	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	25	139
-uaf: pr79	right	94		24	0
-uaf: main-5w-dbg	crashed	25353	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-5w-dbg	right	1767		21	0
-uaf: main-dbg	crashed	25417	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-dbg	crashed	25595	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-off: pr79	right	55		13	0
-off: main	right	51		19	0
-off: pr79-5w-dbg	right	736		14	0
-off: main-5w-dbg	right	739		15	0
-otheroff: pr79	right	59		12	0
 otheroff: main	right	59		13	0
-otheroff: pr79-5w-dbg	right	1109		13	0
-otheroff: main-5w-dbg	right	1017		12	0
-same: pr79	right	80		28	0
-same: main	right	80		27	0
-same: pr79-5w-dbg	right	11761		37	0
-same: main-5w-dbg	right	14547		36	0
-other: pr79	right	80		30	0
-other: main	crashed	323	SIGSEGV in HM_storeInChunkListWithPurpose < Assignable_writeBarrier < Chunk_21 < Parallel_run	29	139
-other: pr79-5w-dbg	right	1676		19	0
-other: main-5w-dbg	crashed	25150	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	18	134
-other: pr79-dbg	crashed	25736	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	22	134
-other: main-dbg	crashed	25312	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-uaf: pr79	right	77		29	0
-uaf: main	crashed	332	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	30	139
-uaf: pr79-5w-dbg	right	1710		21	0
-uaf: main-5w-dbg	crashed	25304	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-dbg	crashed	25741	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-uaf: main-dbg	crashed	25359	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	19	139
-off: main	right	50		18	0
-off: pr79	right	48		10	0
-off: main-5w-dbg	right	712		12	0
-off: pr79-5w-dbg	right	696		11	0
-otheroff: main	right	59		12	0
-otheroff: pr79	right	59		12	0
-otheroff: main-5w-dbg	right	932		13	0
-otheroff: pr79-5w-dbg	right	860		13	0
-same: main	right	79		26	0
-same: pr79	right	82		27	0
-same: main-5w-dbg	right	9979		31	0
-same: pr79-5w-dbg	right	11405		34	0
-other: main	crashed	320	SIGSEGV in HM_storeInChunkListWithPurpose < Assignable_writeBarrier < Chunk_21 < Parallel_run	27	139
-other: pr79	right	90		34	0
-other: main-5w-dbg	crashed	25418	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-other: pr79-5w-dbg	right	1855		20	0
-other: main-dbg	crashed	25151	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-other: pr79-dbg	crashed	25209	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	22	134
-uaf: main	crashed	364	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	35	139
-uaf: pr79	right	99		23	0
-uaf: main-5w-dbg	crashed	25394	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-5w-dbg	right	1756		20	0
-uaf: main-dbg	crashed	25892	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-dbg	crashed	25351	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-off: pr79	right	50		16	0
-off: main	right	49		15	0
-off: pr79-5w-dbg	right	703		16	0
-off: main-5w-dbg	right	678		13	0
-otheroff: pr79	right	60		15	0
-otheroff: main	right	59		12	0
-otheroff: pr79-5w-dbg	right	895		14	0
-otheroff: main-5w-dbg	right	907		13	0
-same: pr79	right	79		24	0
-same: main	right	79		27	0
-same: pr79-5w-dbg	right	14880		35	0
-same: main-5w-dbg	right	11098		35	0
-other: pr79	right	84		34	0
-other: main	right	74		28	0
-other: pr79-5w-dbg	right	1591		21	0
-other: main-5w-dbg	right	1770		22	0
-other: pr79-dbg	crashed	25201	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-other: main-dbg	crashed	25395	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-uaf: pr79	right	104		37	0
-uaf: main	crashed	331	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	32	139
-uaf: pr79-5w-dbg	right	1547		21	0
-uaf: main-5w-dbg	crashed	25458	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-dbg	crashed	25205	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	21	134
-uaf: main-dbg	crashed	25637	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	22	139
-off: main	right	49		14	0
-off: pr79	right	49		14	0
-off: main-5w-dbg	right	664		13	0
-off: pr79-5w-dbg	right	697		15	0
-otheroff: main	right	59		12	0
-otheroff: pr79	right	59		11	0
-otheroff: main-5w-dbg	right	1105		13	0
-otheroff: pr79-5w-dbg	right	1058		13	0
-same: main	right	79		26	0
-same: pr79	right	78		25	0
-same: main-5w-dbg	right	12309		34	0
-same: pr79-5w-dbg	right	11846		35	0
-other: main	right	77		29	0
-other: pr79	right	76		28	0
-other: main-5w-dbg	crashed	25125	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-other: pr79-5w-dbg	right	1664		20	0
-other: main-dbg	crashed	25701	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	22	134
-other: pr79-dbg	crashed	25119	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-uaf: main	crashed	319	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	28	139
-uaf: pr79	right	92		29	0
-uaf: main-5w-dbg	crashed	25638	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-5w-dbg	right	1737		21	0
-uaf: main-dbg	crashed	25610	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	21	139
-uaf: pr79-dbg	crashed	25617	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-off: pr79	right	60		15	0
-off: main	right	50		10	0
-off: pr79-5w-dbg	right	684		14	0
-off: main-5w-dbg	right	667		13	0
-otheroff: pr79	right	59		11	0
-otheroff: main	right	61		13	0
-otheroff: pr79-5w-dbg	right	909		13	0
-otheroff: main-5w-dbg	right	885		16	0
-same: pr79	right	79		27	0
-same: main	right	79		27	0
-same: pr79-5w-dbg	right	15495		35	0
-same: main-5w-dbg	right	14317		37	0
-other: pr79	right	76		29	0
-other: main	right	76		29	0
-other: pr79-5w-dbg	right	1569		20	0
-other: main-5w-dbg	crashed	25318	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-other: pr79-dbg	crashed	25725	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	21	134
-other: main-dbg	crashed	25613	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-uaf: pr79	right	83		20	0
-uaf: main	crashed	316	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	28	139
-uaf: pr79-5w-dbg	right	1959		21	0
-uaf: main-5w-dbg	crashed	25764	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	21	139
-uaf: pr79-dbg	crashed	25663	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	22	134
-uaf: main-dbg	crashed	25296	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	21	139
-off: main	right	61		18	0
-off: pr79	right	50		10	0
-off: main-5w-dbg	right	721		13	0
-off: pr79-5w-dbg	right	751		13	0
-otheroff: main	right	58		11	0
-otheroff: pr79	right	61		15	0
-otheroff: main-5w-dbg	right	864		13	0
-otheroff: pr79-5w-dbg	right	969		15	0
-same: main	right	79		25	0
-same: pr79	right	80		28	0
-same: main-5w-dbg	right	15646		36	0
-same: pr79-5w-dbg	right	11946		34	0
-other: main	crashed	328	SIGSEGV in pthread_mutex_lock < Assignable_writeBarrier < Chunk_21 < Parallel_run	29	139
-other: pr79	right	90		28	0
-other: main-5w-dbg	crashed	25370	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-other: pr79-5w-dbg	right	1600		20	0
-other: main-dbg	crashed	25505	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-other: pr79-dbg	crashed	25415	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-uaf: main	crashed	354	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	30	139
-uaf: pr79	right	122		43	0
-uaf: main-5w-dbg	crashed	25451	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-5w-dbg	right	1865		21	0
-uaf: main-dbg	crashed	25574	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-dbg	crashed	25705	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-off: pr79	right	61		14	0
-off: main	right	50		11	0
-off: pr79-5w-dbg	right	758		14	0
-off: main-5w-dbg	right	697		13	0
-otheroff: pr79	right	59		13	0
-otheroff: main	right	60		12	0
-otheroff: pr79-5w-dbg	right	847		13	0
-otheroff: main-5w-dbg	right	865		12	0
-same: pr79	right	80		26	0
-same: main	right	80		29	0
-same: pr79-5w-dbg	right	11001		36	0
-same: main-5w-dbg	right	10441		34	0
-other: pr79	right	75		30	0
-other: main	right	76		29	0
-other: pr79-5w-dbg	right	1563		20	0
-other: main-5w-dbg	right	1762		20	0
-other: pr79-dbg	crashed	25822	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-other: main-dbg	crashed	25370	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-uaf: pr79	right	76		29	0
-uaf: main	crashed	334	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	30	139
-uaf: pr79-5w-dbg	right	1795		21	0
-uaf: main-5w-dbg	crashed	25404	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-dbg	crashed	25490	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-uaf: main-dbg	crashed	25656	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	19	139
-off: main	right	56		14	0
-off: pr79	right	49		10	0
-off: main-5w-dbg	right	717		17	0
-off: pr79-5w-dbg	right	806		17	0
-otheroff: main	right	59		12	0
-otheroff: pr79	right	60		14	0
-otheroff: main-5w-dbg	right	950		13	0
-otheroff: pr79-5w-dbg	right	926		13	0
-same: main	right	79		27	0
-same: pr79	right	79		27	0
-same: main-5w-dbg	right	18562		40	0
-same: pr79-5w-dbg	right	13080		36	0
-other: main	right	76		29	0
-other: pr79	right	76		29	0
-other: main-5w-dbg	crashed	25718	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	21	134
-other: pr79-5w-dbg	right	1710		22	0
-other: main-dbg	crashed	25315	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-other: pr79-dbg	crashed	25454	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-uaf: main	crashed	336	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	23	139
-uaf: pr79	right	96		29	0
-uaf: main-5w-dbg	crashed	25292	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-5w-dbg	right	1566		20	0
-uaf: main-dbg	crashed	25641	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	19	139
-uaf: pr79-dbg	crashed	25171	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-off: pr79	right	55		12	0
-off: main	right	50		16	0
-off: pr79-5w-dbg	right	680		12	0
-off: main-5w-dbg	right	652		13	0
-otheroff: pr79	right	60		12	0
-otheroff: main	right	59		12	0
-otheroff: pr79-5w-dbg	right	839		15	0
-otheroff: main-5w-dbg	right	857		12	0
-same: pr79	right	79		25	0
-same: main	right	79		26	0
-same: pr79-5w-dbg	right	14477		36	0
-same: main-5w-dbg	right	14493		35	0
-other: pr79	right	76		29	0
-other: main	right	76		29	0
-other: pr79-5w-dbg	right	1665		20	0
-other: main-5w-dbg	right	1761		21	0
-other: pr79-dbg	crashed	25552	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-other: main-dbg	crashed	25385	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-uaf: pr79	right	76		29	0
-uaf: main	crashed	334	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	28	139
-uaf: pr79-5w-dbg	right	1872		23	0
-uaf: main-5w-dbg	crashed	25835	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	22	139
-uaf: pr79-dbg	crashed	25146	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-uaf: main-dbg	crashed	25890	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-off: main	right	62		15	0
-off: pr79	right	50		12	0
-off: main-5w-dbg	right	699		10	0
-off: pr79-5w-dbg	right	705		15	0
-otheroff: main	right	61		14	0
-otheroff: pr79	right	59		11	0
-otheroff: main-5w-dbg	right	910		12	0
-otheroff: pr79-5w-dbg	right	880		14	0
-same: main	right	81		29	0
-same: pr79	right	79		28	0
-same: main-5w-dbg	right	11327		34	0
-same: pr79-5w-dbg	right	15120		37	0
-other: main	crashed	340	SIGSEGV in HM_storeInChunkListWithPurpose < Assignable_writeBarrier < Chunk_21 < Parallel_run	31	139
-other: pr79	right	90		27	0
-other: main-5w-dbg	crashed	25479	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	18	134
-other: pr79-5w-dbg	right	1981		22	0
-other: main-dbg	crashed	25299	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	21	134
-other: pr79-dbg	crashed	25845	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-uaf: main	crashed	413	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	44	139
-uaf: pr79	right	80		30	0
-uaf: main-5w-dbg	crashed	25856	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-5w-dbg	right	1587		21	0
-uaf: main-dbg	crashed	25816	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	19	139
-uaf: pr79-dbg	crashed	25697	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-off: pr79	right	60		13	0
-off: main	right	49		10	0
-off: pr79-5w-dbg	right	712		14	0
-off: main-5w-dbg	right	686		13	0
-otheroff: pr79	right	60		12	0
-otheroff: main	right	61		14	0
-otheroff: pr79-5w-dbg	right	924		13	0
-otheroff: main-5w-dbg	right	941		14	0
-same: pr79	right	84		26	0
-same: main	right	81		26	0
-same: pr79-5w-dbg	right	11359		35	0
-same: main-5w-dbg	right	9765		32	0
-other: pr79	right	77		29	0
-other: main	crashed	345	SIGSEGV in HM_storeInChunkListWithPurpose < Assignable_writeBarrier < Chunk_21 < Parallel_run	31	139
-other: pr79-5w-dbg	right	1525		19	0
-other: main-5w-dbg	crashed	25680	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	18	134
-other: pr79-dbg	right	1931		20	0
-other: main-dbg	crashed	25184	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	21	134
-uaf: pr79	right	89		33	0
-uaf: main	crashed	349	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	30	139
-uaf: pr79-5w-dbg	right	1636		20	0
-uaf: main-5w-dbg	crashed	25692	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	21	139
-uaf: pr79-dbg	crashed	25635	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-uaf: main-dbg	crashed	25639	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	21	139
-off: main	right	50		10	0
-off: pr79	right	49		10	0
-off: main-5w-dbg	right	703		13	0
-off: pr79-5w-dbg	right	754		12	0
-otheroff: main	right	60		12	0
-otheroff: pr79	right	59		12	0
-otheroff: main-5w-dbg	right	918		13	0
-otheroff: pr79-5w-dbg	right	939		12	0
-same: main	right	81		28	0
-same: pr79	right	79		24	0
-same: main-5w-dbg	right	11587		35	0
-same: pr79-5w-dbg	right	11847		34	0
-other: main	right	77		28	0
-other: pr79	right	76		28	0
-other: main-5w-dbg	crashed	25652	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-other: pr79-5w-dbg	right	1660		20	0
-other: main-dbg	crashed	25427	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
-other: pr79-dbg	crashed	25353	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-uaf: main	crashed	321	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	28	139
-uaf: pr79	right	97		35	0
-uaf: main-5w-dbg	crashed	25489	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	19	139
-uaf: pr79-5w-dbg	right	1653		20	0
-uaf: main-dbg	crashed	25611	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	21	139
-uaf: pr79-dbg	crashed	25654	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
-off: pr79	right	60		13	0
+otheroff: pr79-5w-dbg	right	922		15	0
+otheroff: main-5w-dbg	right	925		14	0
+same: pr79	right	80		25	0
+same: main	right	78		26	0
+same: pr79-5w-dbg	right	15336		38	0
+same: main-5w-dbg	right	10284		32	0
+other: pr79	right	81		31	0
+other: main	crashed	322	SIGSEGV in HM_storeInChunkListWithPurpose < Assignable_writeBarrier < Chunk_21 < Parallel_run	29	139
+other: pr79-5w-dbg	right	2049		21	0
+other: main-5w-dbg	crashed	25566	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
+other: pr79-dbg	crashed	25362	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
+other: main-dbg	crashed	25469	SIGABRT: Assertion chunk->frontier <= chunk->limit failed.	20	134
+uaf: pr79	right	99		24	0
+uaf: main	crashed	328	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	29	139
+uaf: pr79-5w-dbg	right	1726		21	0
+uaf: main-5w-dbg	crashed	25313	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
+uaf: pr79-dbg	crashed	25725	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	21	134
+uaf: main-dbg	crashed	25748	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	22	139
 off: main	right	49		11	0
-off: pr79-5w-dbg	right	694		13	0
-off: main-5w-dbg	right	676		14	0
-otheroff: pr79	right	59		13	0
-otheroff: main	right	64		13	0
-otheroff: pr79-5w-dbg	right	916		13	0
-otheroff: main-5w-dbg	right	889		12	0
-same: pr79	right	79		25	0
-same: main	right	85		28	0
-same: pr79-5w-dbg	right	8692		33	0
-same: main-5w-dbg	right	14206		34	0
-other: pr79	right	75		28	0
-other: main	right	75		29	0
-other: pr79-5w-dbg	right	1804		21	0
-other: main-5w-dbg	crashed	25294	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	19	134
-other: pr79-dbg	crashed	25543	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
-other: main-dbg	crashed	25657	SIGABRT: Assertion chunk->frontier <= chunk->limit failed.	20	134
-uaf: pr79	right	97		23	0
-uaf: main	crashed	328	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	30	139
-uaf: pr79-5w-dbg	right	1642		20	0
-uaf: main-5w-dbg	crashed	25590	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
-uaf: pr79-dbg	crashed	25217	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	22	134
-uaf: main-dbg	crashed	25642	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
+off: pr79	right	53		17	0
+off: main-5w-dbg	right	748		11	0
+off: pr79-5w-dbg	right	667		11	0
+otheroff: main	right	59		12	0
+otheroff: pr79	right	59		14	0
+otheroff: main-5w-dbg	right	858		13	0
+otheroff: pr79-5w-dbg	right	869		14	0
+same: main	right	79		26	0
+same: pr79	right	79		27	0
+same: main-5w-dbg	right	12406		36	0
+same: pr79-5w-dbg	right	10738		35	0
+other: main	right	82		31	0
+other: pr79	right	76		29	0
+other: main-5w-dbg	crashed	25692	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	21	134
+other: pr79-5w-dbg	right	1759		21	0
+other: main-dbg	right	1639		20	0
+other: pr79-dbg	crashed	25550	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
+uaf: main	crashed	326	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	30	139
+uaf: pr79	right	86		33	0
+uaf: main-5w-dbg	crashed	25229	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
+uaf: pr79-5w-dbg	right	1523		19	0
+uaf: main-dbg	crashed	25443	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
+uaf: pr79-dbg	crashed	25540	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
+off: pr79	right	49		14	0
+off: main	right	50		14	0
+off: pr79-5w-dbg	right	706		15	0
+off: main-5w-dbg	right	675		16	0
+otheroff: pr79	right	58		12	0
+otheroff: main	right	59		12	0
+otheroff: pr79-5w-dbg	right	1004		14	0
+otheroff: main-5w-dbg	right	857		14	0
+same: pr79	right	81		27	0
+same: main	right	79		26	0
+same: pr79-5w-dbg	right	11437		34	0
+same: main-5w-dbg	right	10266		34	0
+other: pr79	right	82		31	0
+other: main	crashed	316	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	29	139
+other: pr79-5w-dbg	right	1647		20	0
+other: main-5w-dbg	crashed	25302	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
+other: pr79-dbg	crashed	25308	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
+other: main-dbg	crashed	25220	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
+uaf: pr79	right	112		38	0
+uaf: main	crashed	331	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	29	139
+uaf: pr79-5w-dbg	right	1699		20	0
+uaf: main-5w-dbg	crashed	25556	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
+uaf: pr79-dbg	crashed	25707	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	21	134
+uaf: main-dbg	crashed	25394	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	19	139
+off: main	right	50		17	0
+off: pr79	right	49		10	0
+off: main-5w-dbg	right	703		14	0
+off: pr79-5w-dbg	right	706		12	0
+otheroff: main	right	58		11	0
+otheroff: pr79	right	60		13	0
+otheroff: main-5w-dbg	right	836		12	0
+otheroff: pr79-5w-dbg	right	905		13	0
+same: main	right	80		26	0
+same: pr79	right	80		27	0
+same: main-5w-dbg	right	11983		33	0
+same: pr79-5w-dbg	right	14001		36	0
+other: main	right	75		28	0
+other: pr79	right	77		29	0
+other: main-5w-dbg	crashed	25481	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	21	134
+other: pr79-5w-dbg	right	1917		21	0
+other: main-dbg	crashed	25403	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	20	134
+other: pr79-dbg	crashed	25106	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	20	134
+uaf: main	crashed	320	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	28	139
+uaf: pr79	right	100		23	0
+uaf: main-5w-dbg	crashed	25244	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	21	139
+uaf: pr79-5w-dbg	right	1544		20	0
+uaf: main-dbg	crashed	25392	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	20	139
+uaf: pr79-dbg	crashed	25081	SIGABRT: Assertion pinType(header) == PIN_ANY failed.	19	134
