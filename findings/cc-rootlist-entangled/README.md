@@ -54,6 +54,13 @@ every mode, and in `uaf` its push resumes at the free and is refused or lands be
 builds: `pr79-5w-dbg` right in every run; `main-5w-dbg` expected to crash or fail a debug check in `other` and `uaf`
 (not run before this folder). The probe's own rows say whether each run forced the path (a crash prints no counts).
 
+**Also seen:** a rare hang in `same` with the `-5w` debug runtime, on both builds. Over the runs of 2026-12-14 on
+Linux aarch64 it hung once in 30 runs on each (`pr79-5w-dbg` in main's run 49357309567, `main-5w-dbg` in the 20-run
+repeat 49375898709), and not in 30 runs of each on x86-64 or 5 of each on macOS. Such a run is killed at 180 s with no
+output (the program prints at its end); the others take 7 to 14 s. Since `main` has it too, it isn't fork PR 79's,
+and a hang in `same: pr79-5w-dbg` is a soft mismatch; a crash or a wrong result there is still a hard one. Where it
+hangs isn't known yet.
+
 **Settings:** `RUNS` (5), `PROCS` (4), `N` (1000), `D` (6), `K` (20000), `HOLD_MS` (3000), `CCJ_TLIMIT` (60 s per
 release run, 3 x for debug runs), and `MPL_CCJ_MAIN`, `MPL_CCJ_PR79`, `MPL_CCJ_MAIN_5W`, `MPL_CCJ_PR79_5W` for
 compilers already built.
