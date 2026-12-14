@@ -1,21 +1,21 @@
 ### toBignum's assertion and an IntInf's pin and mark bits, debug runtime (upstream PR 259, issue 257): before and after the merge, and main
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-06 04:22 UTC, 55 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-14 16:01 UTC, 79 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | pin, debug runtime, before, procs 1 | 0 right of 5; 5 crashed (SIGABRT: Assertion failed: (bp->header == GC_INTINF_HEADER) x5) | - | toBignum's assertion fails (Linux: the pin bits) | - |
-| markpr, debug runtime, before, procs 1 | 5 right of 5 | 0.82 s | right (Linux) | - |
+| markpr, debug runtime, before, procs 1 | 5 right of 5 | 1.23 s | right (Linux) | - |
 | pin, debug runtime, before, procs 3 | 0 right of 5; 5 crashed (SIGABRT: Assertion failed: (bp->header == GC_INTINF_HEADER) x5) | - | right on Linux at procs 4; macOS: the assertion (5 of 5) | - |
 | markpr, debug runtime, before, procs 3 | 0 right of 5; 5 crashed (SIGABRT: Assertion failed: (bp->header == GC_INTINF_HEADER) x5) | - | toBignum's assertion fails (Linux: 3 of 3 at procs 4; the mark bit) | - |
-| pin, debug runtime, after, procs 1 | 5 right of 5 | 0.03 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, after, procs 1 | 5 right of 5 | 0.71 s | right: prints 0 | yes |
-| pin, debug runtime, after, procs 3 | 5 right of 5 | 0.03 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, after, procs 3 | 5 right of 5 | 0.59 s | right: prints 0 | yes |
+| pin, debug runtime, after, procs 1 | 5 right of 5 | 0.04 s | right: prints 2^100 + 2 | yes |
+| markpr, debug runtime, after, procs 1 | 5 right of 5 | 1.33 s | right: prints 0 | yes |
+| pin, debug runtime, after, procs 3 | 5 right of 5 | 0.04 s | right: prints 2^100 + 2 | yes |
+| markpr, debug runtime, after, procs 3 | 5 right of 5 | 0.99 s | right: prints 0 | yes |
 | pin, debug runtime, main, procs 1 | 5 right of 5 | 0.03 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, main, procs 1 | 5 right of 5 | 0.81 s | right: prints 0 | yes |
-| pin, debug runtime, main, procs 3 | 5 right of 5 | 0.03 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, main, procs 3 | 5 right of 5 | 0.48 s | right: prints 0 | yes |
+| markpr, debug runtime, main, procs 1 | 5 right of 5 | 1.07 s | right: prints 0 | yes |
+| pin, debug runtime, main, procs 3 | 5 right of 5 | 0.04 s | right: prints 2^100 + 2 | yes |
+| markpr, debug runtime, main, procs 3 | 5 right of 5 | 0.94 s | right: prints 0 | yes |
 
 Expectations (manifest.sh, guard): 8 of 8 rows match.
 
