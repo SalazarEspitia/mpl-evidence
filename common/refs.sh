@@ -283,3 +283,5 @@ ev_def ccsl 7ce0c05405d5d6f625d1d7db017cb13cfb337502 "fork:8a3be480f80df83e742d1
   "fix-cc-stack-lifetime 8a3be480f on 1928961be (spine heaps free at once; CC_DONE lists retired through EBR; temporary)"
 ev_def pctac f1bcc3ad00f8bc39c226ee076de18d38e881924b "fork:47eccb853cf116a1eab39bddcd5d6581f079dbed" \
   "fix-cc-stack-lifetime 8a3be480f + probe-cc-join f9329f760 + probe-tac a312314cb (merged; test only)"
+ev_def pctac e36bc759b97682f39b7997aeb06342bab47c57a8 "fork:5f958e5acbdccf0efc5dfcb27d248a25a402343c" \
+  "fix-cc-stack-lifetime 8a3be480f + probe-cc-join f9329f760 + probe-tac (barrier backtrace; merged; test only)"

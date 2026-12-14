@@ -11,7 +11,7 @@ mr=$(ev_mpl pctac) || exit 1
 rm -rf "$HERE/test/out"
 SEGVBT=$EV_ROOT/common/segvbt.c MODES="other uaf" RUNS=3 BUILDS="fix=$mr" DEBUG=1 "$HERE/test/run.sh" > "$EV_O/ccjoin.log" 2>&1; rc=$?
 cp -R "$HERE/test/out/." "$EV_O/runs/" 2>/dev/null
-grep -a -h "tac-probe" "$HERE"/test/out/runs/*-dbg.*.txt 2>/dev/null | sort | uniq -c | sort -rn | head -40 > "$EV_O/tac-lines.txt"
+grep -a -h "tac-" "$HERE"/test/out/runs/*-dbg.*.txt 2>/dev/null | sort | uniq -c | sort -rn | head -40 > "$EV_O/tac-lines.txt"
 while IFS= read -r l; do ev_note "tac: $l"; done < "$EV_O/tac-lines.txt"
 t=$HERE/test/out/runs.tsv
 if [ -r "$t" ]; then
