@@ -11,7 +11,7 @@
 #   A, B     upstream PRs 272's and 273's crashes (both builds have the fixes; expected 0)
 #   other    anything else
 # Usage: ./run.sh    Settings: RUNS (20 per build and cell), PROCS ("8"), ARGSETS ("2 6 200 w|2 6 200 ewr|2 6 1000 ewr"; sets
-# separated by |), BUILDS ("main fix main1928 pr79"), MPL_CF2_AB300, MPL_BFIX_AB300, MPL_M1928_AB, MPL_CCSL_AB
+# separated by |), WB_BUILDS ("main fix main1928 pr79"), MPL_CF2_AB300, MPL_BFIX_AB300, MPL_M1928_AB, MPL_CCSL_AB
 # (existing compilers), and those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -23,7 +23,7 @@ EV_TLIMIT=${WB_TLIMIT:-120}
 R="cc-seq-threshold-ratio 1.1 cc-threshold-ratio 1.1 min-cc-size 64K collection-threshold-ratio 1.5 min-collection-size 64K max-cc-depth 5"
 
 ev_init write-barrier-cc-rootlist "The write barrier and a freed CC root list (issue 281): upstream main 300aaf276 + PRs 272, 273, against the same with fork PR 44"
-read -r -a BL <<< "${BUILDS:-main fix main1928 pr79}"
+read -r -a BL <<< "${WB_BUILDS:-main fix main1928 pr79}"
 ref_of() { case $1 in main) echo cf2-ab300;; fix) echo bfix-ab300;; main1928) echo m1928-ab;; pr79) echo ccsl-ab;; esac; }
 for b in "${BL[@]}"; do
   M=$(ev_mpl "$(ref_of "$b")") || exit 1; ev_compile "$M" "ccscope.$b" "$HERE/ccscope.mlb" || exit 1

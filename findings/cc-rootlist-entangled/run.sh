@@ -92,7 +92,10 @@ for mode in off otheroff same other uaf; do
       *) e="all right" ;;
     esac
     ev_row "$mode: $b" "$e"
-    case $mode in same|other|uaf) ev_row_text "probe, $mode: $b" "$(probe "$mode" "$b")" "the path forced in every run that prints its counts" ;; esac
+    case $mode in
+      same|other) ev_row_text "probe counts, $mode, $b" "$(probe "$mode" "$b")" "the path forced in every run that prints its counts" ;;
+      uaf) ev_row_text "probe counts, $mode, $b" "$(probe "$mode" "$b")" "the push resumes at the free in every run that gets that far" ;;
+    esac
   done
 done
 ev_note "\`ccjoin MODE $N $D $K\` with \`@mpl procs $PROCS\` (\`min-collection-depth 3\` for other), $RUNS runs per build and mode, builds alternating; release runs killed at ${TL} s, debug at $((3 * TL)) s. Right: exit 0 and \`wrong 0\`. main is the probe on upstream main 1928961be; pr79 is the probe merged with fork PR 79; -5w adds fork PR 5 (the boot thread off its depth-0 chunk) and upstream PR 290 (the debug barrier's traverseAndCheck argument); -dbg is the debug runtime. A crash's frames come from segvbt.c."

@@ -54,7 +54,7 @@ fix, 0 of 70 with it), the regression suite and the examples on the fix (the sam
 measured yet).
 
 **Settings:** `RUNS` (20), `PROCS` (`8`), `ARGSETS` (`2 6 200 w|2 6 200 ewr|2 6 1000 ewr`), `WB_TLIMIT` (seconds
-before a run counts as hung, 120), `BUILDS` (`main fix main1928 pr79`), and `MPL_CF2_AB300`, `MPL_BFIX_AB300`, `MPL_M1928_AB`, `MPL_CCSL_AB` for compilers
+before a run counts as hung, 120), `WB_BUILDS` (`main fix main1928 pr79`), and `MPL_CF2_AB300`, `MPL_BFIX_AB300`, `MPL_M1928_AB`, `MPL_CCSL_AB` for compilers
 already built.
 
 ---
