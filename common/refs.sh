@@ -245,6 +245,15 @@ ev_def dfold dd72517fa547c212719acbefdb434a8b77f0e5b4 \
   "fork:617a1228cfbda809b85cd33dbe40284683186b1c + fork:882eaddf80b0312d3584b76a777c78a27aea971f" \
   "fork PR 57 + probe-f1-delay (test only)"
 
+# --- levelhead-race/: path compression's stale store (fork PR 71's last commit), forced by the test-only probe
+#     probe-lh-race (fe9104409, on bb9f43dbe: fork PR 71 before that commit, a plain store); and fork PR 71's head
+#     (a0504130c: a CAS from the value the walk started from) with the probe merged
+ev_def lh-plain 95f5199d8a7cb0459901aa3c30706dd2f63bc3de "fork:fe9104409642f6add51b0c4e1f15c8dc34e1c50b" \
+  "probe-lh-race on bb9f43dbe (fork PR 71 before its CAS; test only)"
+ev_def lh-cas f1324217414caeb6692ba12eb181241d00104dcc \
+  "fork:a0504130c2d9db39b8e9062ac925690670b0b954 + fork:fe9104409642f6add51b0c4e1f15c8dc34e1c50b" \
+  "fix-levelhead-depth-atomics (fork PR 71) + probe-lh-race (test only)"
+
 # --- findings/rb-fastpath/: the read barrier fast path's acquire field load (fork PR 58, fix-rb-fastpath-acquire
 #     d5ba2d9c3, two commits on ad125186b) against upstream main ad125186b (ad12, above), and fork PR 52 (p52,
 #     above) with and without it for issue 287's program, pinned (2026-12-05)
