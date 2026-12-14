@@ -41,6 +41,8 @@
 #   JOBS               make -j for a full make (default: none, as upstream) and for the runtime (default 4)
 #   GMP                GMP's prefix on macOS (default: brew --prefix gmp)
 #   KEEP_SRC=1         keep the source tree (OUTDIR.src, a worktree of the cache repository)
+#   EV_BUILT_ONLY=1    only find a finished build, never make one: CI's folder and suite jobs, which get their
+#                      builds from the build jobs and have no MLton (nor, on macOS, GNU make) to build with
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/lib.sh"
@@ -75,6 +77,11 @@ built() {
 if [ -n "$OUT" ] && built "$OUT" "$WANT"; then
   say "${NAME:-$RECIPE} is already built in $OUT"
   echo "$OUT"; exit 0
+fi
+if [ "${EV_BUILT_ONLY:-}" = 1 ]; then
+  m="${NAME:-$RECIPE} (tree ${WANT:0:9}) is not among this job's builds: its build job failed or was cancelled (a job that never got a runner is cancelled)"
+  [ "${GITHUB_ACTIONS:-}" = true ] && echo "::error::$m"
+  die "$m; EV_BUILT_ONLY=1, so not building it here" 3
 fi
 
 # ---- 2. the commits, in the cache repository

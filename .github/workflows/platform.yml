@@ -223,9 +223,12 @@ jobs:
   folder:
     name: ${{ matrix.id }} (${{ inputs.platform }})
     needs: [plan, build]
-    # also when a build failed: a folder whose builds are there still runs
+    # also when a build failed: a folder whose builds are there still runs; one whose build is missing stops
+    # with an error that names it (EV_BUILT_ONLY: this job can't build MPL)
     if: ${{ !cancelled() && needs.plan.outputs.nfolders != '0' }}
     runs-on: ${{ inputs.runner }}
+    env:
+      EV_BUILT_ONLY: 1
     continue-on-error: ${{ inputs.allow-failure }}
     timeout-minutes: ${{ inputs.serial && 240 || 90 }}
     strategy:
@@ -316,6 +319,8 @@ jobs:
     needs: [plan, build]
     if: ${{ !cancelled() && needs.plan.outputs.suite == 'true' }}
     runs-on: ${{ inputs.runner }}
+    env:
+      EV_BUILT_ONLY: 1
     # informational: the page on the results branch is the result
     continue-on-error: true
     timeout-minutes: 300
