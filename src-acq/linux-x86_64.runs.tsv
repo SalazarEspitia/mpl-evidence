@@ -1,63 +1,63 @@
-group A, release: main, procs 2	crashed	2721	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	43	139
-group A, release: p52, procs 2	right	11742		43	0
-group A, release: p52nts, procs 2	right	12300		43	0
-group A, release: main, procs 4	wrong	12465	entanglements 5880990 local-gcs 419188 pinned-bytes 1581328	84	0
-group A, release: p52, procs 4	right	11811		83	0
-group A, release: p52nts, procs 4	right	10984		83	0
-group A, release: main, procs 8	crashed	3576	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	44	139
-group A, release: p52, procs 8	right	13539		125	0
-group A, release: p52nts, procs 8	right	13149		125	0
-group A, release: main, procs 2	crashed	5166	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	44	139
-group A, release: p52, procs 2	right	12244		43	0
-group A, release: p52nts, procs 2	right	12375		43	0
-group A, release: main, procs 4	crashed	2353	SIGSEGV in Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	44	139
-group A, release: p52, procs 4	wrong	10636	entanglements 5490968 local-gcs 358165 pinned-bytes 1434792	83	0
-group A, release: p52nts, procs 4	right	12175		83	0
-group A, release: main, procs 8	crashed	1347	SIGSEGV in LGC_markAndScan < HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	25	139
-group A, release: p52, procs 8	crashed	2460	exit 1	45	1
-group A, release: p52nts, procs 8	right	12557		85	0
-group A, release: main, procs 2	right	12186		43	0
-group A, release: p52, procs 2	right	12339		43	0
-group A, release: p52nts, procs 2	right	11994		43	0
-group A, release: main, procs 4	crashed	4339	SIGSEGV in Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	44	139
-group A, release: p52, procs 4	right	11984		64	0
-group A, release: p52nts, procs 4	right	11811		84	0
-group A, release: main, procs 8	crashed	4263	SIGSEGV	45	139
-group A, release: p52, procs 8	right	13478		124	0
-group A, release: p52nts, procs 8	right	13893		160	0
-group A, release: main, procs 2	crashed	3925	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	43	139
-group A, release: p52, procs 2	right	12382		43	0
-group A, release: p52nts, procs 2	right	12238		43	0
-group A, release: main, procs 4	wrong	12071	entanglements 5760220 local-gcs 389916 pinned-bytes 1577424	83	0
-group A, release: p52, procs 4	right	11603		84	0
-group A, release: p52nts, procs 4	right	12932		84	0
-group A, release: main, procs 8	crashed	3989	exit 1	63	1
-group A, release: p52, procs 8	right	12759		125	0
-group A, release: p52nts, procs 8	right	12124		85	0
-group A, release: main, procs 2	right	11750		43	0
-group A, release: p52, procs 2	wrong	11159	entanglements 6195782 local-gcs 50020 pinned-bytes 1430792	43	0
-group A, release: p52nts, procs 2	right	12325		43	0
-group A, release: main, procs 4	crashed	3918	exit 1	24	1
-group A, release: p52, procs 4	right	12067		83	0
-group A, release: p52nts, procs 4	right	12142		64	0
-group A, release: main, procs 8	crashed	1325	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	24	139
-group A, release: p52, procs 8	wrong	9713	entanglements 4966794 local-gcs 834700 pinned-bytes 1273088	105	0
-group A, release: p52nts, procs 8	right	12754		105	0
-control (r in the parent's heap): main, procs 4	right	14297		86	0
-control (r in the parent's heap): p52, procs 4	right	14511		85	0
-control (r in the parent's heap): main, procs 8	right	15614		107	0
-control (r in the parent's heap): p52, procs 8	right	16150		108	0
-control (r in the parent's heap): main, procs 4	right	14265		85	0
-control (r in the parent's heap): p52, procs 4	right	14119		85	0
-control (r in the parent's heap): main, procs 8	right	16291		108	0
-control (r in the parent's heap): p52, procs 8	right	16582		128	0
-control (r in the parent's heap): main, procs 4	right	14627		85	0
-control (r in the parent's heap): p52, procs 4	right	15313		85	0
-control (r in the parent's heap): main, procs 8	right	15407		108	0
-control (r in the parent's heap): p52, procs 8	right	15352		128	0
-group A, debug runtime: main, procs 2	crashed	52907	SIGABRT: Assertion 0 == chunk->numSuspects failed.	21	134
-group A, debug runtime: p52, procs 2	right	12983		21	0
-group A, debug runtime: main, procs 2	crashed	48562	SIGABRT: Assertion 0 == chunk->numSuspects failed.	21	134
-group A, debug runtime: p52, procs 2	right	12792		21	0
-group A, debug runtime: main, procs 2	right	12771		21	0
-group A, debug runtime: p52, procs 2	right	13585		21	0
+group A, release: main, procs 2	right	17166		43	0
+group A, release: p52, procs 2	wrong	13749	entanglements 6047583 local-gcs 50017 pinned-bytes 1430568	43	0
+group A, release: p52nts, procs 2	right	15240		43	0
+group A, release: main, procs 4	right	14270		83	0
+group A, release: p52, procs 4	right	13364		44	0
+group A, release: p52nts, procs 4	right	15609		64	0
+group A, release: main, procs 8	crashed	13715	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	85	139
+group A, release: p52, procs 8	right	16999		105	0
+group A, release: p52nts, procs 8	right	17833		125	0
+group A, release: main, procs 2	right	16598		43	0
+group A, release: p52, procs 2	right	15725		43	0
+group A, release: p52nts, procs 2	right	15980		43	0
+group A, release: main, procs 4	crashed	11774	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	64	139
+group A, release: p52, procs 4	right	14863		84	0
+group A, release: p52nts, procs 4	right	15598		83	0
+group A, release: main, procs 8	crashed	3671	SIGSEGV in make_entangled < foreachObjptrInObject.constprop.0.isra.0 < make_entangled < manage_entangled	45	139
+group A, release: p52, procs 8	wrong	15979	entanglements 5257672 local-gcs 1175917 pinned-bytes 1414216	104	0
+group A, release: p52nts, procs 8	right	18169		122	0
+group A, release: main, procs 2	right	16680		43	0
+group A, release: p52, procs 2	right	15581		43	0
+group A, release: p52nts, procs 2	right	15895		43	0
+group A, release: main, procs 4	wrong	15540	entanglements 5150707 local-gcs 481853 pinned-bytes 1586032	84	0
+group A, release: p52, procs 4	right	15402		84	0
+group A, release: p52nts, procs 4	right	15217		83	0
+group A, release: main, procs 8	crashed	3741	exit 1	46	1
+group A, release: p52, procs 8	wrong	15403	entanglements 5092701 local-gcs 1158430 pinned-bytes 1428616	105	0
+group A, release: p52nts, procs 8	right	16470		144	0
+group A, release: main, procs 2	crashed	11586	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	43	139
+group A, release: p52, procs 2	right	16474		43	0
+group A, release: p52nts, procs 2	right	16348		43	0
+group A, release: main, procs 4	crashed	1664	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	24	139
+group A, release: p52, procs 4	right	14119		64	0
+group A, release: p52nts, procs 4	right	14630		83	0
+group A, release: main, procs 8	crashed	12348	SIGSEGV in Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	84	139
+group A, release: p52, procs 8	right	16212		124	0
+group A, release: p52nts, procs 8	right	17179		124	0
+group A, release: main, procs 2	right	16001		43	0
+group A, release: p52, procs 2	right	15937		43	0
+group A, release: p52nts, procs 2	right	15758		43	0
+group A, release: main, procs 4	hung	120000	killed at 120 s	88	137
+group A, release: p52, procs 4	right	15635		83	0
+group A, release: p52nts, procs 4	right	15872		83	0
+group A, release: main, procs 8	crashed	1762	SIGSEGV in Chunk_7 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1	22	139
+group A, release: p52, procs 8	wrong	16990	entanglements 5380991 local-gcs 1257408 pinned-bytes 1426856	105	0
+group A, release: p52nts, procs 8	right	15473		125	0
+control (r in the parent's heap): main, procs 4	right	19156		85	0
+control (r in the parent's heap): p52, procs 4	right	19379		85	0
+control (r in the parent's heap): main, procs 8	right	21496		128	0
+control (r in the parent's heap): p52, procs 8	right	22153		88	0
+control (r in the parent's heap): main, procs 4	right	19670		65	0
+control (r in the parent's heap): p52, procs 4	right	20159		85	0
+control (r in the parent's heap): main, procs 8	right	21622		127	0
+control (r in the parent's heap): p52, procs 8	right	22239		127	0
+control (r in the parent's heap): main, procs 4	right	19088		85	0
+control (r in the parent's heap): p52, procs 4	right	19471		86	0
+control (r in the parent's heap): main, procs 8	right	21295		107	0
+control (r in the parent's heap): p52, procs 8	right	23103		127	0
+group A, debug runtime: main, procs 2	crashed	42903	SIGABRT: Assertion 0 == chunk->numSuspects failed.	21	134
+group A, debug runtime: p52, procs 2	right	19195		21	0
+group A, debug runtime: main, procs 2	crashed	35349	SIGABRT: Assertion 0 == chunk->numSuspects failed.	21	134
+group A, debug runtime: p52, procs 2	right	19410		21	0
+group A, debug runtime: main, procs 2	right	20020		21	0
+group A, debug runtime: p52, procs 2	right	19820		21	0

@@ -1,14 +1,14 @@
-PR 24 currentHeapSize: check1, procs 1	right	3602		685	0
-PR 24 currentHeapSize: check1, procs 4	right	862		898	0
-PR 25 maxHeapSize: heapsize, procs 1	right	4266		705	0
-PR 25 maxHeapSize: heapsize, procs 4	right	1305		938	0
-PR 26 gc-summary heap lines: heapsize, procs 1	right	4259		708	0
-PR 26 gc-summary heap lines: heapsize, procs 4	right	1316		941	0
-check5, main, procs 1	right	4774		800	0
-check5, pr27, procs 1	right	4846		799	0
-check5, pr29, procs 1	right	4949		851	0
-check5, main, procs 4	right	1333		1261	0
-check5, pr27, procs 4	right	1285		1157	0
-check5, pr29, procs 4	right	1365		1282	0
-check4, main, JSON summary	right	56		90	0
-check4, pr28, JSON summary	right	54		90	0
+PR 24 currentHeapSize: check1, procs 1	right	3495		692	0
+PR 24 currentHeapSize: check1, procs 4	right	788		914	0
+PR 25 maxHeapSize: heapsize, procs 1	right	3865		708	0
+PR 25 maxHeapSize: heapsize, procs 4	right	1207		906	0
+PR 26 gc-summary heap lines: heapsize, procs 1	right	3889		708	0
+PR 26 gc-summary heap lines: heapsize, procs 4	right	1276		888	0
+check5, main, procs 1	right	4601		801	0
+check5, pr27, procs 1	right	4589		850	0
+check5, pr29, procs 1	right	4460		801	0
+check5, main, procs 4	right	1213		1200	0
+check5, pr27, procs 4	right	1220		1298	0
+check5, pr29, procs 4	right	1318		1309	0
+check4, main, JSON summary	right	70		95	0
+check4, pr28, JSON summary	right	70		92	0

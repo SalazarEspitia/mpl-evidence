@@ -1,0 +1,40 @@
+cc-rootlist-entangled	off: main	linux-x86_64	5 right of 5	0.04 s	all right	yes
+cc-rootlist-entangled	off: pr79	linux-x86_64	5 right of 5	0.04 s	all right	yes
+cc-rootlist-entangled	off: main-5w-dbg	linux-x86_64	5 right of 5	0.53 s	all right	yes
+cc-rootlist-entangled	off: pr79-5w-dbg	linux-x86_64	5 right of 5	0.52 s	all right	yes
+cc-rootlist-entangled	otheroff: main	linux-x86_64	5 right of 5	0.04 s	all right	yes
+cc-rootlist-entangled	otheroff: pr79	linux-x86_64	5 right of 5	0.04 s	all right	yes
+cc-rootlist-entangled	otheroff: main-5w-dbg	linux-x86_64	5 right of 5	0.66 s	all right	yes
+cc-rootlist-entangled	otheroff: pr79-5w-dbg	linux-x86_64	5 right of 5	0.67 s	all right	yes
+cc-rootlist-entangled	same: main	linux-x86_64	5 right of 5	0.06 s	all right	-
+cc-rootlist-entangled	probe counts, same, main	linux-x86_64	path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts)	-	the path forced in every run that prints its counts	-
+cc-rootlist-entangled	same: pr79	linux-x86_64	5 right of 5	0.06 s	all right	yes
+cc-rootlist-entangled	probe counts, same, pr79	linux-x86_64	path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts)	-	the path forced in every run that prints its counts	-
+cc-rootlist-entangled	same: main-5w-dbg	linux-x86_64	5 right of 5	10.47 s	all right	-
+cc-rootlist-entangled	probe counts, same, main-5w-dbg	linux-x86_64	path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts)	-	the path forced in every run that prints its counts	-
+cc-rootlist-entangled	same: pr79-5w-dbg	linux-x86_64	5 right of 5	10.44 s	all right	yes
+cc-rootlist-entangled	probe counts, same, pr79-5w-dbg	linux-x86_64	path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts)	-	the path forced in every run that prints its counts	-
+cc-rootlist-entangled	other: main	linux-x86_64	5 right of 5	0.06 s	crashes (SIGSEGV in the barrier's push) in most runs	no (soft): crashed>=1
+cc-rootlist-entangled	probe counts, other, main	linux-x86_64	path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts)	-	the path forced in every run that prints its counts	-
+cc-rootlist-entangled	other: pr79	linux-x86_64	5 right of 5	0.06 s	all right	yes
+cc-rootlist-entangled	probe counts, other, pr79	linux-x86_64	path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts)	-	the path forced in every run that prints its counts	-
+cc-rootlist-entangled	other: main-5w-dbg	linux-x86_64	1 right of 5; 4 crashed (SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed. x3, SIGABRT: Assertion newFrontier <= chunk->limit failed.)	1.12 s	crashes or fails a debug check in most runs (the push into the freed list)	-
+cc-rootlist-entangled	probe counts, other, main-5w-dbg	linux-x86_64	path forced (counts printed) in 1 of 5 runs; not shown 4 (a crash prints no counts)	-	the path forced in every run that prints its counts	-
+cc-rootlist-entangled	other: pr79-5w-dbg	linux-x86_64	5 right of 5	1.18 s	all right	yes
+cc-rootlist-entangled	probe counts, other, pr79-5w-dbg	linux-x86_64	path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts)	-	the path forced in every run that prints its counts	-
+cc-rootlist-entangled	other: main-dbg	linux-x86_64	1 right of 5; 4 crashed (SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed. x4)	1.15 s	stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first	-
+cc-rootlist-entangled	probe counts, other, main-dbg	linux-x86_64	path forced (counts printed) in 1 of 5 runs; not shown 4 (a crash prints no counts)	-	the path forced in every run that prints its counts	-
+cc-rootlist-entangled	other: pr79-dbg	linux-x86_64	1 right of 5; 4 crashed (SIGABRT: Assertion pinType(header) == PIN_ANY failed. x4)	1.08 s	stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first	-
+cc-rootlist-entangled	probe counts, other, pr79-dbg	linux-x86_64	path forced (counts printed) in 1 of 5 runs; not shown 4 (a crash prints no counts)	-	the path forced in every run that prints its counts	-
+cc-rootlist-entangled	uaf: main	linux-x86_64	0 right of 5; 5 crashed (SIGSEGV in Assignable_writeBarrier x5)	-	crashes (SIGSEGV in the barrier's push) in most runs	yes
+cc-rootlist-entangled	probe counts, uaf, main	linux-x86_64	the push resumed at the free in 5 of 5 runs	-	the push resumes at the free in every run that gets that far	-
+cc-rootlist-entangled	uaf: pr79	linux-x86_64	5 right of 5	0.06 s	all right	yes
+cc-rootlist-entangled	probe counts, uaf, pr79	linux-x86_64	the push resumed at the free in 5 of 5 runs	-	the push resumes at the free in every run that gets that far	-
+cc-rootlist-entangled	uaf: main-5w-dbg	linux-x86_64	0 right of 5; 5 crashed (SIGSEGV in CC_stack_push x5)	-	crashes or fails a debug check in most runs (the push into the freed list)	-
+cc-rootlist-entangled	probe counts, uaf, main-5w-dbg	linux-x86_64	the push resumed at the free in 5 of 5 runs	-	the push resumes at the free in every run that gets that far	-
+cc-rootlist-entangled	uaf: pr79-5w-dbg	linux-x86_64	5 right of 5	1.23 s	all right	yes
+cc-rootlist-entangled	probe counts, uaf, pr79-5w-dbg	linux-x86_64	the push resumed at the free in 5 of 5 runs	-	the push resumes at the free in every run that gets that far	-
+cc-rootlist-entangled	uaf: main-dbg	linux-x86_64	0 right of 5; 5 crashed (SIGSEGV in CC_stack_push x5)	-	stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first	-
+cc-rootlist-entangled	probe counts, uaf, main-dbg	linux-x86_64	the push resumed at the free in 5 of 5 runs	-	the push resumes at the free in every run that gets that far	-
+cc-rootlist-entangled	uaf: pr79-dbg	linux-x86_64	0 right of 5; 5 crashed (SIGABRT: Assertion pinType(header) == PIN_ANY failed. x5)	-	stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first	-
+cc-rootlist-entangled	probe counts, uaf, pr79-dbg	linux-x86_64	the push resumed at the free in 5 of 5 runs	-	the push resumes at the free in every run that gets that far	-

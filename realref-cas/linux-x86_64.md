@@ -1,6 +1,6 @@
 ### The real-ref CAS fix on Linux with the runner's gcc
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-14 14:55 UTC, 78 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1018-aws x86_64, 4 cores), 2026-12-14 17:22 UTC, 70 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -9,16 +9,16 @@ Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-14 14
 | real-ref-cas, ad12 | 0 right of 1; 1 crashed (compile fails: 14 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’) | - | compile fails (RefR64_cas or RefR32_cas: __sync_val_compare_and_swap on a real pointer) | yes |
 | realrefpar, ad12 | 0 right of 1; 1 crashed (compile fails: 2 error(s); first: error: operand type ‘Real64 *’ {aka ‘double *’} is incompatible with argument 1 of ‘__sync_val_compare_and_swap’) | - | compile fails (RefR64_cas or RefR32_cas: __sync_val_compare_and_swap on a real pointer) | yes |
 | realcas, ad12 | 0 right of 1; 1 crashed (compile fails: 6 error(s), at ArrayR32_cas x3, ArrayR64_cas x3; first: error: passing argument 1 of ‘ArrayR64_cas’ from incompatible pointer type ) | - | x86-64 (GCC 15): compile fails (ArrayR64_cas, ArrayR32_cas: fork PR 47's case); aarch64 (GCC 13): right | yes |
-| realref, rr | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
-| realref32, rr | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
+| realref, rr | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
+| realref32, rr | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
 | real-ref-cas, rr | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
 | realrefpar, rr | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
 | realcas, rr | 0 right of 1; 1 crashed (compile fails: 6 error(s), at ArrayR32_cas x3, ArrayR64_cas x3; first: error: passing argument 1 of ‘ArrayR64_cas’ from incompatible pointer type ) | - | x86-64 (GCC 15): compile fails (ArrayR64_cas, ArrayR32_cas: fork PR 47's case); aarch64 (GCC 13): right | yes |
-| realref, rr47 | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
-| realref32, rr47 | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
-| real-ref-cas, rr47 | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
+| realref, rr47 | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
+| realref32, rr47 | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
+| real-ref-cas, rr47 | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
 | realrefpar, rr47 | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
-| realcas, rr47 | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
+| realcas, rr47 | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
 
 Expectations (manifest.sh, finding): 15 of 15 rows match.
 

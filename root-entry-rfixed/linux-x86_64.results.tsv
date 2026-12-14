@@ -1,18 +1,18 @@
-root-entry-rfixed	rootentry, release: main, procs 4	linux-x86_64	3 right of 3	0.03 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
-root-entry-rfixed	rootimm, release: main, procs 4	linux-x86_64	3 right of 3	0.03 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
-root-entry-rfixed	rootentry, release: main, procs 4, 100 rounds	linux-x86_64	3 right of 3	0.30 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
-root-entry-rfixed	rootimm, release: main, procs 4, 100 rounds	linux-x86_64	3 right of 3	0.30 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
+root-entry-rfixed	rootentry, release: main, procs 4	linux-x86_64	3 right of 3	0.02 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
+root-entry-rfixed	rootimm, release: main, procs 4	linux-x86_64	3 right of 3	0.02 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
+root-entry-rfixed	rootentry, release: main, procs 4, 100 rounds	linux-x86_64	3 right of 3	0.18 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
+root-entry-rfixed	rootimm, release: main, procs 4, 100 rounds	linux-x86_64	3 right of 3	0.18 s	macOS: damaged or crashed; Linux CI: right (the freed memory not yet reused)	-
 root-entry-rfixed	rootentry, debug runtime: main, procs 4	linux-x86_64	0 right of 2; 2 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed. x2)	-	stops at an assertion or wrong	yes
-root-entry-rfixed	rootentry, release: r56, procs 4	linux-x86_64	3 right of 3	0.26 s	right	yes
-root-entry-rfixed	rootentry, release: r56, procs 8	linux-x86_64	3 right of 3	0.33 s	right	yes
-root-entry-rfixed	rootentry, release: r56, procs 4, small Y	linux-x86_64	3 right of 3	0.10 s	right	yes
-root-entry-rfixed	rootimm, release: r56, procs 4	linux-x86_64	3 right of 3	0.26 s	right	yes
-root-entry-rfixed	rootentry, debug runtime: r56, procs 4	linux-x86_64	2 right of 2	6.21 s	right, no assertion	yes
-root-entry-rfixed	rootentry, debug runtime: r56, procs 8	linux-x86_64	2 right of 2	7.14 s	right, no assertion	yes
-root-entry-rfixed	rootimm, debug runtime: r56, procs 4	linux-x86_64	2 right of 2	6.15 s	right, no assertion	yes
-root-entry-rfixed	control (no re-walk): rootentry, main, procs 4	linux-x86_64	1 right of 1	0.14 s	right	yes
-root-entry-rfixed	control (no re-walk): rootimm, main, procs 4	linux-x86_64	1 right of 1	0.14 s	right	yes
-root-entry-rfixed	control (no re-walk): rootentry, r56, procs 4	linux-x86_64	1 right of 1	0.14 s	right	yes
-root-entry-rfixed	control (no re-walk): rootimm, r56, procs 4	linux-x86_64	1 right of 1	0.13 s	right	yes
-root-entry-rfixed	stalesrc, debug runtime: main, procs 4	linux-x86_64	32 right of 40; 8 crashed (SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed. x8)	0.13 s	right, but for a few stops at decheck.c, on both builds	-
-root-entry-rfixed	stalesrc, debug runtime: r56, procs 4	linux-x86_64	26 right of 40; 14 crashed (SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed. x14)	0.13 s	right, but for a few stops at decheck.c, on both builds	-
+root-entry-rfixed	rootentry, release: r56, procs 4	linux-x86_64	3 right of 3	0.16 s	right	yes
+root-entry-rfixed	rootentry, release: r56, procs 8	linux-x86_64	3 right of 3	0.21 s	right	yes
+root-entry-rfixed	rootentry, release: r56, procs 4, small Y	linux-x86_64	3 right of 3	0.07 s	right	yes
+root-entry-rfixed	rootimm, release: r56, procs 4	linux-x86_64	3 right of 3	0.16 s	right	yes
+root-entry-rfixed	rootentry, debug runtime: r56, procs 4	linux-x86_64	2 right of 2	3.12 s	right, no assertion	yes
+root-entry-rfixed	rootentry, debug runtime: r56, procs 8	linux-x86_64	2 right of 2	3.91 s	right, no assertion	yes
+root-entry-rfixed	rootimm, debug runtime: r56, procs 4	linux-x86_64	2 right of 2	3.34 s	right, no assertion	yes
+root-entry-rfixed	control (no re-walk): rootentry, main, procs 4	linux-x86_64	1 right of 1	0.09 s	right	yes
+root-entry-rfixed	control (no re-walk): rootimm, main, procs 4	linux-x86_64	1 right of 1	0.09 s	right	yes
+root-entry-rfixed	control (no re-walk): rootentry, r56, procs 4	linux-x86_64	1 right of 1	0.09 s	right	yes
+root-entry-rfixed	control (no re-walk): rootimm, r56, procs 4	linux-x86_64	1 right of 1	0.09 s	right	yes
+root-entry-rfixed	stalesrc, debug runtime: main, procs 4	linux-x86_64	35 right of 40; 5 crashed (SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed. x5)	0.13 s	right, but for a few stops at decheck.c, on both builds	-
+root-entry-rfixed	stalesrc, debug runtime: r56, procs 4	linux-x86_64	36 right of 40; 4 crashed (SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed. x4)	0.13 s	right, but for a few stops at decheck.c, on both builds	-
