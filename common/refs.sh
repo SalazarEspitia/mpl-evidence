@@ -295,3 +295,5 @@ ev_def m1928f5 7aa6fd84e3a1abc42aba9ecb04623d0552107a4f "up:1928961be293dae5ab22
   "upstream main 1928961be + fix-boot-depth0-chunk (fork PR 5, 2ce571770; temporary)"
 ev_def pcp5 cb58270ba21cbccea1df184dd42b1c5c2d5ea4d4 "fork:751db04061fb905ae76478639ef70e7ef58cd152" \
   "fix-cc-stack-lifetime 8a3be480f + probe-cc-join + probe-tac (prints only) + fork PR 5 2ce571770 (merged; test only)"
+ev_def pcp5 40fc2840ea818d9c1074b6bb23911042669fad85 "fork:dbabbd2b54589dd969c4f5eaa0fca8fed254723f" \
+  "fix-cc-stack-lifetime 8a3be480f + probe-cc-join + probe-tac (prints only) + fork PR 5 2ce571770 + upstream PR 290 24cad887d (merged; test only)"
