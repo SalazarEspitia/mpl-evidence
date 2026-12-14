@@ -7,8 +7,8 @@ tree: dcc9ff2ce87e65c6ec762a7a88ad5d5c8b4c1215
 suite: /home/runner/work/mpl-evidence/mpl-evidence/.builds/linux-x86_64/dcc9ff2ce87e65c6ec762a7a88ad5d5c8b4c1215/src/regression
 target: amd64-linux, rep64, align 8; .ok files tried: rep64 rep64a8 linux amd64 amd64-linux
 flags: -type-check true; limits: compile 300 s, run 60 s and 4000 MB
-platform: linux-x86_64 (Linux 7.0.0-1020-azure x86_64), 2026-11-28 17:59 UTC
-main: 253 tests: 209 pass, 6 diff, 0 compile-fail, 31 ran without .ok, 6 nonterm built, 1 skipped, 778 s
+platform: linux-x86_64 (Linux 7.0.0-1020-azure x86_64), 2026-12-14 14:51 UTC
+main: 253 tests: 209 pass, 6 diff, 0 compile-fail, 31 ran without .ok, 6 nonterm built, 1 skipped, 1044 s
   not passing: filesys real same-fringe thread-switch thread0 thread1 
 ```
 

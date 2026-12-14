@@ -1,15 +1,15 @@
 ### EBR false sharing: EBR's blocks from malloc against 128-byte aligned (wall time)
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-06 03:45 UTC, 357 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-14 14:58 UTC, 377 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| main, procs 2 | malloc 6.88 s, aligned 7.23 s: aligned 5% slower (right runs: 1 and 4 of 5) | - | not measured before with this program; few right runs expected (issue 260) | - |
+| main, procs 2 | malloc 8.85 s, aligned 8.40 s: aligned 5% faster (right runs: 2 and 1 of 5) | - | not measured before with this program; few right runs expected (issue 260) | - |
 | main, procs 3 | no right run to time (right runs: malloc 0 of 5, aligned 0 of 5) | - | not measured before with this program; few right runs expected (issue 260) | - |
-| main, procs 4 | no right run to time (right runs: malloc 0 of 5, aligned 0 of 5) | - | not measured before with this program; few right runs expected (issue 260) | - |
-| weak cells, procs 2 | malloc 6.93 s, aligned 6.98 s: aligned 1% slower (right runs: 5 and 5 of 5) | - | aligned faster. Quiet 16-core (32-thread) x86-64 Linux: 23% at procs 3, 27% at procs 4 (procs 2 not measured); macOS arm64: about 14% at procs 4 | no (soft): text~aligned [0-9]+% faster |
-| weak cells, procs 3 | malloc 6.13 s, aligned 6.00 s: aligned 2% faster (right runs: 5 and 5 of 5) | - | aligned faster. Quiet 16-core (32-thread) x86-64 Linux: 23% at procs 3, 27% at procs 4 (procs 2 not measured); macOS arm64: about 14% at procs 4 | yes |
-| weak cells, procs 4 | malloc 5.14 s, aligned 5.26 s: aligned 2% slower (right runs: 5 and 5 of 5) | - | aligned faster. Quiet 16-core (32-thread) x86-64 Linux: 23% at procs 3, 27% at procs 4 (procs 2 not measured); macOS arm64: about 14% at procs 4 | no (soft): text~aligned [0-9]+% faster |
+| main, procs 4 | no right run to time (right runs: malloc 0 of 5, aligned 1 of 5) | - | not measured before with this program; few right runs expected (issue 260) | - |
+| weak cells, procs 2 | malloc 7.90 s, aligned 8.85 s: aligned 12% slower (right runs: 5 and 5 of 5) | - | aligned faster. Quiet 16-core (32-thread) x86-64 Linux: 23% at procs 3, 27% at procs 4 (procs 2 not measured); macOS arm64: about 14% at procs 4 | no (soft): text~aligned [0-9]+% faster |
+| weak cells, procs 3 | malloc 6.99 s, aligned 6.25 s: aligned 11% faster (right runs: 5 and 5 of 5) | - | aligned faster. Quiet 16-core (32-thread) x86-64 Linux: 23% at procs 3, 27% at procs 4 (procs 2 not measured); macOS arm64: about 14% at procs 4 | yes |
+| weak cells, procs 4 | malloc 4.89 s, aligned 4.89 s: aligned 0% slower (right runs: 5 and 5 of 5) | - | aligned faster. Quiet 16-core (32-thread) x86-64 Linux: 23% at procs 3, 27% at procs 4 (procs 2 not measured); macOS arm64: about 14% at procs 4 | no (soft): text~aligned [0-9]+% faster |
 
 Expectations (manifest.sh, finding): 1 of 3 rows match; 2 don't (0 on a hard expectation).
 
@@ -22,36 +22,37 @@ Builds:
 - `weak0`: `cc-suspects-weakcells~1` (fork:f57e866d8ae6ab2a5e02ea46c17a2ab25d4adc5e), tree 9dd8bc485, built by common/build.sh (fresh)
 - `weak`: `cc-suspects-weakcells` (fork:c08f29257f96ddf372c922937de3727da9dfad7d), tree e8ed21380, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 117; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 113; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (25)</summary>
+<details><summary>Crashes with a backtrace (26)</summary>
 
 ```
-main, malloc, procs 2 run 1: SIGSEGV, fault address 0x7a31947f7e30, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
-main, malloc, procs 2 run 2: SIGSEGV, fault address 0x7e5eb78bd978, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-main, malloc, procs 2 run 3: SIGSEGV, fault address 0x7e6b3400c178, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-main, malloc, procs 2 run 5: SIGSEGV, fault address 0x7ccc1f7a2030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-main, aligned, procs 2 run 5: SIGSEGV, fault address 0x77b730dc9163, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-main, malloc, procs 3 run 1: SIGSEGV, fault address 0x18efffffff8, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
-main, aligned, procs 3 run 1: SIGSEGV, fault address 0x7b5000000148, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
-main, malloc, procs 3 run 2: SIGSEGV, fault address 0x743400000134, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
-main, aligned, procs 3 run 2: SIGSEGV, fault address 0x17c, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-main, malloc, procs 3 run 3: SIGSEGV, fault address 0xfffffffffffffff8, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-main, aligned, procs 3 run 3: SIGSEGV, fault address 0x74ad0000016c, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
-main, malloc, procs 3 run 4: SIGSEGV, fault address 0x3f0, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-main, aligned, procs 3 run 4: SIGSEGV, fault address 0xfffffffffffffff8, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-main, malloc, procs 3 run 5: SIGSEGV, fault address 0x238, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
-main, aligned, procs 3 run 5: SIGSEGV, fault address 0x79e32e72b2b0, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
-main, malloc, procs 4 run 1: SIGSEGV, fault address 0x7c8100000220, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-main, aligned, procs 4 run 1: SIGSEGV, fault address 0x16c, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
-main, malloc, procs 4 run 2: SIGSEGV, fault address 0x7927bea61030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-main, aligned, procs 4 run 2: SIGSEGV, fault address 0x3f0, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-main, malloc, procs 4 run 3: SIGSEGV, fault address 0x50, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+main, aligned, procs 2 run 1: SIGSEGV, fault address 0x7d7d0c09ed08, frames: none
+main, malloc, procs 2 run 2: SIGSEGV, fault address 0x7a32bdb38b20, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+main, malloc, procs 2 run 3: SIGSEGV, fault address 0x7ee317bd0030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+main, aligned, procs 2 run 3: SIGSEGV, fault address 0x7ea691163030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+main, aligned, procs 2 run 4: SIGSEGV, fault address 0x7eb008f42030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+main, malloc, procs 2 run 5: SIGSEGV, fault address 0x76fd2a5762d8, frames: Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb
+main, aligned, procs 2 run 5: SIGSEGV, fault address 0x722b002a607b, frames: Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1
+main, malloc, procs 3 run 1: SIGSEGV, fault address 0xfffffffffffffff8, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+main, aligned, procs 3 run 1: SIGSEGV, fault address 0xfffffffffffffff8, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+main, malloc, procs 3 run 2: SIGSEGV, fault address 0x71baba2b0030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+main, aligned, procs 3 run 2: SIGSEGV, fault address 0x20c, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+main, malloc, procs 3 run 3: SIGSEGV, fault address 0x1e4fffffff8, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+main, aligned, procs 3 run 3: SIGSEGV, fault address 0x122fffffff8, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+main, malloc, procs 3 run 4: SIGSEGV, fault address 0xfffffffffffffff8, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+main, aligned, procs 3 run 4: SIGSEGV, fault address 0xc, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+main, malloc, procs 3 run 5: SIGSEGV, fault address 0xfffffffffffffff8, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+main, aligned, procs 3 run 5: SIGSEGV, fault address 0x370, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+main, malloc, procs 4 run 1: SIGSEGV, fault address 0xfffffffffffffffc, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+main, aligned, procs 4 run 1: SIGSEGV, fault address 0xfffffffffffffff8, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+main, malloc, procs 4 run 2: SIGSEGV, fault address 0xfffffffffffffff8, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+main, aligned, procs 4 run 2: SIGSEGV, fault address 0x324, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+main, malloc, procs 4 run 3: SIGSEGV, fault address 0x604, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
 main, aligned, procs 4 run 3: SIGSEGV, fault address 0xfffffffffffffff8, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-main, malloc, procs 4 run 4: SIGSEGV, fault address 0x77d7a392f030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-main, aligned, procs 4 run 4: SIGSEGV, fault address 0x2eafffffff8, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-main, malloc, procs 4 run 5: SIGSEGV, fault address 0xfffffffffffffff8, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
-main, aligned, procs 4 run 5: SIGSEGV, fault address 0x25afffffff8, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+main, malloc, procs 4 run 4: SIGSEGV, fault address 0x114, frames: clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10
+main, aligned, procs 4 run 4: SIGSEGV, fault address 0x7427bb071030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
+main, malloc, procs 4 run 5: SIGSEGV, fault address 0x16c, frames: copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
 ```
 </details>
 

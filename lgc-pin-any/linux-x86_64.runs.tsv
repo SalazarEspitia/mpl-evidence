@@ -1,30 +1,30 @@
-t269s vvec1: main, procs 8	crashed	4781	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < forwardPinned < HM_foreachPrivate	824	139
-t269s vvec1: fix, procs 8	right	828		769	0
-t269s vvec1: fix, procs 8	right	802		739	0
-t269s vvec1: main, procs 8	crashed	4302	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	763	139
-t269s vvec1: main, procs 8	right	899		757	0
-t269s vvec1: fix, procs 8	right	830		785	0
-t269s vvec1: fix, procs 8	right	809		755	0
-t269s vvec1: main, procs 8	crashed	777	exit 1	747	1
-t269s vvec1: main, procs 8	crashed	3944	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	692	139
-t269s vvec1: fix, procs 8	right	831		777	0
-t269s vtup2: main, procs 8	crashed	4693	SIGABRT	757	134
-t269s vtup2: fix, procs 8	right	1631		978	0
-t269s vtup2: fix, procs 8	right	1688		1015	0
-t269s vtup2: main, procs 8	crashed	4899	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	799	139
-t269s vtup2: main, procs 8	crashed	5157	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	830	139
-t269s vtup2: fix, procs 8	right	1645		1032	0
-t269s vtup2: fix, procs 8	right	1698		1041	0
-t269s vtup2: main, procs 8	crashed	5067	SIGABRT	817	134
-t269s vtup2: main, procs 8	crashed	5219	SIGABRT	810	134
-t269s vtup2: fix, procs 8	right	1594		994	0
-t269s vlist: main, procs 8	right	852		790	0
-t269s vlist: fix, procs 8	right	779		771	0
-t269s vlist: fix, procs 8	right	794		772	0
-t269s vlist: main, procs 8	crashed	3959	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	696	139
-t269s vlist: main, procs 8	crashed	4198	SIGSEGV in Chunk_1 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1	745	139
-t269s vlist: fix, procs 8	right	752		766	0
-t269s vlist: fix, procs 8	right	756		774	0
-t269s vlist: main, procs 8	crashed	4134	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	728	139
-t269s vlist: main, procs 8	crashed	4384	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	777	139
-t269s vlist: fix, procs 8	right	835		780	0
+t269s vvec1: main, procs 8	crashed	1370	SIGABRT	231	134
+t269s vvec1: fix, procs 8	right	880		761	0
+t269s vvec1: fix, procs 8	right	994		752	0
+t269s vvec1: main, procs 8	crashed	4411	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	779	139
+t269s vvec1: main, procs 8	crashed	4400	SIGSEGV in makeInitialElem < CC_workList_push < forwardPinned < HM_foreachPrivate	787	139
+t269s vvec1: fix, procs 8	right	792		743	0
+t269s vvec1: fix, procs 8	right	844		773	0
+t269s vvec1: main, procs 8	right	849		752	0
+t269s vvec1: main, procs 8	right	806		729	0
+t269s vvec1: fix, procs 8	right	960		755	0
+t269s vtup2: main, procs 8	crashed	4560	SIGABRT	764	134
+t269s vtup2: fix, procs 8	right	1627		1004	0
+t269s vtup2: fix, procs 8	right	1735		1021	0
+t269s vtup2: main, procs 8	crashed	973	SIGABRT	138	134
+t269s vtup2: main, procs 8	crashed	2223	SIGSEGV in markAndAdd < LGC_markAndScan < HM_foreachPrivate < HM_HHC_collectLocal	380	139
+t269s vtup2: fix, procs 8	right	1937		1030	0
+t269s vtup2: fix, procs 8	right	1607		1051	0
+t269s vtup2: main, procs 8	crashed	4656	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	793	139
+t269s vtup2: main, procs 8	crashed	1249	SIGABRT	194	134
+t269s vtup2: fix, procs 8	right	1630		1034	0
+t269s vlist: main, procs 8	right	771		771	0
+t269s vlist: fix, procs 8	right	781		786	0
+t269s vlist: fix, procs 8	right	833		824	0
+t269s vlist: main, procs 8	wrong	775	entanglements 561 pinned-bytes 75003264	777	0
+t269s vlist: main, procs 8	right	885		781	0
+t269s vlist: fix, procs 8	right	853		804	0
+t269s vlist: fix, procs 8	right	765		767	0
+t269s vlist: main, procs 8	wrong	876	entanglements 452 pinned-bytes 64967616	811	0
+t269s vlist: main, procs 8	right	791		771	0
+t269s vlist: fix, procs 8	right	845		801	0

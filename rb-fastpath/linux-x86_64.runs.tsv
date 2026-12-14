@@ -1,52 +1,52 @@
-witness: main, procs 2	wrong	411	entanglements 1993354 checks 3749899 local-gcs 876	8	0
-witness: fix, procs 2	right	387		8	0
-witness: main, procs 2	wrong	431	entanglements 1989536 checks 4562917 local-gcs 899	8	0
-witness: fix, procs 2	right	375		8	0
-witness: main, procs 2	wrong	428	entanglements 1989758 checks 4635444 local-gcs 875	9	0
-witness: fix, procs 2	right	383		8	0
-witness: main, procs 2	wrong	431	entanglements 1988987 checks 4551572 local-gcs 881	9	0
-witness: fix, procs 2	right	387		8	0
-witness: main, procs 2	wrong	432	entanglements 1990888 checks 4732284 local-gcs 923	9	0
-witness: fix, procs 2	right	382		8	0
-vibe witness: main, vibe-amd64, procs 2	right	378		8	0
-vibe witness: fix, vibe-amd64, procs 2	right	375		8	0
-vibe witness: main, vibe-amd64, procs 2	right	378		8	0
-vibe witness: fix, vibe-amd64, procs 2	right	376		8	0
-vibe witness: main, vibe-amd64, procs 2	right	377		8	0
-vibe witness: fix, vibe-amd64, procs 2	right	380		8	0
-vibe witness: main, vibe-amd64, procs 2	right	372		8	0
-vibe witness: fix, vibe-amd64, procs 2	right	378		8	0
-vibe witness: main, vibe-amd64, procs 2	right	370		8	0
+witness: main, procs 2	wrong	428	entanglements 1988506 checks 4331832 local-gcs 884	9	0
+witness: fix, procs 2	right	394		8	0
+witness: main, procs 2	wrong	422	entanglements 1991526 checks 4616972 local-gcs 879	8	0
+witness: fix, procs 2	right	368		8	0
+witness: main, procs 2	wrong	423	entanglements 1988527 checks 4450195 local-gcs 876	8	0
+witness: fix, procs 2	right	373		8	0
+witness: main, procs 2	wrong	422	entanglements 1987966 checks 4224298 local-gcs 883	8	0
+witness: fix, procs 2	right	370		8	0
+witness: main, procs 2	wrong	418	entanglements 1991595 checks 4559142 local-gcs 866	8	0
+witness: fix, procs 2	right	388		8	0
+vibe witness: main, vibe-amd64, procs 2	right	386		8	0
+vibe witness: fix, vibe-amd64, procs 2	right	385		8	0
+vibe witness: main, vibe-amd64, procs 2	right	371		8	0
+vibe witness: fix, vibe-amd64, procs 2	right	372		8	0
+vibe witness: main, vibe-amd64, procs 2	right	369		8	0
 vibe witness: fix, vibe-amd64, procs 2	right	374		8	0
-issue 287's program: p52, procs 4	right	10141		84	0
-issue 287's program: p52+fix, procs 4	right	10517		84	0
-issue 287's program: p52, procs 8	right	11820		125	0
-issue 287's program: p52+fix, procs 8	right	11205		144	0
-issue 287's program: p52, procs 4	right	10519		84	0
-issue 287's program: p52+fix, procs 4	right	10533		83	0
-issue 287's program: p52, procs 8	wrong	10611	entanglements 6137989 local-gcs 916419 pinned-bytes 1426472	125	0
-issue 287's program: p52+fix, procs 8	right	12598		105	0
-issue 287's program: p52, procs 4	right	11847		83	0
-issue 287's program: p52+fix, procs 4	right	10812		84	0
-issue 287's program: p52, procs 8	right	13010		105	0
-issue 287's program: p52+fix, procs 8	right	11455		144	0
-issue 287's program: p52, procs 4	right	10402		83	0
-issue 287's program: p52+fix, procs 4	right	11078		83	0
-issue 287's program: p52, procs 8	right	10930		105	0
-issue 287's program: p52+fix, procs 8	right	12994		105	0
-issue 287's program: p52, procs 4	right	12230		84	0
-issue 287's program: p52+fix, procs 4	right	12020		83	0
-issue 287's program: p52, procs 8	right	11922		86	0
-issue 287's program: p52+fix, procs 8	right	11748		124	0
-issue 287's program: p52, procs 4	right	11701		83	0
-issue 287's program: p52+fix, procs 4	right	12157		64	0
-issue 287's program: p52, procs 8	right	12062		66	0
-issue 287's program: p52+fix, procs 8	right	12172		86	0
-issue 287's program: p52, procs 4	right	12728		83	0
-issue 287's program: p52+fix, procs 4	right	11790		84	0
-issue 287's program: p52, procs 8	right	12513		125	0
-issue 287's program: p52+fix, procs 8	right	12402		105	0
-issue 287's program: p52, procs 4	right	12183		63	0
-issue 287's program: p52+fix, procs 4	right	10543		84	0
-issue 287's program: p52, procs 8	right	11887		124	0
-issue 287's program: p52+fix, procs 8	right	13019		105	0
+vibe witness: main, vibe-amd64, procs 2	right	375		8	0
+vibe witness: fix, vibe-amd64, procs 2	right	386		8	0
+vibe witness: main, vibe-amd64, procs 2	right	386		8	0
+vibe witness: fix, vibe-amd64, procs 2	right	393		8	0
+issue 287's program: p52, procs 4	right	11692		83	0
+issue 287's program: p52+fix, procs 4	right	12110		83	0
+issue 287's program: p52, procs 8	wrong	11372	entanglements 5769845 local-gcs 973550 pinned-bytes 1431848	125	0
+issue 287's program: p52+fix, procs 8	right	10944		106	0
+issue 287's program: p52, procs 4	right	12142		84	0
+issue 287's program: p52+fix, procs 4	right	12116		64	0
+issue 287's program: p52, procs 8	wrong	10216	entanglements 5630843 local-gcs 901734 pinned-bytes 1428712	66	0
+issue 287's program: p52+fix, procs 8	right	11343		124	0
+issue 287's program: p52, procs 4	wrong	10751	entanglements 5660896 local-gcs 376936 pinned-bytes 1417864	83	0
+issue 287's program: p52+fix, procs 4	right	12184		84	0
+issue 287's program: p52, procs 8	right	11496		124	0
+issue 287's program: p52+fix, procs 8	right	11651		144	0
+issue 287's program: p52, procs 4	right	12261		83	0
+issue 287's program: p52+fix, procs 4	right	12146		84	0
+issue 287's program: p52, procs 8	right	11424		105	0
+issue 287's program: p52+fix, procs 8	right	12598		144	0
+issue 287's program: p52, procs 4	right	11804		83	0
+issue 287's program: p52+fix, procs 4	right	12129		84	0
+issue 287's program: p52, procs 8	wrong	10490	entanglements 5916611 local-gcs 921995 pinned-bytes 1411272	104	0
+issue 287's program: p52+fix, procs 8	right	11862		105	0
+issue 287's program: p52, procs 4	right	12408		83	0
+issue 287's program: p52+fix, procs 4	right	12766		84	0
+issue 287's program: p52, procs 8	right	11802		105	0
+issue 287's program: p52+fix, procs 8	right	12284		125	0
+issue 287's program: p52, procs 4	right	12643		84	0
+issue 287's program: p52+fix, procs 4	right	12447		84	0
+issue 287's program: p52, procs 8	right	12646		144	0
+issue 287's program: p52+fix, procs 8	right	11766		145	0
+issue 287's program: p52, procs 4	right	11897		84	0
+issue 287's program: p52+fix, procs 4	right	12379		84	0
+issue 287's program: p52, procs 8	right	11433		125	0
+issue 287's program: p52+fix, procs 8	right	11977		125	0
