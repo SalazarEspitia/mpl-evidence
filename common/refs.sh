@@ -181,6 +181,31 @@ ev_def bfix-ab300 eb2667500ae8e4c53dda3512575d83adc2ccf478 \
   "up:300aaf2762305733959613e1591224802ce81bf7 + fork:36ce2e291ad9bc91d63c6d9ea165353612377a03 + fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2 + fork:787f695647eb83096a7f75431e68e911e64b8880" \
   "the same + fix-maybe-request-cc-merge-depth (fork PR 44)"
 
+# --- write-barrier-cc-rootlist/ (issue 281), second pair: upstream main 1928961be with upstream PRs 272 and 273
+#     (fork branches fix-foreach-public-appended, fix-public-remset-publish), and the same with fork PR 79
+#     (fix-cc-stack-lifetime: a finished CC's root list closed under its locks and freed through EBR)
+ev_def m1928-ab 161e7bc35b5ba1d200c64d1ca38bbf9a758c79c8 \
+  "up:1928961be293dae5ab22f3c00dd9f38a3a93d07c + fork:402c25392c9103765f193be5323bac07615c919d + fork:4c992a018b82254691c143fd32b56e6f615f69aa" \
+  "upstream main 1928961be + upstream PRs 272, 273"
+ev_def ccsl-ab eb49eaff1b179825f1d4502c04506874cccc5f39 \
+  "up:1928961be293dae5ab22f3c00dd9f38a3a93d07c + fork:402c25392c9103765f193be5323bac07615c919d + fork:4c992a018b82254691c143fd32b56e6f615f69aa + fork:ae01cd0c9a34bcb88f1c71df421ed1e0f96caebf" \
+  "the same + fix-cc-stack-lifetime (fork PR 79)"
+
+# --- cc-rootlist-entangled/: the probe probe-cc-join (test only; forces a finished CC's root list on a joined
+#     parent and an entangled sibling's push against its free) on upstream main 1928961be, and merged with fork PR 79;
+#     each also with fork PR 5 (the boot thread off its depth-0 chunk) and upstream PR 290 (the debug barrier's
+#     traverseAndCheck argument), which the debug runtime needs to reach the push
+ev_def ccj-main f01e9e0e41bf2e2dd295cd626a5eeba800687d6d "fork:2956b8626e7588a839531b46aab30a04288c88a6" \
+  "probe-cc-join on upstream main 1928961be"
+ev_def ccj-pr79 493cda86d6a37fd1f4eab1efd39563b25c5934f0 "fork:ba233082d975254eae3ccb98299c0db33b6efe39" \
+  "probe-cc-join-pr79: the probe merged with fix-cc-stack-lifetime (fork PR 79)"
+ev_def ccj-main-5w 2979f95ff349f069f5f0b27ba6f2131ecbb6dd4b \
+  "fork:2956b8626e7588a839531b46aab30a04288c88a6 + fork:2ce57177095ff78a09ea61d8bab865167aa08d3c + fork:24cad887d94ee47a06453ab735598d7731e453f5" \
+  "probe-cc-join + fix-boot-depth0-chunk (fork PR 5) + fix-wb-traverse-null (upstream PR 290)"
+ev_def ccj-pr79-5w 9ed1f4db1d89e5b3b594db3f35b2bc28653a57b3 \
+  "fork:ba233082d975254eae3ccb98299c0db33b6efe39 + fork:2ce57177095ff78a09ea61d8bab865167aa08d3c + fork:24cad887d94ee47a06453ab735598d7731e453f5" \
+  "probe-cc-join-pr79 + fork PR 5 + upstream PR 290"
+
 # --- lgc-pin-any/ (issue 282): fork PR 45's head, on upstream main 300aaf276
 ev_def pin 2dd9ffb376402ce3f24605c0a7c4e7c51175834b "fork:929cfa14d7560d4c16cb4ea0925774216715244e" "fix-lgc-drop-pin-any (fork PR 45, both commits, on 8fc581924)"
 

@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 # The write barrier pushes into a concurrent collection's root list that mergeCompletedCCs has freed (issue 281):
 # ccscope on upstream main 300aaf276 with upstream PRs 272 and 273 (so their crashes don't end runs first), against
-# the same with fork PR 44 (HM_HH_maybeRequestCC merges finished collections only at the leaf's depth). Builds
-# alternate one run at a time, the order swapped every round. Every crash is put in a class from its first frames,
+# the same with fork PR 44 (HM_HH_maybeRequestCC merges finished collections only at the leaf's depth); and
+# upstream main 1928961be with the same two PRs (main1928), against the same with fork PR 79 (pr79: a finished
+# collection's root list closed under its locks and freed through EBR). Builds alternate one run at a time, the
+# order changed every round. Every crash is put in a class from its first frames,
 # as in crash-family-2:
 #   barrier  pthread_mutex_lock / CC_stack_push under Assignable_writeBarrier: this finding
 #   C        issue 274's crash in the block allocator (neither build fixes it)
 #   A, B     upstream PRs 272's and 273's crashes (both builds have the fixes; expected 0)
 #   other    anything else
 # Usage: ./run.sh    Settings: RUNS (20 per build and cell), PROCS ("8"), ARGSETS ("2 6 200 w|2 6 200 ewr|2 6 1000 ewr"; sets
-# separated by |), MPL_CF2_AB300, MPL_BFIX_AB300 (existing compilers), and those of common/lib.sh.
+# separated by |), WB_BUILDS ("main fix main1928 pr79"), MPL_CF2_AB300, MPL_BFIX_AB300, MPL_M1928_AB, MPL_CCSL_AB
+# (existing compilers), and those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
@@ -20,8 +23,11 @@ EV_TLIMIT=${WB_TLIMIT:-120}
 R="cc-seq-threshold-ratio 1.1 cc-threshold-ratio 1.1 min-cc-size 64K collection-threshold-ratio 1.5 min-collection-size 64K max-cc-depth 5"
 
 ev_init write-barrier-cc-rootlist "The write barrier and a freed CC root list (issue 281): upstream main 300aaf276 + PRs 272, 273, against the same with fork PR 44"
-M=$(ev_mpl cf2-ab300) || exit 1; ev_compile "$M" ccscope.main "$HERE/ccscope.mlb" || exit 1
-M=$(ev_mpl bfix-ab300) || exit 1; ev_compile "$M" ccscope.fix "$HERE/ccscope.mlb" || exit 1
+read -r -a BL <<< "${WB_BUILDS:-main fix main1928 pr79}"
+ref_of() { case $1 in main) echo cf2-ab300;; fix) echo bfix-ab300;; main1928) echo m1928-ab;; pr79) echo ccsl-ab;; esac; }
+for b in "${BL[@]}"; do
+  M=$(ev_mpl "$(ref_of "$b")") || exit 1; ev_compile "$M" "ccscope.$b" "$HERE/ccscope.mlb" || exit 1
+done
 
 classes() {
   awk -v r="$1" '
@@ -44,19 +50,24 @@ IFS='|' read -r -a SETS <<< "$ARGSETS"
 for a in "${SETS[@]}"; do
   for p in $PROCS; do
     for i in $(seq 1 "$RUNS"); do
-      if [ $((i % 2)) = 1 ]; then order="main fix"; else order="fix main"; fi
-      for b in $order; do
+      # rotate the order by one every round
+      order=(); n=${#BL[@]}
+      for j in $(seq 0 $((n - 1))); do order+=("${BL[$(( (i + j) % n ))]}"); done
+      for b in "${order[@]}"; do
         # shellcheck disable=SC2086
         ev_run "ccscope $a: $b, procs $p" ' bad 0$' "$EV_O/bin/ccscope.$b" @mpl procs "$p" $R -- $a
       done
     done
     em="barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too"
     ef="no barrier crash (macOS 0 of 120, Linux 0 of 180); issue 274's crash (C) can remain"
-    ev_row "ccscope $a: main, procs $p" "$em"
-    ev_row_text "classes $a: main, procs $p" "$(classes "ccscope $a: main, procs $p")" "$em"
-    ev_row "ccscope $a: fix, procs $p" "$ef"
-    ev_row_text "classes $a: fix, procs $p" "$(classes "ccscope $a: fix, procs $p")" "$ef"
+    em2="barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too"
+    ef2="no barrier crash; issue 274's crash (C) can remain"
+    for b in "${BL[@]}"; do
+      case $b in main) e=$em;; fix) e=$ef;; main1928) e=$em2;; pr79) e=$ef2;; esac
+      ev_row "ccscope $a: $b, procs $p" "$e"
+      ev_row_text "classes $a: $b, procs $p" "$(classes "ccscope $a: $b, procs $p")" "$e"
+    done
   done
 done
-ev_note "\`ccscope ARGS\` with \`@mpl procs P $R\` (frequent local and concurrent collections; \`max-cc-depth 5\` is needed: none of 100 runs crashed in the barrier with 2 or 3), $RUNS runs per build, builds alternating. Right: exit 0 and \`bad 0\`. main is upstream main 300aaf276 with upstream PRs 272 and 273 (fork PRs 30, 31) merged; fix is the same with fork PR 44. A crash's class comes from its fault address and first frames (segvbt.c; on Linux named by addr2line); the barrier's fault address is processor p's lock in a root list whose \`stacks\` array is NULL: 40 + 104 p on macOS arm64, 56 + 80 p on Linux x86-64."
+ev_note "\`ccscope ARGS\` with \`@mpl procs P $R\` (frequent local and concurrent collections; \`max-cc-depth 5\` is needed: none of 100 runs crashed in the barrier with 2 or 3), $RUNS runs per build, builds alternating. Right: exit 0 and \`bad 0\`. main is upstream main 300aaf276 with upstream PRs 272 and 273 (fork PRs 30, 31) merged; fix is the same with fork PR 44; main1928 is upstream main 1928961be with the same two PRs; pr79 is that with fork PR 79 (branch fix-cc-stack-lifetime). A crash's class comes from its fault address and first frames (segvbt.c; on Linux named by addr2line); the barrier's fault address is processor p's lock in a root list whose \`stacks\` array is NULL: 40 + 104 p on macOS arm64, 56 + 80 p on Linux x86-64."
 ev_finish
