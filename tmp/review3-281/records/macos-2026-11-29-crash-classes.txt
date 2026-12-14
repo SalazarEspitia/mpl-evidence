@@ -1,0 +1,30 @@
+# tests/barrier-cc-300 row A: each failed run (exit 138 = SIGBUS, 139 = SIGSEGV) matched to its macOS crash report
+# (~/Library/Logs/DiagnosticReports) by order; runs are sequential. barrier = pthread_mutex_lock <- CC_stack_data_push <-
+# Assignable_writeBarrier; #274 = localFreeBlocks <- allocateBlocksWithPurpose <- allocateChunkInConcList <- make_entangled
+s5	bmain	p8 2_6_1000_ewr	exit139	SIGSEGV	0x00000000000001c8	barrier	2026-11-29 23:31:52.9390 -0800	ccscope.bmain-2026-11-29-233153.ips
+s16	bmain	p8 2_6_1000_ewr	exit139	SIGSEGV	0x00000001635000f3	#274	2026-11-29 23:32:04.6758 -0800	ccscope.bmain-2026-11-29-233204.ips
+s24	bmain	p8 2_6_1000_ewr	exit139	SIGSEGV	0x0000000000000230	barrier	2026-11-29 23:32:13.0797 -0800	ccscope.bmain-2026-11-29-233213.ips
+s36	bmain	p8 2_6_1000_ewr	exit139	SIGSEGV	0x00000001526800a1	#274	2026-11-29 23:32:25.2232 -0800	ccscope.bmain-2026-11-29-233225.ips
+s37	bmain	p8 2_6_1000_ewr	exit139	SIGSEGV	0x00000000000000f8	barrier	2026-11-29 23:32:25.9209 -0800	ccscope.bmain-2026-11-29-233226.ips
+s40	bmain	p8 2_6_1000_ewr	exit139	SIGSEGV	0x00000000000001c8	barrier	2026-11-29 23:32:29.0229 -0800	ccscope.bmain-2026-11-29-233229.ips
+s44	bmain	p8 2_6_1000_ewr	exit139	SIGSEGV	0x0000000000000028	barrier	2026-11-29 23:32:32.8359 -0800	ccscope.bmain-2026-11-29-233232.ips
+s57	bmain	p8 2_6_1000_ewr	exit139	SIGSEGV	0x0000000000000300	barrier	2026-11-29 23:32:45.9677 -0800	ccscope.bmain-2026-11-29-233246.ips
+s62	bfix	p8 2_6_1000_ewr	exit139	SIGSEGV	0x0000000296ee7a08	#274	2026-11-29 23:32:50.9457 -0800	ccscope.bfix-2026-11-29-233251.ips
+s63	bfix	p8 2_6_1000_ewr	exit138	SIGBUS	0x00000002292800f3	#274	2026-11-29 23:32:52.3198 -0800	ccscope.bfix-2026-11-29-233253.ips
+s64	bmain	p8 2_6_1000_ewr	exit139	SIGSEGV	0x00000000000001c8	barrier	2026-11-29 23:32:53.2030 -0800	ccscope.bmain-2026-11-29-233253.000.ips
+s73	bmain	p8 2_6_1000_ewr	exit139	SIGSEGV	0x0000000000000160	barrier	2026-11-29 23:33:01.9573 -0800	ccscope.bmain-2026-11-29-233302.ips
+s81	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x0000000000000300	barrier	2026-11-29 23:33:10.9034 -0800	ccscope.bmain-2026-11-29-233311.ips
+s88	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x00000000000001c8	barrier	2026-11-29 23:33:14.3557 -0800	ccscope.bmain-2026-11-29-233314.ips
+s93	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x0000000000000298	barrier	2026-11-29 23:33:16.8659 -0800	ccscope.bmain-2026-11-29-233316.ips
+s96	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x00000000000000f8	barrier	2026-11-29 23:33:18.1706 -0800	ccscope.bmain-2026-11-29-233318.ips
+s101	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x0000000000000160	barrier	2026-11-29 23:33:20.4676 -0800	ccscope.bmain-2026-11-29-233320.ips
+s108	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x0000000000000298	barrier	2026-11-29 23:33:24.1080 -0800	ccscope.bmain-2026-11-29-233324.ips
+s112	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x0000000000000028	barrier	2026-11-29 23:33:25.9840 -0800	ccscope.bmain-2026-11-29-233326.ips
+s113	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x0000000000000230	barrier	2026-11-29 23:33:26.3211 -0800	ccscope.bmain-2026-11-29-233326.000.ips
+s128	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x00000000000001c8	barrier	2026-11-29 23:33:33.4262 -0800	ccscope.bmain-2026-11-29-233333.ips
+s144	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x00000000000001c8	barrier	2026-11-29 23:33:41.3185 -0800	ccscope.bmain-2026-11-29-233341.ips
+s145	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x0000000000000028	barrier	2026-11-29 23:33:41.5842 -0800	ccscope.bmain-2026-11-29-233341.000.ips
+s148	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x0000000000000230	barrier	2026-11-29 23:33:42.9047 -0800	ccscope.bmain-2026-11-29-233343.000.ips
+s149	bmain	p8 2_6_200_ewr	exit139	SIGSEGV	0x0000000000000230	barrier	2026-11-29 23:33:43.2266 -0800	ccscope.bmain-2026-11-29-233343.0002.ips
+s168	bmain	p4 2_6_1000_ewr	exit138	SIGBUS	0x00000001c92ccd78	#274	2026-11-29 23:34:01.6708 -0800	ccscope.bmain-2026-11-29-233401.ips
+s232	bmain	p4 2_6_1000_ewr	exit139	SIGSEGV	0x0000000000000160	barrier	2026-11-29 23:35:49.2582 -0800	ccscope.bmain-2026-11-29-233549.ips

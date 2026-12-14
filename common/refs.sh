@@ -297,3 +297,7 @@ ev_def pcp5 cb58270ba21cbccea1df184dd42b1c5c2d5ea4d4 "fork:751db04061fb905ae7647
   "fix-cc-stack-lifetime 8a3be480f + probe-cc-join + probe-tac (prints only) + fork PR 5 2ce571770 (merged; test only)"
 ev_def pcp5 40fc2840ea818d9c1074b6bb23911042669fad85 "fork:dbabbd2b54589dd969c4f5eaa0fca8fed254723f" \
   "fix-cc-stack-lifetime 8a3be480f + probe-cc-join + probe-tac (prints only) + fork PR 5 2ce571770 + upstream PR 290 24cad887d (merged; test only)"
+ev_def m281 161e7bc35b5ba1d200c64d1ca38bbf9a758c79c8 "fork:30bb1b500192775a52e5d57a9d9f0746f85c5cd1" \
+  "upstream main 1928961be + upstream PRs 272, 273 (merged; temporary)"
+ev_def f281 b76469fcfb0592e9dda766f8302170b652c4fb24 "fork:e3687ac881395308927bc9d3db87e0509d3ecc62" \
+  "the same + fix-cc-stack-lifetime 8a3be480f (merged; temporary)"
