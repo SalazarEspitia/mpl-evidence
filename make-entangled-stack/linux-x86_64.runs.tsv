@@ -1,32 +1,32 @@
-t269, main, procs 4, n 20000	right	8		7	0
+t269, main, procs 4, n 20000	right	7		6	0
 t269, fix, procs 4, n 20000	right	7		6	0
-t269, main, procs 4, n 20000	right	7		8	0
+t269, main, procs 4, n 20000	right	7		6	0
 t269, fix, procs 4, n 20000	right	7		6	0
-t269, main, procs 4, n 20000	right	11		7	0
+t269, main, procs 4, n 20000	right	7		7	0
 t269, fix, procs 4, n 20000	right	7		6	0
-t269, main, procs 4, n 100000	right	22		28	0
-t269, fix, procs 4, n 100000	right	21		16	0
-t269, main, procs 4, n 100000	right	22		30	0
-t269, fix, procs 4, n 100000	right	16		16	0
-t269, main, procs 4, n 100000	right	21		28	0
-t269, fix, procs 4, n 100000	right	20		17	0
-t269, main, procs 4, n 500000	right	92		81	0
-t269, fix, procs 4, n 500000	right	74		59	0
-t269, main, procs 4, n 500000	right	85		78	0
-t269, fix, procs 4, n 500000	right	85		63	0
-t269, main, procs 4, n 500000	right	71		72	0
-t269, fix, procs 4, n 500000	right	80		62	0
-t269 debug runtime, fix, procs 4, n 20000	right	6142		9	0
-t269 debug runtime, fix, procs 4, n 20000	right	5006		9	0
-wide vlist, main, procs 4	right	121		107	0
-wide vlist, fix, procs 4	right	114		108	0
-wide vlist, main, procs 4	right	97		107	0
-wide vlist, fix, procs 4	right	121		103	0
-wide vtup2, main, procs 4	right	172		130	0
-wide vtup2, fix, procs 4	right	167		121	0
-wide vtup2, main, procs 4	right	168		130	0
-wide vtup2, fix, procs 4	right	164		122	0
-wide vvec1, main, procs 4	right	346		361	0
-wide vvec1, fix, procs 4	right	367		360	0
-wide vvec1, main, procs 4	crashed	1774	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	328	139
-wide vvec1, fix, procs 4	crashed	1740	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	318	139
+t269, main, procs 4, n 100000	right	20		29	0
+t269, fix, procs 4, n 100000	right	18		18	0
+t269, main, procs 4, n 100000	right	18		30	0
+t269, fix, procs 4, n 100000	right	20		19	0
+t269, main, procs 4, n 100000	right	15		22	0
+t269, fix, procs 4, n 100000	right	21		17	0
+t269, main, procs 4, n 500000	crashed	490	SIGSEGV	54	139
+t269, fix, procs 4, n 500000	right	82		75	0
+t269, main, procs 4, n 500000	crashed	303	SIGSEGV	64	139
+t269, fix, procs 4, n 500000	right	65		64	0
+t269, main, procs 4, n 500000	right	61		102	0
+t269, fix, procs 4, n 500000	right	71		68	0
+t269 debug runtime, fix, procs 4, n 20000	right	2816		9	0
+t269 debug runtime, fix, procs 4, n 20000	right	7361		10	0
+wide vlist, main, procs 4	right	92		105	0
+wide vlist, fix, procs 4	right	105		105	0
+wide vlist, main, procs 4	right	77		106	0
+wide vlist, fix, procs 4	right	75		99	0
+wide vtup2, main, procs 4	right	138		130	0
+wide vtup2, fix, procs 4	right	152		138	0
+wide vtup2, main, procs 4	right	127		127	0
+wide vtup2, fix, procs 4	right	123		133	0
+wide vvec1, main, procs 4	crashed	1437	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	317	139
+wide vvec1, fix, procs 4	right	276		366	0
+wide vvec1, main, procs 4	right	281		351	0
+wide vvec1, fix, procs 4	right	289		342	0
