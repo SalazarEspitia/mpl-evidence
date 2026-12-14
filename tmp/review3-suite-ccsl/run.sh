@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# TEMPORARY (branch tmp-review3, not for merging): fix-cc-stack-lifetime (ccsl, 9fc9e0638) after the reviews of 2026-12-13
+# TEMPORARY (branch tmp-review3, not for merging): fix-cc-stack-lifetime (ccsl, 8a3be480f) after the reviews of 2026-12-13
 # against upstream main 1928961be (build m1928, "main"), the PR's base.
 # Copied from tmp-combo-acq's tmp/combo-suite/run.sh; "combo" below is the PR's build.
 #   examples  MPL's 13 examples (common/examples.sh), release and debug runtimes, procs 1 and 4, on both, and main
@@ -17,7 +17,7 @@ part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
 export REG_FLAGS=${REG_FLAGS--type-check true}
 build_of() { case $1 in main) echo m1928 ;; combo) echo ccsl ;; esac; }
 
-ev_init review3-suite-ccsl "fix-cc-stack-lifetime (ccsl, 9fc9e0638), temporary: MPL's examples and the regression suite against main 1928961be"
+ev_init review3-suite-ccsl "fix-cc-stack-lifetime (ccsl, 8a3be480f), temporary: MPL's examples and the regression suite against main 1928961be"
 
 if part examples; then
   for s in main combo; do
@@ -62,5 +62,5 @@ if part suite; then
   ev_note "suite: MLton's regression suite (common/regsuite.sh pair m1928 ccsl, flags ${REG_FLAGS:-none}${REG_TESTS:+, tests $REG_TESTS}); each side's results.txt and the comparison in out/runs/suite/."
 fi
 
-ev_note "Builds (TEMPORARY, branch tmp-review3): main = upstream 1928961be (m1928); combo = ccsl, fix-cc-stack-lifetime (ccsl, 9fc9e0638)."
+ev_note "Builds (TEMPORARY, branch tmp-review3): main = upstream 1928961be (m1928); combo = ccsl, fix-cc-stack-lifetime (ccsl, 8a3be480f)."
 ev_finish

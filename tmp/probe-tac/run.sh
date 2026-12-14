@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # TEMPORARY (branch tmp-review3, not for merging): the debug write barrier's traverseAndCheck PIN_ANY assertion
 # (decheck.c:339), with a test-only diagnostic (probe-tac 06cdfc58c) that prints the object's pin state when the
-# check is about to fail and each PIN_ANY pin replaced by a shallower pin. One build: fix-cc-stack-lifetime 9fc9e0638
+# check is about to fail and each PIN_ANY pin replaced by a shallower pin. One build: fix-cc-stack-lifetime 8a3be480f
 # + probe-cc-join + probe-tac (pctac), release and debug; modes other and uaf, 3 runs each.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -19,5 +19,5 @@ if [ -r "$t" ]; then
     ev_row_text "probe, mode $m" "$(awk -F'\t' -v m=$m '$2 == m { k = $1 " " $4 "/" $15; c[k]++ } END { for (k in c) printf "%s x%d; ", k, c[k] }' "$t" | sed 's/; $//')" "-"
   done
 else ev_row_text "probe" "no runs.tsv (exit $rc; ccjoin.log)" "-"; fi
-ev_note "Build (TEMPORARY): fix = pctac (fix-cc-stack-lifetime 9fc9e0638 + probe-cc-join f9329f760 + probe-tac 06cdfc58c, merged). Each run's output in out/runs/."
+ev_note "Build (TEMPORARY): fix = pctac (fix-cc-stack-lifetime 8a3be480f + probe-cc-join f9329f760 + probe-tac 06cdfc58c, merged). Each run's output in out/runs/."
 ev_finish
