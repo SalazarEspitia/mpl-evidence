@@ -1,6 +1,6 @@
 ### Path compression's stale store, forced by a probe: fork PR 71 without and with its CAS
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-14 17:46 UTC, 141 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1018-aws x86_64, 4 cores), 2026-12-14 18:56 UTC, 124 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-14 17
 | probe lines, uaf, plain | of 2: STALE 2, OK 0, no result 0; node freed DANGLING 2, ok 0; both checks ok 2; timeouts 0; end 2 | - | plain: STALE in every run; cas: OK in every run, no timeouts | - |
 | uaf: cas | 2 right of 2 | 0.02 s | all right: RESULT OK, the program ends, both checks ok | yes |
 | probe lines, uaf, cas | of 2: STALE 0, OK 2, no result 0; node freed DANGLING 0, ok 2; both checks ok 2; timeouts 0; end 2 | - | plain: STALE in every run; cas: OK in every run, no timeouts | - |
-| uaf: cas-dbg | 2 right of 2 | 0.03 s | all right: RESULT OK, the program ends, both checks ok | yes |
+| uaf: cas-dbg | 2 right of 2 | 0.04 s | all right: RESULT OK, the program ends, both checks ok | yes |
 | probe lines, uaf, cas-dbg | of 2: STALE 0, OK 2, no result 0; node freed DANGLING 0, ok 2; both checks ok 2; timeouts 0; end 2 | - | plain: STALE in every run; cas: OK in every run, no timeouts | - |
 
 Expectations (manifest.sh, finding): 7 of 7 rows match.
@@ -27,5 +27,5 @@ Builds:
 - `lh-cas`: `fix-levelhead-depth-atomics (fork PR 71) + probe-lh-race (test only)` (fork:a0504130c2d9db39b8e9062ac925690670b0b954 + fork:fe9104409642f6add51b0c4e1f15c8dc34e1c50b), tree f13242174, built by common/build.sh (fresh)
 - `lh-plain`: `probe-lh-race on bb9f43dbe (fork PR 71 before its CAS; test only)` (fork:fe9104409642f6add51b0c4e1f15c8dc34e1c50b), tree 95f5199d8, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 67; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 72; each run's in runs.tsv.
 

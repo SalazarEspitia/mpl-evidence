@@ -1,34 +1,34 @@
-delay, release: d4352, procs 4	wrong	4334	lostcas-stress.sml: 93 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-	18	0
-delay, release: dfold, procs 4	right	2994		19	0
-delay, release: d4352, procs 4	wrong	4317	lostcas-stress.sml: 93 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-	18	0
-delay, release: dfold, procs 4	right	3005		18	0
-delay, release: d4352, procs 4	wrong	4325	lostcas-stress.sml: 93 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-	18	0
-delay, release: dfold, procs 4	right	3003		18	0
-delay, debug runtime: dfold, procs 4	right	9325		25	0
-delay, debug runtime: dfold, procs 4	right	9636		139	0
-no delay, release: main, procs 4	wrong	4585	lostcas-stress.sml: 1 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-r	62	0
-no delay, release: f57, procs 4	right	4866		62	0
-no delay, release: main, procs 4	wrong	4552	lostcas-stress.sml: 1 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-r	62	0
-no delay, release: f57, procs 4	right	4823		62	0
-no delay, release: main, procs 4	wrong	4638	lostcas-stress.sml: 1 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-r	62	0
-no delay, release: f57, procs 4	right	4848		62	0
-issue 287's program, release: f57, procs 4	right	11512		83	0
-issue 287's program, release: f57nts, procs 4	right	12187		83	0
-issue 287's program, release: f57, procs 8	right	12683		105	0
-issue 287's program, release: f57nts, procs 8	right	11902		122	0
-issue 287's program, release: f57, procs 4	right	13292		84	0
-issue 287's program, release: f57nts, procs 4	right	12550		84	0
-issue 287's program, release: f57, procs 8	wrong	9719	entanglements 5545885 local-gcs 811413 pinned-bytes 1255680	104	0
-issue 287's program, release: f57nts, procs 8	right	13770		105	0
-issue 287's program, release: f57, procs 4	right	12672		64	0
-issue 287's program, release: f57nts, procs 4	right	12598		84	0
-issue 287's program, release: f57, procs 8	right	14345		110	0
-issue 287's program, release: f57nts, procs 8	right	13148		86	0
-issue 287's program, release: f57, procs 4	right	12312		83	0
-issue 287's program, release: f57nts, procs 4	right	12141		83	0
-issue 287's program, release: f57, procs 8	right	16103		105	0
-issue 287's program, release: f57nts, procs 8	right	13327		105	0
-issue 287's program, release: f57, procs 4	wrong	10892	entanglements 5969416 local-gcs 377033 pinned-bytes 1424616	84	0
-issue 287's program, release: f57nts, procs 4	right	12402		84	0
-issue 287's program, release: f57, procs 8	wrong	12319	entanglements 6765177 local-gcs 1026034 pinned-bytes 1412296	105	0
-issue 287's program, release: f57nts, procs 8	right	13174		125	0
+delay, release: d4352, procs 4	wrong	5419	lostcas-stress.sml: 94 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-	18	0
+delay, release: dfold, procs 4	right	3144		18	0
+delay, release: d4352, procs 4	wrong	5326	lostcas-stress.sml: 90 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-	18	0
+delay, release: dfold, procs 4	right	3119		18	0
+delay, release: d4352, procs 4	wrong	5308	lostcas-stress.sml: 89 of 100 rounds with a claimed-lost swap, 3 with a refused swap, 0 with a done-	18	0
+delay, release: dfold, procs 4	right	3114		18	0
+delay, debug runtime: dfold, procs 4	right	13272		24	0
+delay, debug runtime: dfold, procs 4	right	13192		26	0
+no delay, release: main, procs 4	wrong	4968	lostcas-stress.sml: 1 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-r	62	0
+no delay, release: f57, procs 4	right	5116		62	0
+no delay, release: main, procs 4	wrong	4999	lostcas-stress.sml: 1 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-r	62	0
+no delay, release: f57, procs 4	right	5114		62	0
+no delay, release: main, procs 4	wrong	4953	lostcas-stress.sml: 2 of 100 rounds with a claimed-lost swap, 2 with a refused swap, 0 with a done-r	62	0
+no delay, release: f57, procs 4	right	5235		62	0
+issue 287's program, release: f57, procs 4	right	10946		64	0
+issue 287's program, release: f57nts, procs 4	right	12502		83	0
+issue 287's program, release: f57, procs 8	wrong	11695	entanglements 5416416 local-gcs 995359 pinned-bytes 1424520	104	0
+issue 287's program, release: f57nts, procs 8	right	12970		105	0
+issue 287's program, release: f57, procs 4	right	12278		83	0
+issue 287's program, release: f57nts, procs 4	right	12360		84	0
+issue 287's program, release: f57, procs 8	wrong	11167	entanglements 5390050 local-gcs 955091 pinned-bytes 1429992	105	0
+issue 287's program, release: f57nts, procs 8	right	13089		144	0
+issue 287's program, release: f57, procs 4	right	13062		84	0
+issue 287's program, release: f57nts, procs 4	right	11050		84	0
+issue 287's program, release: f57, procs 8	right	12987		104	0
+issue 287's program, release: f57nts, procs 8	right	12610		125	0
+issue 287's program, release: f57, procs 4	right	11253		84	0
+issue 287's program, release: f57nts, procs 4	right	12135		84	0
+issue 287's program, release: f57, procs 8	right	12715		125	0
+issue 287's program, release: f57nts, procs 8	right	13239		105	0
+issue 287's program, release: f57, procs 4	right	11911		84	0
+issue 287's program, release: f57nts, procs 4	right	11590		84	0
+issue 287's program, release: f57, procs 8	right	13452		124	0
+issue 287's program, release: f57nts, procs 8	right	13804		106	0

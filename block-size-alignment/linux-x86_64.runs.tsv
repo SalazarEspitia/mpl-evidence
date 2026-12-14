@@ -1,36 +1,36 @@
-block-size 32K, before, procs 1	right	4		3	0
 block-size 32K, before, procs 1	right	5		3	0
-block-size 32K, before, procs 4	crashed	135	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 32K, before, procs 4	crashed	118	SIGSEGV	3	139
+block-size 32K, before, procs 1	right	4		3	0
+block-size 32K, before, procs 4	crashed	180	SIGSEGV	3	139
+block-size 32K, before, procs 4	crashed	162	SIGSEGV	3	139
 block-size 64K, before, procs 1	right	5		3	0
 block-size 64K, before, procs 1	right	5		3	0
-block-size 64K, before, procs 4	crashed	133	SIGSEGV	3	139
-block-size 64K, before, procs 4	crashed	163	SIGSEGV	3	139
+block-size 64K, before, procs 4	crashed	174	SIGSEGV	3	139
+block-size 64K, before, procs 4	crashed	164	SIGSEGV	3	139
 block-size 128K, before, procs 1	right	5		3	0
-block-size 128K, before, procs 1	right	5		3	0
-block-size 128K, before, procs 4	crashed	167	SIGSEGV	3	139
-block-size 128K, before, procs 4	crashed	176	SIGSEGV	3	139
+block-size 128K, before, procs 1	right	4		3	0
+block-size 128K, before, procs 4	crashed	226	SIGSEGV	3	139
+block-size 128K, before, procs 4	crashed	225	SIGSEGV	3	139
 block-size 32K, after, procs 1	right	5		3	0
-block-size 32K, after, procs 1	right	4		3	0
+block-size 32K, after, procs 1	right	5		3	0
 block-size 32K, after, procs 4	right	5		3	0
 block-size 32K, after, procs 4	right	5		3	0
-block-size 64K, after, procs 1	right	4		3	0
+block-size 64K, after, procs 1	right	5		3	0
 block-size 64K, after, procs 1	right	4		3	0
 block-size 64K, after, procs 4	right	5		3	0
-block-size 64K, after, procs 4	right	5		3	0
+block-size 64K, after, procs 4	right	6		3	0
 block-size 128K, after, procs 1	right	5		3	0
 block-size 128K, after, procs 1	right	5		3	0
-block-size 128K, after, procs 4	right	4		3	0
+block-size 128K, after, procs 4	right	5		3	0
 block-size 128K, after, procs 4	right	5		3	0
 block-size 32K, main, procs 1	right	5		3	0
 block-size 32K, main, procs 1	right	5		3	0
-block-size 32K, main, procs 4	right	4		3	0
 block-size 32K, main, procs 4	right	5		3	0
+block-size 32K, main, procs 4	right	6		3	0
 block-size 64K, main, procs 1	right	5		3	0
 block-size 64K, main, procs 1	right	5		3	0
 block-size 64K, main, procs 4	right	5		3	0
 block-size 64K, main, procs 4	right	5		3	0
-block-size 128K, main, procs 1	right	4		3	0
-block-size 128K, main, procs 1	right	4		3	0
+block-size 128K, main, procs 1	right	5		3	0
+block-size 128K, main, procs 1	right	5		3	0
 block-size 128K, main, procs 4	right	5		3	0
 block-size 128K, main, procs 4	right	5		3	0

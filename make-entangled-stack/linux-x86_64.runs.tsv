@@ -1,32 +1,32 @@
-t269, main, procs 4, n 20000	right	8		8	0
+t269, main, procs 4, n 20000	right	6		7	0
+t269, fix, procs 4, n 20000	right	6		5	0
+t269, main, procs 4, n 20000	right	6		6	0
+t269, fix, procs 4, n 20000	right	6		6	0
+t269, main, procs 4, n 20000	right	6		5	0
 t269, fix, procs 4, n 20000	right	7		6	0
-t269, main, procs 4, n 20000	right	8		8	0
-t269, fix, procs 4, n 20000	right	8		6	0
-t269, main, procs 4, n 20000	right	8		6	0
-t269, fix, procs 4, n 20000	right	8		6	0
-t269, main, procs 4, n 100000	right	27		39	0
-t269, fix, procs 4, n 100000	right	19		14	0
-t269, main, procs 4, n 100000	right	20		21	0
-t269, fix, procs 4, n 100000	right	23		17	0
-t269, main, procs 4, n 100000	right	23		28	0
-t269, fix, procs 4, n 100000	right	19		16	0
-t269, main, procs 4, n 500000	crashed	464	SIGSEGV	97	139
-t269, fix, procs 4, n 500000	right	102		75	0
-t269, main, procs 4, n 500000	right	84		95	0
-t269, fix, procs 4, n 500000	right	60		59	0
-t269, main, procs 4, n 500000	crashed	297	SIGSEGV	48	139
-t269, fix, procs 4, n 500000	right	81		64	0
-t269 debug runtime, fix, procs 4, n 20000	right	5430		10	0
-t269 debug runtime, fix, procs 4, n 20000	right	10378		10	0
-wide vlist, main, procs 4	right	100		100	0
-wide vlist, fix, procs 4	right	109		103	0
-wide vlist, main, procs 4	right	113		109	0
-wide vlist, fix, procs 4	right	110		103	0
-wide vtup2, main, procs 4	right	160		125	0
-wide vtup2, fix, procs 4	right	160		118	0
-wide vtup2, main, procs 4	right	171		130	0
-wide vtup2, fix, procs 4	right	167		126	0
-wide vvec1, main, procs 4	right	388		376	0
-wide vvec1, fix, procs 4	right	369		371	0
-wide vvec1, main, procs 4	right	339		357	0
-wide vvec1, fix, procs 4	right	345		347	0
+t269, main, procs 4, n 100000	right	15		16	0
+t269, fix, procs 4, n 100000	right	22		17	0
+t269, main, procs 4, n 100000	right	21		23	0
+t269, fix, procs 4, n 100000	right	18		17	0
+t269, main, procs 4, n 100000	right	22		36	0
+t269, fix, procs 4, n 100000	right	22		16	0
+t269, main, procs 4, n 500000	crashed	266	SIGSEGV	52	139
+t269, fix, procs 4, n 500000	right	59		59	0
+t269, main, procs 4, n 500000	crashed	242	SIGSEGV	51	139
+t269, fix, procs 4, n 500000	right	70		66	0
+t269, main, procs 4, n 500000	crashed	285	SIGSEGV	51	139
+t269, fix, procs 4, n 500000	right	63		66	0
+t269 debug runtime, fix, procs 4, n 20000	right	1763		9	0
+t269 debug runtime, fix, procs 4, n 20000	right	3940		10	0
+wide vlist, main, procs 4	right	74		103	0
+wide vlist, fix, procs 4	right	92		105	0
+wide vlist, main, procs 4	right	79		100	0
+wide vlist, fix, procs 4	right	83		106	0
+wide vtup2, main, procs 4	right	127		126	0
+wide vtup2, fix, procs 4	right	106		115	0
+wide vtup2, main, procs 4	right	131		128	0
+wide vtup2, fix, procs 4	right	136		123	0
+wide vvec1, main, procs 4	right	321		364	0
+wide vvec1, fix, procs 4	right	258		363	0
+wide vvec1, main, procs 4	crashed	1424	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	333	139
+wide vvec1, fix, procs 4	right	267		343	0
