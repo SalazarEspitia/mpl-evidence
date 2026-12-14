@@ -16,6 +16,8 @@ branch `tmp-mm1` (9403d5bba).
 | `mm1c-suite` | 72 | `fix-make-entangled-writeback-atomic` e85ebad8d | 7ce611d3f |
 | `mm1n5-suite` | 73 | `fix-fsa-freelist-atomics` 04b367cf2 | none (the PR's head) |
 
+Fork PRs 70, 71 and 72 at their heads, with these later commits: [`../mm2/`](../mm2/).
+
 **What ran.** In each folder, MPL's 13 examples (release and debug runtimes, procs 1 and 4: 52 runs per build) and MLton's regression suite (255 tests), on upstream `main` and on the branch, compared run by run and test by test. GitHub's 4-core runners, shared, not timed; each folder took 26-43 min.
 
 **Result:** every branch identical to `main` on both platforms: the examples right in 52 of 52 runs and the suite

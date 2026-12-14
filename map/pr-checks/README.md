@@ -25,7 +25,8 @@ program's output, stay in the Actions runs (kept 90 days) and aren't copied.
 |---|---|---|---|
 | [`n4/`](n4/) | 68 | the suite and examples on `fix-atomics-version-test` against upstream `main` 10112587c | identical to `main` on both platforms |
 | [`mm1-first/`](mm1-first/) | 69 | the suite and examples on five atomics branches (fork PRs 69-73's heads on 2026-12-09, first round) against 10112587c | identical to `main` on both platforms, every branch |
-| [`mm1-second/`](mm1-second/) | 70, 71, 72, 73 | the same after their reviews, four branches | identical to `main` on both platforms, every branch |
+| [`mm1-second/`](mm1-second/) | 73 (and 70-72 before their last commits) | the same after their reviews, four branches | identical to `main` on both platforms, every branch |
+| [`mm2/`](mm2/) | 70, 71, 72 | the same on their heads of 2026-12-14 | identical to `main` on both platforms, every branch |
 | [`review3-ccsl/`](review3-ccsl/) | 79 | the suite and examples on `fix-cc-stack-lifetime` 8a3be480f against upstream `main` 1928961be | identical to `main` on both platforms |
 
 ---
