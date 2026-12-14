@@ -116,6 +116,13 @@ ev_def f5 a2b33dbd9b1f668e2c99fe74a29f41c794c2f928 \
   "fork:a0d46dd851aadc753be2c3f4f5156582930eec5c" \
   "fix-boot-depth0-chunk (fork PR 5)"
 
+# --- global-entangle/ (the depth-0 hole: entanglement through a ref in the root heap): upstream main 1928961be, and
+#     the same with fork PR 5's head (fix-boot-depth0-chunk: the boot thread off its depth-0 chunk)
+ev_def up-1928 8d4de033b3dbb7b81b9b57afc1307b9e25839b1a "up:1928961be293dae5ab22f3c00dd9f38a3a93d07c" "upstream main 1928961be"
+ev_def f5-1928 7aa6fd84e3a1abc42aba9ecb04623d0552107a4f \
+  "up:1928961be293dae5ab22f3c00dd9f38a3a93d07c + fork:2ce57177095ff78a09ea61d8bab865167aa08d3c" \
+  "upstream main 1928961be + fix-boot-depth0-chunk (fork PR 5)"
+
 # --- depth0-root-heap/ (issue 115): the three designs' heads, each on upstream main 5677a3830
 ev_def d0-a 499e0ee2dbdd8e677095060a763cbb7f9ab3a7b5 \
   "fork:a5113860bfb3de1cf3783a97f9d6fd3daf4222fa" \
