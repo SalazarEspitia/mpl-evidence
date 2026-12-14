@@ -12,6 +12,9 @@ folder's README disagree, the README is right.
 **Tested together:** [`combinations.md`](combinations.md) runs six combinations of the open fork PRs on Linux CI
 and compares what this map predicts with what happened.
 
+**Checks the fork PRs cite:** [`pr-checks/`](pr-checks/) keeps the regression-suite and examples tables that fork PRs
+cite from temporary branches, since the CI keeps a run's tables only 7 days.
+
 ## How to read it
 
 Each link is marked by how it is established:
