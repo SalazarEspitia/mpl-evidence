@@ -269,3 +269,7 @@ ev_def pccm f397f622b10759ccad2e996b7ea1e5dc3367d2e9 "up:1928961be293dae5ab22f3c
   "upstream main 1928961be + probe-cc-join f9329f760 (which brings fork PR 70's d02d6f952; test only)"
 ev_def pccsl ecb8d76c912e49bf3b7926afdb997124dff7e23e "fork:7f0976470afa09456d42de8cdace312b25474e3a + fork:f9329f760a2c6d8e1149a29a30160b38e5ddddd8" \
   "fix-cc-stack-lifetime 7f0976470 + probe-cc-join f9329f760 (test only)"
+ev_def ccsl d70412ff89ee32a66b58ebe516df1dac6aef94b0 "fork:1085cf5db713aad2ef4df14e4d7135d97c39cccd" \
+  "fix-cc-stack-lifetime 1085cf5db on 1928961be (after its review: HM_HH_merge no longer closes the child's list; temporary)"
+ev_def pccsl 3a49a01d0eec693b69410f976febed83fd022352 "fork:1085cf5db713aad2ef4df14e4d7135d97c39cccd + fork:f9329f760a2c6d8e1149a29a30160b38e5ddddd8" \
+  "fix-cc-stack-lifetime 1085cf5db + probe-cc-join f9329f760 (test only)"

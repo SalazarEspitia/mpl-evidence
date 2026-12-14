@@ -2,7 +2,7 @@
 # TEMPORARY (branch tmp-review3, not for merging): the CC root-list use after free (an entangled write barrier's
 # push against the merge's free of the list), forced by the probe (probe-cc-join f9329f760, which brings fork PR 70's
 # d02d6f952). A copy of tmp/probe-cc-join with builds main (pccm: upstream 1928961be + the probe) and fix (pccsl:
-# fix-cc-stack-lifetime 7f0976470 + the probe), each with the release and debug runtimes. test/ is a copy of mpl-gc's
+# fix-cc-stack-lifetime 1085cf5db + the probe), each with the release and debug runtimes. test/ is a copy of mpl-gc's
 # tests/cc-join-publish. Expected: uaf and other crash on main and are right on fix; off, otheroff, same right on both.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -18,5 +18,5 @@ if [ -r "$t" ]; then
     ev_row_text "probe, mode $m" "$(awk -F'\t' -v m=$m '$2 == m { k = $1 " " $4 "/" $15; c[k]++ } END { for (k in c) printf "%s x%d; ", k, c[k] }' "$t" | sed 's/; $//')" "-"
   done
 else ev_row_text "probe" "no runs.tsv (exit $rc; ccjoin.log)" "-"; fi
-ev_note "Builds (TEMPORARY): main = pccm (upstream 1928961be + probe f9329f760); fix = pccsl (fix-cc-stack-lifetime 7f0976470 + probe). Each run's output in out/runs/."
+ev_note "Builds (TEMPORARY): main = pccm (upstream 1928961be + probe f9329f760); fix = pccsl (fix-cc-stack-lifetime 1085cf5db + probe). Each run's output in out/runs/."
 ev_finish
