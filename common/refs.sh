@@ -243,3 +243,23 @@ EV_COMBO_NOTE="TEMPORARY (branch tmp-onetry): p52, f57 and dfold are fork PR 52 
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
+
+# --- TEMPORARY (branch tmp-review3, not for merging): fork PRs 70, 71, 67, 72 after the reviews of 2026-12-13, and
+# the join probe for fork PR 70 (probe-cc-join f9329f760, test only), on upstream main 10112587c
+ev_def up-1011 e23490d0ade3433644177239a55b8b1a6f5fcc64 "up:10112587ce05b4c2d0eeee37ff002a373960927d" "upstream main 10112587c"
+ev_def c70 a228716f0894b2f81cfb0a6795d3fa6030d7e5c0 "fork:ade6213b3ff9f9995931b88fa003f04cd32b0f05" \
+  "fix-cc-state-atomics ade6213b3 (fork PR 70: the barrier's acquire, the join's release; temporary)"
+ev_def h71 6cc78786cd4099b24c68430d0cf256b3fdaab3d3 "fork:a0504130c2d9db39b8e9062ac925690670b0b954" \
+  "fix-levelhead-depth-atomics a0504130c (fork PR 71: path compression's CAS; temporary)"
+ev_def o67 74ad94dea0d1785a3d9e3c389596170dd78146dd "fork:123aa3e4784338f6f5174783f8589f3ae961b552" \
+  "fix-one-use-release 123aa3e47 (fork PR 67: the claim by CAS alone; temporary)"
+ev_def w72 a200f0fbbf4384c20d804b122b789d43f62500e3 "fork:7ce611d3fa439918d18056a10bef82fcdc146ac7" \
+  "fix-make-entangled-writeback-atomic 7ce611d3f (fork PR 72: the relaxed load only; temporary)"
+ev_def pccjd 0b74e2bb54cb7c77ed2712e7a24db63210e70023 "fork:f9329f760a2c6d8e1149a29a30160b38e5ddddd8" \
+  "probe-cc-join f9329f760 on d02d6f952 (before fork PR 70's acquire and release; test only)"
+ev_def pccj f8dd181bf8836a177cb5609f43cdc1720738a6c3 "fork:ade6213b3ff9f9995931b88fa003f04cd32b0f05 + fork:f9329f760a2c6d8e1149a29a30160b38e5ddddd8" \
+  "fix-cc-state-atomics ade6213b3 + probe-cc-join f9329f760 (test only)"
+ev_def lhplain 95f5199d8a7cb0459901aa3c30706dd2f63bc3de "fork:fe9104409642f6add51b0c4e1f15c8dc34e1c50b" \
+  "probe-lh-race fe9104409 on bb9f43dbe (fork PR 71 before its CAS: plain store; test only)"
+ev_def lhcas f1324217414caeb6692ba12eb181241d00104dcc "fork:a0504130c2d9db39b8e9062ac925690670b0b954 + fork:fe9104409642f6add51b0c4e1f15c8dc34e1c50b" \
+  "fix-levelhead-depth-atomics a0504130c + probe-lh-race fe9104409 (test only)"
