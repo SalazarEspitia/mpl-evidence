@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Entanglement through a global ref (ge.sml): does a sibling keep cells it read through a top-level ref?
 # Builds: BUILDS="NAME=/path/to/bin/mpl ..."; DEBUG=1 adds NAME-dbg (-debug-runtime true).
-# Modes: MODES (default "global local"). Settings: RUNS (5), PROCS (4), N (2000 cells), C (200000 churn steps),
+# Modes: MODES (default "global local noread alone"). Settings: RUNS (5), PROCS (4), N (2000 cells), C (200000 churn steps),
 # R (5 rounds per run), TLIM (120 s; 3 x for -dbg).
 # Output: out/runs.tsv, out/runs/*.txt, and a table (./run.sh table prints it again).
 # On a machine with the heavy-run queue, submit the whole script as one job; this script doesn't call it.
@@ -11,7 +11,7 @@ O=${OUT:-out}; case $O in /*) ;; *) O=$HERE/$O;; esac
 BIN=$O/bin; RD=$O/runs; mkdir -p "$BIN" "$RD"
 TSV=$O/runs.tsv
 RUNS=${RUNS:-5}; PROCS=${PROCS:-4}; N=${N:-2000}; C=${C:-200000}; R=${R:-5}; TLIM=${TLIM:-120}
-read -r -a MODE_LIST <<< "${MODES:-global local}"
+read -r -a MODE_LIST <<< "${MODES:-global local noread alone}"
 read -r -a BUILD_LIST <<< "${BUILDS:-}"
 HDR="build mode i outcome exit secs exercised wrong"
 
