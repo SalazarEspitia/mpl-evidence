@@ -6,9 +6,9 @@ realref-cas	realcas, ad12	linux-aarch64	3 right of 3	0.01 s	x86-64 (GCC 15): com
 realref-cas	realref, rr	linux-aarch64	3 right of 3	0.01 s	right: compiles and prints its .ok	yes
 realref-cas	realref32, rr	linux-aarch64	3 right of 3	0.01 s	right: compiles and prints its .ok	yes
 realref-cas	real-ref-cas, rr	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
-realref-cas	realrefpar, rr	linux-aarch64	3 right of 3	0.01 s	right: compiles and prints its .ok	yes
-realref-cas	realcas, rr	linux-aarch64	3 right of 3	0.00 s	x86-64 (GCC 15): compile fails (ArrayR64_cas, ArrayR32_cas: fork PR 47's case); aarch64 (GCC 13): right	yes
-realref-cas	realref, rr47	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
+realref-cas	realrefpar, rr	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
+realref-cas	realcas, rr	linux-aarch64	3 right of 3	0.01 s	x86-64 (GCC 15): compile fails (ArrayR64_cas, ArrayR32_cas: fork PR 47's case); aarch64 (GCC 13): right	yes
+realref-cas	realref, rr47	linux-aarch64	3 right of 3	0.01 s	right: compiles and prints its .ok	yes
 realref-cas	realref32, rr47	linux-aarch64	3 right of 3	0.00 s	right: compiles and prints its .ok	yes
 realref-cas	real-ref-cas, rr47	linux-aarch64	3 right of 3	0.01 s	right: compiles and prints its .ok	yes
 realref-cas	realrefpar, rr47	linux-aarch64	3 right of 3	0.01 s	right: compiles and prints its .ok	yes

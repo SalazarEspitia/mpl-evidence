@@ -1,6 +1,6 @@
 ### The real-ref CAS fix on Linux with the runner's gcc
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:13 UTC, 101 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:38 UTC, 99 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -12,9 +12,9 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 
 | realref, rr | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
 | realref32, rr | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
 | real-ref-cas, rr | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
-| realrefpar, rr | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
-| realcas, rr | 3 right of 3 | 0.00 s | x86-64 (GCC 15): compile fails (ArrayR64_cas, ArrayR32_cas: fork PR 47's case); aarch64 (GCC 13): right | yes |
-| realref, rr47 | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
+| realrefpar, rr | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
+| realcas, rr | 3 right of 3 | 0.01 s | x86-64 (GCC 15): compile fails (ArrayR64_cas, ArrayR32_cas: fork PR 47's case); aarch64 (GCC 13): right | yes |
+| realref, rr47 | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
 | realref32, rr47 | 3 right of 3 | 0.00 s | right: compiles and prints its .ok | yes |
 | real-ref-cas, rr47 | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |
 | realrefpar, rr47 | 3 right of 3 | 0.01 s | right: compiles and prints its .ok | yes |

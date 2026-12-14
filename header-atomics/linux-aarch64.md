@@ -1,32 +1,32 @@
 ### Header atomics: issue 287's program on main, the branch, and the branch with fork PR 52
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:38 UTC, 1241 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:50 UTC, 861 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| group A, release: main, procs 2 | 4 right of 5; 1 crashed (SIGBUS in forwardHHObjptr) | 14.62 s | fails some runs (287's window) | yes |
-| group A, release: hdr, procs 2 | 5 right of 5 | 15.10 s | fails some runs, as main (the branch doesn't touch the window) | no (soft): bad>=1 |
-| group A, release: hdr52, procs 2 | 5 right of 5 | 14.87 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
-| group A, release: hdr52nts, procs 2 | 5 right of 5 | 15.27 s | right (hdr52 with -cc-opt -fno-tree-sink) | yes |
-| group A, release: main, procs 4 | 1 right of 5; 1 crashed (SIGSEGV in Chunk_7); 3 wrong | 14.72 s | fails some runs (287's window) | yes |
-| group A, release: hdr, procs 4 | 0 right of 5; 5 crashed (SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0, SIGBUS in forwardHHObjptr, SIGSEGV, SIGSEGV in Chunk_7, SIGSEGV in make_entangled) | - | fails some runs, as main (the branch doesn't touch the window) | yes |
-| group A, release: hdr52, procs 4 | 5 right of 5 | 15.36 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
-| group A, release: hdr52nts, procs 4 | 5 right of 5 | 15.63 s | right (hdr52 with -cc-opt -fno-tree-sink) | yes |
-| group A, release: main, procs 8 | 0 right of 5; 5 crashed (exit 1 x2, SIGBUS, SIGSEGV, SIGSEGV in Chunk_7) | - | fails some runs (287's window) | yes |
-| group A, release: hdr, procs 8 | 0 right of 5; 4 crashed (SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 x3, exit 1); 1 wrong | - | fails some runs, as main (the branch doesn't touch the window) | yes |
-| group A, release: hdr52, procs 8 | 5 right of 5 | 16.21 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
-| group A, release: hdr52nts, procs 8 | 5 right of 5 | 16.69 s | right (hdr52 with -cc-opt -fno-tree-sink) | yes |
-| control (r in the parent's heap): main, procs 4 | 2 right of 2 | 21.11 s | right | yes |
-| control (r in the parent's heap): hdr, procs 4 | 2 right of 2 | 21.84 s | right | yes |
-| control (r in the parent's heap): hdr52, procs 4 | 2 right of 2 | 21.50 s | right | yes |
-| control (r in the parent's heap): main, procs 8 | 2 right of 2 | 23.06 s | right | yes |
-| control (r in the parent's heap): hdr, procs 8 | 2 right of 2 | 22.78 s | right | yes |
-| control (r in the parent's heap): hdr52, procs 8 | 2 right of 2 | 22.05 s | right | yes |
-| group A, debug runtime: main, procs 2 | 2 right of 2 | 18.41 s | stops at an assertion in some runs | - |
-| group A, debug runtime: hdr, procs 2 | 2 right of 2 | 18.36 s | stops at an assertion in some runs | - |
-| group A, debug runtime: hdr52, procs 2 | 2 right of 2 | 18.27 s | right (x86-64: a wrong run, as in release) | yes |
+| group A, release: main, procs 2 | 5 right of 5 | 11.47 s | fails some runs (287's window) | no (soft): bad>=1 |
+| group A, release: hdr, procs 2 | 5 right of 5 | 11.79 s | fails some runs, as main (the branch doesn't touch the window) | no (soft): bad>=1 |
+| group A, release: hdr52, procs 2 | 5 right of 5 | 11.58 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
+| group A, release: hdr52nts, procs 2 | 5 right of 5 | 11.83 s | right (hdr52 with -cc-opt -fno-tree-sink) | yes |
+| group A, release: main, procs 4 | 0 right of 5; 2 crashed (SIGSEGV in Chunk_7, SIGBUS in HM_HH_updateValues); 3 wrong | - | fails some runs (287's window) | yes |
+| group A, release: hdr, procs 4 | 0 right of 5; 3 crashed (exit 1, SIGSEGV in Chunk_7, SIGSEGV in isObjptrInToSpace); 2 wrong | - | fails some runs, as main (the branch doesn't touch the window) | yes |
+| group A, release: hdr52, procs 4 | 5 right of 5 | 11.93 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
+| group A, release: hdr52nts, procs 4 | 5 right of 5 | 11.80 s | right (hdr52 with -cc-opt -fno-tree-sink) | yes |
+| group A, release: main, procs 8 | 0 right of 5; 5 crashed (exit 1 x2, SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0, SIGBUS, SIGSEGV in pinObjectInfo) | - | fails some runs (287's window) | yes |
+| group A, release: hdr, procs 8 | 0 right of 5; 5 crashed (exit 1, SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 x2, SIGSEGV in LGC_markAndScan, SIGSEGV) | - | fails some runs, as main (the branch doesn't touch the window) | yes |
+| group A, release: hdr52, procs 8 | 5 right of 5 | 12.39 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
+| group A, release: hdr52nts, procs 8 | 5 right of 5 | 12.48 s | right (hdr52 with -cc-opt -fno-tree-sink) | yes |
+| control (r in the parent's heap): main, procs 4 | 2 right of 2 | 10.54 s | right | yes |
+| control (r in the parent's heap): hdr, procs 4 | 2 right of 2 | 11.12 s | right | yes |
+| control (r in the parent's heap): hdr52, procs 4 | 2 right of 2 | 11.18 s | right | yes |
+| control (r in the parent's heap): main, procs 8 | 2 right of 2 | 11.13 s | right | yes |
+| control (r in the parent's heap): hdr, procs 8 | 2 right of 2 | 11.72 s | right | yes |
+| control (r in the parent's heap): hdr52, procs 8 | 2 right of 2 | 11.73 s | right | yes |
+| group A, debug runtime: main, procs 2 | 2 right of 2 | 11.03 s | stops at an assertion in some runs | - |
+| group A, debug runtime: hdr, procs 2 | 2 right of 2 | 11.04 s | stops at an assertion in some runs | - |
+| group A, debug runtime: hdr52, procs 2 | 2 right of 2 | 11.02 s | right (x86-64: a wrong run, as in release) | yes |
 
-Expectations (manifest.sh, finding): 18 of 19 rows match; 1 don't (0 on a hard expectation).
+Expectations (manifest.sh, finding): 17 of 19 rows match; 2 don't (0 on a hard expectation).
 
 - Builds: main = upstream ad125186b; hdr = fix-hdr-atomics 45d944582 (fork PR 54, seven commits on ad125186b); hdr52 = it merged with fork PR 52's head 26ac51fac. The program is ../src-acq/srcacq.sml.
 
@@ -37,21 +37,18 @@ Builds:
 
 Peak memory per run (MB, from /usr/bin/time -v): largest 148; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (12)</summary>
+<details><summary>Crashes with a backtrace (9)</summary>
 
 ```
-group A, release: hdr, procs 4 run 1: SIGSEGV, fault address 0x1400, frames: HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7
-group A, release: hdr, procs 8 run 1: SIGSEGV, fault address 0x1400, frames: HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7
-group A, release: hdr, procs 4 run 2: SIGBUS, fault address 0xb5, frames: forwardHHObjptr < __kernel_rt_sigreturn < foreachObjptrInObject.constprop.0.isra.0 < HM_HH_updateValues
-group A, release: hdr, procs 8 run 2: SIGSEGV, fault address 0x1400, frames: HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7
-group A, release: main, procs 2 run 3: SIGBUS, fault address 0xdd, frames: forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-group A, release: hdr, procs 4 run 3: SIGSEGV, fault address (nil), frames: none
-group A, release: hdr, procs 8 run 3: SIGSEGV, fault address 0x400, frames: HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7
-group A, release: hdr, procs 4 run 4: SIGSEGV, fault address 0xff9f49e699e0, frames: Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-group A, release: main, procs 8 run 4: SIGSEGV, fault address 0xdd, frames: none
-group A, release: main, procs 4 run 5: SIGSEGV, fault address 0xffb37ba4d9e0, frames: Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-group A, release: hdr, procs 4 run 5: SIGSEGV, fault address (nil), frames: make_entangled < manage_entangled < Chunk_7 < Parallel_run
-group A, release: main, procs 8 run 5: SIGSEGV, fault address 0xffed6ded09e0, frames: Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+group A, release: main, procs 4 run 2: SIGSEGV, fault address 0xff56ebe2a9e0, frames: Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+group A, release: hdr, procs 8 run 2: SIGSEGV, fault address 0x1000, frames: HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7
+group A, release: hdr, procs 4 run 3: SIGSEGV, fault address 0xffc2793929e0, frames: Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+group A, release: main, procs 8 run 3: SIGSEGV, fault address 0x400, frames: HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7
+group A, release: hdr, procs 8 run 3: SIGSEGV, fault address (nil), frames: LGC_markAndScan < HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+group A, release: main, procs 4 run 4: SIGBUS, fault address 0xb5, frames: HM_HH_updateValues < forwardHHObjptr < GC_collect < foreachObjptrInObject.constprop.0.isra.0
+group A, release: hdr, procs 4 run 4: SIGSEGV, fault address (nil), frames: isObjptrInToSpace < tryUnpinOrKeepPinned < HM_foreachPublic < HM_HHC_collectLocal
+group A, release: main, procs 8 run 5: SIGSEGV, fault address 0xab7c5aaa39f0, frames: pinObjectInfo < make_entangled < manage_entangled < Chunk_7
+group A, release: hdr, procs 8 run 5: SIGSEGV, fault address 0x1400, frames: HM_HH_rememberAtLevel.part.0.isra.0 < make_entangled < manage_entangled < Chunk_7
 ```
 </details>
 

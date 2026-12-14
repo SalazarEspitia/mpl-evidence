@@ -8,7 +8,7 @@ levelhead-race	race: cas-dbg	linux-aarch64	3 right of 3	0.01 s	all right: RESULT
 levelhead-race	probe lines, race, cas-dbg	linux-aarch64	of 3: STALE 0, OK 3, no result 0; node freed DANGLING 0, ok 3; both checks ok 3; timeouts 0; end 3	-	plain: STALE in every run; cas: OK in every run, no timeouts	-
 levelhead-race	uaf: plain	linux-aarch64	0 right of 2; 2 wrong	-	wrong: RESULT STALE (the store put back a retired node); the program ends	yes
 levelhead-race	probe lines, uaf, plain	linux-aarch64	of 2: STALE 2, OK 0, no result 0; node freed DANGLING 2, ok 0; both checks ok 2; timeouts 0; end 2	-	plain: STALE in every run; cas: OK in every run, no timeouts	-
-levelhead-race	uaf: cas	linux-aarch64	2 right of 2	0.02 s	all right: RESULT OK, the program ends, both checks ok	yes
+levelhead-race	uaf: cas	linux-aarch64	2 right of 2	0.01 s	all right: RESULT OK, the program ends, both checks ok	yes
 levelhead-race	probe lines, uaf, cas	linux-aarch64	of 2: STALE 0, OK 2, no result 0; node freed DANGLING 0, ok 2; both checks ok 2; timeouts 0; end 2	-	plain: STALE in every run; cas: OK in every run, no timeouts	-
-levelhead-race	uaf: cas-dbg	linux-aarch64	2 right of 2	0.03 s	all right: RESULT OK, the program ends, both checks ok	yes
+levelhead-race	uaf: cas-dbg	linux-aarch64	2 right of 2	0.02 s	all right: RESULT OK, the program ends, both checks ok	yes
 levelhead-race	probe lines, uaf, cas-dbg	linux-aarch64	of 2: STALE 0, OK 2, no result 0; node freed DANGLING 0, ok 2; both checks ok 2; timeouts 0; end 2	-	plain: STALE in every run; cas: OK in every run, no timeouts	-

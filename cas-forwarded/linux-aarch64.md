@@ -1,18 +1,18 @@
 ### F1: the compare-and-swap repair (fork PR 57), with and without a delay
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:28 UTC, 484 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:41 UTC, 488 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | delay, release: d4352, procs 4 | 0 right of 3; 3 wrong | - | wrong (rounds with a swap reported done and not done) | yes |
-| delay, release: dfold, procs 4 | 3 right of 3 | 3.21 s | right | yes |
-| delay, debug runtime: dfold, procs 4 | 2 right of 2 | 16.92 s | right | yes |
+| delay, release: dfold, procs 4 | 3 right of 3 | 3.22 s | right | yes |
+| delay, debug runtime: dfold, procs 4 | 2 right of 2 | 16.93 s | right | yes |
 | no delay, release: main, procs 4 | 0 right of 3; 3 wrong | - | wrong in round 1 only (the lost store of issue 285, which PR 43 fixes) | yes |
-| no delay, release: f57, procs 4 | 3 right of 3 | 5.72 s | right | yes |
-| issue 287's program, release: f57, procs 4 | 5 right of 5 | 15.10 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
-| issue 287's program, release: f57nts, procs 4 | 5 right of 5 | 14.99 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
-| issue 287's program, release: f57, procs 8 | 5 right of 5 | 15.70 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
-| issue 287's program, release: f57nts, procs 8 | 5 right of 5 | 15.30 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
+| no delay, release: f57, procs 4 | 3 right of 3 | 5.64 s | right | yes |
+| issue 287's program, release: f57, procs 4 | 5 right of 5 | 14.91 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
+| issue 287's program, release: f57nts, procs 4 | 5 right of 5 | 14.76 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
+| issue 287's program, release: f57, procs 8 | 5 right of 5 | 15.51 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
+| issue 287's program, release: f57nts, procs 8 | 5 right of 5 | 15.75 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
 
 Expectations (manifest.sh, finding): 9 of 9 rows match.
 

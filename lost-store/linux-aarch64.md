@@ -1,13 +1,13 @@
 ### Stores lost to a local collection's write-back: upstream main against fork PR 43
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:16 UTC, 30 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:41 UTC, 44 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | lost.sml, main, procs 4 | 0 right of 3; 3 wrong | - | wrong in every run: stores lost in most rounds (macOS procs 4: release 58 of 60 rounds, debug 60 of 60) | yes |
 | lost.sml, fix, procs 4 | 3 right of 3 | 0.50 s | all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug) | yes |
 | lost.sml debug runtime, main, procs 4 | 0 right of 3; 3 wrong | - | wrong in every run: stores lost in most rounds (macOS procs 4: release 58 of 60 rounds, debug 60 of 60) | yes |
-| lost.sml debug runtime, fix, procs 4 | 3 right of 3 | 1.19 s | all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug) | yes |
+| lost.sml debug runtime, fix, procs 4 | 3 right of 3 | 1.64 s | all right (macOS procs 4: 0 of 60 rounds lost stores, release and debug) | yes |
 
 Expectations (manifest.sh, finding): 4 of 4 rows match.
 

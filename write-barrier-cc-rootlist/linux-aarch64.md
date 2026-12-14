@@ -1,35 +1,35 @@
 ### The write barrier and a freed CC root list (issue 281): upstream main 300aaf276 + PRs 272, 273, against the same with fork PR 44
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:15 UTC, 273 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:44 UTC, 272 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| ccscope 2 6 200 w: main, procs 8 | 15 right of 20; 5 crashed (SIGSEGV in pthread_mutex_lock x5) | 0.48 s | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | - |
-| classes 2 6 200 w: main, procs 8 | barrier 5, C 0, A 0, B 0, other 0 | - | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | yes |
+| ccscope 2 6 200 w: main, procs 8 | 17 right of 20; 3 crashed (SIGSEGV in pthread_mutex_lock x3) | 0.48 s | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | - |
+| classes 2 6 200 w: main, procs 8 | barrier 3, C 0, A 0, B 0, other 0 | - | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | yes |
 | ccscope 2 6 200 w: fix, procs 8 | 20 right of 20 | 0.48 s | no barrier crash (macOS 0 of 120, Linux 0 of 180); issue 274's crash (C) can remain | - |
 | classes 2 6 200 w: fix, procs 8 | barrier 0, C 0, A 0, B 0, other 0 | - | no barrier crash (macOS 0 of 120, Linux 0 of 180); issue 274's crash (C) can remain | yes |
-| ccscope 2 6 200 w: main1928, procs 8 | 20 right of 20 | 0.48 s | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | - |
-| classes 2 6 200 w: main1928, procs 8 | barrier 0, C 0, A 0, B 0, other 0 | - | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | no (soft): text~^barrier [1-9] |
-| ccscope 2 6 200 w: pr79, procs 8 | 20 right of 20 | 0.48 s | no barrier crash; issue 274's crash (C) can remain | - |
+| ccscope 2 6 200 w: main1928, procs 8 | 18 right of 20; 2 crashed (SIGSEGV in pthread_mutex_lock x2) | 0.49 s | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | - |
+| classes 2 6 200 w: main1928, procs 8 | barrier 2, C 0, A 0, B 0, other 0 | - | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | yes |
+| ccscope 2 6 200 w: pr79, procs 8 | 20 right of 20 | 0.49 s | no barrier crash; issue 274's crash (C) can remain | - |
 | classes 2 6 200 w: pr79, procs 8 | barrier 0, C 0, A 0, B 0, other 0 | - | no barrier crash; issue 274's crash (C) can remain | yes |
-| ccscope 2 6 200 ewr: main, procs 8 | 17 right of 20; 3 crashed (SIGSEGV in pthread_mutex_lock x2, SIGSEGV in localFreeBlocks) | 0.45 s | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | - |
-| classes 2 6 200 ewr: main, procs 8 | barrier 2, C 1, A 0, B 0, other 0 | - | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | yes |
-| ccscope 2 6 200 ewr: fix, procs 8 | 16 right of 20; 4 crashed (SIGSEGV in localFreeBlocks x2, SIGSEGV in CC_tryUnpinOrKeepPinned x2) | 0.44 s | no barrier crash (macOS 0 of 120, Linux 0 of 180); issue 274's crash (C) can remain | - |
-| classes 2 6 200 ewr: fix, procs 8 | barrier 0, C 2, A 0, B 0, other 2 | - | no barrier crash (macOS 0 of 120, Linux 0 of 180); issue 274's crash (C) can remain | yes |
-| ccscope 2 6 200 ewr: main1928, procs 8 | 19 right of 20; 1 crashed (SIGSEGV in freeUnionFind) | 0.45 s | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | - |
-| classes 2 6 200 ewr: main1928, procs 8 | barrier 0, C 0, A 0, B 0, other 1 | - | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | no (soft): text~^barrier [1-9] |
-| ccscope 2 6 200 ewr: pr79, procs 8 | 19 right of 20; 1 crashed (SIGSEGV in localFreeBlocks) | 0.44 s | no barrier crash; issue 274's crash (C) can remain | - |
+| ccscope 2 6 200 ewr: main, procs 8 | 18 right of 20; 2 crashed (SIGSEGV in pthread_mutex_lock x2) | 0.45 s | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | - |
+| classes 2 6 200 ewr: main, procs 8 | barrier 2, C 0, A 0, B 0, other 0 | - | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | yes |
+| ccscope 2 6 200 ewr: fix, procs 8 | 19 right of 20; 1 crashed (SIGSEGV in tryAllocateAndAdjustSuperBlocks) | 0.44 s | no barrier crash (macOS 0 of 120, Linux 0 of 180); issue 274's crash (C) can remain | - |
+| classes 2 6 200 ewr: fix, procs 8 | barrier 0, C 1, A 0, B 0, other 0 | - | no barrier crash (macOS 0 of 120, Linux 0 of 180); issue 274's crash (C) can remain | yes |
+| ccscope 2 6 200 ewr: main1928, procs 8 | 18 right of 20; 2 crashed (SIGSEGV in pthread_mutex_lock x2) | 0.45 s | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | - |
+| classes 2 6 200 ewr: main1928, procs 8 | barrier 2, C 0, A 0, B 0, other 0 | - | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | yes |
+| ccscope 2 6 200 ewr: pr79, procs 8 | 19 right of 20; 1 crashed (SIGSEGV in localFreeBlocks) | 0.45 s | no barrier crash; issue 274's crash (C) can remain | - |
 | classes 2 6 200 ewr: pr79, procs 8 | barrier 0, C 1, A 0, B 0, other 0 | - | no barrier crash; issue 274's crash (C) can remain | yes |
-| ccscope 2 6 1000 ewr: main, procs 8 | 17 right of 20; 3 crashed (SIGSEGV in pthread_mutex_lock x2, SIGSEGV in localFreeBlocks) | 1.86 s | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | - |
-| classes 2 6 1000 ewr: main, procs 8 | barrier 2, C 1, A 0, B 0, other 0 | - | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | yes |
-| ccscope 2 6 1000 ewr: fix, procs 8 | 18 right of 20; 2 crashed (SIGSEGV in localFreeBlocks, SIGSEGV in freeUnionFind) | 1.88 s | no barrier crash (macOS 0 of 120, Linux 0 of 180); issue 274's crash (C) can remain | - |
-| classes 2 6 1000 ewr: fix, procs 8 | barrier 0, C 1, A 0, B 0, other 1 | - | no barrier crash (macOS 0 of 120, Linux 0 of 180); issue 274's crash (C) can remain | yes |
-| ccscope 2 6 1000 ewr: main1928, procs 8 | 18 right of 20; 2 crashed (SIGSEGV in localFreeBlocks x2) | 1.88 s | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | - |
-| classes 2 6 1000 ewr: main1928, procs 8 | barrier 0, C 2, A 0, B 0, other 0 | - | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | no (soft): text~^barrier [1-9] |
-| ccscope 2 6 1000 ewr: pr79, procs 8 | 19 right of 20; 1 crashed (SIGSEGV in localFreeBlocks) | 1.87 s | no barrier crash; issue 274's crash (C) can remain | - |
+| ccscope 2 6 1000 ewr: main, procs 8 | 15 right of 20; 5 crashed (SIGSEGV in localFreeBlocks x5) | 1.88 s | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | - |
+| classes 2 6 1000 ewr: main, procs 8 | barrier 0, C 5, A 0, B 0, other 0 | - | barrier crashes in some runs: macOS procs 8, 13 of 40 (200 ewr) and 8 of 40 (1000 ewr); Linux x86-64 rarer (12 of 180 over procs 8-32, none at procs 8 with ewr); issue 274's crash (C) can end runs too | no (soft): text~^barrier [1-9] |
+| ccscope 2 6 1000 ewr: fix, procs 8 | 17 right of 20; 3 crashed (SIGSEGV in localFreeBlocks x3) | 1.88 s | no barrier crash (macOS 0 of 120, Linux 0 of 180); issue 274's crash (C) can remain | - |
+| classes 2 6 1000 ewr: fix, procs 8 | barrier 0, C 3, A 0, B 0, other 0 | - | no barrier crash (macOS 0 of 120, Linux 0 of 180); issue 274's crash (C) can remain | yes |
+| ccscope 2 6 1000 ewr: main1928, procs 8 | 17 right of 20; 3 crashed (SIGSEGV in freeUnionFind, SIGSEGV in localFreeBlocks, SIGABRT) | 1.88 s | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | - |
+| classes 2 6 1000 ewr: main1928, procs 8 | barrier 0, C 1, A 0, B 0, other 1 | - | barrier crashes in some runs (rare: more on aarch64 than x86-64 at procs 8); issue 274's crash (C) can end runs too | no (soft): text~^barrier [1-9] |
+| ccscope 2 6 1000 ewr: pr79, procs 8 | 19 right of 20; 1 crashed (SIGSEGV in localFreeBlocks) | 1.88 s | no barrier crash; issue 274's crash (C) can remain | - |
 | classes 2 6 1000 ewr: pr79, procs 8 | barrier 0, C 1, A 0, B 0, other 0 | - | no barrier crash; issue 274's crash (C) can remain | yes |
 
-Expectations (manifest.sh, finding): 9 of 12 rows match; 3 don't (0 on a hard expectation).
+Expectations (manifest.sh, finding): 10 of 12 rows match; 2 don't (0 on a hard expectation).
 
 - `ccscope ARGS` with `@mpl procs P cc-seq-threshold-ratio 1.1 cc-threshold-ratio 1.1 min-cc-size 64K collection-threshold-ratio 1.5 min-collection-size 64K max-cc-depth 5` (frequent local and concurrent collections; `max-cc-depth 5` is needed: none of 100 runs crashed in the barrier with 2 or 3), 20 runs per build, builds alternating. Right: exit 0 and `bad 0`. main is upstream main 300aaf276 with upstream PRs 272 and 273 (fork PRs 30, 31) merged; fix is the same with fork PR 44; main1928 is upstream main 1928961be with the same two PRs; pr79 is that with fork PR 79 (branch fix-cc-stack-lifetime). A crash's class comes from its fault address and first frames (segvbt.c; on Linux named by addr2line); the barrier's fault address is processor p's lock in a root list whose `stacks` array is NULL: 40 + 104 p on macOS arm64, 56 + 80 p on Linux x86-64.
 
@@ -39,33 +39,33 @@ Builds:
 - `cf2-ab300`: `upstream main 300aaf276 + fork PRs 30 and 31 (upstream PRs 272, 273)` (up:300aaf2762305733959613e1591224802ce81bf7 + fork:36ce2e291ad9bc91d63c6d9ea165353612377a03 + fork:ecef7ab9c48b19591fb3187fd6e40edc8f0501a2), tree 3ee1a5524, built by common/build.sh (fresh)
 - `m1928-ab`: `upstream main 1928961be + upstream PRs 272, 273` (up:1928961be293dae5ab22f3c00dd9f38a3a93d07c + fork:402c25392c9103765f193be5323bac07615c919d + fork:4c992a018b82254691c143fd32b56e6f615f69aa), tree 161e7bc35, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 81; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 76; each run's in runs.tsv.
 
 <details><summary>Crashes with a backtrace (22)</summary>
 
 ```
-ccscope 2 6 200 w: main, procs 8 run 6: SIGSEGV, fault address 0x140, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
-ccscope 2 6 200 w: main, procs 8 run 7: SIGSEGV, fault address 0xe8, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
-ccscope 2 6 200 w: main, procs 8 run 12: SIGSEGV, fault address 0x140, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
-ccscope 2 6 200 w: main, procs 8 run 14: SIGSEGV, fault address 0x90, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
-ccscope 2 6 200 w: main, procs 8 run 16: SIGSEGV, fault address 0x2a0, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
-ccscope 2 6 200 ewr: pr79, procs 8 run 1: SIGSEGV, fault address 0xa1, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < CC_workList_init
-ccscope 2 6 200 ewr: main, procs 8 run 1: SIGSEGV, fault address 0x140, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
-ccscope 2 6 200 ewr: fix, procs 8 run 4: SIGSEGV, fault address 0x2aef200fe, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
-ccscope 2 6 200 ewr: fix, procs 8 run 7: SIGSEGV, fault address 0xff69340e9030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-ccscope 2 6 200 ewr: main, procs 8 run 11: SIGSEGV, fault address 0x7119c00fb, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
-ccscope 2 6 200 ewr: fix, procs 8 run 12: SIGSEGV, fault address 0xff8e0258c030, frames: CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots
-ccscope 2 6 200 ewr: fix, procs 8 run 13: SIGSEGV, fault address 0xa1, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
-ccscope 2 6 200 ewr: main, procs 8 run 20: SIGSEGV, fault address 0xe8, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
-ccscope 2 6 200 ewr: main1928, procs 8 run 20: SIGSEGV, fault address 0x9, frames: freeUnionFind < EBR_leaveQuiescentState < GC_collect < Chunk_4
-ccscope 2 6 1000 ewr: main, procs 8 run 3: SIGSEGV, fault address 0xe8, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
-ccscope 2 6 1000 ewr: fix, procs 8 run 3: SIGSEGV, fault address 0x7cfa000e3, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
-ccscope 2 6 1000 ewr: main1928, procs 8 run 3: SIGSEGV, fault address 0xa0, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
-ccscope 2 6 1000 ewr: fix, procs 8 run 8: SIGSEGV, fault address 0xff7d8c664108, frames: freeUnionFind < EBR_leaveQuiescentState < GC_collect < Chunk_4
-ccscope 2 6 1000 ewr: main1928, procs 8 run 10: SIGSEGV, fault address 0x2eea600e3, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
-ccscope 2 6 1000 ewr: pr79, procs 8 run 14: SIGSEGV, fault address 0xff938bba52e8, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
-ccscope 2 6 1000 ewr: main, procs 8 run 17: SIGSEGV, fault address 0x248, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
-ccscope 2 6 1000 ewr: main, procs 8 run 19: SIGSEGV, fault address 0xff77e2d09d98, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+ccscope 2 6 200 w: main1928, procs 8 run 1: SIGSEGV, fault address 0x2a0, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
+ccscope 2 6 200 w: main, procs 8 run 2: SIGSEGV, fault address 0x140, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
+ccscope 2 6 200 w: main, procs 8 run 8: SIGSEGV, fault address 0x248, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
+ccscope 2 6 200 w: main1928, procs 8 run 9: SIGSEGV, fault address 0x198, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
+ccscope 2 6 200 w: main, procs 8 run 9: SIGSEGV, fault address 0x140, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
+ccscope 2 6 200 ewr: main1928, procs 8 run 2: SIGSEGV, fault address 0x38, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
+ccscope 2 6 200 ewr: main, procs 8 run 5: SIGSEGV, fault address 0xe8, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
+ccscope 2 6 200 ewr: main, procs 8 run 12: SIGSEGV, fault address 0x90, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
+ccscope 2 6 200 ewr: pr79, procs 8 run 14: SIGSEGV, fault address 0xff31da9400b4, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+ccscope 2 6 200 ewr: fix, procs 8 run 19: SIGSEGV, fault address 0x19, frames: tryAllocateAndAdjustSuperBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+ccscope 2 6 200 ewr: main1928, procs 8 run 20: SIGSEGV, fault address 0x140, frames: pthread_mutex_lock < CC_stack_push < Assignable_writeBarrier < Chunk_4
+ccscope 2 6 1000 ewr: main1928, procs 8 run 2: SIGSEGV, fault address 0x9, frames: freeUnionFind < EBR_leaveQuiescentState < GC_collect < Chunk_4
+ccscope 2 6 1000 ewr: fix, procs 8 run 2: SIGSEGV, fault address 0xa1, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+ccscope 2 6 1000 ewr: main, procs 8 run 3: SIGSEGV, fault address 0xa1, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+ccscope 2 6 1000 ewr: fix, procs 8 run 3: SIGSEGV, fault address 0xa1, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < HM_allocateChunkWithPurpose
+ccscope 2 6 1000 ewr: main, procs 8 run 5: SIGSEGV, fault address 0xa0, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+ccscope 2 6 1000 ewr: main1928, procs 8 run 6: SIGSEGV, fault address 0x7fe8c00e3, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+ccscope 2 6 1000 ewr: pr79, procs 8 run 6: SIGSEGV, fault address 0x2478c00e3, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < HM_allocateChunkWithPurpose
+ccscope 2 6 1000 ewr: main, procs 8 run 8: SIGSEGV, fault address 0xff1bddd749d8, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+ccscope 2 6 1000 ewr: fix, procs 8 run 11: SIGSEGV, fault address 0x1b2bc00e3, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+ccscope 2 6 1000 ewr: main, procs 8 run 17: SIGSEGV, fault address 0xff5c243cd5b0, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < HM_allocateChunkWithPurpose
+ccscope 2 6 1000 ewr: main, procs 8 run 18: SIGSEGV, fault address 0xff71594180b8, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
 ```
 </details>
 
