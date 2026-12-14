@@ -1,6 +1,6 @@
 ### splitTypes and compareAndSwap: upstream main against fork PR 10
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 15:16 UTC, 215 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:06 UTC, 154 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|

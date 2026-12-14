@@ -1,48 +1,48 @@
-intinf-store, before, procs 1	crashed	259	SIGSEGV in Assignable_writeBarrier < Chunk_5 < MLton_threadFunc < MLton_main	28	139
-intinf-store, before, procs 1	crashed	234	SIGSEGV in Assignable_writeBarrier < Chunk_5 < MLton_threadFunc < MLton_main	28	139
-intinf-store, before, procs 1	crashed	229	SIGSEGV in Assignable_writeBarrier < Chunk_5 < MLton_threadFunc < MLton_main	28	139
-intinf-par, before, procs 4	crashed	194	SIGSEGV	10	139
-intinf-par, before, procs 4	crashed	241	SIGSEGV	19	139
-intinf-par, before, procs 4	crashed	183	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	10	139
+intinf-store, before, procs 1	crashed	233	SIGSEGV in Assignable_writeBarrier < Chunk_5 < MLton_threadFunc < MLton_main	28	139
+intinf-store, before, procs 1	crashed	225	SIGSEGV in Assignable_writeBarrier < Chunk_5 < MLton_threadFunc < MLton_main	28	139
+intinf-store, before, procs 1	crashed	231	SIGSEGV in Assignable_writeBarrier < Chunk_5 < MLton_threadFunc < MLton_main	28	139
+intinf-par, before, procs 4	crashed	178	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	11	139
+intinf-par, before, procs 4	crashed	177	SIGSEGV	10	139
+intinf-par, before, procs 4	crashed	174	SIGSEGV	11	139
+intinf-bitops, before, procs 1	right	20		15	0
 intinf-bitops, before, procs 1	right	20		15	0
 intinf-bitops, before, procs 1	right	19		15	0
-intinf-bitops, before, procs 1	right	20		15	0
-top-shift, before, procs 1	right	19		6	0
-top-shift, before, procs 1	right	17		6	0
 top-shift, before, procs 1	right	16		6	0
-top-shift, before, procs 4	right	19		11	0
-top-shift, before, procs 4	right	22		11	0
-top-shift, before, procs 4	right	19		11	0
-intinf-store, after, procs 1	right	151		36	0
-intinf-store, after, procs 1	right	146		36	0
+top-shift, before, procs 1	right	15		6	0
+top-shift, before, procs 1	right	16		6	0
+top-shift, before, procs 4	right	19		12	0
+top-shift, before, procs 4	right	18		11	0
+top-shift, before, procs 4	right	19		13	0
 intinf-store, after, procs 1	right	147		36	0
-intinf-par, after, procs 4	right	106		20	0
-intinf-par, after, procs 4	right	105		19	0
-intinf-par, after, procs 4	right	116		19	0
+intinf-store, after, procs 1	right	147		36	0
+intinf-store, after, procs 1	right	147		36	0
+intinf-par, after, procs 4	right	104		18	0
+intinf-par, after, procs 4	right	103		17	0
+intinf-par, after, procs 4	right	102		19	0
 intinf-bitops, after, procs 1	right	20		15	0
 intinf-bitops, after, procs 1	right	20		15	0
 intinf-bitops, after, procs 1	right	20		15	0
-top-shift, after, procs 1	right	16		6	0
 top-shift, after, procs 1	right	15		6	0
-top-shift, after, procs 1	right	16		6	0
+top-shift, after, procs 1	right	15		6	0
+top-shift, after, procs 1	right	15		6	0
 top-shift, after, procs 4	right	19		11	0
-top-shift, after, procs 4	right	19		12	0
-top-shift, after, procs 4	right	19		12	0
+top-shift, after, procs 4	right	20		12	0
+top-shift, after, procs 4	right	18		11	0
 intinf-store, main, procs 1	right	148		36	0
 intinf-store, main, procs 1	right	148		36	0
 intinf-store, main, procs 1	right	148		36	0
-intinf-par, main, procs 4	right	103		19	0
-intinf-par, main, procs 4	right	102		18	0
-intinf-par, main, procs 4	right	104		18	0
-intinf-bitops, main, procs 1	right	21		15	0
+intinf-par, main, procs 4	right	101		18	0
+intinf-par, main, procs 4	right	102		19	0
+intinf-par, main, procs 4	right	103		18	0
+intinf-bitops, main, procs 1	right	20		15	0
 intinf-bitops, main, procs 1	right	19		15	0
-intinf-bitops, main, procs 1	right	21		15	0
-top-shift, main, procs 1	right	16		6	0
-top-shift, main, procs 1	right	16		6	0
-top-shift, main, procs 1	right	17		6	0
-top-shift, main, procs 4	right	21		12	0
-top-shift, main, procs 4	right	19		11	0
+intinf-bitops, main, procs 1	right	20		15	0
+top-shift, main, procs 1	right	15		6	0
+top-shift, main, procs 1	right	15		6	0
+top-shift, main, procs 1	right	15		6	0
+top-shift, main, procs 4	right	18		11	0
+top-shift, main, procs 4	right	18		11	0
 top-shift, main, procs 4	right	19		12	0
-bigvec-seq, debug runtime, before, procs 1	crashed	24011	SIGABRT: Assertion bytesRequested + sizeof(struct HM_chunk) <= s->controls->blockSize failed.	3	134
-bigvec-seq, debug runtime, after, procs 1	crashed	24045	SIGABRT: Assertion (size_t)(HM_getChunkLimit(getThreadCurrent(s)->currentChunk) - (pointer)(getThre	3	134
-bigvec-seq, debug runtime, main, procs 1	crashed	24278	SIGABRT: Assertion (size_t)(HM_getChunkLimit(getThreadCurrent(s)->currentChunk) - (pointer)(getThre	3	134
+bigvec-seq, debug runtime, before, procs 1	crashed	23852	SIGABRT: Assertion bytesRequested + sizeof(struct HM_chunk) <= s->controls->blockSize failed.	3	134
+bigvec-seq, debug runtime, after, procs 1	crashed	23428	SIGABRT: Assertion (size_t)(HM_getChunkLimit(getThreadCurrent(s)->currentChunk) - (pointer)(getThre	3	134
+bigvec-seq, debug runtime, main, procs 1	crashed	27502	SIGABRT: Assertion (size_t)(HM_getChunkLimit(getThreadCurrent(s)->currentChunk) - (pointer)(getThre	3	134
