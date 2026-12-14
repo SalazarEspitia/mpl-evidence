@@ -277,3 +277,5 @@ ev_def pctac b8b9463c736245924c0df4087016ea6f954feddc "fork:ecc821d1bcdb07dfffb0
   "fix-cc-stack-lifetime 9fc9e0638 + probe-cc-join f9329f760 + probe-tac 06cdfc58c (merged; test only)"
 ev_def ccsl 2f79d22557f44731cde53d79e1508537ecf1917d "fork:9fc9e063889ceee230843c30a14403d3657c7722" \
   "fix-cc-stack-lifetime 9fc9e0638 on 1928961be (the list retired through the heap records' EBR at merge; temporary)"
+ev_def pctac 87b5dda38ef636033fe48e746846b7f9c84558ea "fork:dda8a2984822f8dc182f046e1650297ef79d07ec" \
+  "fix-cc-stack-lifetime 9fc9e0638 + probe-cc-join f9329f760 + probe-tac (pin and unpin log; merged; test only)"
