@@ -285,3 +285,5 @@ ev_def pctac f1bcc3ad00f8bc39c226ee076de18d38e881924b "fork:47eccb853cf116a1eab3
   "fix-cc-stack-lifetime 8a3be480f + probe-cc-join f9329f760 + probe-tac a312314cb (merged; test only)"
 ev_def pctac e36bc759b97682f39b7997aeb06342bab47c57a8 "fork:5f958e5acbdccf0efc5dfcb27d248a25a402343c" \
   "fix-cc-stack-lifetime 8a3be480f + probe-cc-join f9329f760 + probe-tac (barrier backtrace; merged; test only)"
+ev_def pctac eb89867d86d79067ea15f6b5171934426aa4bbdf "fork:8d5c6535ba83837f3661cb11a9f9242e638d77ad" \
+  "fix-cc-stack-lifetime 8a3be480f + probe-cc-join f9329f760 + probe-tac (depth-0 store log; merged; test only)"
