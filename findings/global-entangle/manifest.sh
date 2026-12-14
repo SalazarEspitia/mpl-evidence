@@ -10,7 +10,7 @@ UPSTREAM_PR="297 (open)"
 BUILDS="up-1928 f5-1928 p43-1928 p43f5-1928 f57-4253 f57f5-4253"
 PLATFORMS="linux-x86_64 linux-aarch64 darwin-arm64"
 EXPECTED_LINUX="main: global and local crash in most runs (release SIGSEGV, debug a freed chunk's magic); fork PR 5: every run right; noread right on both; fork PR 57's swap test: round 1 refuses swaps without fork PR 5 (main, PR 43, PR 57), never with it"
-EXPECTED_MACOS="not run yet; expected as on Linux"
+EXPECTED_MACOS="main: global crashes in every run (release SIGSEGV; debug a freed chunk's magic or a levelHead assertion), local was right in all 3 runs of the first macOS run; fork PR 5: every run right; the swap test as on Linux"
 MINUTES="15-35"
 
 EXPECT "*: pr5" 'right=all'

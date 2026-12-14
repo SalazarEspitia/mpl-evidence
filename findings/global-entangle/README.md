@@ -53,7 +53,9 @@ head (`f5-1928`); `-dbg` is each with the debug runtime. For `cas`: `pr43` is `m
 
 **Expected:** `main` crashes in most `global` and `local` runs (release SIGSEGV in a local collection's scan,
 debug a freed chunk's check); `pr5` is right in every run of every mode; `noread` is right on both. In `cas`, round
-1 refuses swaps in some runs without fork PR 5 (soft: a race) and never with it (hard).
+1 refuses swaps in some runs without fork PR 5 (soft: a race) and never with it (hard). On macOS, `main` crashes in
+`global` as on Linux (the debug runtime also as a failed `chunk->levelHead != NULL` assertion), but in the first
+macOS run `local` was right in all 3 runs on `main`: its rows are soft, so that isn't a mismatch.
 
 **Settings:** `PARTS` (`ge cas`), `RUNS` (3), `PROCS` (4), `N` (2000), `C` (200000), `R` (5), `GE_TLIMIT` (120 s
 per release run, 3 x for debug runs), `CAS_RUNS` (3), `CAS_ROUNDS` (30), and `MPL_UP_1928`, `MPL_F5_1928`,
