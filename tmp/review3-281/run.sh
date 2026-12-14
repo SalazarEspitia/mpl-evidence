@@ -21,7 +21,7 @@ ARGSETS=${ARGSETS:-2 6 200 w|2 6 200 ewr|2 6 1000 ewr}
 EV_TLIMIT=${WB_TLIMIT:-120}
 R="cc-seq-threshold-ratio 1.1 cc-threshold-ratio 1.1 min-cc-size 64K collection-threshold-ratio 1.5 min-collection-size 64K max-cc-depth 5"
 
-ev_init review3-281 "The write barrier and a freed CC root list (issue 281): upstream main 300aaf276 + PRs 272, 273, against the same with fork PR 44"
+ev_init review3-281 "issue 281's barrier crash on upstream 1928961be + PRs 272, 273, without and with fix-cc-stack-lifetime 8a3be480f (temporary)"
 M=$(ev_mpl m281) || exit 1; ev_compile "$M" ccscope.main "$HERE/ccscope.mlb" || exit 1
 M=$(ev_mpl f281) || exit 1; ev_compile "$M" ccscope.fix "$HERE/ccscope.mlb" || exit 1
 
