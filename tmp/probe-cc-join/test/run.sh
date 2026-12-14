@@ -11,6 +11,7 @@
 #   same   MPL_CCJ_DEPTH=1: main's own writes after the join push onto the parent's list
 #   other  MPL_CCJ_DEPTH=2 MPL_CCJ_WANT=other: an entangled sibling on another processor pushes
 #   uaf    as other, MPL_CCJ_UAF=1: that push waits after its NULL test until the merge frees the list
+# SEGVBT: a C file linked in for a backtrace on a crash (mpl-evidence's common/segvbt.c).
 # Settings: RUNS (5 per build and mode), PROCS (4), N (1000), D (6), K (20000), HOLD_MS (3000), TLIM (60 s;
 # TLIM_DBG for -dbg builds, default 3 x TLIM).
 # Output: out/runs.tsv, out/runs/*.txt, and a table (./run.sh table prints it again).
@@ -40,7 +41,7 @@ signame() { case $1 in 6) echo SIGABRT;; 9) echo SIGKILL;; 10) echo SIGBUS;; 11)
 
 compile() {  # compile NAME MPL [flags]
   local b=$1 m=$2; shift 2
-  (cd "$HERE" && "$m" "$@" -output "$BIN/ccjoin.$b" ccjoin.mlb) > "$O/compile.$b.log" 2>&1 \
+  (cd "$HERE" && "$m" "$@" -output "$BIN/ccjoin.$b" ccjoin.mlb ${SEGVBT:+"$SEGVBT"}) > "$O/compile.$b.log" 2>&1 \
     || { echo "COMPILE FAILED: $b ($O/compile.$b.log)"; exit 1; }
 }
 

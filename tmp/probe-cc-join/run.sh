@@ -11,7 +11,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 ev_init probe-cc-join "fork PR 70: the join's CC_DONE into a parent with a root list, forced (probe, temporary)"
 md=$(ev_mpl pccjd) || exit 1; mr=$(ev_mpl pccj) || exit 1
 rm -rf "$HERE/test/out"
-BUILDS="d02=$md rel=$mr" DEBUG=1 "$HERE/test/run.sh" > "$EV_O/ccjoin.log" 2>&1; rc=$?
+SEGVBT=$EV_ROOT/common/segvbt.c BUILDS="d02=$md rel=$mr" DEBUG=1 "$HERE/test/run.sh" > "$EV_O/ccjoin.log" 2>&1; rc=$?
 cp -R "$HERE/test/out/." "$EV_O/runs/" 2>/dev/null
 t=$HERE/test/out/runs.tsv
 if [ -r "$t" ]; then
