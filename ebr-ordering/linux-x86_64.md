@@ -1,6 +1,6 @@
 ### EBR memory ordering: ebr.c under stress on hardware, upstream main against fork PR 51
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-14 17:30 UTC, 615 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-14 17:59 UTC, 616 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -9,19 +9,19 @@ Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-14 17
 | mp0, 1+1, ctl-sc, x86_64 | 3 right of 3 | 3.00 s | never fails | yes |
 | mp0, 1+1, ctl-twobags, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails (a free one epoch early) | yes |
 | mp0, 1+1, ctl-skipcheck, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails in every run (no protection) | yes |
-| mp1, 1+1, main, x86_64 | 3 right of 3 | 3.08 s | may fail: the finding | yes |
-| mp1, 1+1, fix, x86_64 | 3 right of 3 | 3.09 s | never fails | yes |
-| mp1, 1+1, ctl-sc, x86_64 | 3 right of 3 | 3.09 s | never fails | yes |
+| mp1, 1+1, main, x86_64 | 3 right of 3 | 3.11 s | may fail: the finding | yes |
+| mp1, 1+1, fix, x86_64 | 3 right of 3 | 3.12 s | never fails | yes |
+| mp1, 1+1, ctl-sc, x86_64 | 3 right of 3 | 3.11 s | never fails | yes |
 | mp1, 1+1, ctl-twobags, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails (a free one epoch early) | yes |
 | mp1, 1+1, ctl-skipcheck, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails in every run (no protection) | yes |
-| mp3, 1+1, main, x86_64 | 3 right of 3 | 3.09 s | may fail: the finding | yes |
-| mp3, 1+1, fix, x86_64 | 3 right of 3 | 3.09 s | never fails | yes |
-| mp3, 1+1, ctl-sc, x86_64 | 3 right of 3 | 3.08 s | never fails | yes |
+| mp3, 1+1, main, x86_64 | 3 right of 3 | 3.12 s | may fail: the finding | yes |
+| mp3, 1+1, fix, x86_64 | 3 right of 3 | 3.11 s | never fails | yes |
+| mp3, 1+1, ctl-sc, x86_64 | 3 right of 3 | 3.12 s | never fails | yes |
 | mp3, 1+1, ctl-twobags, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails (a free one epoch early) | yes |
 | mp3, 1+1, ctl-skipcheck, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails in every run (no protection) | yes |
-| mp3-nolag, 1+1, main, x86_64 | 3 right of 3 | 3.09 s | may fail: the finding | yes |
-| mp3-nolag, 1+1, fix, x86_64 | 3 right of 3 | 3.08 s | never fails | yes |
-| mp3-nolag, 1+1, ctl-sc, x86_64 | 3 right of 3 | 3.08 s | never fails | yes |
+| mp3-nolag, 1+1, main, x86_64 | 3 right of 3 | 3.12 s | may fail: the finding | yes |
+| mp3-nolag, 1+1, fix, x86_64 | 3 right of 3 | 3.12 s | never fails | yes |
+| mp3-nolag, 1+1, ctl-sc, x86_64 | 3 right of 3 | 3.12 s | never fails | yes |
 | mp3-nolag, 1+1, ctl-twobags, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails (a free one epoch early) | yes |
 | mp3-nolag, 1+1, ctl-skipcheck, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails in every run (no protection) | yes |
 | sb0, 1+1, main, x86_64 | 0 right of 3; 3 crashed (exit 1 x3) | - | may fail: the finding | yes |
@@ -30,28 +30,28 @@ Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-14 17
 | sb0, 1+1, ctl-twobags, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails (a free one epoch early) | yes |
 | sb0, 1+1, ctl-skipcheck, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails in every run (no protection) | yes |
 | sb1, 1+1, main, x86_64 | 0 right of 3; 3 crashed (exit 1 x3) | - | may fail: the finding | yes |
-| sb1, 1+1, fix, x86_64 | 3 right of 3 | 3.09 s | never fails | yes |
-| sb1, 1+1, ctl-sc, x86_64 | 3 right of 3 | 3.09 s | never fails | yes |
+| sb1, 1+1, fix, x86_64 | 3 right of 3 | 3.12 s | never fails | yes |
+| sb1, 1+1, ctl-sc, x86_64 | 3 right of 3 | 3.12 s | never fails | yes |
 | sb1, 1+1, ctl-twobags, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails (a free one epoch early) | yes |
 | sb1, 1+1, ctl-skipcheck, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails in every run (no protection) | yes |
 | sb3, 1+1, main, x86_64 | 0 right of 3; 3 crashed (exit 1 x3) | - | may fail: the finding | yes |
-| sb3, 1+1, fix, x86_64 | 3 right of 3 | 3.09 s | never fails | yes |
-| sb3, 1+1, ctl-sc, x86_64 | 3 right of 3 | 3.09 s | never fails | yes |
+| sb3, 1+1, fix, x86_64 | 3 right of 3 | 3.12 s | never fails | yes |
+| sb3, 1+1, ctl-sc, x86_64 | 3 right of 3 | 3.12 s | never fails | yes |
 | sb3, 1+1, ctl-twobags, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails (a free one epoch early) | yes |
 | sb3, 1+1, ctl-skipcheck, x86_64 | 0 right of 1; 1 crashed (exit 1) | - | fails in every run (no protection) | yes |
-| mp3, 1+3, main, x86_64 | 2 right of 2 | 3.09 s | may fail: the finding | yes |
-| mp3, 1+3, fix, x86_64 | 2 right of 2 | 3.09 s | never fails | yes |
-| mp3, 1+3, ctl-sc, x86_64 | 2 right of 2 | 3.09 s | never fails | yes |
-| sb0, 1+3, main, x86_64 | 2 right of 2 | 3.00 s | may fail: the finding | - |
+| mp3, 1+3, main, x86_64 | 2 right of 2 | 3.12 s | may fail: the finding | yes |
+| mp3, 1+3, fix, x86_64 | 2 right of 2 | 3.13 s | never fails | yes |
+| mp3, 1+3, ctl-sc, x86_64 | 2 right of 2 | 3.12 s | never fails | yes |
+| sb0, 1+3, main, x86_64 | 2 right of 2 | 3.01 s | may fail: the finding | - |
 | sb0, 1+3, fix, x86_64 | 2 right of 2 | 3.01 s | never fails | yes |
 | sb0, 1+3, ctl-sc, x86_64 | 2 right of 2 | 3.01 s | never fails | yes |
-| sb3, 1+3, main, x86_64 | 2 right of 2 | 3.09 s | may fail: the finding | - |
-| sb3, 1+3, fix, x86_64 | 2 right of 2 | 3.09 s | never fails | yes |
-| sb3, 1+3, ctl-sc, x86_64 | 2 right of 2 | 3.09 s | never fails | yes |
+| sb3, 1+3, main, x86_64 | 2 right of 2 | 3.12 s | may fail: the finding | - |
+| sb3, 1+3, fix, x86_64 | 2 right of 2 | 3.11 s | never fails | yes |
+| sb3, 1+3, ctl-sc, x86_64 | 2 right of 2 | 3.12 s | never fails | yes |
 | mp0 10s, 1+1, main, x86_64 | 5 right of 5 | 10.01 s | may fail: the finding | yes |
 | mp0 10s, 1+1, fix, x86_64 | 5 right of 5 | 10.01 s | never fails | yes |
-| mp1 10s, 1+1, main, x86_64 | 5 right of 5 | 10.09 s | may fail: the finding | yes |
-| mp1 10s, 1+1, fix, x86_64 | 5 right of 5 | 10.09 s | never fails | yes |
+| mp1 10s, 1+1, main, x86_64 | 5 right of 5 | 10.12 s | may fail: the finding | yes |
+| mp1 10s, 1+1, fix, x86_64 | 5 right of 5 | 10.11 s | never fails | yes |
 | sb0 10s, 1+1, main, x86_64 | 0 right of 5; 5 crashed (exit 1 x5) | - | may fail: the finding | yes |
 | sb0 10s, 1+1, fix, x86_64 | 5 right of 5 | 10.01 s | never fails | yes |
 
@@ -66,5 +66,5 @@ Expectations (manifest.sh, finding): 48 of 48 rows match.
 
 Builds:
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 75; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 73; each run's in runs.tsv.
 
