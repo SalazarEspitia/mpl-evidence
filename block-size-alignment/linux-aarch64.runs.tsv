@@ -1,36 +1,36 @@
-block-size 32K, before, procs 1	crashed	66	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 32K, before, procs 1	crashed	56	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 32K, before, procs 4	crashed	116	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 32K, before, procs 4	crashed	120	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 64K, before, procs 1	right	4		2	0
-block-size 64K, before, procs 1	crashed	71	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 64K, before, procs 4	crashed	131	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 32K, before, procs 1	right	4		2	0
+block-size 32K, before, procs 1	crashed	88	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 32K, before, procs 4	crashed	118	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 32K, before, procs 4	crashed	118	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 64K, before, procs 1	crashed	128	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 64K, before, procs 1	crashed	63	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
 block-size 64K, before, procs 4	right	5		3	0
-block-size 128K, before, procs 1	right	4		2	0
-block-size 128K, before, procs 1	crashed	73	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
-block-size 128K, before, procs 4	crashed	187	SIGSEGV	2	139
+block-size 64K, before, procs 4	crashed	124	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 128K, before, procs 1	crashed	74	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 128K, before, procs 1	crashed	75	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
+block-size 128K, before, procs 4	crashed	186	SIGSEGV	2	139
 block-size 128K, before, procs 4	crashed	132	SIGSEGV in Assignable_writeBarrier < Chunk_51 < MLton_threadFunc < MLton_main	3	139
 block-size 32K, after, procs 1	right	4		2	0
-block-size 32K, after, procs 1	right	4		2	0
+block-size 32K, after, procs 1	right	5		2	0
 block-size 32K, after, procs 4	right	5		3	0
 block-size 32K, after, procs 4	right	5		3	0
+block-size 64K, after, procs 1	right	5		2	0
 block-size 64K, after, procs 1	right	4		2	0
-block-size 64K, after, procs 1	right	4		2	0
-block-size 64K, after, procs 4	right	5		3	0
-block-size 64K, after, procs 4	right	5		3	0
+block-size 64K, after, procs 4	right	4		3	0
+block-size 64K, after, procs 4	right	4		3	0
 block-size 128K, after, procs 1	right	4		2	0
 block-size 128K, after, procs 1	right	4		2	0
 block-size 128K, after, procs 4	right	5		3	0
 block-size 128K, after, procs 4	right	5		3	0
-block-size 32K, main, procs 1	right	4		2	0
+block-size 32K, main, procs 1	right	5		2	0
 block-size 32K, main, procs 1	right	4		2	0
 block-size 32K, main, procs 4	right	5		3	0
 block-size 32K, main, procs 4	right	5		3	0
-block-size 64K, main, procs 1	right	3		2	0
+block-size 64K, main, procs 1	right	5		2	0
 block-size 64K, main, procs 1	right	4		2	0
+block-size 64K, main, procs 4	right	5		3	0
 block-size 64K, main, procs 4	right	4		3	0
-block-size 64K, main, procs 4	right	4		3	0
+block-size 128K, main, procs 1	right	5		2	0
 block-size 128K, main, procs 1	right	4		2	0
-block-size 128K, main, procs 1	right	3		2	0
-block-size 128K, main, procs 4	right	4		3	0
-block-size 128K, main, procs 4	right	4		3	0
+block-size 128K, main, procs 4	right	5		3	0
+block-size 128K, main, procs 4	right	5		3	0
