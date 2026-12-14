@@ -1,6 +1,6 @@
 ### Debug write barrier: NULL passed to traverseAndCheck (issue 286)
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:00 UTC, 128 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:18 UTC, 124 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -8,8 +8,8 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 
 | fix: link, -debug true -detect-entanglement false | links | - | main: fails (traverseAndCheck undefined); the fix: links | yes |
 | main: wnull2, debug runtime | 0 right of 3; 3 crashed (SIGSEGV x3) | - | main: SIGSEGV (macOS 3 of 3); the fix: right (macOS 3 of 3) | yes |
 | main: wnull2, release | 3 right of 3 | 0.01 s | right (control; the call is debug-only) | yes |
-| fix: wnull2, debug runtime | 3 right of 3 | 0.10 s | main: SIGSEGV (macOS 3 of 3); the fix: right (macOS 3 of 3) | yes |
-| fix: wnull2, release | 3 right of 3 | 0.01 s | right (control; the call is debug-only) | yes |
+| fix: wnull2, debug runtime | 3 right of 3 | 0.07 s | main: SIGSEGV (macOS 3 of 3); the fix: right (macOS 3 of 3) | yes |
+| fix: wnull2, release | 3 right of 3 | 0.00 s | right (control; the call is debug-only) | yes |
 
 Expectations (manifest.sh, finding): 6 of 6 rows match.
 
@@ -21,10 +21,12 @@ Builds:
 
 Peak memory per run (MB, from /usr/bin/time -v): largest 8; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (1)</summary>
+<details><summary>Crashes with a backtrace (3)</summary>
 
 ```
 main: wnull2, debug runtime run 1: SIGSEGV, fault address (nil), frames: none
+main: wnull2, debug runtime run 2: SIGSEGV, fault address (nil), frames: none
+main: wnull2, debug runtime run 3: SIGSEGV, fault address (nil), frames: none
 ```
 </details>
 

@@ -1,15 +1,15 @@
-src-acq	group A, release: main, procs 2	linux-aarch64	4 right of 5; 1 crashed (SIGBUS in forwardHHObjptr)	14.46 s	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	group A, release: p52, procs 2	linux-aarch64	5 right of 5	14.17 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
-src-acq	group A, release: p52nts, procs 2	linux-aarch64	5 right of 5	14.41 s	right (p52 with -cc-opt -fno-tree-sink)	yes
-src-acq	group A, release: main, procs 4	linux-aarch64	0 right of 5; 1 crashed (SIGSEGV in Chunk_7); 4 wrong	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	group A, release: p52, procs 4	linux-aarch64	5 right of 5	14.57 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
-src-acq	group A, release: p52nts, procs 4	linux-aarch64	5 right of 5	14.62 s	right (p52 with -cc-opt -fno-tree-sink)	yes
-src-acq	group A, release: main, procs 8	linux-aarch64	0 right of 5; 5 crashed (SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 x2, SIGSEGV in pinObjectInfo x2, exit 1)	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	group A, release: p52, procs 8	linux-aarch64	5 right of 5	15.08 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
-src-acq	group A, release: p52nts, procs 8	linux-aarch64	5 right of 5	15.59 s	right (p52 with -cc-opt -fno-tree-sink)	yes
-src-acq	control (r in the parent's heap): main, procs 4	linux-aarch64	3 right of 3	21.12 s	right (Linux 20 of 20, macOS 6 of 6)	yes
-src-acq	control (r in the parent's heap): p52, procs 4	linux-aarch64	3 right of 3	21.33 s	right	yes
-src-acq	control (r in the parent's heap): main, procs 8	linux-aarch64	3 right of 3	21.84 s	right (Linux 20 of 20, macOS 6 of 6)	yes
-src-acq	control (r in the parent's heap): p52, procs 8	linux-aarch64	3 right of 3	22.57 s	right	yes
-src-acq	group A, debug runtime: main, procs 2	linux-aarch64	3 right of 3	18.04 s	stops at an assertion (CHUNK_MAGIC or numSuspects; Linux 4 of 4 at procs 2)	no (soft): bad>=1
-src-acq	group A, debug runtime: p52, procs 2	linux-aarch64	3 right of 3	17.73 s	right, no assertion	yes
+src-acq	group A, release: main, procs 2	linux-aarch64	5 right of 5	14.51 s	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	no (soft): bad>=1
+src-acq	group A, release: p52, procs 2	linux-aarch64	5 right of 5	14.00 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
+src-acq	group A, release: p52nts, procs 2	linux-aarch64	5 right of 5	14.48 s	right (p52 with -cc-opt -fno-tree-sink)	yes
+src-acq	group A, release: main, procs 4	linux-aarch64	0 right of 5; 2 crashed (SIGSEGV in Chunk_7 x2); 3 wrong	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: p52, procs 4	linux-aarch64	5 right of 5	14.91 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
+src-acq	group A, release: p52nts, procs 4	linux-aarch64	5 right of 5	14.83 s	right (p52 with -cc-opt -fno-tree-sink)	yes
+src-acq	group A, release: main, procs 8	linux-aarch64	0 right of 5; 5 crashed (SIGSEGV in Chunk_7 x2, SIGSEGV in HM_HH_rememberAtLevel.part.0.isra.0 x2, SIGSEGV in make_entangled)	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: p52, procs 8	linux-aarch64	5 right of 5	15.59 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
+src-acq	group A, release: p52nts, procs 8	linux-aarch64	5 right of 5	15.30 s	right (p52 with -cc-opt -fno-tree-sink)	yes
+src-acq	control (r in the parent's heap): main, procs 4	linux-aarch64	3 right of 3	21.35 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	control (r in the parent's heap): p52, procs 4	linux-aarch64	3 right of 3	21.90 s	right	yes
+src-acq	control (r in the parent's heap): main, procs 8	linux-aarch64	3 right of 3	22.27 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	control (r in the parent's heap): p52, procs 8	linux-aarch64	3 right of 3	24.04 s	right	yes
+src-acq	group A, debug runtime: main, procs 2	linux-aarch64	3 right of 3	18.22 s	stops at an assertion (CHUNK_MAGIC or numSuspects; Linux 4 of 4 at procs 2)	no (soft): bad>=1
+src-acq	group A, debug runtime: p52, procs 2	linux-aarch64	3 right of 3	18.05 s	right, no assertion	yes

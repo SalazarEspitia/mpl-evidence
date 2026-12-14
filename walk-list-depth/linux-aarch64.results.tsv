@@ -10,9 +10,9 @@ walk-list-depth	control (no walk): walkgap, main, procs 4	linux-aarch64	1 right 
 walk-list-depth	walkclear, release: w55, procs 4	linux-aarch64	3 right of 3	0.20 s	right (0 lost)	yes
 walk-list-depth	walkgap, release: w55, procs 4, rd 2	linux-aarch64	3 right of 3	0.20 s	right (0 lost)	yes
 walk-list-depth	walkclear, release: w55, procs 8	linux-aarch64	3 right of 3	0.23 s	right (0 lost)	yes
-walk-list-depth	walkgap, release: w55, procs 8, rd 2	linux-aarch64	3 right of 3	0.23 s	right (0 lost)	yes
+walk-list-depth	walkgap, release: w55, procs 8, rd 2	linux-aarch64	3 right of 3	0.25 s	right (0 lost)	yes
 walk-list-depth	walkgap, release: w55, procs 4, rd 1	linux-aarch64	3 right of 3	0.20 s	right (0 lost)	yes
-walk-list-depth	walkclear, debug runtime: w55, procs 4	linux-aarch64	2 right of 2	4.37 s	right, no assertion	yes
-walk-list-depth	walkgap, debug runtime: w55, procs 4, rd 2	linux-aarch64	2 right of 2	4.52 s	right, no assertion	yes
+walk-list-depth	walkclear, debug runtime: w55, procs 4	linux-aarch64	2 right of 2	4.40 s	right, no assertion	yes
+walk-list-depth	walkgap, debug runtime: w55, procs 4, rd 2	linux-aarch64	2 right of 2	4.45 s	right, no assertion	yes
 walk-list-depth	control (no walk): walkclear, w55, procs 4	linux-aarch64	1 right of 1	0.20 s	right	yes
 walk-list-depth	control (no walk): walkgap, w55, procs 4	linux-aarch64	1 right of 1	0.20 s	right	yes

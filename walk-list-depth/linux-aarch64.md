@@ -1,6 +1,6 @@
 ### Walk bug 1: main against fork PR 55 (change (a))
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 17:28 UTC, 118 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:19 UTC, 118 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -16,10 +16,10 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 
 | walkclear, release: w55, procs 4 | 3 right of 3 | 0.20 s | right (0 lost) | yes |
 | walkgap, release: w55, procs 4, rd 2 | 3 right of 3 | 0.20 s | right (0 lost) | yes |
 | walkclear, release: w55, procs 8 | 3 right of 3 | 0.23 s | right (0 lost) | yes |
-| walkgap, release: w55, procs 8, rd 2 | 3 right of 3 | 0.23 s | right (0 lost) | yes |
+| walkgap, release: w55, procs 8, rd 2 | 3 right of 3 | 0.25 s | right (0 lost) | yes |
 | walkgap, release: w55, procs 4, rd 1 | 3 right of 3 | 0.20 s | right (0 lost) | yes |
-| walkclear, debug runtime: w55, procs 4 | 2 right of 2 | 4.37 s | right, no assertion | yes |
-| walkgap, debug runtime: w55, procs 4, rd 2 | 2 right of 2 | 4.52 s | right, no assertion | yes |
+| walkclear, debug runtime: w55, procs 4 | 2 right of 2 | 4.40 s | right, no assertion | yes |
+| walkgap, debug runtime: w55, procs 4, rd 2 | 2 right of 2 | 4.45 s | right, no assertion | yes |
 | control (no walk): walkclear, w55, procs 4 | 1 right of 1 | 0.20 s | right | yes |
 | control (no walk): walkgap, w55, procs 4 | 1 right of 1 | 0.20 s | right | yes |
 

@@ -1,30 +1,30 @@
-t269s vvec1: main, procs 8	right	608		772	0
-t269s vvec1: fix, procs 8	right	507		722	0
-t269s vvec1: fix, procs 8	right	573		778	0
-t269s vvec1: main, procs 8	crashed	548	exit 1	712	1
-t269s vvec1: main, procs 8	crashed	3798	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	671	139
-t269s vvec1: fix, procs 8	right	503		715	0
-t269s vvec1: fix, procs 8	right	609		764	0
-t269s vvec1: main, procs 8	crashed	452	exit 1	651	1
-t269s vvec1: main, procs 8	crashed	3487	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	636	139
-t269s vvec1: fix, procs 8	right	578		711	0
-t269s vtup2: main, procs 8	crashed	1646	SIGSEGV in copyStackObject < relocateObject < markAndAdd < LGC_markAndScan	306	139
-t269s vtup2: fix, procs 8	right	1039		979	0
-t269s vtup2: fix, procs 8	right	956		991	0
-t269s vtup2: main, procs 8	crashed	5204	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	917	139
-t269s vtup2: main, procs 8	crashed	4744	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	837	139
-t269s vtup2: fix, procs 8	right	926		979	0
-t269s vtup2: fix, procs 8	right	992		963	0
-t269s vtup2: main, procs 8	crashed	4622	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	824	139
-t269s vtup2: main, procs 8	crashed	4808	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	850	139
-t269s vtup2: fix, procs 8	right	952		962	0
-t269s vlist: main, procs 8	crashed	3598	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	698	139
-t269s vlist: fix, procs 8	right	457		734	0
-t269s vlist: fix, procs 8	right	450		727	0
-t269s vlist: main, procs 8	right	508		797	0
-t269s vlist: main, procs 8	right	514		799	0
-t269s vlist: fix, procs 8	right	491		805	0
-t269s vlist: fix, procs 8	right	496		790	0
-t269s vlist: main, procs 8	right	461		735	0
-t269s vlist: main, procs 8	wrong	473	entanglements 293 pinned-bytes 52555104	779	0
-t269s vlist: fix, procs 8	right	483		786	0
+t269s vvec1: main, procs 8	right	542		723	0
+t269s vvec1: fix, procs 8	right	552		806	0
+t269s vvec1: fix, procs 8	right	508		706	0
+t269s vvec1: main, procs 8	right	499		714	0
+t269s vvec1: main, procs 8	crashed	4436	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	740	139
+t269s vvec1: fix, procs 8	right	524		779	0
+t269s vvec1: fix, procs 8	right	535		800	0
+t269s vvec1: main, procs 8	right	516		759	0
+t269s vvec1: main, procs 8	right	576		735	0
+t269s vvec1: fix, procs 8	right	535		720	0
+t269s vtup2: main, procs 8	crashed	4949	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	825	139
+t269s vtup2: fix, procs 8	right	995		1017	0
+t269s vtup2: fix, procs 8	right	1000		995	0
+t269s vtup2: main, procs 8	crashed	431	SIGSEGV in computeObjectCopyParameters < relocateObject < markAndAdd < LGC_markAndScan	48	139
+t269s vtup2: main, procs 8	crashed	4676	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	820	139
+t269s vtup2: fix, procs 8	right	932		944	0
+t269s vtup2: fix, procs 8	right	1022		973	0
+t269s vtup2: main, procs 8	crashed	2144	SIGSEGV in markAndAdd < LGC_markAndScan < HM_foreachPrivate < HM_HHC_collectLocal	393	139
+t269s vtup2: main, procs 8	crashed	5273	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	888	139
+t269s vtup2: fix, procs 8	right	960		947	0
+t269s vlist: main, procs 8	crashed	3852	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	717	139
+t269s vlist: fix, procs 8	right	501		772	0
+t269s vlist: fix, procs 8	right	445		737	0
+t269s vlist: main, procs 8	crashed	4002	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	761	139
+t269s vlist: main, procs 8	right	448		728	0
+t269s vlist: fix, procs 8	right	482		798	0
+t269s vlist: fix, procs 8	right	558		746	0
+t269s vlist: main, procs 8	right	447		755	0
+t269s vlist: main, procs 8	right	482		748	0
+t269s vlist: fix, procs 8	right	464		728	0

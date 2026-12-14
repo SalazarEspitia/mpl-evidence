@@ -1,0 +1,18 @@
+race: plain	wrong	5	end	3	0
+race: cas	right	4		3	0
+race: plain-dbg	crashed	30453	SIGABRT: Assertion __atomic_load_n(&(chunkCursor->levelHead), __ATOMIC_RELAXED) == HM_HH_getUFNode(	4	134
+race: cas-dbg	right	6		3	0
+race: cas	right	4		3	0
+race: plain	wrong	5	end	3	0
+race: cas-dbg	right	5		3	0
+race: plain-dbg	crashed	23888	SIGABRT: Assertion __atomic_load_n(&(chunkCursor->levelHead), __ATOMIC_RELAXED) == HM_HH_getUFNode(	4	134
+race: plain	wrong	5	end	3	0
+race: cas	right	5		3	0
+race: plain-dbg	crashed	27459	SIGABRT: Assertion __atomic_load_n(&(chunkCursor->levelHead), __ATOMIC_RELAXED) == HM_HH_getUFNode(	4	134
+race: cas-dbg	right	6		3	0
+uaf: plain	wrong	20	end	49	0
+uaf: cas	right	21		50	0
+uaf: cas-dbg	right	27		65	0
+uaf: cas	right	19		49	0
+uaf: plain	wrong	20	end	49	0
+uaf: cas-dbg	right	32		64	0

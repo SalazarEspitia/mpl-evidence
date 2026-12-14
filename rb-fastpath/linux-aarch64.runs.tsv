@@ -1,52 +1,52 @@
-witness: main, procs 2	right	1045		8	0
-witness: fix, procs 2	right	957		8	0
-witness: main, procs 2	right	1022		8	0
-witness: fix, procs 2	right	1009		8	0
-witness: main, procs 2	right	1033		8	0
-witness: fix, procs 2	right	1006		8	0
-witness: main, procs 2	right	1013		8	0
-witness: fix, procs 2	right	1075		8	0
-witness: main, procs 2	right	1012		8	0
-witness: fix, procs 2	right	1047		8	0
-vibe witness: main, vibe-arm64, procs 2	right	998		8	0
-vibe witness: fix, vibe-arm64, procs 2	right	1034		8	0
-vibe witness: main, vibe-arm64, procs 2	right	1017		8	0
-vibe witness: fix, vibe-arm64, procs 2	right	1087		8	0
-vibe witness: main, vibe-arm64, procs 2	right	995		8	0
-vibe witness: fix, vibe-arm64, procs 2	right	1044		8	0
-vibe witness: main, vibe-arm64, procs 2	right	1014		8	0
-vibe witness: fix, vibe-arm64, procs 2	right	962		8	0
-vibe witness: main, vibe-arm64, procs 2	right	1037		8	0
-vibe witness: fix, vibe-arm64, procs 2	right	1044		8	0
-issue 287's program: p52, procs 4	right	14129		83	0
-issue 287's program: p52+fix, procs 4	right	14713		84	0
-issue 287's program: p52, procs 8	right	15079		125	0
-issue 287's program: p52+fix, procs 8	right	14382		124	0
-issue 287's program: p52, procs 4	right	14238		83	0
-issue 287's program: p52+fix, procs 4	right	14633		83	0
-issue 287's program: p52, procs 8	right	15242		125	0
-issue 287's program: p52+fix, procs 8	right	15295		125	0
-issue 287's program: p52, procs 4	right	13909		63	0
-issue 287's program: p52+fix, procs 4	right	14013		83	0
-issue 287's program: p52, procs 8	right	15273		144	0
-issue 287's program: p52+fix, procs 8	right	15184		85	0
-issue 287's program: p52, procs 4	right	14482		83	0
-issue 287's program: p52+fix, procs 4	right	14055		83	0
-issue 287's program: p52, procs 8	right	15772		145	0
-issue 287's program: p52+fix, procs 8	right	15175		105	0
-issue 287's program: p52, procs 4	right	14320		63	0
-issue 287's program: p52+fix, procs 4	right	14319		64	0
-issue 287's program: p52, procs 8	right	15589		85	0
-issue 287's program: p52+fix, procs 8	right	14805		145	0
-issue 287's program: p52, procs 4	right	15134		64	0
-issue 287's program: p52+fix, procs 4	right	14843		64	0
-issue 287's program: p52, procs 8	right	14990		122	0
-issue 287's program: p52+fix, procs 8	right	14563		105	0
-issue 287's program: p52, procs 4	right	14205		63	0
-issue 287's program: p52+fix, procs 4	right	14075		83	0
-issue 287's program: p52, procs 8	right	15305		125	0
-issue 287's program: p52+fix, procs 8	right	15259		124	0
-issue 287's program: p52, procs 4	right	14535		83	0
-issue 287's program: p52+fix, procs 4	right	14593		83	0
-issue 287's program: p52, procs 8	right	14667		125	0
-issue 287's program: p52+fix, procs 8	right	14704		144	0
+witness: main, procs 2	right	1035		8	0
+witness: fix, procs 2	right	1073		8	0
+witness: main, procs 2	crashed	980	SIGSEGV in freeUnionFind < EBR_leaveQuiescentState < GC_sequenceAllocate < Chunk_1	8	139
+witness: fix, procs 2	right	1071		8	0
+witness: main, procs 2	right	1111		8	0
+witness: fix, procs 2	right	1094		8	0
+witness: main, procs 2	right	1058		8	0
+witness: fix, procs 2	right	1060		8	0
+witness: main, procs 2	right	1128		8	0
+witness: fix, procs 2	right	1071		8	0
+vibe witness: main, vibe-arm64, procs 2	right	1078		8	0
+vibe witness: fix, vibe-arm64, procs 2	right	1021		8	0
+vibe witness: main, vibe-arm64, procs 2	right	1121		8	0
+vibe witness: fix, vibe-arm64, procs 2	right	1062		8	0
+vibe witness: main, vibe-arm64, procs 2	right	1059		8	0
+vibe witness: fix, vibe-arm64, procs 2	right	1081		8	0
+vibe witness: main, vibe-arm64, procs 2	right	1095		8	0
+vibe witness: fix, vibe-arm64, procs 2	right	1041		8	0
+vibe witness: main, vibe-arm64, procs 2	right	1122		8	0
+vibe witness: fix, vibe-arm64, procs 2	right	1109		8	0
+issue 287's program: p52, procs 4	right	15114		83	0
+issue 287's program: p52+fix, procs 4	right	15569		44	0
+issue 287's program: p52, procs 8	right	15783		145	0
+issue 287's program: p52+fix, procs 8	right	16567		125	0
+issue 287's program: p52, procs 4	right	15628		83	0
+issue 287's program: p52+fix, procs 4	right	15546		83	0
+issue 287's program: p52, procs 8	right	16055		85	0
+issue 287's program: p52+fix, procs 8	right	16865		125	0
+issue 287's program: p52, procs 4	right	15563		84	0
+issue 287's program: p52+fix, procs 4	right	14915		83	0
+issue 287's program: p52, procs 8	right	16133		105	0
+issue 287's program: p52+fix, procs 8	right	16094		105	0
+issue 287's program: p52, procs 4	right	15807		83	0
+issue 287's program: p52+fix, procs 4	right	15248		83	0
+issue 287's program: p52, procs 8	right	15642		144	0
+issue 287's program: p52+fix, procs 8	right	16268		145	0
+issue 287's program: p52, procs 4	right	14875		83	0
+issue 287's program: p52+fix, procs 4	right	15331		64	0
+issue 287's program: p52, procs 8	right	15848		144	0
+issue 287's program: p52+fix, procs 8	right	16319		105	0
+issue 287's program: p52, procs 4	right	14977		83	0
+issue 287's program: p52+fix, procs 4	right	15429		83	0
+issue 287's program: p52, procs 8	right	16012		144	0
+issue 287's program: p52+fix, procs 8	right	15944		125	0
+issue 287's program: p52, procs 4	right	15876		84	0
+issue 287's program: p52+fix, procs 4	right	15367		83	0
+issue 287's program: p52, procs 8	right	16169		124	0
+issue 287's program: p52+fix, procs 8	right	16024		145	0
+issue 287's program: p52, procs 4	right	15167		83	0
+issue 287's program: p52+fix, procs 4	right	15709		64	0
+issue 287's program: p52, procs 8	right	15813		105	0
+issue 287's program: p52+fix, procs 8	right	16124		105	0
