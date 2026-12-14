@@ -228,6 +228,18 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-onetry, not for merging): fork PRs 52 and 57 after the second outside review of
+#     2026-12-13 (52: one CAS try inside the entangled-read window, counters only with detection; 57: that merged
+#     in), on upstream main 1928961be; fork branches tmp-onetry-52 and tmp-onetry-57. p52, f57 and dfold are
+#     redefined so that src-acq/ and cas-forwarded/ run the new heads.
+ev_def m1928 8d4de033b3dbb7b81b9b57afc1307b9e25839b1a "up:1928961be293dae5ab22f3c00dd9f38a3a93d07c" "upstream main 1928961be"
+ev_def p52 5d1309b64a011d7e4c81c3bbc4ad55abb8d48367 "fork:8d5d6beb21669003d4a1caa0a7923cba053ebb10" "fix-src-acq-window 8d5d6beb2 (fork PR 52, one try; temporary)"
+ev_def f57 570550f2643cc9aaefb3f20ae37705453a8d3df0 "fork:4253ecfdc8c6c58492747448aa353a54992e9266" "fix-cas-forwarded 4253ecfdc (fork PR 57 with PR 52's one try; temporary)"
+ev_def dfold c0ae41331854ebd332a022852bf4f438a5d2d6c4 \
+  "fork:4253ecfdc8c6c58492747448aa353a54992e9266 + fork:882eaddf80b0312d3584b76a777c78a27aea971f" \
+  "fork PR 57 4253ecfdc + probe-f1-delay (test only; temporary)"
+EV_COMBO_NOTE="TEMPORARY (branch tmp-onetry): p52, f57 and dfold are fork PR 52 and 57's heads after the second outside review of 2026-12-13 (8d5d6beb2, 4253ecfdc, on upstream main 1928961be), not the commits this folder's other notes describe."
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi

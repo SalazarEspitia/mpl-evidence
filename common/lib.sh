@@ -479,6 +479,7 @@ ev_row_text() { printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$EV_FINDING" "$1" "$EV_PLATFO
 ev_note() { echo "$*" >> "$EV_O/notes.txt"; }
 
 ev_finish() {
+  if [ -n "${EV_COMBO_NOTE:-}" ]; then ev_note "$EV_COMBO_NOTE"; fi  # TEMPORARY (branch tmp-onetry)
   local md=$EV_O/results.md row m nrows=0 nyes=0 nno=0 nhard=0 rc=0
   # each row's match with the manifest's expectations, as a seventh column of rows.tsv
   : > "$EV_O/rows.m.tsv"
