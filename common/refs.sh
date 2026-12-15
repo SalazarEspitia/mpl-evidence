@@ -281,6 +281,13 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-restack-106, not for merging): fork PR 28's tip before and after the 2026-12-15 restack
+#     of fork PRs 24-28 (24's and 27's new commits under 25-28); both on upstream main 5677a3830
+ev_def f28-old 5d564e69b300fdb2ecf063cdd6ff486874c5bff5 "fork:86a28cb59f03bf67356d1faa5f2ba4011713785c" \
+  "gc-retire-dead-stats 86a28cb59 (fork PR 28 before the restack; temporary)"
+ev_def f28-new 705a1139bee231f4887dc493d8a0f3885975c11f "fork:34cc04b0861bfa0f83bced0ed0245c4637d62b1f" \
+  "gc-retire-dead-stats 34cc04b08 (fork PR 28 after the restack, with 24's and 27's new commits; temporary)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
