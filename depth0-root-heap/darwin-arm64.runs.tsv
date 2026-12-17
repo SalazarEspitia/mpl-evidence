@@ -1,28 +1,28 @@
-loop, procs 1, main	crashed	4000	killed over 2500 MB	3000	137
-loop, procs 1, A (PR 23)	right	820		3	0
-loop, procs 1, E (PR 34)	right	832		3	0
-loop, procs 1, option 1 (PR 35)	right	771		3	0
-live, procs 1, main	crashed	2000	killed over 2500 MB	2597	137
-live, procs 1, A (PR 23)	right	1423		236	0
-live, procs 1, E (PR 34)	right	1669		236	0
-live, procs 1, option 1 (PR 35)	right	1439		236	0
-export, procs 1, main	crashed	3000	killed over 2500 MB	2501	137
-export, procs 1, A (PR 23)	right	6221		6	0
-export, procs 1, E (PR 34)	right	2081		3	0
-export, procs 1, option 1 (PR 35)	right	2438		3	0
-xheapa, procs 1, main	right	1773		1939	0
-xheapa, procs 1, A (PR 23)	right	7742		28	0
-xheapa, procs 1, E (PR 34)	right	642		28	0
-xheapa, procs 1, option 1 (PR 35)	right	550		28	0
-xheapb, procs 1, main	right	1784		1985	0
-xheapb, procs 1, A (PR 23)	right	7404		28	0
-xheapb, procs 1, E (PR 34)	right	469		26	0
-xheapb, procs 1, option 1 (PR 35)	right	535		26	0
-boot, procs 1, main	right	1435		1451	0
-boot, procs 1, A (PR 23)	right	670		111	0
-boot, procs 1, E (PR 34)	right	640		111	0
-boot, procs 1, option 1 (PR 35)	right	642		111	0
-boot, procs 3, main	right	2346		1473	0
-boot, procs 3, A (PR 23)	right	761		113	0
-boot, procs 3, E (PR 34)	right	793		114	0
-boot, procs 3, option 1 (PR 35)	right	716		114	0
+loop, procs 1, main	crashed	4000	killed over 2500 MB	2800	137
+loop, procs 1, A (PR 23)	right	923		3	0
+loop, procs 1, E (PR 34)	right	847		3	0
+loop, procs 1, option 1 (PR 35)	right	866		3	0
+live, procs 1, main	crashed	4000	killed over 2500 MB	2630	137
+live, procs 1, A (PR 23)	right	1813		236	0
+live, procs 1, E (PR 34)	right	1526		236	0
+live, procs 1, option 1 (PR 35)	right	1317		236	0
+export, procs 1, main	crashed	3000	killed over 2500 MB	2589	137
+export, procs 1, A (PR 23)	right	5810		6	0
+export, procs 1, E (PR 34)	right	2126		3	0
+export, procs 1, option 1 (PR 35)	right	2357		3	0
+xheapa, procs 1, main	right	1888		1939	0
+xheapa, procs 1, A (PR 23)	right	7310		28	0
+xheapa, procs 1, E (PR 34)	right	547		28	0
+xheapa, procs 1, option 1 (PR 35)	right	588		28	0
+xheapb, procs 1, main	right	1953		1985	0
+xheapb, procs 1, A (PR 23)	right	7288		28	0
+xheapb, procs 1, E (PR 34)	right	526		26	0
+xheapb, procs 1, option 1 (PR 35)	right	515		26	0
+boot, procs 1, main	right	1505		1451	0
+boot, procs 1, A (PR 23)	right	640		111	0
+boot, procs 1, E (PR 34)	right	591		111	0
+boot, procs 1, option 1 (PR 35)	right	599		111	0
+boot, procs 3, main	right	2112		1463	0
+boot, procs 3, A (PR 23)	right	969		114	0
+boot, procs 3, E (PR 34)	right	591		114	0
+boot, procs 3, option 1 (PR 35)	right	793		114	0

@@ -1,12 +1,12 @@
 ### The frontier invariant and a stale bytesNeeded, debug runtime (upstream PR 252, issue 213): before and after the merge, and main
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-14 17:22 UTC, 27 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-17 10:03 UTC, 30 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| stale-bytes-needed, debug runtime, before, procs 3 | 2 right of 10; 8 crashed (SIGABRT: Assertion failed: (invariantForMutatorFrontier (s)) x8) | 0.14 s | invariantForMutatorFrontier's assertion fails in some runs, a race (Linux: 0 of 3 right; macOS: 1 of 13 right) | yes |
-| stale-bytes-needed, debug runtime, after, procs 3 | 10 right of 10 | 0.08 s | right in every run (Linux: 3 of 3; macOS: 10 of 10) | yes |
-| stale-bytes-needed, debug runtime, main, procs 3 | 10 right of 10 | 0.04 s | right in every run (Linux: 3 of 3; macOS: 10 of 10) | yes |
+| stale-bytes-needed, debug runtime, before, procs 3 | 0 right of 10; 10 crashed (SIGABRT: Assertion failed: (invariantForMutatorFrontier (s)) x10) | - | invariantForMutatorFrontier's assertion fails in some runs, a race (Linux: 0 of 3 right; macOS: 1 of 13 right) | yes |
+| stale-bytes-needed, debug runtime, after, procs 3 | 10 right of 10 | 0.11 s | right in every run (Linux: 3 of 3; macOS: 10 of 10) | yes |
+| stale-bytes-needed, debug runtime, main, procs 3 | 10 right of 10 | 0.07 s | right in every run (Linux: 3 of 3; macOS: 10 of 10) | yes |
 
 Expectations (manifest.sh, guard): 3 of 3 rows match.
 
