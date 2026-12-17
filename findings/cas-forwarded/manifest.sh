@@ -7,9 +7,9 @@ CLAIM="a local collection forwards an object before writing its new address into
 UPSTREAM="- (stacked on the fixes for issues 285 and 287)"
 FORK_PR="57 (branch fix-cas-forwarded)"
 UPSTREAM_PR="-"
-BUILDS="ad12 f57 d4352 dfold"
+BUILDS="up-1928 f57-4253 d4352 dfold-4253"
 PLATFORMS="linux-x86_64 linux-aarch64"
-EXPECTED_LINUX="CI 2026-12-04 (4-core runners, both architectures, two runs): with the delay, PR 43 + PR 52 without the repair 85-93 of 100 rounds with a swap reported done and not done, PR 57 0 of 100 (release 6 of 6, debug 4 of 4); without the delay, main wrong in round 1 only (issue 285's lost store), PR 57 right (3 of 3); issue 287's program on PR 57: aarch64 16 of 16 right, x86-64 12 of 16 (the fast-path reordering; 10 of 10 with -fno-tree-sink)"
+EXPECTED_LINUX="Since 2026-12-16 the folder runs fork PR 57's head 4253ecfdc on upstream main 1928961be (before, 617a1228c on ad125186b). The head on CI 2026-12-13 (temporary branch tmp-onetry, both architectures; main was still ad125186b there): with the delay, PR 43 + PR 52 3 of 3 runs wrong, PR 57 release 3 of 3 and debug 2 of 2 right; without the delay main 3 of 3 wrong, PR 57 3 of 3 right; issue 287's program on PR 57 right in every run (20 per architecture) but 2 of 5 at procs 8 with MPL's flags on x86-64 (the fast-path reordering), 10 of 10 with -fno-tree-sink. Earlier, 617a1228c on CI 2026-12-04 (4-core runners, both architectures, two runs): with the delay, PR 43 + PR 52 without the repair 85-93 of 100 rounds with a swap reported done and not done, PR 57 0 of 100 (release 6 of 6, debug 4 of 4); without the delay, main wrong in round 1 only (issue 285's lost store), PR 57 right (3 of 3); issue 287's program on PR 57: aarch64 16 of 16 right, x86-64 12 of 16 (the fast-path reordering; 10 of 10 with -fno-tree-sink)"
 EXPECTED_MACOS="not on CI here; the owner's Mac (2026-12-04): with the delay, 97 of 100 rounds (each of 3 runs) on PR 43 + PR 52, 0 of 100 with PR 57 (release 3 of 3, debug 3 of 3)"
 MINUTES="20-45"
 
