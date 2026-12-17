@@ -28,6 +28,7 @@ program's output, stay in the Actions runs (kept 90 days) and aren't copied.
 | [`mm1-second/`](mm1-second/) | 73 (and 70-72 before their last commits) | the same after their reviews, four branches | identical to `main` on both platforms, every branch |
 | [`mm2/`](mm2/) | 70, 71, 72 | the same on their heads of 2026-12-14 | identical to `main` on both platforms, every branch |
 | [`review3-ccsl/`](review3-ccsl/) | 79 | the suite and examples on `fix-cc-stack-lifetime` 8a3be480f against upstream `main` 1928961be | identical to `main` on both platforms |
+| [`onetry/`](onetry/) | 52, 57 | the suite and examples on fork PRs 52 and 57's heads after PR 52's one try (8d5d6beb2, 4253ecfdc) against upstream `main` 1928961be | identical to `main` on both platforms, both branches |
 
 ---
 
