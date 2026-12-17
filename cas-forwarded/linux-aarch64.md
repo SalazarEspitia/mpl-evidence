@@ -1,28 +1,28 @@
 ### F1: the compare-and-swap repair (fork PR 57), with and without a delay
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:41 UTC, 488 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-17 07:28 UTC, 478 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | delay, release: d4352, procs 4 | 0 right of 3; 3 wrong | - | wrong (rounds with a swap reported done and not done) | yes |
-| delay, release: dfold, procs 4 | 3 right of 3 | 3.22 s | right | yes |
-| delay, debug runtime: dfold, procs 4 | 2 right of 2 | 16.93 s | right | yes |
+| delay, release: dfold, procs 4 | 3 right of 3 | 3.21 s | right | yes |
+| delay, debug runtime: dfold, procs 4 | 2 right of 2 | 17.21 s | right | yes |
 | no delay, release: main, procs 4 | 0 right of 3; 3 wrong | - | wrong in round 1 only (the lost store of issue 285, which PR 43 fixes) | yes |
-| no delay, release: f57, procs 4 | 3 right of 3 | 5.64 s | right | yes |
-| issue 287's program, release: f57, procs 4 | 5 right of 5 | 14.91 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
-| issue 287's program, release: f57nts, procs 4 | 5 right of 5 | 14.76 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
-| issue 287's program, release: f57, procs 8 | 5 right of 5 | 15.51 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
-| issue 287's program, release: f57nts, procs 8 | 5 right of 5 | 15.75 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
+| no delay, release: f57, procs 4 | 3 right of 3 | 5.73 s | right | yes |
+| issue 287's program, release: f57, procs 4 | 5 right of 5 | 14.69 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
+| issue 287's program, release: f57nts, procs 4 | 5 right of 5 | 14.18 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
+| issue 287's program, release: f57, procs 8 | 5 right of 5 | 15.01 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | yes |
+| issue 287's program, release: f57nts, procs 8 | 5 right of 5 | 15.53 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
 
 Expectations (manifest.sh, finding): 9 of 9 rows match.
 
-- Builds: main = upstream ad125186b; f57 = fix-cas-forwarded 617a1228c (fork PR 57: PR 43 + PR 52 + two commits); d4352 = d296d4558 (PR 43 + PR 52, no repair) + probe-f1-delay 882eaddf8; dfold = 617a1228c + 882eaddf8. The delay probe is test only. The program's summary line ends in WRONG when any count is nonzero, and refused swaps (round 1, not F1) do that on every build, so the rows read only the claimed-lost and done-refused counts.
+- Builds: main = upstream 1928961be (up-1928); f57 = fix-cas-forwarded 4253ecfdc (f57-4253: fork PR 57, PR 43 + PR 52 with its one try + the repair, on 1928961be); d4352 = d296d4558 (PR 43 + PR 52 before the one try, no repair, on ad125186b) + probe-f1-delay 882eaddf8; dfold = 4253ecfdc + 882eaddf8 (dfold-4253). The delay probe is test only. The program's summary line ends in WRONG when any count is nonzero, and refused swaps (round 1, not F1) do that on every build, so the rows read only the claimed-lost and done-refused counts.
 
 Builds:
-- `ad12`: `upstream main ad125186b (PR 280's merge)` (up:ad125186b0d759956577a3525c307dd9509d529d), tree 967196310, built by common/build.sh (fresh)
 - `d4352`: `PR 43 + PR 52 (no repair) + probe-f1-delay (test only)` (fork:d296d45586ae6ab0cee59e28225dd7eb042dc70a + fork:882eaddf80b0312d3584b76a777c78a27aea971f), tree 6418d5896, built by common/build.sh (fresh)
-- `dfold`: `fork PR 57 + probe-f1-delay (test only)` (fork:617a1228cfbda809b85cd33dbe40284683186b1c + fork:882eaddf80b0312d3584b76a777c78a27aea971f), tree dd72517fa, built by common/build.sh (fresh)
-- `f57`: `fix-cas-forwarded (fork PR 57: PR 43 + PR 52 + the repair)` (fork:617a1228cfbda809b85cd33dbe40284683186b1c), tree 8d1c89d4d, built by common/build.sh (fresh)
+- `dfold-4253`: `fork PR 57 4253ecfdc + probe-f1-delay (test only)` (fork:4253ecfdc8c6c58492747448aa353a54992e9266 + fork:882eaddf80b0312d3584b76a777c78a27aea971f), tree c0ae41331, built by common/build.sh (fresh)
+- `f57-4253`: `fix-cas-forwarded 4253ecfdc (fork PR 57, on upstream main 1928961be)` (fork:4253ecfdc8c6c58492747448aa353a54992e9266), tree 570550f26, built by common/build.sh (fresh)
+- `up-1928`: `upstream main 1928961be` (up:1928961be293dae5ab22f3c00dd9f38a3a93d07c), tree 8d4de033b, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 145; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 144; each run's in runs.tsv.
 

@@ -1,15 +1,15 @@
 ### A concurrent collection unmarks exactly what it marked (upstream PR 246): before and after the merge, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-14 18:48 UTC, 557 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-17 07:39 UTC, 558 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | mutate, before, procs 4, cc-seq-threshold-ratio 2 | 0 right of 5; 5 crashed (SIGSEGV in Chunk_1 x5) | - | wrong or crashed in most runs (macOS procs 4: 2 of 8 right, and 0 of 6; Linux, PR 258's heads: 0 of 8 right) | yes |
-| mutate, after, procs 4, cc-seq-threshold-ratio 2 | 5 right of 5 | 45.33 s | right in every run (macOS 8 of 8 at procs 4 and 2; Linux 8 of 8) | yes |
-| mutate, main, procs 4, cc-seq-threshold-ratio 2 | 5 right of 5 | 48.38 s | right in every run (macOS 8 of 8 at procs 4 and 2; Linux 8 of 8) | yes |
-| cgc-stale-marks, before, procs 4 | 0 right of 10; 10 crashed (SIGSEGV in Chunk_5 x7, SIGSEGV in Chunk_1 x3) | - | crashes (macOS: 13 of 13, SIGSEGV; Linux, on the main before PR 258: 0, 4 and 1 of 5 right) | yes |
+| mutate, after, procs 4, cc-seq-threshold-ratio 2 | 5 right of 5 | 46.96 s | right in every run (macOS 8 of 8 at procs 4 and 2; Linux 8 of 8) | yes |
+| mutate, main, procs 4, cc-seq-threshold-ratio 2 | 5 right of 5 | 46.20 s | right in every run (macOS 8 of 8 at procs 4 and 2; Linux 8 of 8) | yes |
+| cgc-stale-marks, before, procs 4 | 0 right of 10; 10 crashed (SIGSEGV in Chunk_5 x8, SIGSEGV in Chunk_1 x2) | - | crashes (macOS: 13 of 13, SIGSEGV; Linux, on the main before PR 258: 0, 4 and 1 of 5 right) | yes |
 | cgc-stale-marks, after, procs 4 | 10 right of 10 | 0.31 s | right in every run | yes |
-| cgc-stale-marks, main, procs 4 | 10 right of 10 | 0.30 s | right in every run | yes |
+| cgc-stale-marks, main, procs 4 | 10 right of 10 | 0.31 s | right in every run | yes |
 
 Expectations (manifest.sh, guard): 6 of 6 rows match.
 
@@ -26,21 +26,21 @@ Peak memory per run (MB, from /usr/bin/time -v): largest 348; each run's in runs
 <details><summary>Crashes with a backtrace (15)</summary>
 
 ```
-mutate, before, procs 4, cc-seq-threshold-ratio 2 run 1: SIGSEGV, fault address 0x183ab42, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-mutate, before, procs 4, cc-seq-threshold-ratio 2 run 2: SIGSEGV, fault address 0x1890dc2, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-mutate, before, procs 4, cc-seq-threshold-ratio 2 run 3: SIGSEGV, fault address 0xcf, frames: Chunk_1 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4
-mutate, before, procs 4, cc-seq-threshold-ratio 2 run 4: SIGSEGV, fault address 0x185a02f, frames: Chunk_1 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4
-mutate, before, procs 4, cc-seq-threshold-ratio 2 run 5: SIGSEGV, fault address 0xff0d0188b62e, frames: Chunk_1 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4
-cgc-stale-marks, before, procs 4 run 1: SIGSEGV, fault address 0x2d, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-cgc-stale-marks, before, procs 4 run 2: SIGSEGV, fault address 0x440, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-cgc-stale-marks, before, procs 4 run 3: SIGSEGV, fault address 0xfffffffffffffff1, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-cgc-stale-marks, before, procs 4 run 4: SIGSEGV, fault address 0x61, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-cgc-stale-marks, before, procs 4 run 5: SIGSEGV, fault address 0x2d, frames: Chunk_1 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4
-cgc-stale-marks, before, procs 4 run 6: SIGSEGV, fault address 0x198, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-cgc-stale-marks, before, procs 4 run 7: SIGSEGV, fault address 0xc5, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-cgc-stale-marks, before, procs 4 run 8: SIGSEGV, fault address 0xc5, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
-cgc-stale-marks, before, procs 4 run 9: SIGSEGV, fault address 0x61, frames: Chunk_5 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4
-cgc-stale-marks, before, procs 4 run 10: SIGSEGV, fault address 0x2d, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+mutate, before, procs 4, cc-seq-threshold-ratio 2 run 1: SIGSEGV, fault address 0x18943f6, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+mutate, before, procs 4, cc-seq-threshold-ratio 2 run 2: SIGSEGV, fault address 0xcf, frames: Chunk_1 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4
+mutate, before, procs 4, cc-seq-threshold-ratio 2 run 3: SIGSEGV, fault address 0xcf, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+mutate, before, procs 4, cc-seq-threshold-ratio 2 run 4: SIGSEGV, fault address 0x187bfce, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+mutate, before, procs 4, cc-seq-threshold-ratio 2 run 5: SIGSEGV, fault address 0xcf, frames: Chunk_1 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+cgc-stale-marks, before, procs 4 run 1: SIGSEGV, fault address 0xfffffffffffffff0, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+cgc-stale-marks, before, procs 4 run 2: SIGSEGV, fault address 0xc5, frames: Chunk_5 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4
+cgc-stale-marks, before, procs 4 run 3: SIGSEGV, fault address 0xdd, frames: Chunk_1 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4
+cgc-stale-marks, before, procs 4 run 4: SIGSEGV, fault address 0x8fffffff8, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+cgc-stale-marks, before, procs 4 run 5: SIGSEGV, fault address 0xc5, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+cgc-stale-marks, before, procs 4 run 6: SIGSEGV, fault address 0xc5, frames: Chunk_1 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4
+cgc-stale-marks, before, procs 4 run 7: SIGSEGV, fault address 0x2d, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+cgc-stale-marks, before, procs 4 run 8: SIGSEGV, fault address 0xc9, frames: Chunk_5 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4
+cgc-stale-marks, before, procs 4 run 9: SIGSEGV, fault address 0x61, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
+cgc-stale-marks, before, procs 4 run 10: SIGSEGV, fault address 0x6b2391a5, frames: Chunk_5 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c
 ```
 </details>
 

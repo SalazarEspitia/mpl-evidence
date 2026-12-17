@@ -1,35 +1,41 @@
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	crashed	1665	compile fails: TypeError (SSA)	630	1
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	crashed	1600	compile fails: SplitTypes.transform.conTycon: dummy	630	1
+passes off (the reference), main	right	3		2	0
+splitTypes on, main	crashed	2423	compile fails: TypeError (SSA)	630	1
 passes off (the reference), main	right	4		2	0
-splitTypes on, main	crashed	1599	compile fails: SplitTypes.transform.conTycon: dummy	630	1
+splitTypes on, main	crashed	2401	compile fails: SplitTypes.transform.conTycon: dummy	630	1
+passes off (the reference), main	right	3		2	0
+splitTypes on, main	crashed	2403	compile fails: SplitTypes.transform.conTycon: dummy	630	1
 passes off (the reference), main	right	4		2	0
 splitTypes on, main	right	3		2	0
 passes off (the reference), main	right	3		2	0
 splitTypes on, main	right	3		2	0
 passes off (the reference), main	right	4		2	0
-splitTypes on, main	crashed	1605	compile fails: SplitTypes.transform.conTycon: dummy	630	1
-passes off (the reference), main	right	3		2	0
-splitTypes on, main	crashed	1600	compile fails: TypeError (SSA)	630	1
-passes off (the reference), main	right	3		2	0
-splitTypes on, main	crashed	1638	compile fails: TypeError (SSA)	630	1
+splitTypes on, main	crashed	2360	compile fails: SplitTypes.transform.conTycon: dummy	630	1
 passes off (the reference), main	right	4		2	0
-splitTypes on, main	crashed	1575	compile fails: SplitTypes.TypeInfo.mergeFresh: Inconsistent tycons in val global	630	1
+splitTypes on, main	crashed	2368	compile fails: TypeError (SSA)	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2343	compile fails: TypeError (SSA)	630	1
 passes off (the reference), main	right	3		2	0
-splitTypes on, main	crashed	1590	compile fails: SplitTypes.TypeInfo.mergeFresh: Inconsistent tycons in val global	630	1
+splitTypes on, main	crashed	2356	compile fails: SplitTypes.TypeInfo.mergeFresh: Inconsistent tycons in val global	630	1
 passes off (the reference), main	right	3		2	0
-splitTypes on, main	right	3		2	0
+splitTypes on, main	crashed	2421	compile fails: SplitTypes.TypeInfo.mergeFresh: Inconsistent tycons in val global	630	1
 passes off (the reference), main	right	3		2	0
-splitTypes on, main	crashed	1593	compile fails: TypeError (SSA)	630	1
+splitTypes on, main	right	4		2	0
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2350	compile fails: TypeError (SSA)	630	1
 passes off (the reference), main	right	3		2	0
-splitTypes on, main	crashed	1585	compile fails: Fail: st_0 has no RemoveUnused	630	1
+splitTypes on, main	crashed	2362	compile fails: Fail: st_0 has no RemoveUnused	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2361	compile fails: Fail: st_0 has no RemoveUnused	630	1
 passes off (the reference), main	right	3		2	0
-splitTypes on, main	crashed	1578	compile fails: Fail: st_0 has no RemoveUnused	630	1
-passes off (the reference), main	right	3		2	0
-splitTypes on, main	crashed	1618	compile fails: TypeError (SSA)	630	1
+splitTypes on, main	crashed	2444	compile fails: TypeError (SSA)	630	1
 passes off (the reference), fix	right	3		2	0
+splitTypes on, fix	right	4		2	0
+passes off (the reference), fix	right	3		2	0
+splitTypes on, fix	right	4		2	0
+passes off (the reference), fix	right	4		2	0
 splitTypes on, fix	right	3		2	0
+passes off (the reference), fix	right	3		2	0
+splitTypes on, fix	right	4		2	0
 passes off (the reference), fix	right	4		2	0
 splitTypes on, fix	right	3		2	0
 passes off (the reference), fix	right	3		2	0
@@ -38,23 +44,17 @@ passes off (the reference), fix	right	3		2	0
 splitTypes on, fix	right	4		2	0
 passes off (the reference), fix	right	4		2	0
 splitTypes on, fix	right	4		2	0
-passes off (the reference), fix	right	3		2	0
-splitTypes on, fix	right	6		2	0
 passes off (the reference), fix	right	4		2	0
+splitTypes on, fix	right	3		2	0
+passes off (the reference), fix	right	3		2	0
 splitTypes on, fix	right	3		2	0
 passes off (the reference), fix	right	4		2	0
 splitTypes on, fix	right	4		2	0
-passes off (the reference), fix	right	4		2	0
-splitTypes on, fix	right	5		2	0
 passes off (the reference), fix	right	3		2	0
-splitTypes on, fix	right	3		2	0
-passes off (the reference), fix	right	3		2	0
-splitTypes on, fix	right	3		2	0
-passes off (the reference), fix	right	5		2	0
-splitTypes on, fix	right	3		2	0
-passes off (the reference), fix	right	4		2	0
 splitTypes on, fix	right	4		2	0
-passes off (the reference), fix	right	4		2	0
+passes off (the reference), fix	right	3		2	0
 splitTypes on, fix	right	3		2	0
+passes off (the reference), fix	right	3		2	0
+splitTypes on, fix	right	4		2	0
 passes off (the reference), fix	right	4		2	0
 splitTypes on, fix	right	3		2	0

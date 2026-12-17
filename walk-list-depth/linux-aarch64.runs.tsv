@@ -1,42 +1,42 @@
-walkclear, release: main, procs 4	wrong	200	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	23	0
-walkgap, release: main, procs 4, rd 2	wrong	194	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	23	0
-walkclear, release: main, procs 8	wrong	245	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	30	0
-walkgap, release: main, procs 8, rd 2	wrong	230	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 1 lgc-missed 0 entan	30	0
-walkgap, release: main, procs 4, rd 1	wrong	197	walkgap rounds 200 walk true rd 1 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	23	0
-walkclear, release: w55, procs 4	right	196		23	0
-walkgap, release: w55, procs 4, rd 2	right	197		23	0
-walkclear, release: w55, procs 8	right	228		32	0
-walkgap, release: w55, procs 8, rd 2	right	232		32	0
-walkgap, release: w55, procs 4, rd 1	right	195		23	0
-walkclear, release: main, procs 4	wrong	201	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	23	0
-walkgap, release: main, procs 4, rd 2	wrong	199	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	22	0
-walkclear, release: main, procs 8	wrong	237	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	30	0
-walkgap, release: main, procs 8, rd 2	wrong	235	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	31	0
-walkgap, release: main, procs 4, rd 1	wrong	196	walkgap rounds 200 walk true rd 1 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	23	0
-walkclear, release: w55, procs 4	right	194		23	0
-walkgap, release: w55, procs 4, rd 2	right	194		24	0
-walkclear, release: w55, procs 8	right	227		30	0
-walkgap, release: w55, procs 8, rd 2	right	232		33	0
-walkgap, release: w55, procs 4, rd 1	right	197		24	0
-walkclear, release: main, procs 4	wrong	199	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	22	0
-walkgap, release: main, procs 4, rd 2	wrong	195	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	23	0
-walkclear, release: main, procs 8	wrong	230	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	31	0
-walkgap, release: main, procs 8, rd 2	wrong	239	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	32	0
-walkgap, release: main, procs 4, rd 1	wrong	194	walkgap rounds 200 walk true rd 1 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	23	0
-walkclear, release: w55, procs 4	right	194		23	0
-walkgap, release: w55, procs 4, rd 2	right	196		24	0
-walkclear, release: w55, procs 8	right	229		31	0
-walkgap, release: w55, procs 8, rd 2	right	237		31	0
-walkgap, release: w55, procs 4, rd 1	right	194		23	0
-walkclear, debug runtime: main, procs 4	wrong	4477	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	23	0
-walkgap, debug runtime: main, procs 4, rd 2	wrong	4444	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	22	0
-walkclear, debug runtime: w55, procs 4	right	4330		21	0
-walkgap, debug runtime: w55, procs 4, rd 2	right	4526		22	0
-walkclear, debug runtime: main, procs 4	wrong	4444	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 199 stale 0 lgc-missed 1 moved 0 	23	0
-walkgap, debug runtime: main, procs 4, rd 2	wrong	4519	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 199 stale 0 lgc-missed 0 entan	22	0
-walkclear, debug runtime: w55, procs 4	right	4403		23	0
-walkgap, debug runtime: w55, procs 4, rd 2	right	4587		22	0
-control (no walk): walkclear, main, procs 4	right	198		23	0
-control (no walk): walkgap, main, procs 4	right	200		23	0
-control (no walk): walkclear, w55, procs 4	right	198		24	0
-control (no walk): walkgap, w55, procs 4	right	201		23	0
+walkclear, release: main, procs 4	wrong	211	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	24	0
+walkgap, release: main, procs 4, rd 2	wrong	213	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	23	0
+walkclear, release: main, procs 8	wrong	256	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	31	0
+walkgap, release: main, procs 8, rd 2	wrong	239	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	31	0
+walkgap, release: main, procs 4, rd 1	wrong	204	walkgap rounds 200 walk true rd 1 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	22	0
+walkclear, release: w55, procs 4	right	202		23	0
+walkgap, release: w55, procs 4, rd 2	right	208		23	0
+walkclear, release: w55, procs 8	right	261		30	0
+walkgap, release: w55, procs 8, rd 2	right	272		30	0
+walkgap, release: w55, procs 4, rd 1	right	215		22	0
+walkclear, release: main, procs 4	wrong	213	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	22	0
+walkgap, release: main, procs 4, rd 2	wrong	207	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	23	0
+walkclear, release: main, procs 8	wrong	249	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	32	0
+walkgap, release: main, procs 8, rd 2	wrong	293	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	31	0
+walkgap, release: main, procs 4, rd 1	wrong	224	walkgap rounds 200 walk true rd 1 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	22	0
+walkclear, release: w55, procs 4	right	217		22	0
+walkgap, release: w55, procs 4, rd 2	right	231		22	0
+walkclear, release: w55, procs 8	right	317		31	0
+walkgap, release: w55, procs 8, rd 2	right	267		29	0
+walkgap, release: w55, procs 4, rd 1	right	218		23	0
+walkclear, release: main, procs 4	wrong	220	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	23	0
+walkgap, release: main, procs 4, rd 2	wrong	222	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	22	0
+walkclear, release: main, procs 8	wrong	288	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	29	0
+walkgap, release: main, procs 8, rd 2	crashed	421	SIGSEGV in Chunk_17 < Parallel_run < MLton_threadFunc < libc.so.6+0x857bc	26	139
+walkgap, release: main, procs 4, rd 1	wrong	221	walkgap rounds 200 walk true rd 1 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	22	0
+walkclear, release: w55, procs 4	right	213		22	0
+walkgap, release: w55, procs 4, rd 2	right	212		22	0
+walkclear, release: w55, procs 8	right	274		31	0
+walkgap, release: w55, procs 8, rd 2	right	280		32	0
+walkgap, release: w55, procs 4, rd 1	right	211		21	0
+walkclear, debug runtime: main, procs 4	wrong	4431	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	22	0
+walkgap, debug runtime: main, procs 4, rd 2	wrong	4469	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 199 stale 0 lgc-missed 0 entan	23	0
+walkclear, debug runtime: w55, procs 4	right	4382		22	0
+walkgap, debug runtime: w55, procs 4, rd 2	right	4642		22	0
+walkclear, debug runtime: main, procs 4	wrong	4463	walkclear rounds 200 walk true ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 moved 0 	22	0
+walkgap, debug runtime: main, procs 4, rd 2	wrong	4546	walkgap rounds 200 walk true rd 2 ok 200 aborted 0 unchecked 200 lost 200 stale 0 lgc-missed 0 entan	21	0
+walkclear, debug runtime: w55, procs 4	right	4454		21	0
+walkgap, debug runtime: w55, procs 4, rd 2	right	4519		22	0
+control (no walk): walkclear, main, procs 4	right	212		22	0
+control (no walk): walkgap, main, procs 4	right	208		23	0
+control (no walk): walkclear, w55, procs 4	right	202		23	0
+control (no walk): walkgap, w55, procs 4	right	207		23	0

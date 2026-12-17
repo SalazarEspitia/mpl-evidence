@@ -1,190 +1,190 @@
-msvspots: base, procs 2	right	8312		60	0
-msvspots: weak, procs 2	right	7934		56	0
-msvspots: base, procs 2	right	7982		63	0
-msvspots: weak, procs 2	right	8062		57	0
-msvspots: base, procs 2	crashed	4674	SIGSEGV in Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	52	139
-msvspots: weak, procs 2	right	7814		57	0
-msvspots: base, procs 2	right	8063		64	0
-msvspots: weak, procs 2	right	8013		57	0
-msvspots: base, procs 2	crashed	4318	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	54	139
-msvspots: weak, procs 2	right	7733		62	0
-msvspots: base, procs 2	right	8411		57	0
-msvspots: weak, procs 2	right	7800		61	0
-msvspots: base, procs 2	right	7845		62	0
-msvspots: weak, procs 2	right	8049		54	0
-msvspots: base, procs 2	crashed	4697	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	52	139
-msvspots: weak, procs 2	right	7869		57	0
-msvspots: base, procs 2	crashed	4632	SIGSEGV in Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	53	139
-msvspots: weak, procs 2	right	7733		54	0
-msvspots: base, procs 2	crashed	4393	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	52	139
-msvspots: weak, procs 2	right	7801		57	0
-msvspots: base, procs 4	crashed	4398	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	104	139
-msvspots: weak, procs 4	right	3560		102	0
-msvspots: base, procs 4	crashed	4455	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	109	139
-msvspots: weak, procs 4	right	3613		108	0
-msvspots: base, procs 4	right	3651		102	0
-msvspots: weak, procs 4	right	3471		103	0
-msvspots: base, procs 4	right	3565		111	0
-msvspots: weak, procs 4	right	3580		104	0
-msvspots: base, procs 4	crashed	2494	SIGSEGV	93	139
-msvspots: weak, procs 4	right	3625		104	0
-msvspots: base, procs 4	crashed	2602	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	94	139
-msvspots: weak, procs 4	right	3557		98	0
-msvspots: base, procs 4	right	3543		101	0
-msvspots: weak, procs 4	right	3617		102	0
-msvspots: base, procs 4	crashed	2592	SIGSEGV in clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10	96	139
-msvspots: weak, procs 4	right	3583		102	0
-msvspots: base, procs 4	crashed	2675	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	94	139
-msvspots: weak, procs 4	right	3522		114	0
-msvspots: base, procs 4	right	3592		103	0
-msvspots: weak, procs 4	right	3528		107	0
-msvspots: base, procs 4, frequent collections	crashed	4605	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	64	139
-msvspots: weak, procs 4, frequent collections	right	7885		71	0
-msvspots: base, procs 4, frequent collections	crashed	4539	SIGSEGV	59	139
-msvspots: weak, procs 4, frequent collections	right	7873		64	0
-msvspots: base, procs 4, frequent collections	right	8077		66	0
-msvspots: weak, procs 4, frequent collections	right	7830		65	0
-msvspots: base, procs 4, frequent collections	crashed	4590	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	60	139
-msvspots: weak, procs 4, frequent collections	right	7845		68	0
-msvspots: base, procs 4, frequent collections	crashed	4661	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	63	139
-msvspots: weak, procs 4, frequent collections	right	7848		73	0
-msvspots: base, procs 4, frequent collections	right	7965		66	0
-msvspots: weak, procs 4, frequent collections	right	7800		67	0
-msvspots: base, procs 4, frequent collections	crashed	4594	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	60	139
-msvspots: weak, procs 4, frequent collections	right	7898		68	0
-msvspots: base, procs 4, frequent collections	crashed	4690	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	62	139
-msvspots: weak, procs 4, frequent collections	right	7811		64	0
-msvspots: base, procs 4, frequent collections	crashed	8512	SIGSEGV in clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10	66	139
-msvspots: weak, procs 4, frequent collections	right	7835		69	0
-msvspots: base, procs 4, frequent collections	crashed	4520	SIGSEGV in clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10	58	139
-msvspots: weak, procs 4, frequent collections	right	7781		70	0
-parallel clear: base, plain, procs 1, early collections	right	4693		6	0
-parallel clear: weak, plain, procs 1, early collections	right	4977		5	0
-parallel clear: base, plain, procs 1, early collections	right	4677		5	0
-parallel clear: weak, plain, procs 1, early collections	right	4946		5	0
-parallel clear: base, plain, procs 1, early collections	right	4680		5	0
-parallel clear: weak, plain, procs 1, early collections	right	4994		5	0
-parallel clear: base, plain, procs 1, early collections	right	4687		5	0
-parallel clear: weak, plain, procs 1, early collections	right	4986		5	0
-parallel clear: base, plain, procs 1, early collections	right	4688		5	0
-parallel clear: weak, plain, procs 1, early collections	right	4981		5	0
-parallel clear: base, plain, procs 2	right	3933		8	0
-parallel clear: weak, plain, procs 2	right	4294		8	0
-parallel clear: base, plain, procs 2	crashed	652	SIGSEGV in Chunk_2 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	8	139
-parallel clear: weak, plain, procs 2	right	4296		8	0
-parallel clear: base, plain, procs 2	right	3950		8	0
-parallel clear: weak, plain, procs 2	right	4287		8	0
-parallel clear: base, plain, procs 2	crashed	658	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
-parallel clear: weak, plain, procs 2	right	4279		8	0
-parallel clear: base, plain, procs 2	right	3918		8	0
-parallel clear: weak, plain, procs 2	right	4283		8	0
-parallel clear: base, plain, procs 4	right	3863		13	0
-parallel clear: weak, plain, procs 4	right	4294		12	0
-parallel clear: base, plain, procs 4	right	3879		13	0
+msvspots: base, procs 2	crashed	4309	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc	53	139
+msvspots: weak, procs 2	right	7548		57	0
+msvspots: base, procs 2	crashed	8771	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	63	139
+msvspots: weak, procs 2	right	7762		56	0
+msvspots: base, procs 2	right	7544		58	0
+msvspots: weak, procs 2	right	7403		58	0
+msvspots: base, procs 2	right	7855		58	0
+msvspots: weak, procs 2	right	7505		57	0
+msvspots: base, procs 2	crashed	4326	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	54	139
+msvspots: weak, procs 2	right	7519		55	0
+msvspots: base, procs 2	right	8012		56	0
+msvspots: weak, procs 2	right	7994		59	0
+msvspots: base, procs 2	crashed	4416	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	54	139
+msvspots: weak, procs 2	right	7941		56	0
+msvspots: base, procs 2	right	7865		58	0
+msvspots: weak, procs 2	right	7757		54	0
+msvspots: base, procs 2	crashed	4243	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	59	139
+msvspots: weak, procs 2	right	7711		58	0
+msvspots: base, procs 2	crashed	8354	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	54	139
+msvspots: weak, procs 2	right	7521		56	0
+msvspots: base, procs 4	crashed	4374	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	108	139
+msvspots: weak, procs 4	right	3464		99	0
+msvspots: base, procs 4	crashed	2464	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	94	139
+msvspots: weak, procs 4	right	3434		101	0
+msvspots: base, procs 4	right	3420		97	0
+msvspots: weak, procs 4	right	3496		102	0
+msvspots: base, procs 4	crashed	4369	SIGSEGV in Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	106	139
+msvspots: weak, procs 4	right	3485		101	0
+msvspots: base, procs 4	right	3570		101	0
+msvspots: weak, procs 4	right	3538		110	0
+msvspots: base, procs 4	right	3550		101	0
+msvspots: weak, procs 4	right	3646		102	0
+msvspots: base, procs 4	right	3694		103	0
+msvspots: weak, procs 4	right	3623		101	0
+msvspots: base, procs 4	crashed	2581	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	92	139
+msvspots: weak, procs 4	right	3553		104	0
+msvspots: base, procs 4	right	3562		101	0
+msvspots: weak, procs 4	right	3516		106	0
+msvspots: base, procs 4	crashed	2546	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	93	139
+msvspots: weak, procs 4	right	3585		102	0
+msvspots: base, procs 4, frequent collections	crashed	4542	SIGSEGV	59	139
+msvspots: weak, procs 4, frequent collections	right	7862		68	0
+msvspots: base, procs 4, frequent collections	right	8158		65	0
+msvspots: weak, procs 4, frequent collections	right	7973		68	0
+msvspots: base, procs 4, frequent collections	right	8043		70	0
+msvspots: weak, procs 4, frequent collections	right	7804		63	0
+msvspots: base, procs 4, frequent collections	crashed	4497	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	63	139
+msvspots: weak, procs 4, frequent collections	right	7891		67	0
+msvspots: base, procs 4, frequent collections	right	8170		64	0
+msvspots: weak, procs 4, frequent collections	right	7937		66	0
+msvspots: base, procs 4, frequent collections	crashed	4541	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	58	139
+msvspots: weak, procs 4, frequent collections	right	7909		73	0
+msvspots: base, procs 4, frequent collections	crashed	4535	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	63	139
+msvspots: weak, procs 4, frequent collections	right	7820		70	0
+msvspots: base, procs 4, frequent collections	crashed	4528	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	62	139
+msvspots: weak, procs 4, frequent collections	right	7832		69	0
+msvspots: base, procs 4, frequent collections	crashed	4497	SIGSEGV	61	139
+msvspots: weak, procs 4, frequent collections	right	7819		67	0
+msvspots: base, procs 4, frequent collections	right	8070		70	0
+msvspots: weak, procs 4, frequent collections	right	7783		65	0
+parallel clear: base, plain, procs 1, early collections	right	4677		6	0
+parallel clear: weak, plain, procs 1, early collections	right	4975		5	0
+parallel clear: base, plain, procs 1, early collections	right	4670		5	0
+parallel clear: weak, plain, procs 1, early collections	right	4936		5	0
+parallel clear: base, plain, procs 1, early collections	right	4685		5	0
+parallel clear: weak, plain, procs 1, early collections	right	4949		5	0
+parallel clear: base, plain, procs 1, early collections	right	4682		5	0
+parallel clear: weak, plain, procs 1, early collections	right	4982		5	0
+parallel clear: base, plain, procs 1, early collections	right	4692		5	0
+parallel clear: weak, plain, procs 1, early collections	right	4942		5	0
+parallel clear: base, plain, procs 2	crashed	651	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
+parallel clear: weak, plain, procs 2	right	4312		8	0
+parallel clear: base, plain, procs 2	crashed	1170	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+parallel clear: weak, plain, procs 2	right	4311		8	0
+parallel clear: base, plain, procs 2	right	3937		8	0
+parallel clear: weak, plain, procs 2	right	4285		8	0
+parallel clear: base, plain, procs 2	right	3889		8	0
+parallel clear: weak, plain, procs 2	right	4258		9	0
+parallel clear: base, plain, procs 2	crashed	644	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
+parallel clear: weak, plain, procs 2	right	4291		8	0
+parallel clear: base, plain, procs 4	right	3896		13	0
 parallel clear: weak, plain, procs 4	right	4291		12	0
-parallel clear: base, plain, procs 4	crashed	870	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	13	139
-parallel clear: weak, plain, procs 4	right	4284		12	0
-parallel clear: base, plain, procs 4	right	3863		13	0
-parallel clear: weak, plain, procs 4	right	4281		12	0
-parallel clear: base, plain, procs 4	right	3870		13	0
-parallel clear: weak, plain, procs 4	right	4266		12	0
-parallel clear: base, half, procs 1, early collections	right	4738		6	0
-parallel clear: weak, half, procs 1, early collections	right	5056		6	0
-parallel clear: base, half, procs 1, early collections	right	4722		6	0
-parallel clear: weak, half, procs 1, early collections	right	5011		6	0
-parallel clear: base, half, procs 1, early collections	right	4731		6	0
-parallel clear: weak, half, procs 1, early collections	right	5017		6	0
-parallel clear: base, half, procs 1, early collections	right	4710		6	0
-parallel clear: weak, half, procs 1, early collections	right	5019		6	0
+parallel clear: base, plain, procs 4	crashed	872	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	13	139
+parallel clear: weak, plain, procs 4	right	4303		12	0
+parallel clear: base, plain, procs 4	crashed	599	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	13	139
+parallel clear: weak, plain, procs 4	right	4321		12	0
+parallel clear: base, plain, procs 4	right	3902		13	0
+parallel clear: weak, plain, procs 4	right	4313		12	0
+parallel clear: base, plain, procs 4	crashed	872	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
+parallel clear: weak, plain, procs 4	right	4306		12	0
+parallel clear: base, half, procs 1, early collections	right	4719		6	0
+parallel clear: weak, half, procs 1, early collections	right	5021		6	0
+parallel clear: base, half, procs 1, early collections	right	4726		6	0
+parallel clear: weak, half, procs 1, early collections	right	5060		6	0
+parallel clear: base, half, procs 1, early collections	right	4714		6	0
+parallel clear: weak, half, procs 1, early collections	right	5063		6	0
 parallel clear: base, half, procs 1, early collections	right	4711		6	0
-parallel clear: weak, half, procs 1, early collections	right	5041		6	0
-parallel clear: base, half, procs 2	crashed	471	SIGSEGV in Chunk_2 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	8	139
-parallel clear: weak, half, procs 2	right	4431		7	0
-parallel clear: base, half, procs 2	right	3993		8	0
-parallel clear: weak, half, procs 2	right	4399		7	0
-parallel clear: base, half, procs 2	crashed	470	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	7	139
-parallel clear: weak, half, procs 2	right	4402		8	0
-parallel clear: base, half, procs 2	right	3987		8	0
-parallel clear: weak, half, procs 2	right	4394		7	0
-parallel clear: base, half, procs 2	right	4005		8	0
-parallel clear: weak, half, procs 2	right	4430		8	0
-parallel clear: base, tree, procs 4	right	759		260	0
-parallel clear: weak, tree, procs 4	right	878		284	0
-parallel clear: base, tree, procs 4	right	761		327	0
-parallel clear: weak, tree, procs 4	right	867		314	0
-parallel clear: base, tree, procs 4	right	748		297	0
-parallel clear: weak, tree, procs 4	right	853		263	0
-parallel clear: base, tree, procs 4	right	764		303	0
-parallel clear: weak, tree, procs 4	right	843		311	0
-parallel clear: base, tree, procs 4	right	763		300	0
-parallel clear: weak, tree, procs 4	right	869		264	0
-parallel clear: base, big, procs 2	right	4755		1600	0
-parallel clear: weak, big, procs 2	right	4762		1646	0
-parallel clear: base, big, procs 2	right	4736		1605	0
-parallel clear: weak, big, procs 2	right	4755		1634	0
-parallel clear: base, big, procs 2	right	4720		1574	0
-parallel clear: weak, big, procs 2	right	4752		1581	0
-parallel clear: base, big, procs 2	right	4742		1603	0
-parallel clear: weak, big, procs 2	right	4777		1646	0
-parallel clear: base, big, procs 2	right	4713		1593	0
-parallel clear: weak, big, procs 2	right	4744		1634	0
-heap placement: default	crashed	4442	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	111	139
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3638		101	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	4561	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	100	139
-heap placement: default	crashed	2506	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	95	139
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3591		104	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2578	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	93	139
-heap placement: default	crashed	4509	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	103	139
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3586		104	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2606	SIGSEGV	93	139
-heap placement: default	right	3695		106	0
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3636		110	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2644	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	105	139
-heap placement: default	crashed	4503	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	100	139
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3571		103	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	4554	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	102	139
-heap placement: default	right	3574		104	0
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3630		102	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2683	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	94	139
-heap placement: default	right	3717		104	0
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3573		103	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	4427	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	100	139
-heap placement: default	right	3656		102	0
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3624		103	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2630	SIGSEGV in Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	93	139
-heap placement: default	crashed	2546	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	92	139
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3619		102	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	4385	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	97	139
-heap placement: default	crashed	2576	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	97	139
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3659		102	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2608	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	96	139
-heap placement: default	right	3549		104	0
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3618		104	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2619	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	92	139
-heap placement: default	crashed	2582	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	92	139
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3569		113	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2648	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	92	139
-heap placement: default	right	3581		103	0
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3579		100	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2575	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	93	139
-heap placement: default	right	3642		109	0
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3573		102	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2609	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	95	139
-heap placement: default	right	3562		102	0
-heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3543		102	0
-heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	4386	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	103	139
-wcspace: main, deep, procs 4	crashed	9712	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	846	139
-wcspace: base, deep, procs 4	right	10167		1368	0
-wcspace: weak, deep, procs 4	right	10359		1243	0
-wcspace: weak, deep, procs 4	right	10865		925	0
-wcspace: base, deep, procs 4	right	10261		1499	0
-wcspace: main, deep, procs 4	crashed	10881	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	829	139
-wcspace: main, deep, procs 4	crashed	11655	SIGSEGV in CC < collecting < pinned < pinned	844	139
-wcspace: base, deep, procs 4	right	10590		1288	0
-wcspace: weak, deep, procs 4	right	10348		1059	0
-wcspace: weak, deep, procs 4	right	10390		932	0
-wcspace: base, deep, procs 4	right	10301		2580	0
-wcspace: main, deep, procs 4	right	10665		1342	0
-wcspace: main, deep, procs 4	right	10334		984	0
-wcspace: base, deep, procs 4	right	10288		1470	0
-wcspace: weak, deep, procs 4	right	10412		1620	0
+parallel clear: weak, half, procs 1, early collections	right	5037		6	0
+parallel clear: base, half, procs 1, early collections	right	4722		6	0
+parallel clear: weak, half, procs 1, early collections	right	5070		6	0
+parallel clear: base, half, procs 2	crashed	276	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
+parallel clear: weak, half, procs 2	right	4395		7	0
+parallel clear: base, half, procs 2	right	3998		8	0
+parallel clear: weak, half, procs 2	right	4397		7	0
+parallel clear: base, half, procs 2	right	4030		8	0
+parallel clear: weak, half, procs 2	right	4427		7	0
+parallel clear: base, half, procs 2	right	4010		8	0
+parallel clear: weak, half, procs 2	right	4425		7	0
+parallel clear: base, half, procs 2	crashed	473	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+parallel clear: weak, half, procs 2	right	4432		7	0
+parallel clear: base, tree, procs 4	right	749		262	0
+parallel clear: weak, tree, procs 4	right	875		261	0
+parallel clear: base, tree, procs 4	right	734		295	0
+parallel clear: weak, tree, procs 4	right	910		243	0
+parallel clear: base, tree, procs 4	right	795		289	0
+parallel clear: weak, tree, procs 4	right	875		299	0
+parallel clear: base, tree, procs 4	right	773		301	0
+parallel clear: weak, tree, procs 4	right	890		285	0
+parallel clear: base, tree, procs 4	right	736		292	0
+parallel clear: weak, tree, procs 4	right	873		274	0
+parallel clear: base, big, procs 2	right	4680		1593	0
+parallel clear: weak, big, procs 2	right	4745		1710	0
+parallel clear: base, big, procs 2	right	4721		1601	0
+parallel clear: weak, big, procs 2	right	4749		1714	0
+parallel clear: base, big, procs 2	right	4681		1595	0
+parallel clear: weak, big, procs 2	right	4753		1710	0
+parallel clear: base, big, procs 2	right	4675		1598	0
+parallel clear: weak, big, procs 2	right	4761		1709	0
+parallel clear: base, big, procs 2	right	4667		1594	0
+parallel clear: weak, big, procs 2	right	4764		1708	0
+heap placement: default	crashed	2385	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	93	139
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3403		102	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2456	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	96	139
+heap placement: default	crashed	2431	SIGSEGV	92	139
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3504		103	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2467	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	98	139
+heap placement: default	crashed	4136	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	98	139
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3440		100	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2454	SIGSEGV in Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	98	139
+heap placement: default	crashed	2441	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	95	139
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3407		101	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2540	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	93	139
+heap placement: default	right	3310		103	0
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3372		103	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2471	SIGSEGV in Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	94	139
+heap placement: default	right	3394		103	0
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3483		102	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	4058	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	96	139
+heap placement: default	right	3415		99	0
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3404		101	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2464	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	96	139
+heap placement: default	right	3465		102	0
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3441		106	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	4166	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	102	139
+heap placement: default	right	3411		96	0
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3386		101	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2480	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	94	139
+heap placement: default	crashed	4611	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	119	139
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3537		113	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2459	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	100	139
+heap placement: default	right	3431		97	0
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3403		100	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2488	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	93	139
+heap placement: default	right	3412		103	0
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3434		102	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	4162	SIGSEGV in clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10	103	139
+heap placement: default	crashed	2425	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	93	139
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3453		100	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2478	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	93	139
+heap placement: default	right	3487		105	0
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3384		104	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2405	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	91	139
+heap placement: default	crashed	2392	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	94	139
+heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	right	3504		100	0
+heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	crashed	2484	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0x8580c	93	139
+wcspace: main, deep, procs 4	crashed	7152	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	840	139
+wcspace: base, deep, procs 4	right	10201		1807	0
+wcspace: weak, deep, procs 4	right	9781		1596	0
+wcspace: weak, deep, procs 4	right	10306		731	0
+wcspace: base, deep, procs 4	crashed	3794	SIGSEGV in 3: < 3: < 3: < 3:	544	139
+wcspace: main, deep, procs 4	right	10567		746	0
+wcspace: main, deep, procs 4	crashed	10369	SIGSEGV in HM_foreachPublic < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	721	139
+wcspace: base, deep, procs 4	right	9872		1792	0
+wcspace: weak, deep, procs 4	right	10078		1262	0
+wcspace: weak, deep, procs 4	right	10136		1738	0
+wcspace: base, deep, procs 4	right	10115		851	0
+wcspace: main, deep, procs 4	right	10328		1295	0
+wcspace: main, deep, procs 4	crashed	3270	SIGSEGV in CC < collecting < pinned < segvbtHandler	488	139
+wcspace: base, deep, procs 4	right	10360		1736	0
+wcspace: weak, deep, procs 4	right	10463		1493	0

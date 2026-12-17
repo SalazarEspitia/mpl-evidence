@@ -1,82 +1,82 @@
-t3 plain, procs 1, early: main, procs 1	right	4766		6	0
-t3 plain, procs 1, early: route, procs 1	right	4745		5	0
-t3 plain, procs 1, early: route, procs 1	right	4786		5	0
-t3 plain, procs 1, early: main, procs 1	right	4748		5	0
-t3 plain, procs 1, early: main, procs 1	right	4734		6	0
-t3 plain, procs 1, early: route, procs 1	right	4731		5	0
-t3 plain, procs 1, early: route, procs 1	right	4764		5	0
-t3 plain, procs 1, early: main, procs 1	right	4771		5	0
-t3 plain, procs 1, early: main, procs 1	right	4768		5	0
+t3 plain, procs 1, early: main, procs 1	right	4775		5	0
 t3 plain, procs 1, early: route, procs 1	right	4749		5	0
-t3 plain, procs 2: main, procs 2	right	3932		9	0
-t3 plain, procs 2: route, procs 2	right	3939		9	0
-t3 plain, procs 2: route, procs 2	right	3938		9	0
-t3 plain, procs 2: main, procs 2	right	3931		8	0
-t3 plain, procs 2: main, procs 2	crashed	526	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
-t3 plain, procs 2: route, procs 2	right	3937		9	0
-t3 plain, procs 2: route, procs 2	right	3948		9	0
-t3 plain, procs 2: main, procs 2	right	3962		8	0
-t3 plain, procs 2: main, procs 2	right	3956		8	0
-t3 plain, procs 2: route, procs 2	right	3948		9	0
-t3 plain, procs 4: main, procs 4	crashed	734	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
-t3 plain, procs 4: route, procs 4	right	3919		14	0
-t3 plain, procs 4: route, procs 4	right	3899		14	0
-t3 plain, procs 4: main, procs 4	right	3896		14	0
-t3 plain, procs 4: main, procs 4	crashed	723	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
-t3 plain, procs 4: route, procs 4	right	3901		13	0
-t3 plain, procs 4: route, procs 4	right	3929		15	0
-t3 plain, procs 4: main, procs 4	crashed	883	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
-t3 plain, procs 4: main, procs 4	right	3909		13	0
-t3 plain, procs 4: route, procs 4	right	3921		15	0
-t3 half, procs 1, early: main, procs 1	right	4808		6	0
-t3 half, procs 1, early: route, procs 1	right	4788		6	0
-t3 half, procs 1, early: route, procs 1	right	4798		6	0
-t3 half, procs 1, early: main, procs 1	right	4802		6	0
-t3 half, procs 1, early: main, procs 1	right	4851		6	0
-t3 half, procs 1, early: route, procs 1	right	4806		6	0
-t3 half, procs 1, early: route, procs 1	right	4843		6	0
-t3 half, procs 1, early: main, procs 1	right	4822		6	0
-t3 half, procs 1, early: main, procs 1	right	4834		6	0
-t3 half, procs 1, early: route, procs 1	right	4822		6	0
-t3 half, procs 2: main, procs 2	right	4021		8	0
-t3 half, procs 2: route, procs 2	right	4020		9	0
-t3 half, procs 2: route, procs 2	right	4040		9	0
-t3 half, procs 2: main, procs 2	crashed	149	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	7	139
-t3 half, procs 2: main, procs 2	crashed	161	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
-t3 half, procs 2: route, procs 2	right	4028		9	0
-t3 half, procs 2: route, procs 2	right	4032		9	0
-t3 half, procs 2: main, procs 2	right	4016		8	0
-t3 half, procs 2: main, procs 2	crashed	287	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
-t3 half, procs 2: route, procs 2	right	4036		9	0
-t3 tree, procs 4: main, procs 4	right	837		189	0
-t3 tree, procs 4: route, procs 4	right	849		205	0
-t3 tree, procs 4: route, procs 4	right	844		168	0
-t3 tree, procs 4: main, procs 4	right	842		196	0
-t3 tree, procs 4: main, procs 4	right	873		190	0
-t3 tree, procs 4: route, procs 4	right	829		186	0
-t3 tree, procs 4: route, procs 4	right	850		178	0
-t3 tree, procs 4: main, procs 4	right	835		180	0
-t3 tree, procs 4: main, procs 4	right	842		182	0
-t3 tree, procs 4: route, procs 4	right	868		196	0
-t3 big, procs 2: main, procs 2	right	4583		1008	0
-t3 big, procs 2: route, procs 2	right	4549		1019	0
-t3 big, procs 2: route, procs 2	right	4572		1014	0
-t3 big, procs 2: main, procs 2	right	4553		1020	0
-t3 big, procs 2: main, procs 2	right	4580		1014	0
-t3 big, procs 2: route, procs 2	right	4561		1023	0
-t3 big, procs 2: route, procs 2	right	4536		1022	0
-t3 big, procs 2: main, procs 2	right	4578		1009	0
-t3 big, procs 2: main, procs 2	right	4595		1009	0
-t3 big, procs 2: route, procs 2	right	4558		1022	0
-t3 debug plain, procs 1, early: main, procs 1	right	66289		6	0
-t3 debug plain, procs 1, early: route, procs 1	right	66454		6	0
-t3 debug plain, procs 1, early: main, procs 1	right	66274		7	0
-t3 debug plain, procs 1, early: route, procs 1	right	66704		7	0
-t3 debug half, procs 1, early: main, procs 1	crashed	87485	SIGABRT: Assertion 0 == chunk->numSuspects failed.	7	134
-t3 debug half, procs 1, early: route, procs 1	right	66164		7	0
-t3 debug half, procs 1, early: main, procs 1	crashed	49945	SIGABRT: Assertion 0 == chunk->numSuspects failed.	7	134
-t3 debug half, procs 1, early: route, procs 1	right	66524		7	0
-t3 debug half, procs 2: main, procs 2	crashed	29474	SIGABRT: Assertion 0 == chunk->numSuspects failed.	5	134
-t3 debug half, procs 2: route, procs 2	right	253447		99	0
-t3 debug half, procs 2: main, procs 2	crashed	28646	SIGABRT: Assertion 0 == chunk->numSuspects failed.	5	134
-t3 debug half, procs 2: route, procs 2	hung	900000	killed at 900 s	97	137
+t3 plain, procs 1, early: route, procs 1	right	4763		5	0
+t3 plain, procs 1, early: main, procs 1	right	4754		5	0
+t3 plain, procs 1, early: main, procs 1	right	4749		5	0
+t3 plain, procs 1, early: route, procs 1	right	4765		5	0
+t3 plain, procs 1, early: route, procs 1	right	4770		5	0
+t3 plain, procs 1, early: main, procs 1	right	4771		5	0
+t3 plain, procs 1, early: main, procs 1	right	4772		5	0
+t3 plain, procs 1, early: route, procs 1	right	4732		5	0
+t3 plain, procs 2: main, procs 2	right	3850		8	0
+t3 plain, procs 2: route, procs 2	right	3855		9	0
+t3 plain, procs 2: route, procs 2	right	3826		9	0
+t3 plain, procs 2: main, procs 2	crashed	533	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
+t3 plain, procs 2: main, procs 2	crashed	514	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+t3 plain, procs 2: route, procs 2	right	3821		8	0
+t3 plain, procs 2: route, procs 2	right	3839		9	0
+t3 plain, procs 2: main, procs 2	crashed	432	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+t3 plain, procs 2: main, procs 2	crashed	489	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+t3 plain, procs 2: route, procs 2	right	3858		9	0
+t3 plain, procs 4: main, procs 4	right	3823		13	0
+t3 plain, procs 4: route, procs 4	right	3796		14	0
+t3 plain, procs 4: route, procs 4	right	3804		14	0
+t3 plain, procs 4: main, procs 4	right	3801		13	0
+t3 plain, procs 4: main, procs 4	crashed	374	SIGSEGV in Chunk_2 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	13	139
+t3 plain, procs 4: route, procs 4	right	3800		14	0
+t3 plain, procs 4: route, procs 4	right	3813		14	0
+t3 plain, procs 4: main, procs 4	crashed	714	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	13	139
+t3 plain, procs 4: main, procs 4	crashed	237	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
+t3 plain, procs 4: route, procs 4	right	3789		14	0
+t3 half, procs 1, early: main, procs 1	right	4861		6	0
+t3 half, procs 1, early: route, procs 1	right	4865		6	0
+t3 half, procs 1, early: route, procs 1	right	4823		6	0
+t3 half, procs 1, early: main, procs 1	right	4859		6	0
+t3 half, procs 1, early: main, procs 1	right	4836		6	0
+t3 half, procs 1, early: route, procs 1	right	4853		6	0
+t3 half, procs 1, early: route, procs 1	right	4804		6	0
+t3 half, procs 1, early: main, procs 1	right	4815		6	0
+t3 half, procs 1, early: main, procs 1	right	4821		6	0
+t3 half, procs 1, early: route, procs 1	right	4823		6	0
+t3 half, procs 2: main, procs 2	right	3940		8	0
+t3 half, procs 2: route, procs 2	right	3907		9	0
+t3 half, procs 2: route, procs 2	right	3903		8	0
+t3 half, procs 2: main, procs 2	right	3925		8	0
+t3 half, procs 2: main, procs 2	crashed	275	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+t3 half, procs 2: route, procs 2	right	3912		9	0
+t3 half, procs 2: route, procs 2	right	3894		9	0
+t3 half, procs 2: main, procs 2	crashed	266	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+t3 half, procs 2: main, procs 2	crashed	462	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+t3 half, procs 2: route, procs 2	right	3900		9	0
+t3 tree, procs 4: main, procs 4	right	839		158	0
+t3 tree, procs 4: route, procs 4	right	839		174	0
+t3 tree, procs 4: route, procs 4	right	852		178	0
+t3 tree, procs 4: main, procs 4	right	878		184	0
+t3 tree, procs 4: main, procs 4	right	847		169	0
+t3 tree, procs 4: route, procs 4	right	836		186	0
+t3 tree, procs 4: route, procs 4	right	827		158	0
+t3 tree, procs 4: main, procs 4	right	844		182	0
+t3 tree, procs 4: main, procs 4	right	821		182	0
+t3 tree, procs 4: route, procs 4	right	845		185	0
+t3 big, procs 2: main, procs 2	right	4578		1022	0
+t3 big, procs 2: route, procs 2	right	4587		1016	0
+t3 big, procs 2: route, procs 2	right	4561		1026	0
+t3 big, procs 2: main, procs 2	right	4589		1010	0
+t3 big, procs 2: main, procs 2	right	4591		1018	0
+t3 big, procs 2: route, procs 2	right	4538		1024	0
+t3 big, procs 2: route, procs 2	right	4563		1019	0
+t3 big, procs 2: main, procs 2	right	4576		1012	0
+t3 big, procs 2: main, procs 2	right	4559		1018	0
+t3 big, procs 2: route, procs 2	right	4552		1020	0
+t3 debug plain, procs 1, early: main, procs 1	right	65828		7	0
+t3 debug plain, procs 1, early: route, procs 1	right	66604		6	0
+t3 debug plain, procs 1, early: main, procs 1	right	68078		7	0
+t3 debug plain, procs 1, early: route, procs 1	right	66581		7	0
+t3 debug half, procs 1, early: main, procs 1	crashed	69239	SIGABRT: Assertion 0 == chunk->numSuspects failed.	7	134
+t3 debug half, procs 1, early: route, procs 1	right	67759		7	0
+t3 debug half, procs 1, early: main, procs 1	right	67952		7	0
+t3 debug half, procs 1, early: route, procs 1	right	66886		7	0
+t3 debug half, procs 2: main, procs 2	crashed	22084	SIGABRT: Assertion 0 == chunk->numSuspects failed.	5	134
+t3 debug half, procs 2: route, procs 2	right	228528		110	0
+t3 debug half, procs 2: main, procs 2	crashed	92994	SIGABRT: Assertion 0 == chunk->numSuspects failed.	95	134
+t3 debug half, procs 2: route, procs 2	right	189463		114	0
