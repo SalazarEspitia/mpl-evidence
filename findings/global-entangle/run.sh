@@ -86,10 +86,12 @@ for i in $(seq 1 "$CAS_RUNS"); do
   done
 done
 for b in $CB; do
-  case $b in *pr5) e="no refused swap in round 1 (on x86-64 a later round may refuse one: the fast-path skip)" ;;
+  case $b in *pr5) e="no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)" ;;
     *) e="refused swaps in round 1 of most runs" ;; esac
   ev_row "cas: $b, procs 4" "$e"
-  ev_row_text "cas rounds refused, $b" "$(refrounds "cas: $b, procs 4")" "$(case $b in *pr5) echo "no r1" ;; *) echo "r1 in most runs" ;; esac)"
+  # (not $(case ...) inline: macOS's bash 3.2 ends the $( ) at the pattern's ")")
+  case $b in *pr5) rexp="no r1" ;; *) rexp="r1 in most runs" ;; esac
+  ev_row_text "cas rounds refused, $b" "$(refrounds "cas: $b, procs 4")" "$rexp"
 done
 ev_note "cas: \`lostcas-stress $CAS_ROUNDS 200000 10\` with \`@mpl procs 4\`, $CAS_RUNS runs per build, builds alternating, killed at 300 s; a run is right when no swap is refused in any round (the summary's \` 0 with a refused swap\`), and the rounds row lists the rounds that refused swaps over the runs (r1x3: round 1 in 3 runs). pr43 is main + fork PR 43 660467b59; pr57 is fork PR 57's head 4253ecfdc (on 1928961be); +pr5 adds fork PR 5's head 2ce571770."
 fi

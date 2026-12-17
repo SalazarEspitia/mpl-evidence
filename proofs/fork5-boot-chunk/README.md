@@ -8,6 +8,10 @@ Fork PR 5 ([SalazarEspitia/mpl PR 5](https://github.com/SalazarEspitia/mpl/pull/
 depth 1 or deeper (Fix 1, in `switch-thread.c`), and keeps a local collection from resuming a thread at depth 1
 or deeper in the root heap's chunk (Fix 2, in `hierarchical-heap-collection.c`).
 
+**The PR has changed since.** After the upstream reviews of 2026-12-07 and 12-09, its head (2ce571770) calls
+`HH.forceLeftHeap` in the scheduler right after the boot's `setDepth`, and leaves `switch-thread.c` and
+`hierarchical-heap-collection.c` as on `main`. This model is of a0d46dd85 and wasn't redone for the head.
+
 This folder is a Rocq model of the threads, chunks and objects around the boot, of `main`'s steps, and of five
 additions a design may make to them; fork PR 5 is two of the five. It is a model of the design, not of the C code:
 the link to the code is the table in "The model against the code". Code lines are upstream MPLLang/mpl `main` at
