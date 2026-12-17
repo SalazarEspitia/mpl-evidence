@@ -12,8 +12,9 @@ table and writes it to `out/results.md`.
 **Claim.** A task that keeps objects it read through a ref in the root heap (depth 0) can have them freed under it
 by the owner's local collection: a segfault, or in the debug runtime a check of a freed chunk. On upstream `main`
 the program's first top-level objects are in the root heap, because the boot thread keeps allocating in its depth-0
-chunk after it moves to depth 1. Fork PR 5 moves the thread off that chunk when it first resumes, and every run here
-is right with it.
+chunk after it moves to depth 1. Fork PR 5 gives the thread a fresh depth-1 chunk right after the boot's `setDepth`
+(head 2ce571770; its earlier head a0d46dd85 did it when the thread first resumed), and every run here is right with
+it.
 
 **How it happens** (lines at 1928961be). A mutable object in the root heap is exempt from entanglement management:
 the read barrier returns at once for it (`assign.c:47`, `HM_HH_getDepth(objHH) == 0`), the compare-and-swap path
@@ -43,8 +44,10 @@ W's swap is then refused while the slot holds that object under its new address.
 temporary run classed every refused swap this way: the array not a suspect, the expected object forwarded and not
 pinned.) It runs `lostcas-stress 30 200000 10` at procs 4, 3 runs per
 build, on `main`, `main` + fork PR 43 and fork PR 57's head, each with and without fork PR 5. A row lists the rounds
-that refused a swap over its runs (`r1x3`: round 1 in 3 runs). Only round 1 is judged: on x86-64 a later round can
-refuse a swap with and without fork PR 5, which fits the read barrier's fast-path skip that fork PR 52 leaves open.
+that refused a swap over its runs (`r1x3`: round 1 in 3 runs). Only round 1 is judged: a later round can
+refuse a swap with and without fork PR 5. On x86-64 that fits the read barrier's fast-path skip that fork PR 52
+leaves open; one such round on macOS (round 12 of one run of `main` + fork PR 43 + fork PR 5, 2026-12-17) isn't
+explained yet.
 
 **Builds** (`common/refs.sh`): `main` is upstream `main` 1928961be (`up-1928`); `pr5` is the same with fork PR 5's
 head (`f5-1928`); `-dbg` is each with the debug runtime. For `cas`: `pr43` is `main` + fork PR 43's head 660467b59
