@@ -1,6 +1,6 @@
 ### Write barrier: an unpin depth deeper than the writing thread (upstream main)
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-14 19:00 UTC, 523 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-17 07:16 UTC, 496 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -9,7 +9,7 @@ Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-14 19
 | wb217b write, release | 0 right of 5; 5 hung | - | crashes or hangs (macOS arm64: 5 of 5 SIGSEGV) | yes |
 | lost work: forkleftgc, release (the left branch collects) | 0 right of 3; 3 hung | - | hangs (the join never comes) or crashes: macOS 13 of 13 (12 hung, 1 SIGSEGV), Linux 5 of 5 hung | yes |
 | lost work: forkrightgc, release (the right branch collects) | 3 right of 3 | 1.63 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
-| lost work: forkpure, release (no collection in the fork) | 3 right of 3 | 0.40 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
+| lost work: forkpure, release (no collection in the fork) | 3 right of 3 | 0.76 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
 
 Expectations (manifest.sh, finding): 6 of 6 rows match.
 

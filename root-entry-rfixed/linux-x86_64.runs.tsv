@@ -1,116 +1,116 @@
-rootentry, release: main, procs 4	right	24		22	0
-rootimm, release: main, procs 4	right	27		23	0
-rootentry, release: main, procs 4, 100 rounds	right	249		29	0
-rootimm, release: main, procs 4, 100 rounds	right	253		29	0
-rootentry, release: r56, procs 4	right	222		29	0
-rootentry, release: r56, procs 8	right	288		56	0
-rootentry, release: r56, procs 4, small Y	right	86		27	0
-rootimm, release: r56, procs 4	right	221		28	0
-rootentry, release: main, procs 4	right	28		27	0
-rootimm, release: main, procs 4	right	24		22	0
-rootentry, release: main, procs 4, 100 rounds	right	255		28	0
-rootimm, release: main, procs 4, 100 rounds	right	249		28	0
-rootentry, release: r56, procs 4	right	216		29	0
-rootentry, release: r56, procs 8	right	275		50	0
-rootentry, release: r56, procs 4, small Y	right	87		27	0
-rootimm, release: r56, procs 4	right	219		28	0
-rootentry, release: main, procs 4	right	26		22	0
-rootimm, release: main, procs 4	right	25		22	0
-rootentry, release: main, procs 4, 100 rounds	right	244		27	0
-rootimm, release: main, procs 4, 100 rounds	right	254		28	0
-rootentry, release: r56, procs 4	right	211		28	0
-rootentry, release: r56, procs 8	right	271		50	0
-rootentry, release: r56, procs 4, small Y	right	83		27	0
-rootimm, release: r56, procs 4	right	220		28	0
-rootentry, debug runtime: main, procs 4	crashed	41670	SIGABRT: Assertion 0 == chunk->numSuspects failed.	16	134
-rootentry, debug runtime: r56, procs 4	right	4386		29	0
-rootentry, debug runtime: r56, procs 8	right	5568		56	0
-rootimm, debug runtime: r56, procs 4	right	4563		30	0
-rootentry, debug runtime: main, procs 4	crashed	35252	SIGABRT: Assertion 0 == chunk->numSuspects failed.	16	134
-rootentry, debug runtime: r56, procs 4	right	4430		30	0
-rootentry, debug runtime: r56, procs 8	right	5498		52	0
-rootimm, debug runtime: r56, procs 4	right	4560		30	0
-control (no re-walk): rootentry, main, procs 4	right	118		29	0
-control (no re-walk): rootimm, main, procs 4	right	117		29	0
-control (no re-walk): rootentry, r56, procs 4	right	124		33	0
-control (no re-walk): rootimm, r56, procs 4	right	120		29	0
-stalesrc, debug runtime: main, procs 4	right	126		8	0
-stalesrc, debug runtime: r56, procs 4	right	127		9	0
-stalesrc, debug runtime: main, procs 4	right	126		10	0
-stalesrc, debug runtime: r56, procs 4	right	127		10	0
-stalesrc, debug runtime: main, procs 4	right	131		11	0
-stalesrc, debug runtime: r56, procs 4	right	126		10	0
-stalesrc, debug runtime: main, procs 4	right	127		10	0
-stalesrc, debug runtime: r56, procs 4	right	126		11	0
-stalesrc, debug runtime: main, procs 4	right	127		11	0
-stalesrc, debug runtime: r56, procs 4	crashed	35400	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	8	134
-stalesrc, debug runtime: main, procs 4	right	133		10	0
-stalesrc, debug runtime: r56, procs 4	right	128		9	0
-stalesrc, debug runtime: main, procs 4	right	130		11	0
-stalesrc, debug runtime: r56, procs 4	right	126		9	0
-stalesrc, debug runtime: main, procs 4	right	126		11	0
-stalesrc, debug runtime: r56, procs 4	right	126		9	0
-stalesrc, debug runtime: main, procs 4	right	127		9	0
-stalesrc, debug runtime: r56, procs 4	right	128		9	0
-stalesrc, debug runtime: main, procs 4	right	132		9	0
-stalesrc, debug runtime: r56, procs 4	right	130		9	0
+rootentry, release: main, procs 4	right	28		22	0
+rootimm, release: main, procs 4	right	35		27	0
+rootentry, release: main, procs 4, 100 rounds	right	307		34	0
+rootimm, release: main, procs 4, 100 rounds	right	306		28	0
+rootentry, release: r56, procs 4	right	257		32	0
+rootentry, release: r56, procs 8	right	333		50	0
+rootentry, release: r56, procs 4, small Y	right	101		27	0
+rootimm, release: r56, procs 4	right	267		28	0
+rootentry, release: main, procs 4	right	31		27	0
+rootimm, release: main, procs 4	right	30		23	0
+rootentry, release: main, procs 4, 100 rounds	right	305		34	0
+rootimm, release: main, procs 4, 100 rounds	right	307		27	0
+rootentry, release: r56, procs 4	right	259		28	0
+rootentry, release: r56, procs 8	right	340		56	0
+rootentry, release: r56, procs 4, small Y	right	105		27	0
+rootimm, release: r56, procs 4	right	266		29	0
+rootentry, release: main, procs 4	right	30		23	0
+rootimm, release: main, procs 4	right	29		21	0
+rootentry, release: main, procs 4, 100 rounds	right	296		29	0
+rootimm, release: main, procs 4, 100 rounds	right	303		28	0
+rootentry, release: r56, procs 4	right	261		28	0
+rootentry, release: r56, procs 8	right	328		51	0
+rootentry, release: r56, procs 4, small Y	right	100		27	0
+rootimm, release: r56, procs 4	right	259		28	0
+rootentry, debug runtime: main, procs 4	crashed	28995	SIGABRT: Assertion 0 == chunk->numSuspects failed.	16	134
+rootentry, debug runtime: r56, procs 4	right	5873		29	0
+rootentry, debug runtime: r56, procs 8	right	7029		52	0
+rootimm, debug runtime: r56, procs 4	right	6185		29	0
+rootentry, debug runtime: main, procs 4	crashed	24263	SIGABRT: Assertion 0 == chunk->numSuspects failed.	16	134
+rootentry, debug runtime: r56, procs 4	right	6461		30	0
+rootentry, debug runtime: r56, procs 8	right	7259		56	0
+rootimm, debug runtime: r56, procs 4	right	6245		30	0
+control (no re-walk): rootentry, main, procs 4	right	137		29	0
+control (no re-walk): rootimm, main, procs 4	right	141		29	0
+control (no re-walk): rootentry, r56, procs 4	right	143		28	0
+control (no re-walk): rootimm, r56, procs 4	right	144		28	0
 stalesrc, debug runtime: main, procs 4	right	128		9	0
-stalesrc, debug runtime: r56, procs 4	right	129		11	0
-stalesrc, debug runtime: main, procs 4	right	131		9	0
-stalesrc, debug runtime: r56, procs 4	right	128		9	0
+stalesrc, debug runtime: r56, procs 4	right	131		9	0
 stalesrc, debug runtime: main, procs 4	right	128		10	0
-stalesrc, debug runtime: r56, procs 4	right	133		10	0
-stalesrc, debug runtime: main, procs 4	right	128		10	0
-stalesrc, debug runtime: r56, procs 4	right	127		9	0
-stalesrc, debug runtime: main, procs 4	right	127		11	0
 stalesrc, debug runtime: r56, procs 4	right	127		10	0
+stalesrc, debug runtime: main, procs 4	right	129		9	0
+stalesrc, debug runtime: r56, procs 4	right	130		8	0
+stalesrc, debug runtime: main, procs 4	right	128		11	0
+stalesrc, debug runtime: r56, procs 4	right	128		9	0
+stalesrc, debug runtime: main, procs 4	right	128		9	0
+stalesrc, debug runtime: r56, procs 4	right	131		8	0
+stalesrc, debug runtime: main, procs 4	right	131		9	0
+stalesrc, debug runtime: r56, procs 4	right	128		10	0
+stalesrc, debug runtime: main, procs 4	right	131		10	0
+stalesrc, debug runtime: r56, procs 4	right	128		11	0
 stalesrc, debug runtime: main, procs 4	right	131		9	0
 stalesrc, debug runtime: r56, procs 4	right	131		9	0
-stalesrc, debug runtime: main, procs 4	right	134		9	0
-stalesrc, debug runtime: r56, procs 4	right	132		9	0
-stalesrc, debug runtime: main, procs 4	right	128		9	0
-stalesrc, debug runtime: r56, procs 4	right	132		10	0
-stalesrc, debug runtime: main, procs 4	right	128		9	0
-stalesrc, debug runtime: r56, procs 4	right	127		9	0
-stalesrc, debug runtime: main, procs 4	right	128		10	0
-stalesrc, debug runtime: r56, procs 4	right	131		11	0
-stalesrc, debug runtime: main, procs 4	right	132		11	0
-stalesrc, debug runtime: r56, procs 4	right	126		9	0
-stalesrc, debug runtime: main, procs 4	right	132		9	0
-stalesrc, debug runtime: r56, procs 4	crashed	35620	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	9	134
-stalesrc, debug runtime: main, procs 4	right	134		9	0
-stalesrc, debug runtime: r56, procs 4	right	130		9	0
 stalesrc, debug runtime: main, procs 4	right	131		10	0
 stalesrc, debug runtime: r56, procs 4	right	127		9	0
-stalesrc, debug runtime: main, procs 4	right	127		10	0
-stalesrc, debug runtime: r56, procs 4	right	126		11	0
-stalesrc, debug runtime: main, procs 4	right	127		10	0
-stalesrc, debug runtime: r56, procs 4	right	131		8	0
-stalesrc, debug runtime: main, procs 4	right	130		10	0
-stalesrc, debug runtime: r56, procs 4	right	129		10	0
-stalesrc, debug runtime: main, procs 4	right	128		11	0
-stalesrc, debug runtime: r56, procs 4	right	127		9	0
-stalesrc, debug runtime: main, procs 4	right	131		10	0
-stalesrc, debug runtime: r56, procs 4	right	130		10	0
-stalesrc, debug runtime: main, procs 4	right	131		9	0
-stalesrc, debug runtime: r56, procs 4	right	131		10	0
-stalesrc, debug runtime: main, procs 4	right	131		10	0
-stalesrc, debug runtime: r56, procs 4	right	128		10	0
-stalesrc, debug runtime: main, procs 4	right	128		10	0
-stalesrc, debug runtime: r56, procs 4	right	131		10	0
-stalesrc, debug runtime: main, procs 4	right	128		10	0
-stalesrc, debug runtime: r56, procs 4	right	129		10	0
-stalesrc, debug runtime: main, procs 4	right	131		11	0
-stalesrc, debug runtime: r56, procs 4	right	128		11	0
-stalesrc, debug runtime: main, procs 4	right	128		10	0
-stalesrc, debug runtime: r56, procs 4	right	131		11	0
-stalesrc, debug runtime: main, procs 4	right	130		10	0
-stalesrc, debug runtime: r56, procs 4	right	131		10	0
-stalesrc, debug runtime: main, procs 4	right	126		9	0
-stalesrc, debug runtime: r56, procs 4	right	131		10	0
-stalesrc, debug runtime: main, procs 4	right	131		9	0
-stalesrc, debug runtime: r56, procs 4	right	128		10	0
 stalesrc, debug runtime: main, procs 4	right	132		10	0
+stalesrc, debug runtime: r56, procs 4	right	130		10	0
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	132		10	0
+stalesrc, debug runtime: main, procs 4	right	128		11	0
+stalesrc, debug runtime: r56, procs 4	right	134		10	0
+stalesrc, debug runtime: main, procs 4	right	130		9	0
+stalesrc, debug runtime: r56, procs 4	right	127		10	0
+stalesrc, debug runtime: main, procs 4	right	136		11	0
+stalesrc, debug runtime: r56, procs 4	right	137		9	0
+stalesrc, debug runtime: main, procs 4	right	131		10	0
+stalesrc, debug runtime: r56, procs 4	right	129		10	0
+stalesrc, debug runtime: main, procs 4	right	130		9	0
+stalesrc, debug runtime: r56, procs 4	right	136		10	0
+stalesrc, debug runtime: main, procs 4	right	131		11	0
+stalesrc, debug runtime: r56, procs 4	crashed	28302	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	10	134
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	133		9	0
+stalesrc, debug runtime: main, procs 4	right	127		8	0
+stalesrc, debug runtime: r56, procs 4	right	128		10	0
+stalesrc, debug runtime: main, procs 4	right	129		8	0
 stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	127		9	0
+stalesrc, debug runtime: r56, procs 4	right	127		11	0
+stalesrc, debug runtime: main, procs 4	crashed	27137	SIGABRT: Assertion HM_HH_getDepth(HM_getLevelHead(chunk)) != 1 failed.	8	134
+stalesrc, debug runtime: r56, procs 4	right	136		9	0
+stalesrc, debug runtime: main, procs 4	right	130		9	0
+stalesrc, debug runtime: r56, procs 4	right	131		9	0
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		8	0
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	131		9	0
 stalesrc, debug runtime: main, procs 4	right	127		10	0
+stalesrc, debug runtime: r56, procs 4	right	132		10	0
+stalesrc, debug runtime: main, procs 4	right	131		8	0
 stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	130		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	128		10	0
+stalesrc, debug runtime: main, procs 4	right	130		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		10	0
+stalesrc, debug runtime: main, procs 4	right	130		10	0
+stalesrc, debug runtime: r56, procs 4	right	133		9	0
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	131		10	0
+stalesrc, debug runtime: main, procs 4	right	132		9	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	131		9	0
+stalesrc, debug runtime: r56, procs 4	right	130		8	0
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	128		9	0
+stalesrc, debug runtime: main, procs 4	right	133		9	0
+stalesrc, debug runtime: r56, procs 4	right	128		10	0
+stalesrc, debug runtime: main, procs 4	right	127		9	0
+stalesrc, debug runtime: r56, procs 4	right	131		9	0
+stalesrc, debug runtime: main, procs 4	right	127		9	0
+stalesrc, debug runtime: r56, procs 4	right	128		9	0
+stalesrc, debug runtime: main, procs 4	right	127		8	0
+stalesrc, debug runtime: r56, procs 4	right	131		9	0
+stalesrc, debug runtime: main, procs 4	right	134		9	0
+stalesrc, debug runtime: r56, procs 4	right	129		10	0
