@@ -1,24 +1,24 @@
 global-entangle	global: main	darwin-arm64	0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x3)	-	crashes (SIGSEGV) or loses cells in most runs	yes
-global-entangle	global: pr5	darwin-arm64	3 right of 3	1.95 s	all right	yes
-global-entangle	global: main-dbg	darwin-arm64	0 right of 3; 3 crashed (SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC), SIGABRT: Assertion failed: (chunk->levelHead != NULL) x2)	-	fails a debug check (a freed chunk's magic) or loses cells in most runs	yes
-global-entangle	global: pr5-dbg	darwin-arm64	3 right of 3	20.02 s	all right	yes
-global-entangle	local: main	darwin-arm64	3 right of 3	1.55 s	crashes (SIGSEGV) or loses cells in most runs	no (soft): bad>=1
-global-entangle	local: pr5	darwin-arm64	3 right of 3	1.89 s	all right	yes
-global-entangle	local: main-dbg	darwin-arm64	3 right of 3	22.29 s	fails a debug check (a freed chunk's magic) or loses cells in most runs	no (soft): bad>=1
-global-entangle	local: pr5-dbg	darwin-arm64	3 right of 3	21.93 s	all right	yes
-global-entangle	noread: main	darwin-arm64	3 right of 3	0.67 s	all right	yes
-global-entangle	noread: pr5	darwin-arm64	3 right of 3	0.61 s	all right	yes
-global-entangle	noread: main-dbg	darwin-arm64	3 right of 3	5.30 s	all right	yes
-global-entangle	noread: pr5-dbg	darwin-arm64	3 right of 3	4.72 s	all right	yes
+global-entangle	global: pr5	darwin-arm64	3 right of 3	1.98 s	all right	yes
+global-entangle	global: main-dbg	darwin-arm64	0 right of 3; 3 crashed (SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC) x3)	-	fails a debug check (a freed chunk's magic) or loses cells in most runs	yes
+global-entangle	global: pr5-dbg	darwin-arm64	3 right of 3	21.22 s	all right	yes
+global-entangle	local: main	darwin-arm64	3 right of 3	2.48 s	crashes (SIGSEGV) or loses cells in most runs	no (soft): bad>=1
+global-entangle	local: pr5	darwin-arm64	3 right of 3	2.07 s	all right	yes
+global-entangle	local: main-dbg	darwin-arm64	3 right of 3	21.31 s	fails a debug check (a freed chunk's magic) or loses cells in most runs	no (soft): bad>=1
+global-entangle	local: pr5-dbg	darwin-arm64	3 right of 3	20.24 s	all right	yes
+global-entangle	noread: main	darwin-arm64	3 right of 3	1.03 s	all right	yes
+global-entangle	noread: pr5	darwin-arm64	3 right of 3	0.80 s	all right	yes
+global-entangle	noread: main-dbg	darwin-arm64	3 right of 3	6.99 s	all right	yes
+global-entangle	noread: pr5-dbg	darwin-arm64	3 right of 3	5.78 s	all right	yes
 global-entangle	cas: main, procs 4	darwin-arm64	0 right of 3; 3 wrong	-	refused swaps in round 1 of most runs	-
-global-entangle	cas rounds refused, main	darwin-arm64	r1x3	-	 echo no	yes
-global-entangle	cas: pr5, procs 4	darwin-arm64	3 right of 3	1.78 s	no refused swap in round 1 (on x86-64 a later round may refuse one: the fast-path skip)	-
-global-entangle	cas rounds refused, pr5	darwin-arm64	none	-	 echo no	yes
+global-entangle	cas rounds refused, main	darwin-arm64	r1x3	-	r1 in most runs	yes
+global-entangle	cas: pr5, procs 4	darwin-arm64	3 right of 3	1.78 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
+global-entangle	cas rounds refused, pr5	darwin-arm64	none	-	no r1	yes
 global-entangle	cas: pr43, procs 4	darwin-arm64	0 right of 3; 3 wrong	-	refused swaps in round 1 of most runs	-
-global-entangle	cas rounds refused, pr43	darwin-arm64	r1x3	-	 echo no	yes
-global-entangle	cas: pr43+pr5, procs 4	darwin-arm64	2 right of 3; 1 wrong	1.94 s	no refused swap in round 1 (on x86-64 a later round may refuse one: the fast-path skip)	-
-global-entangle	cas rounds refused, pr43+pr5	darwin-arm64	r12x1	-	 echo no	yes
+global-entangle	cas rounds refused, pr43	darwin-arm64	r1x3	-	r1 in most runs	yes
+global-entangle	cas: pr43+pr5, procs 4	darwin-arm64	3 right of 3	1.90 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
+global-entangle	cas rounds refused, pr43+pr5	darwin-arm64	none	-	no r1	yes
 global-entangle	cas: pr57, procs 4	darwin-arm64	0 right of 3; 3 wrong	-	refused swaps in round 1 of most runs	-
-global-entangle	cas rounds refused, pr57	darwin-arm64	r1x3	-	 echo no	yes
-global-entangle	cas: pr57+pr5, procs 4	darwin-arm64	3 right of 3	3.00 s	no refused swap in round 1 (on x86-64 a later round may refuse one: the fast-path skip)	-
-global-entangle	cas rounds refused, pr57+pr5	darwin-arm64	none	-	 echo no	yes
+global-entangle	cas rounds refused, pr57	darwin-arm64	r1x3	-	r1 in most runs	yes
+global-entangle	cas: pr57+pr5, procs 4	darwin-arm64	3 right of 3	2.04 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
+global-entangle	cas rounds refused, pr57+pr5	darwin-arm64	none	-	no r1	yes

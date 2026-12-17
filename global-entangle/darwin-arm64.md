@@ -1,33 +1,33 @@
 ### The depth-0 hole through entanglement: upstream main 1928961be against fork PR 5
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-17 08:22 UTC, 353 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-17 16:00 UTC, 391 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | global: main | 0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x3) | - | crashes (SIGSEGV) or loses cells in most runs | yes |
-| global: pr5 | 3 right of 3 | 1.95 s | all right | yes |
-| global: main-dbg | 0 right of 3; 3 crashed (SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC), SIGABRT: Assertion failed: (chunk->levelHead != NULL) x2) | - | fails a debug check (a freed chunk's magic) or loses cells in most runs | yes |
-| global: pr5-dbg | 3 right of 3 | 20.02 s | all right | yes |
-| local: main | 3 right of 3 | 1.55 s | crashes (SIGSEGV) or loses cells in most runs | no (soft): bad>=1 |
-| local: pr5 | 3 right of 3 | 1.89 s | all right | yes |
-| local: main-dbg | 3 right of 3 | 22.29 s | fails a debug check (a freed chunk's magic) or loses cells in most runs | no (soft): bad>=1 |
-| local: pr5-dbg | 3 right of 3 | 21.93 s | all right | yes |
-| noread: main | 3 right of 3 | 0.67 s | all right | yes |
-| noread: pr5 | 3 right of 3 | 0.61 s | all right | yes |
-| noread: main-dbg | 3 right of 3 | 5.30 s | all right | yes |
-| noread: pr5-dbg | 3 right of 3 | 4.72 s | all right | yes |
+| global: pr5 | 3 right of 3 | 1.98 s | all right | yes |
+| global: main-dbg | 0 right of 3; 3 crashed (SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC) x3) | - | fails a debug check (a freed chunk's magic) or loses cells in most runs | yes |
+| global: pr5-dbg | 3 right of 3 | 21.22 s | all right | yes |
+| local: main | 3 right of 3 | 2.48 s | crashes (SIGSEGV) or loses cells in most runs | no (soft): bad>=1 |
+| local: pr5 | 3 right of 3 | 2.07 s | all right | yes |
+| local: main-dbg | 3 right of 3 | 21.31 s | fails a debug check (a freed chunk's magic) or loses cells in most runs | no (soft): bad>=1 |
+| local: pr5-dbg | 3 right of 3 | 20.24 s | all right | yes |
+| noread: main | 3 right of 3 | 1.03 s | all right | yes |
+| noread: pr5 | 3 right of 3 | 0.80 s | all right | yes |
+| noread: main-dbg | 3 right of 3 | 6.99 s | all right | yes |
+| noread: pr5-dbg | 3 right of 3 | 5.78 s | all right | yes |
 | cas: main, procs 4 | 0 right of 3; 3 wrong | - | refused swaps in round 1 of most runs | - |
-| cas rounds refused, main | r1x3 | - |  echo no | yes |
-| cas: pr5, procs 4 | 3 right of 3 | 1.78 s | no refused swap in round 1 (on x86-64 a later round may refuse one: the fast-path skip) | - |
-| cas rounds refused, pr5 | none | - |  echo no | yes |
+| cas rounds refused, main | r1x3 | - | r1 in most runs | yes |
+| cas: pr5, procs 4 | 3 right of 3 | 1.78 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
+| cas rounds refused, pr5 | none | - | no r1 | yes |
 | cas: pr43, procs 4 | 0 right of 3; 3 wrong | - | refused swaps in round 1 of most runs | - |
-| cas rounds refused, pr43 | r1x3 | - |  echo no | yes |
-| cas: pr43+pr5, procs 4 | 2 right of 3; 1 wrong | 1.94 s | no refused swap in round 1 (on x86-64 a later round may refuse one: the fast-path skip) | - |
-| cas rounds refused, pr43+pr5 | r12x1 | - |  echo no | yes |
+| cas rounds refused, pr43 | r1x3 | - | r1 in most runs | yes |
+| cas: pr43+pr5, procs 4 | 3 right of 3 | 1.90 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
+| cas rounds refused, pr43+pr5 | none | - | no r1 | yes |
 | cas: pr57, procs 4 | 0 right of 3; 3 wrong | - | refused swaps in round 1 of most runs | - |
-| cas rounds refused, pr57 | r1x3 | - |  echo no | yes |
-| cas: pr57+pr5, procs 4 | 3 right of 3 | 3.00 s | no refused swap in round 1 (on x86-64 a later round may refuse one: the fast-path skip) | - |
-| cas rounds refused, pr57+pr5 | none | - |  echo no | yes |
+| cas rounds refused, pr57 | r1x3 | - | r1 in most runs | yes |
+| cas: pr57+pr5, procs 4 | 3 right of 3 | 2.04 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
+| cas rounds refused, pr57+pr5 | none | - | no r1 | yes |
 
 Expectations (manifest.sh, finding): 16 of 18 rows match; 2 don't (0 on a hard expectation).
 
@@ -42,14 +42,14 @@ Builds:
 - `p43f5-1928`: `upstream main 1928961be + fork PR 43 + fix-boot-depth0-chunk 2ce571770 (fork PR 5)` (up:1928961be293dae5ab22f3c00dd9f38a3a93d07c + fork:660467b59bd2f468e959162186fc511b012771c9 + fork:2ce57177095ff78a09ea61d8bab865167aa08d3c), tree c2f9e8ecf, built by common/build.sh (reused)
 - `up-1928`: `upstream main 1928961be` (up:1928961be293dae5ab22f3c00dd9f38a3a93d07c), tree 8d4de033b, built by common/build.sh (reused)
 
-Peak memory per run (MB, from /usr/bin/time -l): largest 78; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -l): largest 76; each run's in runs.tsv.
 
 <details><summary>Crashes with a backtrace (3)</summary>
 
 ```
 global: main run 1: SIGSEGV, fault address 0x0, frames: forwardHHObjptr < foreachObjptrInObject < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
 global: main run 2: SIGSEGV, fault address 0x0, frames: forwardHHObjptr < foreachObjptrInObject < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
-global: main run 3: SIGSEGV, fault address 0x0, frames: forwardHHObjptr < foreachObjptrInObject < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
+global: main run 3: SIGSEGV, fault address 0x400, frames: forwardHHObjptr < foreachObjptrInObject < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances
 ```
 </details>
 
