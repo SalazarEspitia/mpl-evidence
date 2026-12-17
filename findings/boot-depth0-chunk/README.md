@@ -10,13 +10,16 @@ they aren't built yet, then prints the table and writes it to `out/results.md`.
 the current chunk of the depth-0 root heap until something moves it to a depth-1 chunk (that chunk filling up, a
 large array, the first promoted `par`). So a program's first top-level objects are allocated at depth 0. The root
 heap is never collected (issue 115), and a pointer stored into a depth-0 object pins its target, so every value
-ever stored into such a ref or array stays until exit. The fork PR moves a thread at depth 1 or deeper off a
-depth-0 chunk when it resumes, and the same program runs in a few megabytes.
+ever stored into such a ref or array stays until exit. The fork PR starts the original thread in a fresh depth-1
+chunk right after that `setDepth`, and the same program runs in a few megabytes.
 
-**The change** (four commits on upstream main 5677a3830, head a0d46dd85; runtime only, `switch-thread.c` and
-`hierarchical-heap-collection.c`): when a thread at depth 1 or more resumes on a depth-0 chunk, it gets a fresh
-chunk at its depth, and a local collection never resumes allocating in a depth-0 chunk at depth 1 or deeper. (An
-earlier version changed the scheduler instead; its commits are in the branch.)
+**The change** (eight commits on upstream main 5677a3830, head 2ce571770; its net change is two lines in
+`basis-library/schedulers/spork/Scheduler.sml`): right after `HH.setDepth (originalThread, 1)` at boot,
+`HH.forceLeftHeap` gives the original thread a fresh chunk at depth 1, as the upstream review suggested. Until
+2026-12-16 this folder ran the earlier head a0d46dd85 (runtime only, `switch-thread.c` and
+`hierarchical-heap-collection.c`: a thread at depth 1 or more that resumed on a depth-0 chunk got a fresh chunk at
+its depth, and a local collection never resumed allocating in a depth-0 chunk at depth 1 or deeper); the later
+commits took that back.
 
 **The programs** (the owner's `repro/cases/fork5/`, unchanged).
 
@@ -40,7 +43,8 @@ earlier version changed the scheduler instead; its commits are in the branch.)
 
 All compiled with `-default-type int64`.
 
-**Expected.**
+**Expected.** The rows below were measured on the earlier head a0d46dd85 and its rebases; the head's own come
+from this folder's CI runs since 2026-12-16 (the `results` branch).
 
 | Row | Linux x86-64 (16 cores, 32 threads), 2026-11-27 | macOS arm64, 2026-11-27 |
 |---|---|---|
@@ -90,8 +94,8 @@ procs-8 difference came from the block size, not the platform. These runs need 8
 main runs need about 2 GB; they are records, not CI rows (GAPS row 5 of the notes defers the high-core runs).
 
 **Records.** [`records/`](records/): the Linux run of `repro/linux-f5-268.sh` parts F and S (2026-11-27 10:53,
-main dc5ddf163 against dc5ddf163 + the PR as it was then, 28c4bef9b; the head a0d46dd85 is the same change rebased
-onto 5677a3830), and, as `history-*`, the earlier Linux runs of 2026-11-16 to 11-18 on the old pairing that needed
+main dc5ddf163 against dc5ddf163 + the PR as it was then, 28c4bef9b; a0d46dd85, the head until 2026-12-08, is the same
+change rebased onto 5677a3830), and, as `history-*`, the earlier Linux runs of 2026-11-16 to 11-18 on the old pairing that needed
 fork PRs 2 and 4 under it. The repeated 2000-round runs above are in the notes (`repro/out/linux-f5-268/`
 20261127-141139 and 20261127-184731, `tests/fork5-dc5d/`).
 

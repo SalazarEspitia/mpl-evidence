@@ -111,10 +111,15 @@ ev_def rf c9eee3a2267b794c742ea8b91f2a580edd458f3f \
   "fork:4a0c750189d6bf8301ec705dc246c98c8b9de76a" \
   "fix-refflatten-cas-unify (fork PR 37)"
 
-# --- boot-depth0-chunk/: fork PR 5's head, on upstream main 5677a3830
+# --- boot-depth0-chunk/: fork PR 5 on upstream main 5677a3830. f5 is its earlier head a0d46dd85 (the move in the
+#     runtime; map/combinations/main-seq-deep/probe/ still builds it); f5-2ce5 is its head 2ce571770 (the move in
+#     the scheduler, after the upstream reviews), which boot-depth0-chunk/ runs
 ev_def f5 a2b33dbd9b1f668e2c99fe74a29f41c794c2f928 \
   "fork:a0d46dd851aadc753be2c3f4f5156582930eec5c" \
-  "fix-boot-depth0-chunk (fork PR 5)"
+  "fix-boot-depth0-chunk a0d46dd85 (fork PR 5, earlier head)"
+ev_def f5-2ce5 7a8cbe0faebead70f86f7854663c17cd03f297ed \
+  "fork:2ce57177095ff78a09ea61d8bab865167aa08d3c" \
+  "fix-boot-depth0-chunk 2ce571770 (fork PR 5's head, on upstream main 5677a3830)"
 
 # --- global-entangle/ (the depth-0 hole: entanglement through a ref in the root heap): upstream main 1928961be, and
 #     the same with fork PR 5's head (fix-boot-depth0-chunk: the boot thread off its depth-0 chunk)
@@ -263,6 +268,11 @@ ev_def d4352 6418d58961158aa97d556be937dbe06c913e5e89 \
 ev_def dfold dd72517fa547c212719acbefdb434a8b77f0e5b4 \
   "fork:617a1228cfbda809b85cd33dbe40284683186b1c + fork:882eaddf80b0312d3584b76a777c78a27aea971f" \
   "fork PR 57 + probe-f1-delay (test only)"
+# cas-forwarded/ runs fork PR 57's head 4253ecfdc (f57-4253, above; on upstream main 1928961be, with fork PR 52's one
+# try in the window) since 2026-12-16; f57 and dfold above are its earlier head 617a1228c
+ev_def dfold-4253 c0ae41331854ebd332a022852bf4f438a5d2d6c4 \
+  "fork:4253ecfdc8c6c58492747448aa353a54992e9266 + fork:882eaddf80b0312d3584b76a777c78a27aea971f" \
+  "fork PR 57 4253ecfdc + probe-f1-delay (test only)"
 
 # --- levelhead-race/: path compression's stale store (fork PR 71's last commit), forced by the test-only probe
 #     probe-lh-race (fe9104409, on bb9f43dbe: fork PR 71 before that commit, a plain store); and fork PR 71's head

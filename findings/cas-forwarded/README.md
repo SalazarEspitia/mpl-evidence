@@ -6,9 +6,10 @@ and [issue 287](https://github.com/MPLLang/mpl/issues/287). **Fork PR (SalazarEs
 [PR 57](https://github.com/SalazarEspitia/mpl/pull/57) (branch `fix-cas-forwarded`: fork PR 43 and fork PR 52 merged,
 plus two commits).
 
-**Run:** `./ev run cas-forwarded` (or `./run.sh` here). It builds upstream `main` ad125186b, fork PR 57's head
-617a1228c, and two test-only builds with a delay probe (below), if they aren't built yet, then prints the table and
-writes it to `out/results.md`.
+**Run:** `./ev run cas-forwarded` (or `./run.sh` here). It builds upstream `main` 1928961be, fork PR 57's head
+4253ecfdc (on 1928961be, with fork PR 52's one try in the window), and two test-only builds with a delay probe
+(below), if they aren't built yet, then prints the table and writes it to `out/results.md`. Until 2026-12-16 the
+folder ran the earlier head 617a1228c against `main` ad125186b (the first rows of "Expected").
 
 **Claim.** `MLton.Parallel.compareAndSwap` on a field that holds a boxed value can report a swap as done (its result
 equals the expected value) when it wasn't, and the program loses the new value. PR 57's repair makes every such swap
@@ -31,10 +32,10 @@ merging): with `MPL_F1_DELAY=2000` it spins before each first-phase write-back.
 
 | build | what |
 |---|---|
-| `d4352` | fork PR 43 + fork PR 52, without the repair, + the delay probe |
-| `dfold` | fork PR 57 + the delay probe |
-| `f57` | fork PR 57 (no probe) |
-| `main` | upstream ad125186b |
+| `d4352` | fork PR 43 + fork PR 52, without the repair (d296d4558, on ad125186b, before PR 52's one try), + the delay probe |
+| `dfold` | fork PR 57's head + the delay probe (`dfold-4253` in `common/refs.sh`) |
+| `f57` | fork PR 57's head 4253ecfdc (no probe; `f57-4253`) |
+| `main` | upstream 1928961be (`up-1928`) |
 
 The folder also runs issue 287's program (`../src-acq/srcacq.mlb`, `arr 10 5000 700 1000 1 8 0 0`) on PR 57, since
 the repair sits inside PR 52's window; `f57nts` is the same build with `-cc-opt -fno-tree-sink`.
@@ -43,10 +44,13 @@ the repair sits inside PR 52's window; `f57nts` is the same build with `-cc-opt 
 
 | | without the repair | PR 57 |
 |---|---|---|
-| GitHub's Linux x86-64 and aarch64 runners (2026-12-04, two runs), with the delay | `d4352`: 85-93 of 100 rounds claimed-lost, every run | `dfold`: 0 of 100, release 6 of 6, debug 4 of 4 |
+| GitHub's Linux x86-64 and aarch64 runners (2026-12-04, two runs; the earlier head 617a1228c, `main` ad125186b), with the delay | `d4352`: 85-93 of 100 rounds claimed-lost, every run | `dfold`: 0 of 100, release 6 of 6, debug 4 of 4 |
 | the same, no delay | `main`: wrong in round 1 only (issue 285's lost store, which PR 43 fixes) | `f57`: right, 3 of 3 |
 | issue 287's program | | aarch64 16 of 16 right; x86-64 12 of 16, and 10 of 10 with `-fno-tree-sink` |
 | the owner's Mac (2026-12-04), with the delay | 97 of 100 rounds, each of 3 runs | 0 of 100, release 3 of 3, debug 3 of 3 |
+| the same Linux runners (2026-12-13, one run; the head 4253ecfdc, on the temporary branch `tmp-onetry`, where `main` was still ad125186b), with the delay | `d4352`: claimed-lost rounds in 3 of 3 runs on each | `dfold`: release 3 of 3, debug 2 of 2 right on each |
+| the same, no delay | `main`: wrong, 3 of 3 on each | `f57`: right, 3 of 3 on each |
+| issue 287's program, the head | | aarch64 10 of 10 right; x86-64 8 of 10 (2 wrong at procs 8), and 10 of 10 with `-fno-tree-sink` on each |
 
 The x86-64 wrong runs of issue 287's program are not this repair's: GCC's `-ftree-sink` moves the read barrier's
 inlined header test ahead of the read, so the barrier is skipped (see `../src-acq/` and `../header-atomics/`). That

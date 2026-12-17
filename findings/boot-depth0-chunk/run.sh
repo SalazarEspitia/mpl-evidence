@@ -25,7 +25,7 @@ LIMIT_MB=64   # the fix stays far below; main keeps every value (about 540 MB)
 
 ev_init boot-depth0-chunk "The boot thread's depth-0 chunk: upstream main against fork PR 5"
 MAIN=$(ev_mpl main) || exit 1
-FIX=$(ev_mpl f5) || exit 1
+FIX=$(ev_mpl f5-2ce5) || exit 1
 for b in main fix; do
   m=$MAIN; [ $b = fix ] && m=$FIX
   ev_compile "$m" "top-ref.$b" "$HERE/top-ref.mlb" -default-type int64 || exit 1
