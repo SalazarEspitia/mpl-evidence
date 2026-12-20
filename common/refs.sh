@@ -291,6 +291,12 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-ccsus, not for merging): upstream main 5a90702f0, and fork PR 82's branch
+#     fix-cc-chain-suspect 7a1d6f4f5 (the write barrier doesn't mark a suspect for a pointer into the newer heap of a
+#     CC chain), for tmp/ccsus-suite/
+ev_def up-5a90 47cb9843e29f1c9436599592f7808362fe9f51b5 "up:5a90702f0955f830d93dd115f72a15ade4172e1e" "upstream main 5a90702f0 (PR 311's merge)"
+ev_def ccs ad2c590931ff25313215aded90f3257d390b38df "fork:7a1d6f4f5530e59d0f99ec742547550beea7987e" "fix-cc-chain-suspect 7a1d6f4f5 (fork PR 82, temporary)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
