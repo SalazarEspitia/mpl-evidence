@@ -296,6 +296,10 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
 #     in to-space), for tmp/lgcts-*/
 ev_def up-5a90 47cb9843e29f1c9436599592f7808362fe9f51b5 "up:5a90702f0955f830d93dd115f72a15ade4172e1e" "upstream main 5a90702f0 (PR 311's merge)"
 ev_def lgcts 9f3a40cc73da9502c1210e2e2f36f7b659797c8f "fork:09671243ccaf9f05fd79f09d9f9827a4a89bb0d4" "fix-lgc-tospace-entry 09671243c (fork PR 83, temporary)"
+# combo3: upstream main 5a90702f0 with the open fixes of the same crash family, in this order: fork PRs 30 (#272), 31
+# (#273), 45 (#282), 52 (#287), 55, 56, 46 (#286); c3lgcts: the same + fork PR 83
+ev_def c3 1ff120e980ec7248bc1bf8cdb8633910da7bdeb3 "up:5a90702f0955f830d93dd115f72a15ade4172e1e + fork:402c25392c9103765f193be5323bac07615c919d + fork:4c992a018b82254691c143fd32b56e6f615f69aa + fork:5c91b61f9837f368541b39ddbd68d89c9762b615 + fork:8d5d6beb21669003d4a1caa0a7923cba053ebb10 + fork:c9184d5496f8889047e6013c5db571a90d6981c3 + fork:076b8f6c2d4d7e6dd0c6d4366edf7198bcb84698 + fork:24cad887d94ee47a06453ab735598d7731e453f5" "combo3: main + fork PRs 30, 31, 45, 52, 55, 56, 46 (temporary)"
+ev_def c3lgcts df4a32ca5ed5b935ab3747784ec21610bf0a6a2b "up:5a90702f0955f830d93dd115f72a15ade4172e1e + fork:402c25392c9103765f193be5323bac07615c919d + fork:4c992a018b82254691c143fd32b56e6f615f69aa + fork:5c91b61f9837f368541b39ddbd68d89c9762b615 + fork:8d5d6beb21669003d4a1caa0a7923cba053ebb10 + fork:c9184d5496f8889047e6013c5db571a90d6981c3 + fork:076b8f6c2d4d7e6dd0c6d4366edf7198bcb84698 + fork:24cad887d94ee47a06453ab735598d7731e453f5 + fork:09671243ccaf9f05fd79f09d9f9827a4a89bb0d4" "combo3 + fork PR 83 (temporary)"
 
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)

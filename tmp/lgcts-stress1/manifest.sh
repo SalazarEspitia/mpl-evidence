@@ -1,5 +1,5 @@
 # Read by common/lib.sh (ev_init) and by ./ev. See common/lib.sh for the fields. TEMPORARY folder (branch
-# tmp-lgcts), not for merging. One of four folders that run the same run.sh, split to fit the 90-minute job limit.
+# tmp-lgcts), not for merging. One of six folders that run the same run.sh, split to fit the 90-minute job limit.
 KIND=finding
 AREA="regression"
 UPSTREAM=""

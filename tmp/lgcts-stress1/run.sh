@@ -13,9 +13,11 @@
 #             (round, phase, slot, contents). Main fails it rarely (the dropped entry); the fix shouldn't. Modes
 #             early (STRESS_EARLY runs per build) and late (STRESS_LATE), interleaved. Not on the debug runtime:
 #             MPLLang/mpl#286.
-# The same script runs in four folders, which differ only in their default PARTS and manifest: lgcts-ex-suite
+# The same script runs in six folders, which differ only in their default PARTS and manifest: lgcts-ex-suite
 # (examples suite), lgcts-suitedbg (suitedbg), and lgcts-stress1 and lgcts-stress2 (stress, the same runs twice, so
-# that each folder's job ends within the workflow's 90 minutes).
+# that each folder's job ends within the workflow's 90 minutes); lgcts-c3stress1 and lgcts-c3stress2 run the stress
+# part with combo3 (c3: main + fork PRs 30, 31, 45, 52, 55, 56, 46, the open fixes of the crashes this test also
+# shows) as "main" and combo3 + the fix (c3lgcts) as "fix".
 # Usage: ./run.sh    Settings: PARTS (the folder's parts), STRESS_EARLY (default 600), STRESS_LATE (default 50),
 # and those of common/lib.sh, common/examples.sh (EX_*) and common/regsuite.sh (REG_*).
 set -u
@@ -26,6 +28,7 @@ case $NAME in
   lgcts-ex-suite) DEF_PARTS="examples suite"; what="examples and regression suite" ;;
   lgcts-suitedbg) DEF_PARTS="suitedbg"; what="regression suite on the debug runtime" ;;
   lgcts-stress1|lgcts-stress2) DEF_PARTS="stress"; what="a stress test" ;;
+  lgcts-c3stress1|lgcts-c3stress2) DEF_PARTS="stress"; what="a stress test, both builds on combo3" ;;
   *) echo "run.sh: unknown folder $NAME" >&2; exit 2 ;;
 esac
 PARTS=${PARTS:-$DEF_PARTS}
@@ -33,7 +36,11 @@ for p in $PARTS; do case $p in examples|suite|suitedbg|stress) ;; *) ev_say "unk
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
 STRESS_EARLY=${STRESS_EARLY:-600}
 STRESS_LATE=${STRESS_LATE:-50}
-build_of() { case $1 in main) echo up-5a90 ;; fix) echo lgcts ;; esac; }
+# lgcts-c3stress*: "main" is combo3 (main with the open fixes of the same crash family) and "fix" is combo3 + the fix
+case $NAME in
+  lgcts-c3stress*) build_of() { case $1 in main) echo c3 ;; fix) echo c3lgcts ;; esac; } ;;
+  *) build_of() { case $1 in main) echo up-5a90 ;; fix) echo lgcts ;; esac; } ;;
+esac
 
 ev_init "$NAME" "Keep the to-space entry of an entangled pin (fork PR 83): $what against main"
 
@@ -124,5 +131,8 @@ if part stress; then
   ev_note "stress: ccsusd, release, procs 4, MODE 20000 4000000 10 (N cells, STEPS stores, ROUNDS); $STRESS_EARLY early and $STRESS_LATE late runs per build, main and the fix alternating; each run's counts (exercised wrong; ccs, suspects_marked, entanglements, local_gcs) in out/runs/stress-counts.tsv, each wrong cell in out/runs/wrong-cells.txt."
 fi
 
-ev_note "Builds (TEMPORARY, branch tmp-lgcts): main = upstream 5a90702f0 (up-5a90); the fix = fix-lgc-tospace-entry 09671243c (lgcts, fork PR 83), on 5a90702f0."
+case $NAME in
+  lgcts-c3stress*) ev_note "Builds (TEMPORARY, branch tmp-lgcts): main = combo3 (c3: upstream 5a90702f0 + fork PRs 30, 31, 45, 52, 55, 56, 46); the fix = combo3 + fix-lgc-tospace-entry 09671243c (c3lgcts, fork PR 83)." ;;
+  *) ev_note "Builds (TEMPORARY, branch tmp-lgcts): main = upstream 5a90702f0 (up-5a90); the fix = fix-lgc-tospace-entry 09671243c (lgcts, fork PR 83), on 5a90702f0." ;;
+esac
 ev_finish
