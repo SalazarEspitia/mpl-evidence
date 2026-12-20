@@ -291,6 +291,12 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- TEMPORARY (branch tmp-lgcts, not for merging): upstream main 5a90702f0, and fork PR 83's branch
+#     fix-lgc-tospace-entry 09671243c (the local collection keeps a remembered entry whose PIN_ANY object is already
+#     in to-space), for tmp/lgcts-*/
+ev_def up-5a90 47cb9843e29f1c9436599592f7808362fe9f51b5 "up:5a90702f0955f830d93dd115f72a15ade4172e1e" "upstream main 5a90702f0 (PR 311's merge)"
+ev_def lgcts 9f3a40cc73da9502c1210e2e2f36f7b659797c8f "fork:09671243ccaf9f05fd79f09d9f9827a4a89bb0d4" "fix-lgc-tospace-entry 09671243c (fork PR 83, temporary)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
