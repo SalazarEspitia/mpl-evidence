@@ -12,18 +12,35 @@
 #             overwritten those slots. ccsus makes each round's ref in top-level code, where the first rounds' refs
 #             can be in the depth-0 heap (whose reads aren't managed); ccsusn runs the rounds inside a par. Each run
 #             prints its suspect marks; the fix should mark fewer. Not on the debug runtime: MPLLang/mpl#286.
-# Usage: ./run.sh    Settings: PARTS ("examples suite suitedbg stress"), STRESS_RUNS (per mode, build and program,
-# default 15), and those of common/lib.sh, common/examples.sh (EX_*) and common/regsuite.sh (REG_*).
+# The same script runs in four folders, which differ only in their default PARTS and manifest: ccsus-suite (all
+# four parts), and ccsus-ex-suite (examples suite), ccsus-suitedbg (suitedbg) and ccsus-stress (stress, 30 runs), which
+# split ccsus-suite so that each folder's job ends within the workflow's 90 minutes on x86-64.
+# Usage: ./run.sh    Settings: PARTS (the folder's parts), STRESS_RUNS (per mode, build and program, default 15; 30
+# in ccsus-stress), and those of common/lib.sh, common/examples.sh (EX_*) and common/regsuite.sh (REG_*).
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
-PARTS=${PARTS:-examples suite suitedbg stress}
+NAME=$(basename "$HERE")
+case $NAME in
+  ccsus-suite) DEF_PARTS="examples suite suitedbg stress" ;;
+  ccsus-ex-suite) DEF_PARTS="examples suite" ;;
+  ccsus-suitedbg) DEF_PARTS="suitedbg" ;;
+  ccsus-stress) DEF_PARTS="stress" ;;
+  *) echo "run.sh: unknown folder $NAME" >&2; exit 2 ;;
+esac
+PARTS=${PARTS:-$DEF_PARTS}
 for p in $PARTS; do case $p in examples|suite|suitedbg|stress) ;; *) ev_say "unknown part $p (examples, suite, suitedbg, stress)"; exit 2 ;; esac; done
 part() { case " $PARTS " in *" $1 "*) return 0 ;; esac; return 1; }
-STRESS_RUNS=${STRESS_RUNS:-15}
+if [ "$NAME" = ccsus-stress ]; then STRESS_RUNS=${STRESS_RUNS:-30}; else STRESS_RUNS=${STRESS_RUNS:-15}; fi
 build_of() { case $1 in main) echo up-5a90 ;; fix) echo ccs ;; esac; }
 
-ev_init ccsus-suite "No suspect mark for a CC chain's pointer (fork PR 82): examples, regression suite and a stress test against main"
+case $NAME in
+  ccsus-suite) what="examples, regression suite and a stress test" ;;
+  ccsus-ex-suite) what="examples and regression suite" ;;
+  ccsus-suitedbg) what="regression suite on the debug runtime" ;;
+  ccsus-stress) what="a stress test" ;;
+esac
+ev_init "$NAME" "No suspect mark for a CC chain's pointer (fork PR 82): $what against main"
 
 if part examples; then
   for s in main fix; do

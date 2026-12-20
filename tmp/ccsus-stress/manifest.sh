@@ -1,0 +1,20 @@
+# Read by common/lib.sh (ev_init) and by ./ev. See common/lib.sh for the fields. TEMPORARY folder (branch
+# tmp-ccsus), not for merging. One of three folders that split ccsus-suite to fit the x86-64 job limit (run.sh).
+KIND=finding
+AREA="regression"
+UPSTREAM=""
+FORK_PR="82"
+UPSTREAM_PR=""
+BUILDS="up-5a90 ccs"
+PLATFORMS="linux-x86_64 linux-aarch64"
+EXPECTED_MACOS="-"
+TITLE="fix-cc-chain-suspect 7a1d6f4f5 (fork PR 82): a stress test of cross-task reads during concurrent collections, 30 runs per mode, against upstream main 5a90702f0"
+CLAIM="the stress test marks fewer suspects with the fix and is right on both when its rounds run inside a par"
+EXPECTED_LINUX="ccsusn right in every run on both; fewer suspects marked with the fix"
+MINUTES="15-30"
+
+EXPECT "ccsusn (rounds inside a par), fix" 'right=all'
+EXPECT --soft "ccsusn (rounds inside a par), main" 'right=all'
+EXPECT --soft "ccsus (refs possibly at depth 0), fix" 'right=all'
+EXPECT --soft "ccsus (refs possibly at depth 0), main" 'right=all'
+EXPECT "suspects marked per run (median), main / fix" 'text~fewer with the fix'
