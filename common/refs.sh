@@ -238,6 +238,9 @@ ev_def hng-main 7733abe79ceb8010e34a8ae3f1b39e5fbddcc89d \
 ev_def hng-pr79 3fdbd3a8009fdaef0d9aec616dfa3ed0c58326b1 \
   "up:d605859d8e31f87e2f7ba24c32d76a31f5b56210 + fork:ba233082d975254eae3ccb98299c0db33b6efe39" \
   "probe-cc-join-pr79 (the probe + fork PR 79 ae01cd0c9) on upstream main d605859d8"
+ev_def ring-main a8f5ff52d8f356278e6916cebd9cf220367f514e \
+  "up:d605859d8e31f87e2f7ba24c32d76a31f5b56210 + fork:2956b8626e7588a839531b46aab30a04288c88a6 + fork:cea0dbcc2ac0986314965f47214ebd53055e3375" \
+  "probe-cc-join + probe-chunk-ring (the chunk-ring detector) on upstream main d605859d8"
 
 # --- lgc-pin-any/ (issue 282): fork PR 45's head, on upstream main 300aaf276
 ev_def pin 2dd9ffb376402ce3f24605c0a7c4e7c51175834b "fork:929cfa14d7560d4c16cb4ea0925774216715244e" "fix-lgc-drop-pin-any (fork PR 45, both commits, on 8fc581924)"
