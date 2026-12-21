@@ -45,15 +45,13 @@ ev_on_hang() {
         [ "$k" = 1 ] && sleep 2
       done
     fi
-    if [ "$GDB_OK" = 1 ]; then
+    if [ "$(uname -s)" = Linux ] && [ "$GDB_OK" = 1 ]; then
       echo "--- gdb"
-      if [ "$(uname -s)" = Linux ]; then
-        timeout 120 sudo -n gdb -p "$p" -batch -ex "set pagination off" -ex "info threads" -ex "thread apply all bt" 2>&1
-      else
-        timeout 120 gdb -p "$p" -batch -ex "set pagination off" -ex "thread apply all bt" 2>&1
-      fi
+      timeout 120 sudo -n gdb -p "$p" -batch -ex "set pagination off" -ex "info threads" -ex "thread apply all bt" 2>&1
     elif command -v sample >/dev/null 2>&1; then
       echo "--- sample (macOS)"; sample "$p" 2 2>&1 | head -200
+    else
+      echo "--- no gdb or sample: thread states only"
     fi
   } > "$f" 2>&1
 }
