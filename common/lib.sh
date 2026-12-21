@@ -224,7 +224,11 @@ ev_exec() {
     [ "${p:-0}" -gt "$peak" ] 2>/dev/null && peak=$p
     if [ $((SECONDS - s0)) -ge "$EV_TLIMIT" ]; then status=hung
     elif [ "${n:-0}" -gt $((EV_MEM_MB * 1024)) ] 2>/dev/null; then status=memory; fi
-    if [ -n "$status" ]; then ev__kill_tree "$pid"; break; fi
+    if [ -n "$status" ]; then
+      # TEMPORARY (tmp-pr79hang): a folder may define ev_on_hang PID OUT, run before a hung run is killed
+      [ "$status" = hung ] && declare -F ev_on_hang >/dev/null && ev_on_hang "$pid" "$out"
+      ev__kill_tree "$pid"; break
+    fi
     ev__nap "$EV_POLL"
   done
   wait "$pid" 2>/dev/null
