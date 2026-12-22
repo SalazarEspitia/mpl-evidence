@@ -18,15 +18,16 @@ over 512 bytes in a block of its own, but `restrictAllocInBlock` returns such a 
 block that has no statements, and fails. Before the upstream merge ab2cedd43 a constant `bytesNeeded` over 512
 bytes was `Transfer.Big`, which `restrictAllocInBlock` left alone; MLton's ea4a3206c split `Big` into `Dynamic` and
 `isBig`, and the merge mapped `Big` to `Dynamic` only. The fork PR tests `isBig`, as the code did before the merge
-(two commits on 5677a3830: 75aee7712 changes `insert-checks.fun` and adds `regression/int-inf.const-shift`,
-f2a77a3eb cuts that test to one call site, so that it fails without the fix).
+(a7548d9d4, four commits on e356252d5: the change to `insert-checks.fun` with a test, `regression/int-inf.const-shift`;
+the test cut to one call site, so that it fails without the fix; a wider margin for it, 25,600 bits; shorter comments.
+Until 2026-12-21 this folder ran the earlier head f2a77a3eb on 5677a3830, whose test shifted by 24,223 bits).
 
 **The programs.**
 
 - `shift-N.sml` for N = 24191, 24192, 24223, 25600: `print (Int.toString (IntInf.log2 (IntInf.<< (1, 0wN))) ^
   "\n")`, as the owner's `tests/pr-verify/v-fork21.zsh` writes them. Right: it prints N. 24191 bits is the last
   size that compiles on main.
-- `int-inf.const-shift.sml` and `.ok`: the fork PR's regression test, from `regression/` at f2a77a3eb.
+- `int-inf.const-shift.sml` and `.ok`: the fork PR's regression test, from `regression/` at a7548d9d4.
 
 **Expected** (the same on Linux x86-64 and macOS arm64):
 
@@ -34,7 +35,7 @@ f2a77a3eb cuts that test to one call site, so that it fails without the fix).
 |---|---|---|
 | shift 24191 bits | compiles, prints 24191 | the same |
 | shift 24192, 24223, 25600 bits | compile fails: `restrictAllocInBlock: groups empty` | compiles, prints N |
-| regression test `int-inf.const-shift` | compile fails | prints its `.ok` (24223) |
+| regression test `int-inf.const-shift` | compile fails | prints its `.ok` (25600) |
 
 On Linux (2026-11-22, main ddb5b5c08 against the fix as it was then) and on macOS (2026-11-27, on 5677a3830,
 `tests/pr-verify/out/fork21/`): as in the table. MPL's regression suite with the fix gives main's results plus the

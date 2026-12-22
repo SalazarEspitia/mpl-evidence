@@ -83,10 +83,11 @@ ev_def f5-dc5d c50b1aa854853278ab6a5a5ba12b31f5a7e1ea5f \
   "up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42 + fork:28c4bef9bf01ff55d50054d8544ef54634722ab5" \
   "upstream main dc5ddf163 + fix-boot-depth0-chunk (fork PR 5)"
 
-# --- make-entangled-stack/ (issue 269): fork PR 38's head, on upstream main 5677a3830
-ev_def mes 25bb1648762e05107490fd98b4849dd6e00df1be \
-  "fork:9d284b36d68724d2a603dcc291cbc5d5e1487d14" \
-  "fix-make-entangled-worklist (fork PR 38)"
+# --- make-entangled-stack/ (issue 269): fork PR 38's head (upstream PR 276's), on upstream main 5677a3830; until
+#     2026-12-21 its earlier head 9d284b36d
+ev_def mes 6b67030dcc59669eb48007b97cc0237aeeb913ab \
+  "fork:367c00db7622a481c2f4081289d17946e9697993" \
+  "fix-make-entangled-worklist 367c00db7 (fork PR 38)"
 
 # --- crash-family-2/ (upstream PRs 272, 273; issue 274): fork PRs 30 and 31, each on upstream main dc5ddf163
 #     (the pair they were measured on; dc5ddf163's code is 5677a3830's outside docs/), and both merged
@@ -153,17 +154,18 @@ ev_def d0-o1 ef18397ce3c118711f55938770d5d44ed65b430c \
 
 # --- gc-statistics/ (issue 106): fork PRs 24-29, each as it stands on the fork (24 and 29 on upstream main
 #     5677a3830; 25 on 24, 26 on 25, 27 on 26, 28 on 27)
-ev_def gcs-24 2251693a6e2e64728a15f1b80992c2d41ec5e3ac "fork:c7c2fab2d5541b2a8944ce69452333ab4aad5d47" "gc-current-heap-size (fork PR 24)"
-ev_def gcs-25 f0a748a45bc9549dd45d34cd9b7388f79e8715d3 "fork:7e63fd3556ecc8f3a0b29d373b1b5b8c5d928a48" "gc-max-heap-size (fork PR 25)"
-ev_def gcs-26 8eb9cf9254059c6aca3896ae14641574201fc58d "fork:26f5e6b7420f7f9ff8eb94a83c3a88f2596926c0" "gc-summary-heap-size (fork PR 26)"
-ev_def gcs-27 dc7c2fecdf940fdd39c46e852421bceeef881696 "fork:1b10d0add357634b9018ec717b243464a57151c0" "gc-cpu-time (fork PR 27)"
-ev_def gcs-28 23ad974aa2a4501cd77841fd1d1f20f6e0010a07 "fork:b8aac140ff518ecc79f3a57ebeaea3df15dddddc" "gc-retire-dead-stats (fork PR 28)"
+ev_def gcs-24 a901a7fbaad43c184a58062dce28df4b1479abda "fork:6f729043693dfb1e4f7e5b15b300acf496866ec4" "gc-current-heap-size 6f7290436 (fork PR 24)"
+ev_def gcs-25 b3ed6df550f5b4f9d8fdaf61da963f6cc5425dc7 "fork:daf0b4f033115b6981888bd6eadd6161c8b8800c" "gc-max-heap-size daf0b4f03 (fork PR 25)"
+ev_def gcs-26 75d9979ad6119e678fc4bb079fcbdfe0f7a127b5 "fork:b5935445ca4f8c120e672fe4f1669a8a7b1a9835" "gc-summary-heap-size b5935445c (fork PR 26)"
+ev_def gcs-27 d0fe4ee1267965046900a6c5b149f41c4ce589de "fork:35f7db4577efdf2d961f62f1786a2ec0f3155d80" "gc-cpu-time 35f7db457 (fork PR 27)"
+ev_def gcs-28 0a277a63ca5c910c864bf000afa533f98965ad7c "fork:3aee0f618cdcc3585e4f56aab21928ab6b57bc1d" "gc-retire-dead-stats 3aee0f618 (fork PR 28)"
 ev_def gcs-29 e55d4ae3595a57e69ff6a12413abf99cad471ce7 "fork:7aafbf3b49759465b0048e9d8fc3780b3971ed4c" "gc-stat-counter-fixes (fork PR 29)"
 
-# --- groups-empty/: fork PR 21's head, on upstream main 5677a3830 (a compiler change)
-ev_def ge f92f18121c99f93363bef179773645f6789054a1 \
-  "fork:f2a77a3ebc5e0b28a7476b1d65d0deb7c3604f59" \
-  "fix-groups-empty (fork PR 21)"
+# --- groups-empty/: fork PR 21's head, on upstream main e356252d5 since 2026-12-21 (a compiler change; before,
+#     f2a77a3eb on 5677a3830)
+ev_def ge 99f591b82dbec64a4008abd52323bc3162a9214b \
+  "fork:a7548d9d40b4d417e56892f87d8d4db0e97bb3cf" \
+  "fix-groups-empty a7548d9d4 (fork PR 21)"
 
 # --- splittypes-cas/: fork PR 10's head, on upstream main 5677a3830 (a compiler change)
 ev_def st 1a7d5951d58ed169a97c5d4a0e5ac6b775196bcd \

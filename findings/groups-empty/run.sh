@@ -62,6 +62,6 @@ for n in 24191 24192 24223 25600; do
   side fix && ev_row "shift $n bits, fix" "compiles and prints $n"
 done
 side main && ev_row "regression test int-inf.const-shift, main" "compile fails: groups empty"
-side fix && ev_row "regression test int-inf.const-shift, fix" "compiles and prints its .ok (24223)"
+side fix && ev_row "regression test int-inf.const-shift, fix" "compiles and prints its .ok (25600)"
 ev_note "Each program is compiled with the basis, then run once. Right: it compiles, exits 0 and prints the expected value. A failed compile is counted as crashed, with the compiler's error."
 ev_finish
