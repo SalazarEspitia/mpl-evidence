@@ -9,8 +9,8 @@
 #             the read barrier's inlined header test ahead of the field's load, so a read can skip the barrier (the
 #             fast-path order, not this fix's window); on x86-64 the fix's default build fails some runs at procs 8
 # Right = the program prints "srcacq ... ok". Arguments (see srcacq.sml): MODE ROUNDS ITERS G1 G2 FORCE W CAS DOWN.
-# Usage: ./run.sh    Settings: RUNS (5), DRUNS (3), CRUNS (3), MPL_UP_41DB and MPL_P52_A925 (existing compilers), and those
-# of common/lib.sh.
+# Usage: ./run.sh    Settings: RUNS (5), DRUNS (3), CRUNS (3), MPL_UP_41DB and MPL_P52_A925 (existing compilers), and
+# those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
@@ -60,5 +60,5 @@ done
 ev_row "group A, debug runtime: main, procs 2" "stops at an assertion (CHUNK_MAGIC or numSuspects; Linux 4 of 4 at procs 2)"
 ev_row "group A, debug runtime: p52, procs 2" "right, no assertion"
 ev_note "The read happens inside the read barrier's window while the object's owner collects; the failure needs that timing, so a few runs can be right."
-ev_note "Builds: main = upstream main 41dbc1ad9; p52 = fix-src-acq-window a925ba3fe (fork PR 52, main 41dbc1ad9 merged in). ../header-atomics/ runs the same program on main ad125186b, which fails as 8fc581924 does."
+ev_note "Builds: main = upstream main 41dbc1ad9; p52 = fix-src-acq-window a925ba3fe (fork PR 52, main 41dbc1ad9 merged in). ../header-atomics/ runs the same program on the same main."
 ev_finish

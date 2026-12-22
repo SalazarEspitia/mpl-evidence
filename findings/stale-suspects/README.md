@@ -1,10 +1,11 @@
 # Stale suspect entries (issues 260 and 261)
 
-**Upstream (MPLLang/mpl):** [issue 260](https://github.com/MPLLang/mpl/issues/260), [issue 261](https://github.com/MPLLang/mpl/issues/261); upstream PRs [277](https://github.com/MPLLang/mpl/pull/277) (issue 260's local-collection path, merged 2026-11-29; this folder's builds predate it) and [278](https://github.com/MPLLang/mpl/pull/278) (the maintainer's, for issue 261's concurrent-collection path; merged 2026-11-30, 8fc581924; this folder's builds predate it too). After PR 278 the parallel clear below is the path still open; on issue 261 (2026-11-30) the maintainer proposed turning off local collection of the clear set's depth while the clear runs; its runs against `main` 8fc581924 are in [`parallel-clear-nolgc/`](../parallel-clear-nolgc/). **Fork PR (SalazarEspitia/mpl):** [PR 36](https://github.com/SalazarEspitia/mpl/pull/36).
+**Upstream (MPLLang/mpl):** [issue 260](https://github.com/MPLLang/mpl/issues/260), [issue 261](https://github.com/MPLLang/mpl/issues/261); upstream PRs [277](https://github.com/MPLLang/mpl/pull/277) (issue 260's local-collection path, merged 2026-11-29; this folder's `base` predates it) and [278](https://github.com/MPLLang/mpl/pull/278) (the maintainer's, for issue 261's concurrent-collection path; merged 2026-11-30, 8fc581924; `base` predates it too). After PR 278 the parallel clear below is the path still open; on issue 261 (2026-11-30) the maintainer proposed turning off local collection of the clear set's depth while the clear runs; its runs against `main` 8fc581924 are in [`parallel-clear-nolgc/`](../parallel-clear-nolgc/). **Fork PR (SalazarEspitia/mpl):** [PR 36](https://github.com/SalazarEspitia/mpl/pull/36).
 
-**Builds since 2026-12-21.** `base` is still `cc261-base` 5336a5cc4, from before PRs 277 and 278, and shows the bugs. `main` is
-upstream `main` 41dbc1ad9, which has both fixes and still has the third path, the parallel clear. `weak` is fork PR
-36's head 99ceccb01, rebased onto that `main`. The recorded results below are from the earlier builds they name.
+**Builds since 2026-12-21.** `base` is still `cc261-base` 5336a5cc4, from before PRs 277 and 278, and shows the bugs.
+`main` is upstream `main` 41dbc1ad9, which has both fixes and still has the third path, the parallel clear. `weak` is
+fork PR 36's head 99ceccb01, rebased onto that `main`. The recorded results below are from the earlier builds they
+name.
 
 **Claim.** MPL's entanglement code keeps a list of "suspect" objects per heap, apart from the chunks the
 objects live in. Collections can free a suspect's chunk and leave its entry in the list. A later clear then
@@ -141,9 +142,9 @@ These three parts were the folders `stale-suspects/`, `parallel-clear/` and `hea
 **Claim.** A second program, written for another purpose, shows the same thing as `msvspots` on Linux: the base
 crashes in the local collector, where the stale suspect entries lead, and weak cells
 ([SalazarEspitia/mpl#36](https://github.com/SalazarEspitia/mpl/pull/36)) remove those crashes. Upstream main
-crashes on it more often still, mostly in `HM_foreachPublic`, from a bug the base has the fix of (crash family 2's
-A, [MPLLang/mpl#272](https://github.com/MPLLang/mpl/pull/272); `crash-family-2/` runs this program on main with
-each fix alone).
+dc5ddf163, run here until 2026-12-21, crashed on it more often still, mostly in `HM_foreachPublic`, from a bug the
+base has the fix of (crash family 2's A, [MPLLang/mpl#272](https://github.com/MPLLang/mpl/pull/272), in main since
+2026-12-21; `crash-family-2/` runs this program on the earlier main with each fix alone).
 
 **The program.** `wcspace.sml` (from the owner's notes, `repro/cases/entangle-wrong/`, first written as a space
 test for weak cells): in each level a producer overwrites the messages of a mailbox its parent owns while a
@@ -166,7 +167,8 @@ log is about 12 MB a run).
 | `weak` | `cc-suspects-weakcells`, weak cells rebased onto that main, in place of PR 278's counts (SalazarEspitia/mpl#36; until 2026-12-21 c08f29257, on the base) | 99ceccb01 |
 
 **Expected.** Right runs on Linux x86-64 (WSL2, 16 cores, 32 threads), the cell `deep`: parts A and C of
-`repro/linux-entangle-wrong.sh` (2026-11-27 and 11-28), and part D for main (in `crash-family-2/records/`):
+`repro/linux-entangle-wrong.sh` (2026-11-27 and 11-28), and part D for main (in `crash-family-2/records/`). Main is
+dc5ddf163 and weak c08f29257 in this section's numbers; 41dbc1ad9 and 99ceccb01 haven't been run on Linux yet:
 
 | Build | procs 4 | procs 8 | procs 16 |
 |---|---|---|---|
@@ -182,11 +184,12 @@ part, 2026-11-28), and the program also gives wrong results (`bad N`, `Subscript
 every build, weak cells included: a separate finding, not this one.
 
 **What EXPECT means here.** Every expectation of the part is soft and on Linux only: the crashes are races, a
-row of 5 runs can miss them, and on macOS wrong results mix with them on every build. Main is expected to fail in some runs of `deep`, the base at procs 8 and 16, and
-weak cells in at most one run of a row. On CI's 4-core runners the part runs at procs 4, where main's crashes show
-(12 of 30 runs not right) but the base is mostly right; the base against weak cells, the evidence for
-SalazarEspitia/mpl#36, needs procs 8 and more: a local run with `WC_PROCS="4 8 16" RUNS=10` (high-core, not CI;
-GAPS row 5 of the notes defers those runs).
+row of 5 runs can miss them, and on macOS wrong results mix with them on every build. The base is expected to fail
+in some runs of `deep` at procs 8 and 16, and weak cells in at most one run of a row; main 41dbc1ad9 has no
+expectation yet (dc5ddf163 was expected to fail in some runs). On CI's 4-core runners the part runs at procs 4,
+where the base is mostly right; the base against weak cells, the evidence for SalazarEspitia/mpl#36, needs procs 8
+and more: a local run with `WC_PROCS="4 8 16" RUNS=10` (high-core, not CI; GAPS row 5 of the notes defers those
+runs).
 
 **Records.** [`records/`](records/): the two Linux runs above (`summary.txt` and `runs.tsv` of each).
 

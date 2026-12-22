@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Header atomics, fork PR 54 (fix-hdr-atomics 74b860c55, on upstream main 41dbc1ad9: header loads and stores that can meet another thread's
-# atomic write made atomic, relaxed or with the orders C11 needs): issue 287's program (../src-acq/'s srcacq) on
-# upstream main 41dbc1ad9 (main), the branch alone (hdr) and it merged with fork PR 52 a925ba3fe (hdr52). Builds alternate.
+# Header atomics, fork PR 54 (fix-hdr-atomics 74b860c55, on upstream main 41dbc1ad9: header loads and stores that can
+# meet another thread's atomic write made atomic, relaxed or with the orders C11 needs): issue 287's program
+# (../src-acq/'s srcacq) on that main (main), the branch alone (hdr) and it merged with fork PR 52 a925ba3fe (hdr52).
+# Builds alternate.
 #   group A   release at procs 2, 4 and 8 (RUNS each), "arr 10 5000 700 1000 1 8 0 0"; debug runtime at procs 2
 #             (DRUNS), "arr 5 2000 700 1000 1 8 0 0"
 #   control   r in the parent's heap (DOWN 1): right on every run

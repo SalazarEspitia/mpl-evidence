@@ -29,7 +29,8 @@ done and not done (claimed-lost) and with one done and reported refused (done-re
 (refused swaps in round 1 are issue 285's lost store, not F1, and are not read). Arguments: `ROUNDS N WARM`.
 
 The window is narrow, so two builds add a delay (fork branches `probe41-delay-52` 39f519021 and `probe41-delay-57`
-50ff9c540, 882eaddf8's delay put before the swap of upstream PR 291; test only, never for merging): with `MPL_F1_DELAY=2000` it spins before each first-phase write-back.
+50ff9c540, 882eaddf8's delay put before the swap of upstream PR 291; test only, never for merging): with
+`MPL_F1_DELAY=2000` it spins before each first-phase write-back.
 
 | build | what |
 |---|---|

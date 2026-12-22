@@ -168,12 +168,12 @@ if part wcspace; then
         # the info log is about 12 MB a run; kept compressed
         for f in "$EV_O"/runs/wcspace__*.txt; do [ -e "$f" ] && gzip -f "$f"; done
       done
-      ev_row "wcspace: main, $c, procs $p" "crashes in some runs; Linux, main dc5ddf163: $(wc_linux main "$c" "$p") right; macOS: wrong results too (bad N, Subscript), as on every build there"
+      ev_row "wcspace: main, $c, procs $p" "41dbc1ad9: not run before 2026-12-21; it has upstream PR 272, the fix of most crashes seen here. Linux, main dc5ddf163: $(wc_linux main "$c" "$p") right; macOS: wrong results too (bad N, Subscript), as on every build there"
       ev_row "wcspace: base, $c, procs $p" "mostly right at procs 4, crashes in some runs at 8 and more; Linux: $(wc_linux base "$c" "$p") right"
       ev_row "wcspace: weak, $c, procs $p" "right, but for a rare crash (localFreeBlocks); Linux: $(wc_linux weak "$c" "$p") right"
     done
   done
   EV_TLIMIT=$TL0
-  ev_note "wcspace: \`wcspace $WDEEP\` with \`@mpl max-cc-depth 6\` (deep) or \`wcspace $WSTEADY\` (steady), runtime options \`${WLOG[*]}\`, $N runs per row, the three builds alternating; main is upstream main 41dbc1ad9 (dc5ddf163 until 2026-12-21). Right: exit 0 and \`bad 0\`. The crashes are races: a row of $N runs can miss them, so its expectations are soft. On Linux main's crashes are mostly SIGSEGV at 0x18 in \`HM_foreachPublic\` (crash family 2's A, which the base has the fix of), the base's in the local collector (\`forwardHHObjptr\`, \`tryUnpinOrKeepPinned\`), mostly at procs 8 and more; on macOS main shows the same crash in \`HM_foreachPublic\`, and the program also gives wrong results on every build, weak cells included (a separate finding)."
+  ev_note "wcspace: \`wcspace $WDEEP\` with \`@mpl max-cc-depth 6\` (deep) or \`wcspace $WSTEADY\` (steady), runtime options \`${WLOG[*]}\`, $N runs per row, the three builds alternating; main is upstream main 41dbc1ad9 (dc5ddf163 until 2026-12-21). Right: exit 0 and \`bad 0\`. The crashes are races: a row of $N runs can miss them, so its expectations are soft. On Linux dc5ddf163's crashes were mostly SIGSEGV at 0x18 in \`HM_foreachPublic\` (crash family 2's A; its fix, upstream PR 272, is in the base and in main now), the base's in the local collector (\`forwardHHObjptr\`, \`tryUnpinOrKeepPinned\`), mostly at procs 8 and more; on macOS dc5ddf163 showed the same crash in \`HM_foreachPublic\`, and the program also gives wrong results on every build, weak cells included (a separate finding)."
 fi
 ev_finish

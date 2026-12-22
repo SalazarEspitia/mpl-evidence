@@ -9,7 +9,7 @@ FORK_PR="36 (weak cells; the hint build is measurement only)"
 UPSTREAM_PR="277 (issue 260's local-collection path; merged 2026-11-29, 300aaf276); 278 (the maintainer's, for issue 261's concurrent-collection path; merged 2026-11-30, 8fc581924)"
 BUILDS="base up-41db weak-99ce hint"
 PLATFORMS="linux-x86_64 linux-aarch64 darwin-arm64"
-EXPECTED_LINUX="msvspots: base 32 of 80 right, weak cells 80 of 80; parallel clear: base some crashes, weak cells all right with stale entries dropped; heap placement: bit 30 clear 50 of 50, set 4 of 50, default 24 of 50; wcspace deep: main 18 of 30 right at procs 4, base 3 of 10 at procs 8, weak cells 57 of 60 at procs 4-16"
+EXPECTED_LINUX="msvspots: base 32 of 80 right, weak cells 80 of 80; parallel clear: base some crashes, weak cells all right with stale entries dropped; heap placement: bit 30 clear 50 of 50, set 4 of 50, default 24 of 50; wcspace deep: main (dc5ddf163, before 2026-12-21) 18 of 30 right at procs 4, base 3 of 10 at procs 8, weak cells 57 of 60 at procs 4-16"
 EXPECTED_MACOS="base mostly right (the heap sits where bit 30 is clear); weak cells all right; heap placement: clear 5 of 5, set 2 of 5, the way to see the bug on a Mac; wcspace: wrong results on every build (a separate finding)"
 MINUTES="13-27"
 
