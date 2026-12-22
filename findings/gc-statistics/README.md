@@ -18,8 +18,8 @@ check that holds on its own build:
 | 29 | `gc-stat-counter-fixes` 7aafbf3b4 | two counters that drift: the local collections' bytes in scope, and the live-block counter | `check5`: the bytes in scope, summed over gc-summary, smaller than main's |
 
 24 and 29 are on upstream main 5677a3830 (24 to 28 at their heads since 2026-12-21; until then the earlier c7c2fab2d,
-7e63fd355, 26f5e6b74, 1b10d0add and b8aac140f, before the block counters became atomic stores); each PR is built as it stands on the fork, and every check compares
-with main 5677a3830.
+7e63fd355, 26f5e6b74, 1b10d0add and b8aac140f, before the block counters became atomic stores); each PR is built as
+it stands on the fork, and every check compares with main 5677a3830.
 
 **The programs** (the owner's `repro/cases/i106/`, unchanged): `check1` (a tree built in parallel, then dropped
 and churned; prints `currentHeapSize` after each phase), `heapsize` (the same with `maxHeapSize`, a churn with the
