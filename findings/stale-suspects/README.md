@@ -4,7 +4,7 @@
 
 **Builds since 2026-12-21.** `base` is still `cc261-base` 5336a5cc4, from before PRs 277 and 278, and shows the bugs.
 `main` is upstream `main` 41dbc1ad9, which has both fixes and still has the third path, the parallel clear. `weak` is
-fork PR 36's head 99ceccb01, rebased onto that `main`. The recorded results below are from the earlier builds they
+fork PR 36's head 80de01a21, rebased onto that `main`. The recorded results below are from the earlier builds they
 name.
 
 **Claim.** MPL's entanglement code keeps a list of "suspect" objects per heap, apart from the chunks the
@@ -164,11 +164,11 @@ log is about 12 MB a run).
 |---|---|---|
 | `up-41db` (main) | upstream main (until 2026-12-21 dc5ddf163, `up-dc5d`) | 41dbc1ad9 |
 | `base` | `cc261-base`: main ddb5b5c08 + the fix for issue 260, crash family 2's A and B, the write-barrier fix | 5336a5cc4 |
-| `weak` | `cc-suspects-weakcells`, weak cells rebased onto that main, in place of PR 278's counts (SalazarEspitia/mpl#36; until 2026-12-21 c08f29257, on the base) | 99ceccb01 |
+| `weak` | `cc-suspects-weakcells`, weak cells rebased onto that main, in place of PR 278's counts (SalazarEspitia/mpl#36; until 2026-12-21 c08f29257, on the base) | 80de01a21 |
 
 **Expected.** Right runs on Linux x86-64 (WSL2, 16 cores, 32 threads), the cell `deep`: parts A and C of
 `repro/linux-entangle-wrong.sh` (2026-11-27 and 11-28), and part D for main (in `crash-family-2/records/`). Main is
-dc5ddf163 and weak c08f29257 in this section's numbers; 41dbc1ad9 and 99ceccb01 haven't been run on Linux yet:
+dc5ddf163 and weak c08f29257 in this section's numbers; 41dbc1ad9 and 80de01a21 haven't been run on Linux yet:
 
 | Build | procs 4 | procs 8 | procs 16 |
 |---|---|---|---|

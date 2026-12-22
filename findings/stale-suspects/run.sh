@@ -10,12 +10,12 @@
 #                   base crashes in the local collector (procs 8 and more), weak cells rarely (main dc5ddf163, run
 #                   here until 2026-12-21, crashed in HM_foreachPublic: upstream PR 272, in main now)
 # base is fork branch cc261-base 5336a5cc4 (before upstream PRs 277 and 278), main is upstream main 41dbc1ad9, weak is
-# fork PR 36's head 99ceccb01 on it.
+# fork PR 36's head 80de01a21 on it.
 # Usage: ./run.sh    Settings: PARTS ("msvspots parallel placement wcspace"; any of them), RUNS (runs per row for
 # every part; by default 10, 5, 15 and 5), PROCS (msvspots: "2 4", "2 3" under 4 cores), HP_PROCS (heap
 # placement: 4, 3 under 4 cores), WC_PROCS (wcspace: 4, 3 under 4 cores; "4 8 16" on a big machine), WC_CELLS
 # (wcspace: "deep"; "deep steady" adds steady), WC_LOG (1: the log options the Linux records ran with; 0:
-# gc-summary only), WC_TLIMIT (240 s), MPL_UP_41DB, MPL_BASE, MPL_WEAK_99CE, MPL_HINT (existing compilers; otherwise
+# gc-summary only), WC_TLIMIT (240 s), MPL_UP_41DB, MPL_BASE, MPL_WEAK_80DE, MPL_HINT (existing compilers; otherwise
 # common/build.sh builds them), and those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -28,7 +28,7 @@ MSV="safe 2 3 0 20000 ewt"
 ev_init stale-suspects "Stale suspect entries (issues 260, 261): the base and upstream main against weak cells, the parallel clear, heap placement, and wcspace"
 if part msvspots || part parallel || part wcspace; then
   BASE=$(ev_mpl base) || exit 1
-  WEAK=$(ev_mpl weak-99ce) || exit 1
+  WEAK=$(ev_mpl weak-80de) || exit 1
   MAIN=$(ev_mpl up-41db) || exit 1
 fi
 

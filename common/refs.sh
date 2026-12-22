@@ -332,8 +332,8 @@ ev_def ccj-main-41db 2c93ba6b0518c3a9708a63ceeab0e7d8470ec1c7 \
 ev_def ccj-pr79-41db a376dcf7a37fee4e6dfb8ab67b5f42aa4a254b95 \
   "fork:78a3ff44a8603af47d87ad5615a1fe4ec46b7e27 + fork:ba233082d975254eae3ccb98299c0db33b6efe39" \
   "fix-cc-stack-lifetime 78a3ff44a (fork PR 79) + probe-cc-join-pr79 (test only)"
-ev_def weak-99ce 71eca3e95e1fd1762c30ae4181ee59c9a9b580dd "fork:99ceccb016be91ec60dbe2d12a6e53850d26c982" \
-  "cc-suspects-weakcells 99ceccb01 (fork PR 36, rebased onto main 41dbc1ad9)"
+ev_def weak-80de 71eca3e95e1fd1762c30ae4181ee59c9a9b580dd "fork:80de01a21e7fd34f84167fb049615f20640034eb" \
+  "cc-suspects-weakcells 80de01a21 (fork PR 36, rebased onto main 41dbc1ad9)"
 
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
