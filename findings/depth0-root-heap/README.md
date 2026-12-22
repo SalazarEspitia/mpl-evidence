@@ -19,7 +19,7 @@ the fork collect it; each gives MLton's outputs on every case here and stays at 
 
 The PRs differ in how they treat C calls into SML before the boot, nested callbacks, and the hand-over at the boot;
 the cases here are the ones all three must get right. Each is a draft on upstream main 5677a3830 (A a5113860b,
-E 561d10e69, option 1 3e1420b2a); the issue thread asks the maintainers which design they prefer.
+E 21f186164, option 1 dcb5323d6; until 2026-12-21 this folder ran E at 561d10e69 and option 1 at 3e1420b2a); the issue thread asks the maintainers which design they prefer.
 
 **The programs** (the owner's `repro/cases/depth0-optE/`, the same files as `repro/cases/depth0/`, unchanged):
 

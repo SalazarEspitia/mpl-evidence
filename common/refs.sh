@@ -73,7 +73,8 @@ ev_def base  59cb3af8e2ad282f9c99325911b4b8bcd4fccd64 "fork:5336a5cc46110cb6523b
 ev_def weak  e8ed213808db8682c93c56183bbfe762b1f54f6e "fork:c08f29257f96ddf372c922937de3727da9dfad7d" "cc-suspects-weakcells"
 ev_def weak0 9dd8bc485f39b7fe17adeac96c0ab21b39d9934e "fork:f57e866d8ae6ab2a5e02ea46c17a2ab25d4adc5e" "cc-suspects-weakcells~1"
 ev_def hint  7735f378e8c5d4c36091c7099e42dfb8fecd4343 "fork:757d675aa961e69ae45e163c7ab91a9ecdc3c926" "heapaddr-hint"
-ev_def ebr   6f0fe36d120a0ecb57323539453680e7e9e3ab00 "fork:0ef5648c12f055a27adf7f0c2331268ee16b55fd" "gc-ebr-align (fork PR 39)"
+# fork PR 39 as rebased on 2026-12-18 onto upstream main 1928961be (before: 0ef5648c1 on 5677a3830)
+ev_def ebr   69bf5c2f7c224806a571419028f7cc3e54b53584 "fork:dcc2b1365614020dd36209b4c16cfaa4ee1264f8" "gc-ebr-align dcc2b1365 (fork PR 39)"
 
 # --- upstream main after PR 267, and fork PR 5 (the boot chunk) merged onto it
 ev_def up-dc5d fc31b98461886fb65188c70618f067ff483be162 \
@@ -141,16 +142,18 @@ ev_def f57f5-4253 6d01f20148d12704c94afb2e01a31944db144d94 \
   "fork:4253ecfdc8c6c58492747448aa353a54992e9266 + fork:2ce57177095ff78a09ea61d8bab865167aa08d3c" \
   "fork PR 57 4253ecfdc + fix-boot-depth0-chunk 2ce571770 (fork PR 5)"
 
-# --- depth0-root-heap/ (issue 115): the three designs' heads, each on upstream main 5677a3830
+# --- depth0-root-heap/ (issue 115): the three designs' heads, each on upstream main 5677a3830 (E until 2026-12-21
+#     at 561d10e69, before a grown stack's chunk counted towards the next collection; option 1 at 3e1420b2a, the
+#     same code)
 ev_def d0-a 499e0ee2dbdd8e677095060a763cbb7f9ab3a7b5 \
   "fork:a5113860bfb3de1cf3783a97f9d6fd3daf4222fa" \
   "gc-depth0-before-scheduler (fork PR 23, design A)"
-ev_def d0-e 9988fe3017caedcf3f3878282b7e1c76675e83b5 \
-  "fork:561d10e6955bdc1f0bf18056e604681f4ead419c" \
-  "gc-depth0-one-heap (fork PR 34, design E)"
-ev_def d0-o1 ef18397ce3c118711f55938770d5d44ed65b430c \
-  "fork:3e1420b2adaad7cf0bc6b6334f1012cd0bc0b427" \
-  "gc-depth0-callbacks-in-caller (fork PR 35, option 1)"
+ev_def d0-e 4d3b976143151563bc4951978ebf4988c42cd959 \
+  "fork:21f18616466fafe0a290d978c6c0c16e165ded60" \
+  "gc-depth0-one-heap 21f186164 (fork PR 34, design E)"
+ev_def d0-o1 b407a493fc158fb3d9b00442b45bde4c4e10ea5d \
+  "fork:dcb5323d6baebe7bbf23da0b0f90ee9ded433299" \
+  "gc-depth0-callbacks-in-caller dcb5323d6 (fork PR 35, option 1)"
 
 # --- gc-statistics/ (issue 106): fork PRs 24-29, each as it stands on the fork (24 and 29 on upstream main
 #     5677a3830; 25 on 24, 26 on 25, 27 on 26, 28 on 27)
