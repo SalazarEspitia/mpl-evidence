@@ -6,8 +6,8 @@
 `fix-cc-stack-lifetime`), the more general fix.
 
 **Run:** `./ev run write-barrier-cc-rootlist` (or `./run.sh` here). It builds upstream `main` 300aaf276 with upstream
-PRs 272 and 273 merged (fork PRs 30 and 31), and the same with fork PR 44; and upstream `main` 1928961be with the
-same two PRs, and that with fork PR 79; if they aren't built yet. Then it prints the table and writes it to
+PRs 272 and 273 merged (fork PRs 30 and 31), and the same with fork PR 44 (upstream PR 292, merged 2026-12-21); and
+upstream `main` 41dbc1ad9, which has all three, and fork PR 79's head 78a3ff44a on it; if they aren't built yet. Then it prints the table and writes it to
 `out/results.md`.
 
 **Claim.** Since upstream PR 258 (0ed83e7b7), a program in which a stolen child writes into its parent's heap
@@ -42,11 +42,12 @@ the fix 35 of 180), and ends some runs first; neither build fixes it. On Linux m
 at procs 32 (class other). The race is rarer on Linux and on machines with few cores, so a CI runner may show no
 barrier crash on main; the fix's expectation (no barrier crash) is the hard one.
 
-**Fork PR 79** (the second pair, on 1928961be). Fork PR 44 stops the merge from running under a stolen child; an
+**Fork PR 79** (the second pair, on 41dbc1ad9; until 2026-12-21 on 1928961be with PRs 272 and 273). Fork PR 44 stops the merge from running under a stolen child; an
 entangled writer can still meet the free (the crash in [`cc-rootlist-entangled/`](../cc-rootlist-entangled/)). Fork
 PR 79 changes the free instead: `mergeCompletedCCs` closes a finished collection's list under each bag's lock (a later
 push is refused) and retires it through the heap records' EBR, so it is freed only once no barrier can still hold it.
-Expected: no barrier crash with it on either path; on main the barrier crash is rare at procs 8 on CI hosts.
+Expected: no barrier crash with it on either path. On `main` 41dbc1ad9 none is expected from this program either, since PR
+292 is in; on 1928961be it was rare at procs 8 on CI hosts.
 
 **Not here** (in fork PR 44 and issue 281): the bisect to 0ed83e7b7 (0 of 120 runs at its parent), an instrumented
 runtime that keeps freed root lists and checks every push (a push into a freed list in 40 of 70 runs without the

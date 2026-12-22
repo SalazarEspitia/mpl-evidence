@@ -291,6 +291,45 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- the fork branches moved onto upstream main 41dbc1ad9 on 2026-12-21 (fork PRs 52, 55, 56, 58 and 79: main merged
+#     in; 54 and 36 rebased; 57 rebuilt on 52), as findings/src-acq/, cas-forwarded/, header-atomics/,
+#     walk-list-depth/, root-entry-rfixed/, rb-fastpath/, cc-rootlist-entangled/, write-barrier-cc-rootlist/ and
+#     stale-suspects/ run them since then. Main has upstream PRs 272, 273, 278, 290-293 and 297 by now, so none of them
+#     is merged in separately any more. The definitions above stay for the results made with them.
+ev_def up-41db 36c0dfdb76bed52e363d310f06530d98f73eb333 "up:41dbc1ad9dc1bea9e97898f9a84aa973d7a9e202" "upstream main 41dbc1ad9 (PR 292's merge)"
+ev_def p52-a925 0c5785df794b49a594b48192b4e9d4144b58037d "fork:a925ba3fe24d1aea7a699d293d681a1b4a5da251" \
+  "fix-src-acq-window a925ba3fe (fork PR 52, main 41dbc1ad9 merged in)"
+ev_def f57-bec5 e197f4c095ee69e87a140af4590880b12d4f3f86 "fork:bec5c25b393bb824bc2c49e2ade9af66fad94a7a" \
+  "fix-cas-forwarded bec5c25b3 (fork PR 57: two commits on fork PR 52 a925ba3fe)"
+ev_def d52-a925 123176307abd44794a2b9c1922ea87358e24298d "fork:39f5190216cc57837184eb8d21dd69c9a6c8f65f" \
+  "fork PR 52 a925ba3fe + a delay before each write-back of a moved address (probe41-delay-52, test only)"
+ev_def dfold-bec5 da79bc1c2f0ceb90286029030c2b98d821b68922 "fork:50ff9c540e9603d9042c2aa422a506b07aa27bf6" \
+  "fork PR 57 bec5c25b3 + the same delay (probe41-delay-57, test only)"
+ev_def hdr-74b8 2362126c5ecb0008defa0263d2554e2bf8eaafcf "fork:74b860c55917d58c88bfb944c33c04e0ebf5ae87" \
+  "fix-hdr-atomics 74b860c55 (fork PR 54, rebased onto main 41dbc1ad9)"
+ev_def hdr52-74b8 f94ee8440510d595d4b04673501ad04d709dc926 \
+  "fork:74b860c55917d58c88bfb944c33c04e0ebf5ae87 + fork:a925ba3fe24d1aea7a699d293d681a1b4a5da251" \
+  "fix-hdr-atomics + fix-src-acq-window (fork PRs 54 and 52, on main 41dbc1ad9)"
+ev_def w55-8575 e8beb605868b865b36ccaf531567e285d1d740c0 "fork:8575f56d75987cd5d44c2d21f7e0ea072f75250f" \
+  "fix-walk-list-depth 8575f56d7 (fork PR 55, main 41dbc1ad9 merged in)"
+ev_def r56-b9ba d7dddef4e1593096804b247bb83bea9d93b25c8b "fork:b9baf1ff80edbd74af6aa072bb764bbeb95d0c98" \
+  "fix-root-entry-rfixed b9baf1ff8 (fork PR 56, main 41dbc1ad9 merged in)"
+ev_def rbf-1ee3 281a03d1fbb0ce0e97115571e99b90737334d038 "fork:1ee3820eca890ca9fbb75bf0afae60cdeada4250" \
+  "fix-rb-fastpath-acquire 1ee3820ec (fork PR 58, main 41dbc1ad9 merged in)"
+ev_def p52rbf-1ee3 651c9c68a712a04fe9f8d24100ada19b106da7a8 \
+  "fork:a925ba3fe24d1aea7a699d293d681a1b4a5da251 + fork:1ee3820eca890ca9fbb75bf0afae60cdeada4250" \
+  "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58, on main 41dbc1ad9)"
+ev_def p79-78a3 4adab76d3d4d93a098115ec8f34c12af559c33c7 "fork:78a3ff44a8603af47d87ad5615a1fe4ec46b7e27" \
+  "fix-cc-stack-lifetime 78a3ff44a (fork PR 79, main 41dbc1ad9 merged in)"
+ev_def ccj-main-41db 2c93ba6b0518c3a9708a63ceeab0e7d8470ec1c7 \
+  "up:41dbc1ad9dc1bea9e97898f9a84aa973d7a9e202 + fork:2956b8626e7588a839531b46aab30a04288c88a6" \
+  "upstream main 41dbc1ad9 + probe-cc-join (test only)"
+ev_def ccj-pr79-41db a376dcf7a37fee4e6dfb8ab67b5f42aa4a254b95 \
+  "fork:78a3ff44a8603af47d87ad5615a1fe4ec46b7e27 + fork:ba233082d975254eae3ccb98299c0db33b6efe39" \
+  "fix-cc-stack-lifetime 78a3ff44a (fork PR 79) + probe-cc-join-pr79 (test only)"
+ev_def weak-99ce 71eca3e95e1fd1762c30ae4181ee59c9a9b580dd "fork:99ceccb016be91ec60dbe2d12a6e53850d26c982" \
+  "cc-suspects-weakcells 99ceccb01 (fork PR 36, rebased onto main 41dbc1ad9)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi

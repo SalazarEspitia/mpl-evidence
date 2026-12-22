@@ -3,10 +3,10 @@
 **Upstream (MPLLang/mpl):** [issue 287](https://github.com/MPLLang/mpl/issues/287); upstream PR: none. **Fork PR
 (SalazarEspitia/mpl):** [PR 52](https://github.com/SalazarEspitia/mpl/pull/52) (branch `fix-src-acq-window`).
 
-**Run:** `./ev run src-acq` (or `./run.sh` here). It builds upstream `main` 8fc581924 (`m8fc`, where the issue was
-reported) and fork PR 52's head 26ac51fac (`p52`, on upstream `main` ad125186b) if they aren't built yet, and runs
-`srcacq` (the issue's program) with entanglement detection, release and debug runtime, the builds alternating.
-`../header-atomics/` runs the same program on `main` ad125186b, which fails as 8fc581924 does.
+**Run:** `./ev run src-acq` (or `./run.sh` here). It builds upstream `main` 41dbc1ad9 and fork PR 52's head a925ba3fe (that
+`main` merged in) if they aren't built yet, and runs `srcacq` (the issue's program) with entanglement detection,
+release and debug runtime, the builds alternating. Until 2026-12-21 it ran `main` 8fc581924, where the issue was
+reported, and the earlier head 26ac51fac on ad125186b: the results below are theirs unless they say otherwise.
 
 **Claim.** An entangled read can return, and pin, an object whose chunk the owner's local collection frees inside
 the read barrier's window; the program then crashes, fails (`Fail: Sequence.length`), prints a wrong result, or, in

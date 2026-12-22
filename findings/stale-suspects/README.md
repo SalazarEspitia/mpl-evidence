@@ -2,6 +2,10 @@
 
 **Upstream (MPLLang/mpl):** [issue 260](https://github.com/MPLLang/mpl/issues/260), [issue 261](https://github.com/MPLLang/mpl/issues/261); upstream PRs [277](https://github.com/MPLLang/mpl/pull/277) (issue 260's local-collection path, merged 2026-11-29; this folder's builds predate it) and [278](https://github.com/MPLLang/mpl/pull/278) (the maintainer's, for issue 261's concurrent-collection path; merged 2026-11-30, 8fc581924; this folder's builds predate it too). After PR 278 the parallel clear below is the path still open; on issue 261 (2026-11-30) the maintainer proposed turning off local collection of the clear set's depth while the clear runs; its runs against `main` 8fc581924 are in [`parallel-clear-nolgc/`](../parallel-clear-nolgc/). **Fork PR (SalazarEspitia/mpl):** [PR 36](https://github.com/SalazarEspitia/mpl/pull/36).
 
+**Builds since 2026-12-21.** `base` is still `cc261-base` 5336a5cc4, from before PRs 277 and 278, and shows the bugs. `main` is
+upstream `main` 41dbc1ad9, which has both fixes and still has the third path, the parallel clear. `weak` is fork PR
+36's head 99ceccb01, rebased onto that `main`. The recorded results below are from the earlier builds they name.
+
 **Claim.** MPL's entanglement code keeps a list of "suspect" objects per heap, apart from the chunks the
 objects live in. Collections can free a suspect's chunk and leave its entry in the list. A later clear then
 writes into memory that is free or already reused, and the program crashes somewhere else, or, rarely, prints
@@ -157,9 +161,9 @@ log is about 12 MB a run).
 
 | Name | What | Commit |
 |---|---|---|
-| `up-dc5d` (main) | upstream main dc5ddf163 (5677a3830's code outside `docs/`) | dc5ddf163 |
+| `up-41db` (main) | upstream main (until 2026-12-21 dc5ddf163, `up-dc5d`) | 41dbc1ad9 |
 | `base` | `cc261-base`: main ddb5b5c08 + the fix for issue 260, crash family 2's A and B, the write-barrier fix | 5336a5cc4 |
-| `weak` | `cc-suspects-weakcells`, weak cells on the base (SalazarEspitia/mpl#36) | c08f29257 |
+| `weak` | `cc-suspects-weakcells`, weak cells rebased onto that main, in place of PR 278's counts (SalazarEspitia/mpl#36; until 2026-12-21 c08f29257, on the base) | 99ceccb01 |
 
 **Expected.** Right runs on Linux x86-64 (WSL2, 16 cores, 32 threads), the cell `deep`: parts A and C of
 `repro/linux-entangle-wrong.sh` (2026-11-27 and 11-28), and part D for main (in `crash-family-2/records/`):

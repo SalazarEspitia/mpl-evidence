@@ -22,14 +22,11 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 RUNS=${RUNS:-5}; PROCS=${PROCS:-4}; N=${N:-1000}; D=${D:-6}; K=${K:-20000}; HOLD_MS=${HOLD_MS:-3000}
 TL=${CCJ_TLIMIT:-60}
 
-ev_init cc-rootlist-entangled "An entangled push into a finished CC's root list against its free, forced by a probe: upstream main 1928961be against fork PR 79"
-for spec in main:ccj-main pr79:ccj-pr79 main-5w:ccj-main-5w pr79-5w:ccj-pr79-5w; do
+ev_init cc-rootlist-entangled "An entangled push into a finished CC's root list against its free, forced by a probe: upstream main 41dbc1ad9 against fork PR 79"
+for spec in main:ccj-main-41db pr79:ccj-pr79-41db; do   # name in the rows : name in common/refs.sh
   b=${spec%%:*}; M=$(ev_mpl "${spec#*:}") || exit 1
-  case $b in
-    *-5w) ev_compile "$M" "ccjoin.$b-dbg" "$HERE/ccjoin.mlb" -debug-runtime true || exit 1 ;;
-    *) ev_compile "$M" "ccjoin.$b" "$HERE/ccjoin.mlb" || exit 1
-       ev_compile "$M" "ccjoin.$b-dbg" "$HERE/ccjoin.mlb" -debug-runtime true || exit 1 ;;
-  esac
+  ev_compile "$M" "ccjoin.$b" "$HERE/ccjoin.mlb" || exit 1
+  ev_compile "$M" "ccjoin.$b-dbg" "$HERE/ccjoin.mlb" -debug-runtime true || exit 1
 done
 
 # one BUILD MODE: one run, its row "MODE: BUILD"
@@ -42,7 +39,10 @@ one() {
     other) prog=other; opts="min-collection-depth 3"; envs="$envs MPL_CCJ_DEPTH=2 MPL_CCJ_WANT=other" ;;
     uaf) prog=other; opts="min-collection-depth 3"; envs="$envs MPL_CCJ_DEPTH=2 MPL_CCJ_WANT=other MPL_CCJ_UAF=1" ;;
   esac
-  case $b in *-dbg) tl=$((3 * TL)) ;; esac
+  # debug runtime: a heartbeat of 5 ms. At the default 500 us its heap checks, run at every heartbeat over every chunk
+  # of every ancestor heap, can take longer than the interval, and the program then hardly advances (aarch64 runners:
+  # 4 stalls in 1,250 runs at 500 us, 70 of 70 at 250 us, none in 700 at 5 ms, 2026-12-21)
+  case $b in *-dbg) tl=$((3 * TL)); opts="$opts heartbeat-us 5000" ;; esac
   [ "$mode" = off ] && envs="MPL_CCJ_HOLD_MS=$HOLD_MS"
   # shellcheck disable=SC2086
   EV_ENV=$envs EV_TLIMIT=$tl ev_run "$mode: $b" ' wrong 0( |$)' "$EV_O/bin/ccjoin.$b" @mpl procs "$PROCS" $opts -- \
@@ -72,23 +72,20 @@ probe() {
   esac
 }
 
-REL="main pr79"; DBG5="main-5w-dbg pr79-5w-dbg"; DBG="main-dbg pr79-dbg"
+ALL="main pr79 main-dbg pr79-dbg"; ALL2="pr79 main pr79-dbg main-dbg"
 for i in $(seq 1 "$RUNS"); do
   for mode in off otheroff same other uaf; do
     # builds alternate one run at a time, the order swapped every round
-    if [ $((i % 2)) = 1 ]; then order="$REL $DBG5"; else order="pr79 main pr79-5w-dbg main-5w-dbg"; fi
-    case $mode in other|uaf) if [ $((i % 2)) = 1 ]; then order="$order $DBG"; else order="$order pr79-dbg main-dbg"; fi ;; esac
+    if [ $((i % 2)) = 1 ]; then order=$ALL; else order=$ALL2; fi
     for b in $order; do one "$b" "$mode"; done
   done
 done
 
 for mode in off otheroff same other uaf; do
-  bl="$REL $DBG5"; case $mode in other|uaf) bl="$bl $DBG" ;; esac
-  for b in $bl; do
+  for b in $ALL; do
     case $b:$mode in
       main:other|main:uaf) e="crashes (SIGSEGV in the barrier's push) in most runs" ;;
-      main-5w-dbg:other|main-5w-dbg:uaf) e="crashes or fails a debug check in most runs (the push into the freed list)" ;;
-      main-dbg:*|pr79-dbg:*) e="stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first" ;;
+      main-dbg:other|main-dbg:uaf) e="crashes or fails a debug check in most runs (the push into the freed list)" ;;
       *) e="all right" ;;
     esac
     ev_row "$mode: $b" "$e"
@@ -98,5 +95,5 @@ for mode in off otheroff same other uaf; do
     esac
   done
 done
-ev_note "\`ccjoin MODE $N $D $K\` with \`@mpl procs $PROCS\` (\`min-collection-depth 3\` for other), $RUNS runs per build and mode, builds alternating; release runs killed at ${TL} s, debug at $((3 * TL)) s. Right: exit 0 and \`wrong 0\`. main is the probe on upstream main 1928961be; pr79 is the probe merged with fork PR 79; -5w adds fork PR 5 (the boot thread off its depth-0 chunk) and upstream PR 290 (the debug barrier's traverseAndCheck argument); -dbg is the debug runtime. A crash's frames come from segvbt.c."
+ev_note "\`ccjoin MODE $N $D $K\` with \`@mpl procs $PROCS\` (\`min-collection-depth 3\` for other), $RUNS runs per build and mode, builds alternating; release runs killed at ${TL} s, debug at $((3 * TL)) s. Right: exit 0 and \`wrong 0\`. main is the probe on upstream main 41dbc1ad9; pr79 is the probe merged with fork PR 79's head 78a3ff44a; -dbg is the debug runtime, run with heartbeat-us 5000. A crash's frames come from segvbt.c."
 ev_finish

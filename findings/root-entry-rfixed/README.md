@@ -3,9 +3,9 @@
 **Upstream (MPLLang/mpl):** no issue or PR yet. **Fork PR (SalazarEspitia/mpl):**
 [PR 56](https://github.com/SalazarEspitia/mpl/pull/56) (branch `fix-root-entry-rfixed`, rule RFixed and its guard).
 
-**Run:** `./ev run root-entry-rfixed` (or `./run.sh` here). It builds upstream `main` ad125186b and fork PR 56's head
-076b8f6c2 (two commits on ad125186b) if they aren't built yet, then prints the table and writes it to
-`out/results.md`.
+**Run:** `./ev run root-entry-rfixed` (or `./run.sh` here). It builds upstream `main` 41dbc1ad9 and fork PR 56's head
+b9baf1ff8 (two commits, that `main` merged in) if they aren't built yet, then prints the table and writes it to
+`out/results.md`. Until 2026-12-21 it ran `main` ad125186b and the earlier head 076b8f6c2.
 
 **Claim.** On `main`, a local collection can free an object that a task in a shallower heap still reads. With RFixed
 every round is right, on the release and the debug runtime.
