@@ -1,10 +1,8 @@
 #!/usr/bin/env bash
 # An entangled write barrier's push into a finished concurrent collection's root list, against the merge's free of
 # that list (mergeCompletedCCs), forced by a test-only probe (fork branch probe-cc-join). Builds: the probe on
-# upstream main 1928961be (main), and the probe merged with fork PR 79 (pr79), each with the release runtime; the
-# same two with fork PR 5 and upstream PR 290 added, with the debug runtime (main-5w-dbg, pr79-5w-dbg); and main and
-# pr79 with the debug runtime, in the two modes that reach the push (main-dbg, pr79-dbg), where two other bugs stop
-# the runs first.
+# upstream main 41dbc1ad9 (main), and the probe merged with fork PR 79, which has that main merged in (pr79); each
+# with the release runtime and with the debug runtime (main-dbg, pr79-dbg).
 #
 # Modes (the probe's settings, MPL_CCJ_*; see README.md):
 #   off       ccjoin same, the probe off: the program must be right
@@ -14,8 +12,8 @@
 #   uaf       as other, MPL_CCJ_UAF=1: that push waits after its NULL test until the merge reaches the free
 #
 # Usage: ./run.sh    Settings: RUNS (5 per build and mode), PROCS (4), N (1000), D (6), K (20000), HOLD_MS (3000),
-# CCJ_TLIMIT (60 s per release run; debug runs 3 x), MPL_CCJ_MAIN, MPL_CCJ_PR79, MPL_CCJ_MAIN_5W, MPL_CCJ_PR79_5W
-# (existing compilers), and those of common/lib.sh.
+# CCJ_TLIMIT (60 s per release run; debug runs 3 x), MPL_CCJ_MAIN_41DB, MPL_CCJ_PR79_41DB (existing compilers), and
+# those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
