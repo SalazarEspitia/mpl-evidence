@@ -52,8 +52,9 @@ and in none of 700 at 5 ms (2026-12-21). That is the rare "hang" this folder rep
 on `main` and fork PR 79 alike.
 
 **Expected:** release `main` crashes in most `other` and `uaf` runs, in the barrier; `pr79` is right in every run of
-every mode, and in `uaf` its push resumes at the free and is refused or lands before the close; debug,
-`pr79-dbg` is right in every run and `main-dbg` crashes or fails a debug check in most `other` and `uaf` runs. The probe's own rows say whether each run forced the path (a crash prints no counts).
+every mode, and in `uaf` its push resumes at the free and is refused or lands before the close. With the debug runtime
+`pr79-dbg` is right in every run, and `main-dbg` crashes or fails a debug check in most `other` and `uaf` runs. The
+probe's own rows say whether each run forced the path (a crash prints no counts).
 
 **Settings:** `RUNS` (5), `PROCS` (4), `N` (1000), `D` (6), `K` (20000), `HOLD_MS` (3000), `CCJ_TLIMIT` (60 s per
 release run, 3 x for debug runs), and `MPL_CCJ_MAIN_41DB` and `MPL_CCJ_PR79_41DB` for compilers
