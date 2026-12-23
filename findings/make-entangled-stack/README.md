@@ -22,7 +22,7 @@ the program with SIGILL.) The fork PR walks with an explicit stack in `malloc`ed
   closure (`:418`): each field leads to a nested call, so a list of n cells is n frames deep.
 - The debug runtime's `traverseAndCheck` (`:330`, `:363`) recurses the same way.
 
-The fork PR (four commits on 5677a3830: 0219ce61b, 6c20fc980, 556666668, 9d284b36d; `runtime/gc/decheck.c` only)
+The fork PR (seven commits on 5677a3830, head 367c00db7, the last three after 9d284b36d; `runtime/gc/decheck.c` only)
 replaces both recursions with an explicit stack, visits an object's fields one at a time with a cursor (so a wide
 object doesn't push all its fields at once), and keeps `make_entangled` out of line.
 
@@ -83,8 +83,9 @@ often it shows there.
 
 **Records.** [`records/`](records/): the two Linux runs of `repro/linux-269.sh` (2026-11-27 06:23 and 10:22, WSL2
 x86-64, 16 cores / 32 threads), main dc5ddf163 against the fix as it was then (430be9162, then f6aa1b9eb; the PR's
-head 9d284b36d is the same change rebased onto 5677a3830, whose code is dc5ddf163's outside `docs/`). They also
-have parallel-ml-bench's `dedup-entangled` at procs 16 with the same sorted output on both builds.
+head of that time, 9d284b36d, is the same change rebased onto 5677a3830, whose code is dc5ddf163's outside
+`docs/`). They also have parallel-ml-bench's `dedup-entangled` at procs 16 with the same sorted output on both
+builds.
 
 ---
 

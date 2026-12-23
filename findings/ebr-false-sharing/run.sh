@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # False sharing in EBR's allocations: wall time of msvspots on pairs of builds that differ only in how EBR's
 # three blocks are allocated (malloc against 128-byte aligned), alternating, medians of the right runs.
-#   pair "main": upstream main 5677a3830 against fork PR 39's head (gc-ebr-align, one commit on it). msvspots
-#                crashes in many runs on main (issue 260), so this pair may have few right runs to time.
+#   pair "main": upstream main 1928961be against fork PR 39's head (gc-ebr-align a1021df8c). It
+#                has the fixes of issue 260 (PRs 277 and 278), so msvspots runs right on both.
 #   pair "weak": the weak-cells branch one commit before the change against the branch's tip, which has it.
 #                msvspots runs right on both.
 # Usage: ./run.sh    Settings: RUNS (5 per build and row), PROCS ("2 3 4", up to the machine's cores), PAIRS
-# ("main weak"), MPL_MAIN, MPL_EBR, MPL_WEAK0, MPL_WEAK (existing compilers), and those of common/lib.sh.
+# ("main weak"), MPL_UP_1928, MPL_EBR, MPL_WEAK0, MPL_WEAK (existing compilers), and those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
@@ -15,10 +15,10 @@ if [ -z "${PROCS:-}" ]; then PROCS=""; for p in 2 3 4; do [ "$p" -le "$(ev_cores
 
 ev_init ebr-false-sharing "EBR false sharing: EBR's blocks from malloc against 128-byte aligned (wall time)"
 EXPECT_weak="aligned faster. Quiet 16-core (32-thread) x86-64 Linux: 23% at procs 3, 27% at procs 4 (procs 2 not measured); macOS arm64: about 14% at procs 4"
-EXPECT_main="not measured before with this program; few right runs expected (issue 260)"
+EXPECT_main="Quiet 16-core (32-thread) x86-64 Linux: no difference at procs 4, aligned 24% faster at 6, 33% at 8 (procs 2 and 3 not measured); macOS arm64: 20% at procs 4, 14% at 6"
 for pair in ${PAIRS:-main weak}; do
   case $pair in
-    main) na_=main; nb_=ebr; lab="main"; EXPECT=$EXPECT_main ;;
+    main) na_=up-1928; nb_=ebr; lab="main"; EXPECT=$EXPECT_main ;;
     weak) na_=weak0; nb_=weak; lab="weak cells"; EXPECT=$EXPECT_weak ;;
     *) ev_say "unknown pair $pair"; exit 2 ;;
   esac
