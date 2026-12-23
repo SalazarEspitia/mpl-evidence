@@ -17,8 +17,9 @@ blocks 128-byte aligned made an entanglement-heavy program 22 to 40% faster on L
 - Which blocks end up on one line depends on the allocations made before, so on the build and the number of
   processors. The same code ran 39% slower at 4 processors and 15% faster at 5.
 
-**The change.** One commit (fork PR 39, `gc-ebr-align` dcc2b1365 on upstream main 1928961be; until 2026-12-21 this
-folder ran 0ef5648c1, the same change on 5677a3830): the three blocks come from `posix_memalign` at 128 bytes, sizes
+**The change.** Fork PR 39 (`gc-ebr-align` a1021df8c, two commits on upstream main 1928961be; the second only shortens
+a comment, and the timings below are the first's, dcc2b1365; until 2026-12-22 this folder ran 0ef5648c1, the same
+change on 5677a3830): the three blocks come from `posix_memalign` at 128 bytes, sizes
 rounded up. Nothing else changes. It was first written as fb5828e01 on 73b576a61 (kept on the fork as
 `refs/history/gc-ebr-align-v1`); the weak-cells branch below has the same change as its last commit (its code the
 same; a comment differs).
@@ -26,13 +27,13 @@ same; a comment differs).
 **Run.** `./run.sh` times `msvspots safe 2 3 0 20000 ewt` (the program of `../stale-suspects/`, which collects
 very often and so enters and leaves EBR's quiescent state constantly) at 2, 3 and 4 processors, 5 runs per
 build, alternating, and compares medians of wall time, for two pairs of builds that differ only by that
-commit:
+change:
 
 - **weak cells**: the weak-cells branch one commit before the change (f57e866d8) against its tip (c08f29257).
   The program runs right on both, so every run is timed. This is the pair behind the numbers below.
-- **main**: upstream `main` 1928961be against fork PR 39's head (one commit on it). This `main` has issue 260's
+- **main**: upstream `main` 1928961be against fork PR 39's head. This `main` has issue 260's
   fixes (upstream PRs 277 and 278), so the program runs right on it. (On 5677a3830, which this pair used until
-  2026-12-21, it crashes in many runs, and there was little to compare.)
+  2026-12-22, it crashes in many runs, and there was little to compare.)
 
 **Expected.** On a quiet 16-core (32-thread) x86-64 Linux machine, weak-cells pair, medians of 5 runs:
 

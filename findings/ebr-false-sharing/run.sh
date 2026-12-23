@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # False sharing in EBR's allocations: wall time of msvspots on pairs of builds that differ only in how EBR's
 # three blocks are allocated (malloc against 128-byte aligned), alternating, medians of the right runs.
-#   pair "main": upstream main 1928961be against fork PR 39's head (gc-ebr-align dcc2b1365, one commit on it). It
+#   pair "main": upstream main 1928961be against fork PR 39's head (gc-ebr-align a1021df8c). It
 #                has the fixes of issue 260 (PRs 277 and 278), so msvspots runs right on both.
 #   pair "weak": the weak-cells branch one commit before the change against the branch's tip, which has it.
 #                msvspots runs right on both.

@@ -1,8 +1,8 @@
 # restrictAllocInBlock and big static transfers (fork PR 21)
 
-**Upstream (MPLLang/mpl):** no issue (a draft for one was not posted); upstream PR: none. **Fork PR (SalazarEspitia/mpl):** [PR 21](https://github.com/SalazarEspitia/mpl/pull/21) (branch `fix-groups-empty`).
+**Upstream (MPLLang/mpl):** no issue; upstream PR [314](https://github.com/MPLLang/mpl/pull/314), open. **Fork PR (SalazarEspitia/mpl):** [PR 21](https://github.com/SalazarEspitia/mpl/pull/21) (branch `fix-groups-empty`).
 
-**Run:** `./ev run groups-empty` (or `./run.sh` here). It builds upstream `main` and the fork PR's head (a compiler
+**Run:** `./ev run groups-empty` (or `./run.sh` here). It builds upstream `main` e356252d5 and the fork PR's head (a compiler
 change: the first build of the fix makes a full compiler), then compiles and runs each program and prints the
 table.
 
@@ -20,7 +20,7 @@ bytes was `Transfer.Big`, which `restrictAllocInBlock` left alone; MLton's ea4a3
 `isBig`, and the merge mapped `Big` to `Dynamic` only. The fork PR tests `isBig`, as the code did before the merge
 (a7548d9d4, four commits on e356252d5: the change to `insert-checks.fun` with a test, `regression/int-inf.const-shift`;
 the test cut to one call site, so that it fails without the fix; a wider margin for it, 25,600 bits; shorter comments.
-Until 2026-12-21 this folder ran the earlier head f2a77a3eb on 5677a3830, whose test shifted by 24,223 bits).
+Until 2026-12-22 this folder ran 5677a3830 and the earlier head f2a77a3eb on it, whose test shifted by 24,223 bits).
 
 **The programs.**
 

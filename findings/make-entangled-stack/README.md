@@ -64,22 +64,23 @@ main at n 500000 should crash at least once on every platform, and the wide rows
 stacks are 512 KiB. A run of main that is right proves nothing either way. The fix's `wide vvec1` row is soft on
 Linux only, for the crash below.
 
-**Also seen with the wide test, not part of this finding.** At procs 8 and more, with very wide payloads (W 2000),
-main and the fix alike give wrong results or crash (Linux, `repro/out/linux-entangle-wrong/20261127-220752/` of the
-notes; macOS, `tests/issue269-wide/NOTE.md`, "Found along the way"). It is a separate, uninvestigated problem. The
-rows here stay at procs 4 and W 16, where it was first not seen, but CI on `main` shows it there too, in the
-`vvec1` layout on Linux: one run of two crashes (SIGSEGV, in `Chunk_1` or `makeInitialElem`, the concurrent
-collector's work list on a garbage header). Results on the `results` branch up to 2026-12-14, 2 runs each:
+**Also seen with the wide test, not part of this finding.** Main and the fix alike sometimes crash on the `vvec1`
+layout (SIGSEGV in `Chunk_1`, or in the concurrent collector on a garbage header), and with very wide payloads at
+procs 8 and more they mostly crash or give wrong results. That is upstream issue
+[282](https://github.com/MPLLang/mpl/issues/282): a local collection frees objects that entangled readers still point
+to. Upstream PR [296](https://github.com/MPLLang/mpl/pull/296) fixes it. Checked on macOS arm64 (2026-12-22), upstream
+main 41dbc1ad9, `t269s vvec1 1500 500 10 0 l` at procs 8: main right in 0 of 15 runs, with this fix 0 of 15, with
+296's fix 15 of 15, with both 15 of 15. The Linux rows below were not run with 296's fix.
 
-| row | Linux x86-64 | Linux aarch64 | macOS arm64 |
-|---|---|---|---|
-| wide vvec1, main | a crash in 8 of 30 results | 0 of 31 | (overflows, as above) |
-| wide vvec1, fix | a crash in 5 of 30 | a crash in 6 of 31 | 0 of 29 |
-| wide vlist and vtup2, fix | 0 of 30 | 0 of 31 | 0 of 29 |
+The rows here stay at procs 4 and W 16, where the crash is rare. Runs that crashed, over the different results on the
+`results` branch up to 2026-12-21 and the two of 2026-12-23 (2 runs each):
 
-On x86-64 both builds crash; on aarch64 only the fix has, so far. That difference isn't explained: the crash's
-signature is the same on both builds, but these counts can't rule out that the fix's explicit stack changes how
-often it shows there.
+| row | Linux x86-64 | Linux aarch64 |
+|---|---|---|
+| wide vvec1, main | 6 of 34 | 1 of 34 |
+| wide vvec1, fix | 2 of 34 | 5 of 34 |
+
+Over both platforms that is 7 of 68 for main and 7 of 68 for the fix.
 
 **Records.** [`records/`](records/): the two Linux runs of `repro/linux-269.sh` (2026-11-27 06:23 and 10:22, WSL2
 x86-64, 16 cores / 32 threads), main dc5ddf163 against the fix as it was then (430be9162, then f6aa1b9eb; the PR's
