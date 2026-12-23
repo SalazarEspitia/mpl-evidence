@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # make_entangled recurses once per pointer it follows and can overflow a worker thread's C stack (issue 269);
-# fork PR 38 walks with an explicit stack instead. Upstream main against the fork PR's head, one commit apart in
+# fork PR 38 walks with an explicit stack instead. Upstream main against the fork PR's head, which differ in
 # the runtime only.
 #   t269        the issue's program (two concurrent racy list builds under -detect-entanglement true), release
 #               runtime, main and the fix alternating, at three list lengths

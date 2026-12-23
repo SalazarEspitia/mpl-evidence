@@ -5,17 +5,18 @@
 #   shift-N.sml               print (IntInf.log2 (IntInf.<< (1, 0wN))), for N = 24191 (compiles on main),
 #                             24192, 24223 and 25600 (fail on main); right: it prints N
 #   int-inf.const-shift.sml   the fork PR's regression test, against its .ok
-# Usage: ./run.sh    Settings: SIDES ("main fix"; "main" alone is the watch's), MPL_MAIN, MPL_GE (existing
-# compilers), and those of common/lib.sh.
+# Usage: ./run.sh    Settings: SIDES ("main fix"; "main" alone is the watch's), MAIN_BUILD (up-e356; the
+# watch sets main), MPL_UP_E356, MPL_GE, MPL_MAIN (existing compilers), and those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
 SIDES=${SIDES:-main fix}
+MAIN_BUILD=${MAIN_BUILD:-up-e356}
 side() { case " $SIDES " in *" $1 "*) return 0 ;; esac; return 1; }
 EV_TLIMIT=${GE_TLIMIT:-300}
 
 ev_init groups-empty "restrictAllocInBlock and big static transfers: upstream main against fork PR 21"
-MAIN=$(ev_mpl main) || exit 1
+MAIN=$(ev_mpl "$MAIN_BUILD") || exit 1
 side fix && { FIX=$(ev_mpl ge) || exit 1; }
 
 # try MPL TAG SRC: compile SRC (with the basis) and run it; sets GOT (its output, one line) and TRY (ok, or why not)
@@ -62,6 +63,6 @@ for n in 24191 24192 24223 25600; do
   side fix && ev_row "shift $n bits, fix" "compiles and prints $n"
 done
 side main && ev_row "regression test int-inf.const-shift, main" "compile fails: groups empty"
-side fix && ev_row "regression test int-inf.const-shift, fix" "compiles and prints its .ok (24223)"
+side fix && ev_row "regression test int-inf.const-shift, fix" "compiles and prints its .ok (25600)"
 ev_note "Each program is compiled with the basis, then run once. Right: it compiles, exits 0 and prints the expected value. A failed compile is counted as crashed, with the compiler's error."
 ev_finish
