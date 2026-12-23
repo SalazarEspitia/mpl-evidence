@@ -2,7 +2,7 @@ folder: ebr-false-sharing
 kind: finding
 platform: linux-x86_64
 rows with expectations: 3
-match: 3
-do not match: 0
+match: 1
+do not match: 2
 hard mismatches: 0
 status: pass

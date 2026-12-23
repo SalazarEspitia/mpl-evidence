@@ -1,12 +1,12 @@
 ### The frontier invariant and a stale bytesNeeded, debug runtime (upstream PR 252, issue 213): before and after the merge, and main
 
-Platform: `linux-x86_64` (Linux 7.0.0-1021-aws x86_64, 4 cores), 2026-12-17 07:15 UTC, 344 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-23 01:19 UTC, 401 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | stale-bytes-needed, debug runtime, before, procs 4 | 0 right of 10; 10 crashed (SIGABRT: Assertion invariantForMutatorFrontier (s) failed. x10) | - | invariantForMutatorFrontier's assertion fails in some runs, a race (Linux: 0 of 3 right; macOS: 1 of 13 right) | yes |
 | stale-bytes-needed, debug runtime, after, procs 4 | 10 right of 10 | 0.02 s | right in every run (Linux: 3 of 3; macOS: 10 of 10) | yes |
-| stale-bytes-needed, debug runtime, main, procs 4 | 10 right of 10 | 0.01 s | right in every run (Linux: 3 of 3; macOS: 10 of 10) | yes |
+| stale-bytes-needed, debug runtime, main, procs 4 | 10 right of 10 | 0.02 s | right in every run (Linux: 3 of 3; macOS: 10 of 10) | yes |
 
 Expectations (manifest.sh, guard): 3 of 3 rows match.
 

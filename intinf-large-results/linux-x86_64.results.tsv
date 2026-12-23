@@ -4,7 +4,7 @@ intinf-large-results	intinf-bitops, before, procs 1	linux-x86_64	3 right of 3	0.
 intinf-large-results	top-shift, before, procs 1	linux-x86_64	3 right of 3	0.02 s	right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation	-
 intinf-large-results	top-shift, before, procs 4	linux-x86_64	3 right of 3	0.02 s	right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation	-
 intinf-large-results	intinf-store, after, procs 1	linux-x86_64	3 right of 3	0.17 s	right in every run	yes
-intinf-large-results	intinf-par, after, procs 4	linux-x86_64	3 right of 3	0.12 s	right in every run	yes
+intinf-large-results	intinf-par, after, procs 4	linux-x86_64	3 right of 3	0.13 s	right in every run	yes
 intinf-large-results	intinf-bitops, after, procs 1	linux-x86_64	3 right of 3	0.02 s	right in every run	yes
 intinf-large-results	top-shift, after, procs 1	linux-x86_64	3 right of 3	0.02 s	right in every run (Linux: 1 of 1 at procs 1 and 4)	yes
 intinf-large-results	top-shift, after, procs 4	linux-x86_64	3 right of 3	0.02 s	right in every run (Linux: 1 of 1 at procs 1 and 4)	yes

@@ -1,60 +1,60 @@
-main, malloc, procs 2	crashed	3364	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	52	139
-main, aligned, procs 2	crashed	3309	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	52	139
-main, malloc, procs 2	crashed	3263	SIGSEGV in Chunk_3 < Parallel_run < MLton_threadFunc < libc.so.6+0xabdeb	52	139
-main, aligned, procs 2	right	5469		57	0
-main, malloc, procs 2	crashed	3203	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	53	139
-main, aligned, procs 2	right	5491		54	0
-main, malloc, procs 2	crashed	3180	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	52	139
-main, aligned, procs 2	right	5623		60	0
-main, malloc, procs 2	crashed	6016	SIGSEGV in Chunk_3 < MLton_threadFunc < MLton_main < libc.so.6+0x2a8c1	55	139
-main, aligned, procs 2	right	5444		63	0
-main, malloc, procs 3	crashed	2638	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	78	139
-main, aligned, procs 3	right	4451		95	0
-main, malloc, procs 3	crashed	2744	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	83	139
-main, aligned, procs 3	crashed	4918	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	97	139
-main, malloc, procs 3	crashed	2618	SIGSEGV in clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10	79	139
-main, aligned, procs 3	crashed	2814	SIGSEGV in CC_tryUnpinOrKeepPinned < HM_foreachPrivate < CC_filterPinned < CC_collectWithRoots	86	139
-main, malloc, procs 3	crashed	4943	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	96	139
-main, aligned, procs 3	crashed	2662	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	84	139
-main, malloc, procs 3	crashed	2565	SIGSEGV in clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10	85	139
-main, aligned, procs 3	crashed	2699	SIGSEGV in clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10	86	139
-main, malloc, procs 4	right	4090		111	0
-main, aligned, procs 4	crashed	2570	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	99	139
-main, malloc, procs 4	crashed	2557	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	101	139
-main, aligned, procs 4	crashed	2567	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	110	139
-main, malloc, procs 4	crashed	2619	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	105	139
-main, aligned, procs 4	crashed	2493	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	101	139
-main, malloc, procs 4	crashed	4573	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	110	139
-main, aligned, procs 4	crashed	2587	SIGSEGV in clear_suspect < ES_foreachSuspect < ES_clear < Chunk_10	97	139
-main, malloc, procs 4	crashed	2629	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	100	139
-main, aligned, procs 4	crashed	2578	SIGSEGV in copySuspect < ES_foreachSuspect < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	94	139
-weak cells, malloc, procs 2	right	5889		63	0
-weak cells, aligned, procs 2	right	5462		55	0
-weak cells, malloc, procs 2	right	5555		57	0
-weak cells, aligned, procs 2	right	5490		61	0
-weak cells, malloc, procs 2	right	5491		58	0
-weak cells, aligned, procs 2	right	5525		61	0
-weak cells, malloc, procs 2	right	5476		58	0
-weak cells, aligned, procs 2	right	5444		58	0
-weak cells, malloc, procs 2	right	5589		58	0
-weak cells, aligned, procs 2	right	5530		61	0
-weak cells, malloc, procs 3	right	4666		94	0
-weak cells, aligned, procs 3	right	4472		95	0
-weak cells, malloc, procs 3	right	4817		84	0
-weak cells, aligned, procs 3	right	4533		91	0
-weak cells, malloc, procs 3	right	4620		92	0
-weak cells, aligned, procs 3	right	4434		97	0
-weak cells, malloc, procs 3	right	4816		87	0
-weak cells, aligned, procs 3	right	4445		96	0
-weak cells, malloc, procs 3	right	4839		92	0
-weak cells, aligned, procs 3	right	4520		93	0
-weak cells, malloc, procs 4	right	3997		112	0
-weak cells, aligned, procs 4	right	4007		114	0
-weak cells, malloc, procs 4	right	4119		107	0
-weak cells, aligned, procs 4	right	3950		120	0
-weak cells, malloc, procs 4	right	3926		103	0
-weak cells, aligned, procs 4	right	3893		99	0
-weak cells, malloc, procs 4	right	3975		101	0
-weak cells, aligned, procs 4	right	4119		108	0
-weak cells, malloc, procs 4	right	4036		107	0
-weak cells, aligned, procs 4	right	3993		102	0
+main, malloc, procs 2	right	5970		58	0
+main, aligned, procs 2	right	5908		56	0
+main, malloc, procs 2	right	5973		60	0
+main, aligned, procs 2	right	5770		60	0
+main, malloc, procs 2	right	6166		60	0
+main, aligned, procs 2	right	5901		56	0
+main, malloc, procs 2	right	6128		60	0
+main, aligned, procs 2	right	5938		64	0
+main, malloc, procs 2	right	6299		67	0
+main, aligned, procs 2	right	5971		62	0
+main, malloc, procs 3	right	4825		90	0
+main, aligned, procs 3	right	4642		100	0
+main, malloc, procs 3	right	4828		99	0
+main, aligned, procs 3	right	4814		97	0
+main, malloc, procs 3	right	4728		93	0
+main, aligned, procs 3	right	4823		90	0
+main, malloc, procs 3	right	4622		100	0
+main, aligned, procs 3	right	4676		104	0
+main, malloc, procs 3	right	4874		94	0
+main, aligned, procs 3	right	4726		86	0
+main, malloc, procs 4	right	4157		110	0
+main, aligned, procs 4	right	4036		109	0
+main, malloc, procs 4	right	4211		121	0
+main, aligned, procs 4	right	4065		112	0
+main, malloc, procs 4	right	4234		105	0
+main, aligned, procs 4	right	4054		112	0
+main, malloc, procs 4	right	4120		105	0
+main, aligned, procs 4	right	3976		110	0
+main, malloc, procs 4	right	4118		103	0
+main, aligned, procs 4	right	4000		116	0
+weak cells, malloc, procs 2	right	6193		57	0
+weak cells, aligned, procs 2	right	6241		55	0
+weak cells, malloc, procs 2	right	6239		67	0
+weak cells, aligned, procs 2	right	6406		57	0
+weak cells, malloc, procs 2	right	6191		58	0
+weak cells, aligned, procs 2	right	6278		56	0
+weak cells, malloc, procs 2	right	6223		55	0
+weak cells, aligned, procs 2	right	6243		59	0
+weak cells, malloc, procs 2	right	6201		61	0
+weak cells, aligned, procs 2	right	6187		57	0
+weak cells, malloc, procs 3	right	5160		85	0
+weak cells, aligned, procs 3	right	4962		91	0
+weak cells, malloc, procs 3	right	5170		90	0
+weak cells, aligned, procs 3	right	4918		107	0
+weak cells, malloc, procs 3	right	5270		99	0
+weak cells, aligned, procs 3	right	4909		89	0
+weak cells, malloc, procs 3	right	5216		95	0
+weak cells, aligned, procs 3	right	4848		88	0
+weak cells, malloc, procs 3	right	5234		85	0
+weak cells, aligned, procs 3	right	4715		94	0
+weak cells, malloc, procs 4	right	4089		105	0
+weak cells, aligned, procs 4	right	4128		110	0
+weak cells, malloc, procs 4	right	4078		99	0
+weak cells, aligned, procs 4	right	4186		109	0
+weak cells, malloc, procs 4	right	4130		103	0
+weak cells, aligned, procs 4	right	4155		109	0
+weak cells, malloc, procs 4	right	4120		103	0
+weak cells, aligned, procs 4	right	4089		110	0
+weak cells, malloc, procs 4	right	4185		102	0
+weak cells, aligned, procs 4	right	4089		104	0

@@ -1,6 +1,6 @@
 ### IntInf results larger than a block (upstream PR 247, issue 126): before and after the merge, and main
 
-Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-17 07:10 UTC, 201 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-23 01:18 UTC, 196 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@ Platform: `linux-x86_64` (Linux 7.0.0-1020-azure x86_64, 4 cores), 2026-12-17 07
 | top-shift, before, procs 1 | 3 right of 3 | 0.02 s | right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation | - |
 | top-shift, before, procs 4 | 3 right of 3 | 0.02 s | right here too (macOS 6 of 6): an edge case for the fix, a large result as the first allocation | - |
 | intinf-store, after, procs 1 | 3 right of 3 | 0.17 s | right in every run | yes |
-| intinf-par, after, procs 4 | 3 right of 3 | 0.12 s | right in every run | yes |
+| intinf-par, after, procs 4 | 3 right of 3 | 0.13 s | right in every run | yes |
 | intinf-bitops, after, procs 1 | 3 right of 3 | 0.02 s | right in every run | yes |
 | top-shift, after, procs 1 | 3 right of 3 | 0.02 s | right in every run (Linux: 1 of 1 at procs 1 and 4) | yes |
 | top-shift, after, procs 4 | 3 right of 3 | 0.02 s | right in every run (Linux: 1 of 1 at procs 1 and 4) | yes |
