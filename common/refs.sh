@@ -342,3 +342,14 @@ ev_def weak-80de 71eca3e95e1fd1762c30ae4181ee59c9a9b580dd "fork:80de01a21e7fd34f
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
+
+# --- lgc-tospace-entry/: fork PRs 83 and 82 at their heads (each with upstream main 41dbc1ad9 merged in), and the two
+#     merged, for the stress test of cross-task reads during the owner's collections
+ev_def t83-e56d 38d978e26c1412df214c957bb9d44b04c96bea3f "fork:e56dced85e8d37065569eae71733de101f4a9327" \
+  "fix-lgc-tospace-entry e56dced85 (fork PR 83, main 41dbc1ad9 merged in)"
+ev_def s82-83fb e6ff5f679c38a770b63e0512030c5d6bdf6d0966 "fork:83fbbe534f5019a2fbf7f9197feef79c7eaf958d" \
+  "fix-cc-chain-suspect 83fbbe534 (fork PR 82, main 41dbc1ad9 merged in)"
+ev_def s82t83-41db 0c500d0ce2f64b569804885069c14346e7815342 \
+  "fork:83fbbe534f5019a2fbf7f9197feef79c7eaf958d + fork:e56dced85e8d37065569eae71733de101f4a9327" \
+  "fix-cc-chain-suspect + fix-lgc-tospace-entry (fork PRs 82 and 83, on main 41dbc1ad9)"
+
