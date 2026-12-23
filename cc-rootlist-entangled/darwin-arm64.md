@@ -1,51 +1,51 @@
 ### An entangled push into a finished CC's root list against its free, forced by a probe: upstream main 1928961be against fork PR 79
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-17 07:25 UTC, 120 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-23 01:44 UTC, 77 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| off: main | 5 right of 5 | 0.07 s | all right | yes |
-| off: pr79 | 5 right of 5 | 0.06 s | all right | yes |
-| off: main-5w-dbg | 5 right of 5 | 0.22 s | all right | yes |
-| off: pr79-5w-dbg | 5 right of 5 | 0.18 s | all right | yes |
-| otheroff: main | 5 right of 5 | 0.08 s | all right | yes |
-| otheroff: pr79 | 5 right of 5 | 0.08 s | all right | yes |
-| otheroff: main-5w-dbg | 5 right of 5 | 0.27 s | all right | yes |
-| otheroff: pr79-5w-dbg | 5 right of 5 | 0.29 s | all right | yes |
-| same: main | 5 right of 5 | 0.08 s | all right | - |
+| off: main | 5 right of 5 | 0.04 s | all right | yes |
+| off: pr79 | 5 right of 5 | 0.04 s | all right | yes |
+| off: main-5w-dbg | 5 right of 5 | 0.11 s | all right | yes |
+| off: pr79-5w-dbg | 5 right of 5 | 0.10 s | all right | yes |
+| otheroff: main | 5 right of 5 | 0.04 s | all right | yes |
+| otheroff: pr79 | 5 right of 5 | 0.04 s | all right | yes |
+| otheroff: main-5w-dbg | 5 right of 5 | 0.13 s | all right | yes |
+| otheroff: pr79-5w-dbg | 5 right of 5 | 0.14 s | all right | yes |
+| same: main | 5 right of 5 | 0.04 s | all right | - |
 | probe counts, same, main | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| same: pr79 | 5 right of 5 | 0.06 s | all right | yes |
+| same: pr79 | 5 right of 5 | 0.04 s | all right | yes |
 | probe counts, same, pr79 | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| same: main-5w-dbg | 5 right of 5 | 1.45 s | all right | - |
+| same: main-5w-dbg | 5 right of 5 | 0.94 s | all right | - |
 | probe counts, same, main-5w-dbg | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| same: pr79-5w-dbg | 5 right of 5 | 1.29 s | all right | yes |
+| same: pr79-5w-dbg | 5 right of 5 | 1.16 s | all right | yes |
 | probe counts, same, pr79-5w-dbg | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| other: main | 5 right of 5 | 0.07 s | crashes (SIGSEGV in the barrier's push) in most runs | no (soft): crashed>=1 |
-| probe counts, other, main | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| other: pr79 | 5 right of 5 | 0.10 s | all right | yes |
-| probe counts, other, pr79 | path forced (counts printed) in 3 of 5 runs; not shown 2 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| other: main-5w-dbg | 5 right of 5 | 0.28 s | crashes or fails a debug check in most runs (the push into the freed list) | - |
-| probe counts, other, main-5w-dbg | path forced (counts printed) in 3 of 5 runs; not shown 2 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| other: pr79-5w-dbg | 5 right of 5 | 0.28 s | all right | yes |
-| probe counts, other, pr79-5w-dbg | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| other: main-dbg | 5 right of 5 | 0.27 s | stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first | - |
-| probe counts, other, main-dbg | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| other: pr79-dbg | 4 right of 5; 1 crashed (SIGSEGV in traverseAndCheck) | 0.28 s | stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first | - |
+| other: main | 4 right of 5; 1 crashed (SIGSEGV in allocateBlocksWithPurpose) | 0.04 s | crashes (SIGSEGV in the barrier's push) in most runs | yes |
+| probe counts, other, main | path forced (counts printed) in 4 of 5 runs; not shown 1 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
+| other: pr79 | 5 right of 5 | 0.04 s | all right | yes |
+| probe counts, other, pr79 | path forced (counts printed) in 2 of 5 runs; not shown 3 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
+| other: main-5w-dbg | 5 right of 5 | 0.26 s | crashes or fails a debug check in most runs (the push into the freed list) | - |
+| probe counts, other, main-5w-dbg | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
+| other: pr79-5w-dbg | 5 right of 5 | 0.17 s | all right | yes |
+| probe counts, other, pr79-5w-dbg | path forced (counts printed) in 3 of 5 runs; not shown 2 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
+| other: main-dbg | 4 right of 5; 1 crashed (SIGSEGV in traverseAndCheck) | 0.19 s | stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first | - |
+| probe counts, other, main-dbg | path forced (counts printed) in 4 of 5 runs; not shown 1 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
+| other: pr79-dbg | 4 right of 5; 1 crashed (SIGSEGV in traverseAndCheck) | 0.19 s | stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first | - |
 | probe counts, other, pr79-dbg | path forced (counts printed) in 4 of 5 runs; not shown 1 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| uaf: main | 1 right of 5; 4 crashed (SIGSEGV in Assignable_writeBarrier x4) | 0.06 s | crashes (SIGSEGV in the barrier's push) in most runs | yes |
+| uaf: main | 1 right of 5; 4 crashed (SIGSEGV in Assignable_writeBarrier x4) | 0.04 s | crashes (SIGSEGV in the barrier's push) in most runs | yes |
 | probe counts, uaf, main | the push resumed at the free in 4 of 5 runs | - | the push resumes at the free in every run that gets that far | - |
-| uaf: pr79 | 5 right of 5 | 0.05 s | all right | yes |
+| uaf: pr79 | 5 right of 5 | 0.04 s | all right | yes |
 | probe counts, uaf, pr79 | the push resumed at the free in 5 of 5 runs | - | the push resumes at the free in every run that gets that far | - |
-| uaf: main-5w-dbg | 1 right of 5; 4 crashed (SIGSEGV in CC_addToStack x4) | 0.40 s | crashes or fails a debug check in most runs (the push into the freed list) | - |
+| uaf: main-5w-dbg | 1 right of 5; 4 crashed (SIGSEGV in CC_addToStack x4) | 0.15 s | crashes or fails a debug check in most runs (the push into the freed list) | - |
 | probe counts, uaf, main-5w-dbg | the push resumed at the free in 4 of 5 runs | - | the push resumes at the free in every run that gets that far | - |
-| uaf: pr79-5w-dbg | 5 right of 5 | 0.26 s | all right | yes |
-| probe counts, uaf, pr79-5w-dbg | the push resumed at the free in 3 of 5 runs | - | the push resumes at the free in every run that gets that far | - |
+| uaf: pr79-5w-dbg | 5 right of 5 | 0.17 s | all right | yes |
+| probe counts, uaf, pr79-5w-dbg | the push resumed at the free in 4 of 5 runs | - | the push resumes at the free in every run that gets that far | - |
 | uaf: main-dbg | 0 right of 5; 5 crashed (SIGSEGV in CC_addToStack x4, SIGSEGV in traverseAndCheck) | - | stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first | - |
 | probe counts, uaf, main-dbg | the push resumed at the free in 4 of 5 runs | - | the push resumes at the free in every run that gets that far | - |
-| uaf: pr79-dbg | 0 right of 5; 5 crashed (SIGSEGV in traverseAndCheck x3, SIGABRT: Assertion failed: (pinType(header) == PIN_ANY) x2) | - | stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first | - |
-| probe counts, uaf, pr79-dbg | the push resumed at the free in 2 of 5 runs | - | the push resumes at the free in every run that gets that far | - |
+| uaf: pr79-dbg | 0 right of 5; 5 crashed (SIGABRT: Assertion failed: (pinType(header) == PIN_ANY) x4, SIGSEGV in traverseAndCheck) | - | stops at the PIN_ANY assertion in traverseAndCheck (the depth-0 hole, fork PR 5) before the push matters; main's uaf runs may crash after the free first | - |
+| probe counts, uaf, pr79-dbg | the push resumed at the free in 4 of 5 runs | - | the push resumes at the free in every run that gets that far | - |
 
-Expectations (manifest.sh, finding): 15 of 16 rows match; 1 don't (0 on a hard expectation).
+Expectations (manifest.sh, finding): 16 of 16 rows match.
 
 - `ccjoin MODE 1000 6 20000` with `@mpl procs 4` (`min-collection-depth 3` for other), 5 runs per build and mode, builds alternating; release runs killed at 60 s, debug at 180 s. Right: exit 0 and `wrong 0`. main is the probe on upstream main 1928961be; pr79 is the probe merged with fork PR 79; -5w adds fork PR 5 (the boot thread off its depth-0 chunk) and upstream PR 290 (the debug barrier's traverseAndCheck argument); -dbg is the debug runtime. A crash's frames come from segvbt.c.
 
@@ -55,25 +55,25 @@ Builds:
 - `ccj-pr79-5w`: `probe-cc-join-pr79 + fork PR 5 + upstream PR 290` (fork:ba233082d975254eae3ccb98299c0db33b6efe39 + fork:2ce57177095ff78a09ea61d8bab865167aa08d3c + fork:24cad887d94ee47a06453ab735598d7731e453f5), tree 9ed1f4db1, built by common/build.sh (reused)
 - `ccj-pr79`: `probe-cc-join-pr79: the probe merged with fix-cc-stack-lifetime (fork PR 79)` (fork:ba233082d975254eae3ccb98299c0db33b6efe39), tree 493cda86d, built by common/build.sh (reused)
 
-Peak memory per run (MB, from /usr/bin/time -l): largest 41; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -l): largest 30; each run's in runs.tsv.
 
 <details><summary>Crashes with a backtrace (17)</summary>
 
 ```
+uaf: main run 1: SIGSEGV, fault address 0x0, frames: Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc
 uaf: main-5w-dbg run 1: SIGSEGV, fault address 0x0, frames: CC_addToStack < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
 uaf: main-dbg run 1: SIGSEGV, fault address 0x0, frames: CC_addToStack < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
-uaf: pr79-dbg run 1: SIGSEGV, fault address 0x0, frames: traverseAndCheck < Assignable_writeBarrier < Chunk_21 < Parallel_run
+other: main-dbg run 2: SIGSEGV, fault address 0x0, frames: traverseAndCheck < Assignable_writeBarrier < Chunk_21 < Parallel_run
 uaf: main run 2: SIGSEGV, fault address 0x0, frames: Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc
-uaf: main-5w-dbg run 2: SIGSEGV, fault address 0x0, frames: CC_addToStack < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
-uaf: pr79-dbg run 2: SIGSEGV, fault address 0x0, frames: traverseAndCheck < Assignable_writeBarrier < Chunk_21 < Parallel_run
-uaf: main-dbg run 2: SIGSEGV, fault address 0x0, frames: traverseAndCheck < Assignable_writeBarrier < Chunk_21 < Parallel_run
-other: pr79-dbg run 3: SIGSEGV, fault address 0x0, frames: traverseAndCheck < Assignable_writeBarrier < Chunk_21 < Parallel_run
-uaf: main run 3: SIGSEGV, fault address 0x0, frames: Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc
+uaf: main-dbg run 2: SIGSEGV, fault address 0x0, frames: CC_addToStack < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
 uaf: main-5w-dbg run 3: SIGSEGV, fault address 0x0, frames: CC_addToStack < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
 uaf: main-dbg run 3: SIGSEGV, fault address 0x0, frames: CC_addToStack < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
+uaf: pr79-dbg run 3: SIGSEGV, fault address 0x0, frames: traverseAndCheck < Assignable_writeBarrier < Chunk_21 < Parallel_run
+other: main run 4: SIGSEGV, fault address 0xa0, frames: allocateBlocksWithPurpose < CC_stack_push < Assignable_writeBarrier < Chunk_21
+other: pr79-dbg run 4: SIGSEGV, fault address 0x0, frames: traverseAndCheck < Assignable_writeBarrier < Chunk_21 < Parallel_run
 uaf: main run 4: SIGSEGV, fault address 0x0, frames: Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc
-uaf: pr79-dbg run 4: SIGSEGV, fault address 0x0, frames: traverseAndCheck < Assignable_writeBarrier < Chunk_21 < Parallel_run
-uaf: main-dbg run 4: SIGSEGV, fault address 0x0, frames: CC_addToStack < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
+uaf: main-5w-dbg run 4: SIGSEGV, fault address 0x0, frames: CC_addToStack < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
+uaf: main-dbg run 4: SIGSEGV, fault address 0x0, frames: traverseAndCheck < Assignable_writeBarrier < Chunk_21 < Parallel_run
 uaf: main run 5: SIGSEGV, fault address 0x0, frames: Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc
 uaf: main-5w-dbg run 5: SIGSEGV, fault address 0x0, frames: CC_addToStack < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
 uaf: main-dbg run 5: SIGSEGV, fault address 0x0, frames: CC_addToStack < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier

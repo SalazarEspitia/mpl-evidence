@@ -1,3 +1,3 @@
 decheck-memset	trivial, debug runtime, before, procs 2	darwin-arm64	0 right of 3; 3 crashed (killed over 1000 MB x3)	-	killed over the cap: the start-up memset touches 8 GB (Linux: 2,025-2,093 MB when a 2 GB watchdog killed it)	yes
-decheck-memset	trivial, debug runtime, after, procs 2	darwin-arm64	3 right of 3	0.03 s	right, a few MB (Linux and macOS: about 3 MB)	yes
-decheck-memset	trivial, debug runtime, main, procs 2	darwin-arm64	3 right of 3	0.03 s	right, a few MB (Linux and macOS: about 3 MB)	yes
+decheck-memset	trivial, debug runtime, after, procs 2	darwin-arm64	3 right of 3	0.02 s	right, a few MB (Linux and macOS: about 3 MB)	yes
+decheck-memset	trivial, debug runtime, main, procs 2	darwin-arm64	3 right of 3	0.02 s	right, a few MB (Linux and macOS: about 3 MB)	yes

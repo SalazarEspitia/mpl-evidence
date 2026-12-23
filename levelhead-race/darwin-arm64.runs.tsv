@@ -1,18 +1,18 @@
-race: plain	wrong	19	end	3	0
-race: cas	right	19		3	0
-race: plain-dbg	crashed	22	SIGABRT: Assertion failed: (__atomic_load_n(&(chunkCursor->levelHead), __ATOMIC_RELAXED) == HM_HH_g	4	134
-race: cas-dbg	right	27		4	0
+race: plain	wrong	26	end	3	0
+race: cas	right	24		3	0
+race: plain-dbg	crashed	28	SIGABRT: Assertion failed: (__atomic_load_n(&(chunkCursor->levelHead), __ATOMIC_RELAXED) == HM_HH_g	4	134
+race: cas-dbg	right	26		4	0
 race: cas	right	22		3	0
-race: plain	wrong	21	end	3	0
-race: cas-dbg	right	47		4	0
-race: plain-dbg	crashed	27	SIGABRT: Assertion failed: (__atomic_load_n(&(chunkCursor->levelHead), __ATOMIC_RELAXED) == HM_HH_g	4	134
-race: plain	wrong	30	end	3	0
+race: plain	wrong	26	end	3	0
+race: cas-dbg	right	28		4	0
+race: plain-dbg	crashed	22	SIGABRT: Assertion failed: (__atomic_load_n(&(chunkCursor->levelHead), __ATOMIC_RELAXED) == HM_HH_g	4	134
+race: plain	wrong	20	end	3	0
 race: cas	right	26		3	0
-race: plain-dbg	crashed	21	SIGABRT: Assertion failed: (__atomic_load_n(&(chunkCursor->levelHead), __ATOMIC_RELAXED) == HM_HH_g	4	134
-race: cas-dbg	right	25		4	0
-uaf: plain	wrong	53	end	48	0
-uaf: cas	right	40		52	0
-uaf: cas-dbg	right	49		65	0
-uaf: cas	right	32		50	0
-uaf: plain	wrong	34	end	52	0
-uaf: cas-dbg	right	37		65	0
+race: plain-dbg	crashed	24	SIGABRT: Assertion failed: (__atomic_load_n(&(chunkCursor->levelHead), __ATOMIC_RELAXED) == HM_HH_g	4	134
+race: cas-dbg	right	27		4	0
+uaf: plain	wrong	37	end	47	0
+uaf: cas	right	33		43	0
+uaf: cas-dbg	right	45		69	0
+uaf: cas	right	37		43	0
+uaf: plain	wrong	31	end	50	0
+uaf: cas-dbg	right	42		65	0

@@ -1,22 +1,22 @@
-wb217, debug runtime	crashed	217	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	14	134
-wb217, debug runtime	crashed	199	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	13	134
-wb217, debug runtime	crashed	205	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	14	134
-wb217b nowrite, release (control)	right	1738		27	0
+wb217, debug runtime	crashed	152	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	15	134
+wb217, debug runtime	crashed	159	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	17	134
+wb217, debug runtime	crashed	159	SIGABRT: Assertion failed: (depth <= thread->currentDepth)	15	134
+wb217b nowrite, release (control)	right	1690		29	0
+wb217b write, release	crashed	167	SIGSEGV in Chunk_121 < Parallel_run < MLton_threadFunc < _pthread_start	28	139
+wb217b nowrite, release (control)	right	1692		25	0
+wb217b write, release	crashed	178	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	26	139
+wb217b nowrite, release (control)	right	1685		31	0
 wb217b write, release	hung	60000	killed at 60 s	44	137
-wb217b nowrite, release (control)	right	1737		27	0
-wb217b write, release	crashed	288	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	29	139
-wb217b nowrite, release (control)	right	1715		25	0
-wb217b write, release	crashed	214	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	25	139
-wb217b nowrite, release (control)	right	1705		28	0
-wb217b write, release	crashed	187	SIGSEGV in Chunk_121 < Parallel_run < MLton_threadFunc < _pthread_start	24	139
-wb217b nowrite, release (control)	right	1706		26	0
-wb217b write, release	crashed	197	SIGSEGV in Chunk_121 < MLton_threadFunc < MLton_main < start	25	139
+wb217b nowrite, release (control)	right	1693		27	0
+wb217b write, release	hung	60000	killed at 60 s	46	137
+wb217b nowrite, release (control)	right	1683		26	0
+wb217b write, release	crashed	168	SIGSEGV in Chunk_121 < Parallel_run < MLton_threadFunc < _pthread_start	26	139
 lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	28	137
-lost work: forkrightgc, release (the right branch collects)	right	1667		15	0
-lost work: forkpure, release (no collection in the fork)	right	1446		14	0
+lost work: forkrightgc, release (the right branch collects)	right	1642		15	0
+lost work: forkpure, release (no collection in the fork)	right	1475		15	0
 lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	29	137
-lost work: forkrightgc, release (the right branch collects)	right	1662		16	0
-lost work: forkpure, release (no collection in the fork)	right	1586		14	0
+lost work: forkrightgc, release (the right branch collects)	right	1644		16	0
+lost work: forkpure, release (no collection in the fork)	right	1130		15	0
 lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	29	137
-lost work: forkrightgc, release (the right branch collects)	right	3017		16	0
-lost work: forkpure, release (no collection in the fork)	right	1604		14	0
+lost work: forkrightgc, release (the right branch collects)	right	1642		15	0
+lost work: forkpure, release (no collection in the fork)	right	1126		14	0
