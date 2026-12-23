@@ -1,32 +1,32 @@
 ### The depth-0 hole through entanglement: upstream main 1928961be against fork PR 5
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-17 15:38 UTC, 535 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-23 01:38 UTC, 572 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| global: main | 0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x2, SIGSEGV in tryAllocateAndAdjustSuperBlocks) | - | crashes (SIGSEGV) or loses cells in most runs | yes |
-| global: pr5 | 3 right of 3 | 2.01 s | all right | yes |
+| global: main | 0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x3) | - | crashes (SIGSEGV) or loses cells in most runs | yes |
+| global: pr5 | 3 right of 3 | 2.02 s | all right | yes |
 | global: main-dbg | 0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x3) | - | fails a debug check (a freed chunk's magic) or loses cells in most runs | yes |
-| global: pr5-dbg | 3 right of 3 | 29.70 s | all right | yes |
+| global: pr5-dbg | 3 right of 3 | 29.75 s | all right | yes |
 | local: main | 0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x3) | - | crashes (SIGSEGV) or loses cells in most runs | yes |
-| local: pr5 | 3 right of 3 | 2.01 s | all right | yes |
+| local: pr5 | 3 right of 3 | 2.03 s | all right | yes |
 | local: main-dbg | 0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x3) | - | fails a debug check (a freed chunk's magic) or loses cells in most runs | yes |
-| local: pr5-dbg | 3 right of 3 | 29.59 s | all right | yes |
-| noread: main | 3 right of 3 | 0.85 s | all right | yes |
-| noread: pr5 | 3 right of 3 | 0.87 s | all right | yes |
-| noread: main-dbg | 3 right of 3 | 14.12 s | all right | yes |
-| noread: pr5-dbg | 3 right of 3 | 15.01 s | all right | yes |
+| local: pr5-dbg | 3 right of 3 | 30.60 s | all right | yes |
+| noread: main | 3 right of 3 | 0.86 s | all right | yes |
+| noread: pr5 | 3 right of 3 | 0.88 s | all right | yes |
+| noread: main-dbg | 3 right of 3 | 13.38 s | all right | yes |
+| noread: pr5-dbg | 3 right of 3 | 14.29 s | all right | yes |
 | cas: main, procs 4 | 0 right of 3; 3 wrong | - | refused swaps in round 1 of most runs | - |
 | cas rounds refused, main | r1x3 | - | r1 in most runs | yes |
-| cas: pr5, procs 4 | 3 right of 3 | 1.64 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
+| cas: pr5, procs 4 | 3 right of 3 | 1.63 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
 | cas rounds refused, pr5 | none | - | no r1 | yes |
 | cas: pr43, procs 4 | 0 right of 3; 3 wrong | - | refused swaps in round 1 of most runs | - |
 | cas rounds refused, pr43 | r1x3 | - | r1 in most runs | yes |
-| cas: pr43+pr5, procs 4 | 3 right of 3 | 1.63 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
+| cas: pr43+pr5, procs 4 | 3 right of 3 | 1.64 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
 | cas rounds refused, pr43+pr5 | none | - | no r1 | yes |
 | cas: pr57, procs 4 | 0 right of 3; 3 wrong | - | refused swaps in round 1 of most runs | - |
 | cas rounds refused, pr57 | r1x3 | - | r1 in most runs | yes |
-| cas: pr57+pr5, procs 4 | 3 right of 3 | 1.73 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
+| cas: pr57+pr5, procs 4 | 3 right of 3 | 1.71 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
 | cas rounds refused, pr57+pr5 | none | - | no r1 | yes |
 
 Expectations (manifest.sh, finding): 18 of 18 rows match.
@@ -51,7 +51,7 @@ global: main run 1: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_H
 local: main run 1: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
 global: main run 2: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
 local: main run 2: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
-global: main run 3: SIGSEGV, fault address 0xff79c2664000, frames: tryAllocateAndAdjustSuperBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < HM_allocateChunkWithPurpose
+global: main run 3: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
 local: main run 3: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
 ```
 </details>

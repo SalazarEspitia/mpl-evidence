@@ -1,10 +1,10 @@
 ### Write barrier: issue 270's reproducers on main 8fc581924 and with the depth cap
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-17 07:34 UTC, 651 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-23 01:38 UTC, 669 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| main: wb217, debug runtime | 0 right of 3; 2 crashed (SIGABRT: Assertion depth <= thread->currentDepth failed. x2); 1 hung | - | main: the assertion depth <= thread->currentDepth; the cap: end (macOS arm64: 2 of 2 / 3 of 3) | yes |
+| main: wb217, debug runtime | 0 right of 3; 1 crashed (SIGABRT: Assertion depth <= thread->currentDepth failed.); 2 hung | - | main: the assertion depth <= thread->currentDepth; the cap: end (macOS arm64: 2 of 2 / 3 of 3) | yes |
 | main: wb217b nowrite, release (control) | 5 right of 5 | 1.67 s | right | yes |
 | main: wb217b write, release | 0 right of 5; 1 crashed (SIGSEGV in Chunk_125); 4 hung | - | main: crashes or hangs; the cap: right (macOS: 3 of 3 fail / 5 of 5 right) | yes |
 | main: forkleftgc write, release | 0 right of 5; 5 hung | - | main: the join is lost (hangs) or crashes; the cap: right (macOS: 3 of 3 hung / 9 of 9 right) | yes |
@@ -32,12 +32,12 @@ Builds:
 - `cap`: `fix-entangled-unpin-depth (fork PR 50)` (fork:358949955fd6803c7545e03818239f78e5500224), tree 883fe9e8c, built by common/build.sh (fresh)
 - `m8fc`: `upstream main 8fc581924 (PR 278's merge)` (up:8fc5819248dfadc78eabec06a4f8350ad98ddbf3), tree 420e71a5f, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 3511; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 3149; each run's in runs.tsv.
 
 <details><summary>Crashes with a backtrace (3)</summary>
 
 ```
-main: wb217b write, release run 1: SIGSEGV, fault address 0x8, frames: Chunk_125 < Parallel_run < MLton_threadFunc < libc.so.6+0x857bc
+main: wb217b write, release run 4: SIGSEGV, fault address 0x8, frames: Chunk_125 < Parallel_run < MLton_threadFunc < libc.so.6+0x857bc
 main: gcbefore write, release run 1: SIGSEGV, fault address 0x4043ff540000a8, frames: HM_storeInChunkListWithPurpose < tryUnpinOrKeepPinned < HM_foreachPrivate < HM_HHC_collectLocal
 main: gcbefore write, release run 2: SIGSEGV, fault address 0x4043ff540000a8, frames: HM_storeInChunkListWithPurpose < tryUnpinOrKeepPinned < HM_foreachPrivate < HM_HHC_collectLocal
 ```

@@ -1,6 +1,6 @@
 ### Write barrier: an unpin depth deeper than the writing thread (upstream main)
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-17 07:30 UTC, 431 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-23 01:43 UTC, 434 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -19,12 +19,12 @@ Expectations (manifest.sh, finding): 6 of 6 rows match.
 Builds:
 - `main`: `upstream main 5677a3830` (up:5677a3830ffc7fd3ce7cf99750b6a89940fee150), tree dcc9ff2ce, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 45; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 44; each run's in runs.tsv.
 
 <details><summary>Crashes with a backtrace (1)</summary>
 
 ```
-wb217b write, release run 2: SIGSEGV, fault address 0x8, frames: Chunk_125 < Parallel_run < MLton_threadFunc < libc.so.6+0x857bc
+wb217b write, release run 4: SIGSEGV, fault address 0x8, frames: Chunk_125 < Parallel_run < MLton_threadFunc < libc.so.6+0x857bc
 ```
 </details>
 

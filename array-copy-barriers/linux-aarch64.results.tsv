@@ -1,0 +1,7 @@
+array-copy-barriers	fmtblocks slice, main, procs 4	linux-aarch64	0 right of 3; 3 crashed (SIGSEGV in tryMarkAndAddToWorkList x2, SIGSEGV in makeInitialElem)	-	crashes in the first round, in every run (macOS: SIGSEGV, SIGBUS or SIGABRT)	yes
+array-copy-barriers	fmtblocks update, main, procs 4	linux-aarch64	3 right of 3	4.91 s	all right (the control: the same lines through the write barrier)	yes
+array-copy-barriers	fmtblocks slice, fix, procs 4	linux-aarch64	3 right of 3	4.80 s	all right	yes
+array-copy-barriers	array-copy-par, main, procs 1	linux-aarch64	0 right of 3; 3 crashed (SIGSEGV in Chunk_1 x2, SIGABRT)	-	crashes in every run (macOS: SIGSEGV, SIGBUS or SIGABRT; Linux: SIGABRT)	yes
+array-copy-barriers	array-copy-par, fix, procs 1	linux-aarch64	3 right of 3	5.39 s	all right: the .ok's output	yes
+array-copy-barriers	array-copy-par, main, procs 4	linux-aarch64	0 right of 3; 3 crashed (SIGABRT, SIGSEGV in saveNoForward x2)	-	crashes in every run (macOS: SIGSEGV, SIGBUS or SIGABRT; Linux: SIGABRT)	yes
+array-copy-barriers	array-copy-par, fix, procs 4	linux-aarch64	3 right of 3	4.20 s	all right: the .ok's output	yes

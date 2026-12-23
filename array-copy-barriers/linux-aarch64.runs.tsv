@@ -1,0 +1,21 @@
+fmtblocks slice, main, procs 4	crashed	1069	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	72	139
+fmtblocks slice, fix, procs 4	right	4934		1514	0
+fmtblocks update, main, procs 4	right	4992		1513	0
+fmtblocks slice, main, procs 4	crashed	1074	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	69	139
+fmtblocks slice, fix, procs 4	right	4801		1125	0
+fmtblocks update, main, procs 4	right	4804		1120	0
+fmtblocks slice, main, procs 4	crashed	1089	SIGSEGV in makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots	73	139
+fmtblocks slice, fix, procs 4	right	4669		1118	0
+fmtblocks update, main, procs 4	right	4911		1118	0
+array-copy-par, main, procs 1	crashed	166	SIGSEGV in Chunk_1 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	4	139
+array-copy-par, fix, procs 1	right	5388		5	0
+array-copy-par, main, procs 1	crashed	240	SIGSEGV in Chunk_1 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	4	139
+array-copy-par, fix, procs 1	right	5327		5	0
+array-copy-par, main, procs 1	crashed	148	SIGABRT	4	134
+array-copy-par, fix, procs 1	right	5423		5	0
+array-copy-par, main, procs 4	crashed	217	SIGABRT	8	134
+array-copy-par, fix, procs 4	right	4196		14	0
+array-copy-par, main, procs 4	crashed	277	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	10	139
+array-copy-par, fix, procs 4	right	4196		13	0
+array-copy-par, main, procs 4	crashed	622	SIGSEGV in saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots	12	139
+array-copy-par, fix, procs 4	right	4179		14	0

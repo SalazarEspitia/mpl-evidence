@@ -1,6 +1,6 @@
 ### Path compression's stale store, forced by a probe: fork PR 71 without and with its CAS
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-17 07:24 UTC, 113 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-23 01:37 UTC, 113 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -27,5 +27,5 @@ Builds:
 - `lh-cas`: `fix-levelhead-depth-atomics (fork PR 71) + probe-lh-race (test only)` (fork:a0504130c2d9db39b8e9062ac925690670b0b954 + fork:fe9104409642f6add51b0c4e1f15c8dc34e1c50b), tree f13242174, built by common/build.sh (fresh)
 - `lh-plain`: `probe-lh-race on bb9f43dbe (fork PR 71 before its CAS; test only)` (fork:fe9104409642f6add51b0c4e1f15c8dc34e1c50b), tree 95f5199d8, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 64; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 65; each run's in runs.tsv.
 

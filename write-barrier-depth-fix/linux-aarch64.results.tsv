@@ -1,4 +1,4 @@
-write-barrier-depth-fix	main: wb217, debug runtime	linux-aarch64	0 right of 3; 2 crashed (SIGABRT: Assertion depth <= thread->currentDepth failed. x2); 1 hung	-	main: the assertion depth <= thread->currentDepth; the cap: end (macOS arm64: 2 of 2 / 3 of 3)	yes
+write-barrier-depth-fix	main: wb217, debug runtime	linux-aarch64	0 right of 3; 1 crashed (SIGABRT: Assertion depth <= thread->currentDepth failed.); 2 hung	-	main: the assertion depth <= thread->currentDepth; the cap: end (macOS arm64: 2 of 2 / 3 of 3)	yes
 write-barrier-depth-fix	main: wb217b nowrite, release (control)	linux-aarch64	5 right of 5	1.67 s	right	yes
 write-barrier-depth-fix	main: wb217b write, release	linux-aarch64	0 right of 5; 1 crashed (SIGSEGV in Chunk_125); 4 hung	-	main: crashes or hangs; the cap: right (macOS: 3 of 3 fail / 5 of 5 right)	yes
 write-barrier-depth-fix	main: forkleftgc write, release	linux-aarch64	0 right of 5; 5 hung	-	main: the join is lost (hangs) or crashes; the cap: right (macOS: 3 of 3 hung / 9 of 9 right)	yes
