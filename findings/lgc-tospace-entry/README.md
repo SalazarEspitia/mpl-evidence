@@ -42,7 +42,8 @@ overwrites those slots and collects, and checks its kept cells again. A run is r
 |---|---|---|
 | | 3 failed (1 wrong cell, 2 crashes in `forwardHHObjptr` inside a local collection) | 0 failed |
 
-So fork PR 82's rare failures in this test are this bug, not that change's.
+Three failures in 1,300 runs are too few to be sure of the cause, but they fit this bug: none is left once fork PR 83
+is merged in, and `main` fails the same way at the same rate.
 
 **Not here** (in fork PR 83): the two probes that settled the cause (one counted the dropped entries, the other kept
 them), the timings, MLton's regression suite and MPL's examples on the fix (the same as `main`).
