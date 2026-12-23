@@ -73,7 +73,8 @@ ev_def base  59cb3af8e2ad282f9c99325911b4b8bcd4fccd64 "fork:5336a5cc46110cb6523b
 ev_def weak  e8ed213808db8682c93c56183bbfe762b1f54f6e "fork:c08f29257f96ddf372c922937de3727da9dfad7d" "cc-suspects-weakcells"
 ev_def weak0 9dd8bc485f39b7fe17adeac96c0ab21b39d9934e "fork:f57e866d8ae6ab2a5e02ea46c17a2ab25d4adc5e" "cc-suspects-weakcells~1"
 ev_def hint  7735f378e8c5d4c36091c7099e42dfb8fecd4343 "fork:757d675aa961e69ae45e163c7ab91a9ecdc3c926" "heapaddr-hint"
-ev_def ebr   6f0fe36d120a0ecb57323539453680e7e9e3ab00 "fork:0ef5648c12f055a27adf7f0c2331268ee16b55fd" "gc-ebr-align (fork PR 39)"
+# fork PR 39's head since 2026-12-22, two commits on upstream main 1928961be (before: 0ef5648c1 on 5677a3830)
+ev_def ebr   3646a349d6f6615b243466faf754efbdef0386b0 "fork:a1021df8cbfe8c369cc28462d257777b928cca66" "gc-ebr-align a1021df8c (fork PR 39)"
 
 # --- upstream main after PR 267, and fork PR 5 (the boot chunk) merged onto it
 ev_def up-dc5d fc31b98461886fb65188c70618f067ff483be162 \
@@ -83,10 +84,11 @@ ev_def f5-dc5d c50b1aa854853278ab6a5a5ba12b31f5a7e1ea5f \
   "up:dc5ddf163d19dbf048b6fb3779fd957e9596ef42 + fork:28c4bef9bf01ff55d50054d8544ef54634722ab5" \
   "upstream main dc5ddf163 + fix-boot-depth0-chunk (fork PR 5)"
 
-# --- make-entangled-stack/ (issue 269): fork PR 38's head, on upstream main 5677a3830
-ev_def mes 25bb1648762e05107490fd98b4849dd6e00df1be \
-  "fork:9d284b36d68724d2a603dcc291cbc5d5e1487d14" \
-  "fix-make-entangled-worklist (fork PR 38)"
+# --- make-entangled-stack/ (issue 269): fork PR 38's head (upstream PR 276's), on upstream main 5677a3830; until
+#     2026-12-21 its earlier head 9d284b36d
+ev_def mes 6b67030dcc59669eb48007b97cc0237aeeb913ab \
+  "fork:367c00db7622a481c2f4081289d17946e9697993" \
+  "fix-make-entangled-worklist 367c00db7 (fork PR 38)"
 
 # --- crash-family-2/ (upstream PRs 272, 273; issue 274): fork PRs 30 and 31, each on upstream main dc5ddf163
 #     (the pair they were measured on; dc5ddf163's code is 5677a3830's outside docs/), and both merged
@@ -160,10 +162,15 @@ ev_def gcs-27 dc7c2fecdf940fdd39c46e852421bceeef881696 "fork:1b10d0add357634b901
 ev_def gcs-28 23ad974aa2a4501cd77841fd1d1f20f6e0010a07 "fork:b8aac140ff518ecc79f3a57ebeaea3df15dddddc" "gc-retire-dead-stats (fork PR 28)"
 ev_def gcs-29 e55d4ae3595a57e69ff6a12413abf99cad471ce7 "fork:7aafbf3b49759465b0048e9d8fc3780b3971ed4c" "gc-stat-counter-fixes (fork PR 29)"
 
-# --- groups-empty/: fork PR 21's head, on upstream main 5677a3830 (a compiler change)
-ev_def ge f92f18121c99f93363bef179773645f6789054a1 \
-  "fork:f2a77a3ebc5e0b28a7476b1d65d0deb7c3604f59" \
-  "fix-groups-empty (fork PR 21)"
+# --- groups-empty/ (upstream PR 314) and array-copy-barriers/ (upstream PR 315): upstream main e356252d5 and, on it,
+#     the heads of fork PRs 21 (a compiler change; until 2026-12-21 f2a77a3eb on 5677a3830) and 60
+ev_def up-e356 4b562d689ea6e3a556492f718da770141a6489fc "up:e356252d528992b0f170fd05dd09487fa7ac805e" "upstream main e356252d5"
+ev_def ge 99f591b82dbec64a4008abd52323bc3162a9214b \
+  "fork:a7548d9d40b4d417e56892f87d8d4db0e97bb3cf" \
+  "fix-groups-empty a7548d9d4 (fork PR 21)"
+ev_def seqcopy 27f98558692258cf8eedb030f9c39e597130c6a4 \
+  "fork:5e5780335f90b315bf5676ae43e7ede799b4ed86" \
+  "fix-seqcopy-barrier 5e5780335 (fork PR 60)"
 
 # --- splittypes-cas/: fork PR 10's head, on upstream main 5677a3830 (a compiler change)
 ev_def st 1a7d5951d58ed169a97c5d4a0e5ac6b775196bcd \
