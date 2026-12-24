@@ -1,43 +1,43 @@
 ### The parallel join clear (issue 261): main 8fc581924 against the maintainer's proposal, with a probe
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-23 02:20 UTC, 2696 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-24 03:34 UTC, 1901 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| t3 plain, procs 1, early: main, procs 1 | 5 right of 5 | 4.73 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
+| t3 plain, procs 1, early: main, procs 1 | 5 right of 5 | 4.74 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
 | probe t3 plain, procs 1, early: main, procs 1 | 0 of 5 runs freed a chunk under a suspect entry (0 chunks) | - | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
-| t3 plain, procs 1, early: route, procs 1 | 5 right of 5 | 4.76 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
+| t3 plain, procs 1, early: route, procs 1 | 5 right of 5 | 4.73 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
 | probe t3 plain, procs 1, early: route, procs 1 | 0 of 5 runs freed a chunk under a suspect entry (0 chunks) | - | right; the probe never fires (macOS: 0 of 90 runs) | yes |
-| t3 plain, procs 2: main, procs 2 | 5 right of 5 | 3.86 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
-| probe t3 plain, procs 2: main, procs 2 | 5 of 5 runs freed a chunk under a suspect entry (21422 chunks) | - | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | yes |
-| t3 plain, procs 2: route, procs 2 | 5 right of 5 | 3.86 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
+| t3 plain, procs 2: main, procs 2 | 2 right of 5; 3 crashed (SIGSEGV in Assignable_writeBarrier x3) | 3.83 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
+| probe t3 plain, procs 2: main, procs 2 | 2 of 5 runs freed a chunk under a suspect entry (6387 chunks) | - | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | yes |
+| t3 plain, procs 2: route, procs 2 | 5 right of 5 | 3.84 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
 | probe t3 plain, procs 2: route, procs 2 | 0 of 5 runs freed a chunk under a suspect entry (0 chunks) | - | right; the probe never fires (macOS: 0 of 90 runs) | yes |
-| t3 plain, procs 4: main, procs 4 | 1 right of 5; 4 crashed (SIGSEGV in Assignable_writeBarrier x4) | 3.84 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
-| probe t3 plain, procs 4: main, procs 4 | 1 of 5 runs freed a chunk under a suspect entry (3209 chunks) | - | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
-| t3 plain, procs 4: route, procs 4 | 5 right of 5 | 3.81 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
+| t3 plain, procs 4: main, procs 4 | 5 right of 5 | 3.83 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
+| probe t3 plain, procs 4: main, procs 4 | 5 of 5 runs freed a chunk under a suspect entry (15089 chunks) | - | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
+| t3 plain, procs 4: route, procs 4 | 5 right of 5 | 3.82 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
 | probe t3 plain, procs 4: route, procs 4 | 0 of 5 runs freed a chunk under a suspect entry (0 chunks) | - | right; the probe never fires (macOS: 0 of 90 runs) | yes |
-| t3 half, procs 1, early: main, procs 1 | 5 right of 5 | 4.81 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
+| t3 half, procs 1, early: main, procs 1 | 5 right of 5 | 4.80 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
 | probe t3 half, procs 1, early: main, procs 1 | 0 of 5 runs freed a chunk under a suspect entry (0 chunks) | - | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
 | t3 half, procs 1, early: route, procs 1 | 5 right of 5 | 4.80 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
 | probe t3 half, procs 1, early: route, procs 1 | 0 of 5 runs freed a chunk under a suspect entry (0 chunks) | - | right; the probe never fires (macOS: 0 of 90 runs) | yes |
-| t3 half, procs 2: main, procs 2 | 3 right of 5; 2 crashed (SIGSEGV in Assignable_writeBarrier x2) | 3.92 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
-| probe t3 half, procs 2: main, procs 2 | 3 of 5 runs freed a chunk under a suspect entry (17982 chunks) | - | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | yes |
-| t3 half, procs 2: route, procs 2 | 5 right of 5 | 3.92 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
+| t3 half, procs 2: main, procs 2 | 2 right of 5; 3 crashed (SIGSEGV in Assignable_writeBarrier x3) | 3.90 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
+| probe t3 half, procs 2: main, procs 2 | 2 of 5 runs freed a chunk under a suspect entry (13663 chunks) | - | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | yes |
+| t3 half, procs 2: route, procs 2 | 5 right of 5 | 3.90 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
 | probe t3 half, procs 2: route, procs 2 | 0 of 5 runs freed a chunk under a suspect entry (0 chunks) | - | right; the probe never fires (macOS: 0 of 90 runs) | yes |
-| t3 tree, procs 4: main, procs 4 | 5 right of 5 | 0.83 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
+| t3 tree, procs 4: main, procs 4 | 5 right of 5 | 0.85 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
 | probe t3 tree, procs 4: main, procs 4 | 0 of 5 runs freed a chunk under a suspect entry (0 chunks) | - | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
-| t3 tree, procs 4: route, procs 4 | 5 right of 5 | 0.84 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
+| t3 tree, procs 4: route, procs 4 | 5 right of 5 | 0.86 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
 | probe t3 tree, procs 4: route, procs 4 | 0 of 5 runs freed a chunk under a suspect entry (0 chunks) | - | right; the probe never fires (macOS: 0 of 90 runs) | yes |
-| t3 big, procs 2: main, procs 2 | 5 right of 5 | 4.55 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
+| t3 big, procs 2: main, procs 2 | 5 right of 5 | 4.52 s | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
 | probe t3 big, procs 2: main, procs 2 | 0 of 5 runs freed a chunk under a suspect entry (0 chunks) | - | right; the probe fires in most plain and half cells (macOS: 6 of 9 cells) | - |
-| t3 big, procs 2: route, procs 2 | 5 right of 5 | 4.53 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
+| t3 big, procs 2: route, procs 2 | 5 right of 5 | 4.50 s | right; the probe never fires (macOS: 0 of 90 runs) | yes |
 | probe t3 big, procs 2: route, procs 2 | 0 of 5 runs freed a chunk under a suspect entry (0 chunks) | - | right; the probe never fires (macOS: 0 of 90 runs) | yes |
-| t3 debug plain, procs 1, early: main, procs 1 | 1 right of 2; 1 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed.) | 66.02 s | main fails 0 == chunk->numSuspects (HM_freeChunkWithInfo) (macOS: every run) | yes |
-| t3 debug plain, procs 1, early: route, procs 1 | 2 right of 2 | 67.50 s | right (macOS: every run at procs 1 and half procs 2) | - |
-| t3 debug half, procs 1, early: main, procs 1 | 0 right of 2; 2 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed. x2) | - | main fails 0 == chunk->numSuspects (HM_freeChunkWithInfo) (macOS: every run) | yes |
-| t3 debug half, procs 1, early: route, procs 1 | 2 right of 2 | 67.18 s | right (macOS: every run at procs 1 and half procs 2) | - |
+| t3 debug plain, procs 1, early: main, procs 1 | 1 right of 2; 1 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed.) | 65.05 s | main fails 0 == chunk->numSuspects (HM_freeChunkWithInfo) (macOS: every run) | yes |
+| t3 debug plain, procs 1, early: route, procs 1 | 2 right of 2 | 66.37 s | right (macOS: every run at procs 1 and half procs 2) | - |
+| t3 debug half, procs 1, early: main, procs 1 | 1 right of 2; 1 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed.) | 66.95 s | main fails 0 == chunk->numSuspects (HM_freeChunkWithInfo) (macOS: every run) | yes |
+| t3 debug half, procs 1, early: route, procs 1 | 2 right of 2 | 67.44 s | right (macOS: every run at procs 1 and half procs 2) | - |
 | t3 debug half, procs 2: main, procs 2 | 0 right of 2; 2 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed. x2) | - | main fails 0 == chunk->numSuspects (HM_freeChunkWithInfo) (macOS: every run) | yes |
-| t3 debug half, procs 2: route, procs 2 | 0 right of 2; 2 hung | - | right (macOS: every run at procs 1 and half procs 2) | no (soft): right=all |
+| t3 debug half, procs 2: route, procs 2 | 1 right of 2; 1 hung | 176.13 s | right (macOS: every run at procs 1 and half procs 2) | no (soft): right=all |
 
 Expectations (manifest.sh, finding): 19 of 20 rows match; 1 don't (0 on a hard expectation).
 
@@ -52,12 +52,12 @@ Peak memory per run (MB, from /usr/bin/time -v): largest 1023; each run's in run
 <details><summary>Crashes with a backtrace (6)</summary>
 
 ```
-t3 plain, procs 4: main, procs 4 run 1: SIGSEGV, fault address 0xff2327488000, frames: Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc
-t3 plain, procs 4: main, procs 4 run 2: SIGSEGV, fault address 0xffbc937c7000, frames: Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc
-t3 plain, procs 4: main, procs 4 run 3: SIGSEGV, fault address 0xffadb5460000, frames: Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc
-t3 plain, procs 4: main, procs 4 run 5: SIGSEGV, fault address 0xff2b97c9a000, frames: Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc
-t3 half, procs 2: main, procs 2 run 1: SIGSEGV, fault address 0xff188939a000, frames: Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main
-t3 half, procs 2: main, procs 2 run 2: SIGSEGV, fault address 0xff1626a11000, frames: Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc
+t3 plain, procs 2: main, procs 2 run 1: SIGSEGV, fault address 0xfff8a17cf000, frames: Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main
+t3 plain, procs 2: main, procs 2 run 3: SIGSEGV, fault address 0xff241f497000, frames: Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main
+t3 plain, procs 2: main, procs 2 run 5: SIGSEGV, fault address 0xff5d35abc000, frames: Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main
+t3 half, procs 2: main, procs 2 run 2: SIGSEGV, fault address 0xffcfa70d3000, frames: Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc
+t3 half, procs 2: main, procs 2 run 3: SIGSEGV, fault address 0xff0e0deef000, frames: Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main
+t3 half, procs 2: main, procs 2 run 4: SIGSEGV, fault address 0xff2297b6d000, frames: Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc
 ```
 </details>
 

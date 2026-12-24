@@ -1,6 +1,6 @@
 ### HM_HH_freeAllDependants always retires (issue 229): upstream main against fork PR 18
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-23 01:36 UTC, 455 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-24 03:12 UTC, 445 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -10,12 +10,12 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-23 
 | deps N=200000 R=4, rel, procs 4, fix | 2 right of 2 | 0.02 s | right, the same sum as main | yes |
 | deps N=200000 R=16, rel, procs 4, main | 2 right of 2 | 0.07 s | right (macOS: every configuration) | yes |
 | deps N=200000 R=16, rel, procs 4, fix | 2 right of 2 | 0.07 s | right, the same sum as main | yes |
-| deps N=200000 R=4, rel, procs 1, main | 2 right of 2 | 0.05 s | right (macOS: every configuration) | yes |
+| deps N=200000 R=4, rel, procs 1, main | 2 right of 2 | 0.06 s | right (macOS: every configuration) | yes |
 | deps N=200000 R=4, rel, procs 1, fix | 2 right of 2 | 0.05 s | right, the same sum as main | yes |
-| deps N=50000 R=2, dbg, procs 1, main | 2 right of 2 | 0.21 s | right (macOS: every configuration) | yes |
+| deps N=50000 R=2, dbg, procs 1, main | 2 right of 2 | 0.20 s | right (macOS: every configuration) | yes |
 | deps N=50000 R=2, dbg, procs 1, fix | 2 right of 2 | 0.20 s | right, the same sum as main | yes |
-| deps N=50000 R=2, dbg, procs 4, main | 2 right of 2 | 0.10 s | right (macOS: every configuration) | yes |
-| deps N=50000 R=2, dbg, procs 4, fix | 2 right of 2 | 0.11 s | right, the same sum as main | yes |
+| deps N=50000 R=2, dbg, procs 4, main | 2 right of 2 | 0.08 s | right (macOS: every configuration) | yes |
+| deps N=50000 R=2, dbg, procs 4, fix | 2 right of 2 | 0.08 s | right, the same sum as main | yes |
 | examples, main | 52 right of 52 | 0.01 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
 | examples, fix | 52 right of 52 | 0.01 s | 13 of 13 pass in each flavour (release, debug) and processor count (1, 4): 52 runs | yes |
 | examples, main against the fix, run by run | identical, run by run (52 runs) | - | identical | yes |

@@ -1,6 +1,6 @@
 ### refFlatten and compareAndSwap (issue 268): upstream main against fork PR 37
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-23 01:35 UTC, 140 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-24 02:58 UTC, 140 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|

@@ -1,34 +1,34 @@
-delay, release: d4352, procs 4	wrong	16255	lostcas-stress.sml: 87 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-	18	0
-delay, release: dfold, procs 4	right	3208		18	0
-delay, release: d4352, procs 4	wrong	17644	lostcas-stress.sml: 96 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-	18	0
-delay, release: dfold, procs 4	right	3208		17	0
-delay, release: d4352, procs 4	wrong	16242	lostcas-stress.sml: 87 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-	18	0
-delay, release: dfold, procs 4	right	3214		18	0
-delay, debug runtime: dfold, procs 4	right	16744		24	0
-delay, debug runtime: dfold, procs 4	right	16709		23	0
-no delay, release: main, procs 4	wrong	5388	lostcas-stress.sml: 1 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-r	62	0
-no delay, release: f57, procs 4	right	5792		62	0
-no delay, release: main, procs 4	wrong	5374	lostcas-stress.sml: 1 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-r	62	0
-no delay, release: f57, procs 4	right	5715		62	0
-no delay, release: main, procs 4	wrong	5404	lostcas-stress.sml: 1 of 100 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-r	62	0
-no delay, release: f57, procs 4	right	5689		62	0
-issue 287's program, release: f57, procs 4	right	14137		84	0
-issue 287's program, release: f57nts, procs 4	right	14081		83	0
-issue 287's program, release: f57, procs 8	right	15393		105	0
-issue 287's program, release: f57nts, procs 8	right	15092		105	0
-issue 287's program, release: f57, procs 4	right	14357		83	0
-issue 287's program, release: f57nts, procs 4	right	14407		83	0
-issue 287's program, release: f57, procs 8	right	15557		125	0
-issue 287's program, release: f57nts, procs 8	right	15302		145	0
-issue 287's program, release: f57, procs 4	right	14698		83	0
-issue 287's program, release: f57nts, procs 4	right	15116		64	0
-issue 287's program, release: f57, procs 8	right	15469		125	0
-issue 287's program, release: f57nts, procs 8	right	15545		145	0
-issue 287's program, release: f57, procs 4	right	14281		83	0
-issue 287's program, release: f57nts, procs 4	right	14564		83	0
-issue 287's program, release: f57, procs 8	right	15307		105	0
-issue 287's program, release: f57nts, procs 8	right	15584		145	0
-issue 287's program, release: f57, procs 4	right	14630		64	0
-issue 287's program, release: f57nts, procs 4	right	14589		84	0
-issue 287's program, release: f57, procs 8	right	14879		125	0
-issue 287's program, release: f57nts, procs 8	right	15138		144	0
+delay, release: d52, procs 4	wrong	16219	lostcas-stress.sml: 86 of 100 rounds with a claimed-lost swap, 0 with a refused swap, 0 with a done-	18	0
+delay, release: dfold, procs 4	right	3252		17	0
+delay, release: d52, procs 4	wrong	16513	lostcas-stress.sml: 88 of 100 rounds with a claimed-lost swap, 0 with a refused swap, 0 with a done-	20	0
+delay, release: dfold, procs 4	right	3266		17	0
+delay, release: d52, procs 4	wrong	16980	lostcas-stress.sml: 91 of 100 rounds with a claimed-lost swap, 0 with a refused swap, 0 with a done-	17	0
+delay, release: dfold, procs 4	right	3267		18	0
+delay, debug runtime: dfold, procs 4	right	19233		23	0
+delay, debug runtime: dfold, procs 4	right	19272		22	0
+no delay, release: main, procs 4	right	5558		72	0
+no delay, release: f57, procs 4	right	5778		72	0
+no delay, release: main, procs 4	right	5575		72	0
+no delay, release: f57, procs 4	right	5814		72	0
+no delay, release: main, procs 4	right	5507		72	0
+no delay, release: f57, procs 4	right	5850		72	0
+issue 287's program, release: f57, procs 4	right	15125		84	0
+issue 287's program, release: f57nts, procs 4	right	16536		83	0
+issue 287's program, release: f57, procs 8	right	17213		145	0
+issue 287's program, release: f57nts, procs 8	right	17178		104	0
+issue 287's program, release: f57, procs 4	right	16298		63	0
+issue 287's program, release: f57nts, procs 4	right	16286		64	0
+issue 287's program, release: f57, procs 8	right	17278		125	0
+issue 287's program, release: f57nts, procs 8	right	17692		86	0
+issue 287's program, release: f57, procs 4	right	15435		64	0
+issue 287's program, release: f57nts, procs 4	right	16630		83	0
+issue 287's program, release: f57, procs 8	right	16714		124	0
+issue 287's program, release: f57nts, procs 8	right	16391		85	0
+issue 287's program, release: f57, procs 4	right	15718		83	0
+issue 287's program, release: f57nts, procs 4	right	15973		83	0
+issue 287's program, release: f57, procs 8	right	16679		104	0
+issue 287's program, release: f57nts, procs 8	right	17050		125	0
+issue 287's program, release: f57, procs 4	right	16008		83	0
+issue 287's program, release: f57nts, procs 4	right	17029		83	0
+issue 287's program, release: f57, procs 8	right	16090		143	0
+issue 287's program, release: f57nts, procs 8	right	16629		104	0

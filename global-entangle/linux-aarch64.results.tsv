@@ -1,22 +1,22 @@
 global-entangle	global: main	linux-aarch64	0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x3)	-	crashes (SIGSEGV) or loses cells in most runs	yes
 global-entangle	global: pr5	linux-aarch64	3 right of 3	2.02 s	all right	yes
 global-entangle	global: main-dbg	linux-aarch64	0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x3)	-	fails a debug check (a freed chunk's magic) or loses cells in most runs	yes
-global-entangle	global: pr5-dbg	linux-aarch64	3 right of 3	29.75 s	all right	yes
-global-entangle	local: main	linux-aarch64	0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x3)	-	crashes (SIGSEGV) or loses cells in most runs	yes
-global-entangle	local: pr5	linux-aarch64	3 right of 3	2.03 s	all right	yes
+global-entangle	global: pr5-dbg	linux-aarch64	3 right of 3	28.78 s	all right	yes
+global-entangle	local: main	linux-aarch64	0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x2, SIGSEGV)	-	crashes (SIGSEGV) or loses cells in most runs	yes
+global-entangle	local: pr5	linux-aarch64	3 right of 3	2.01 s	all right	yes
 global-entangle	local: main-dbg	linux-aarch64	0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x3)	-	fails a debug check (a freed chunk's magic) or loses cells in most runs	yes
-global-entangle	local: pr5-dbg	linux-aarch64	3 right of 3	30.60 s	all right	yes
-global-entangle	noread: main	linux-aarch64	3 right of 3	0.86 s	all right	yes
-global-entangle	noread: pr5	linux-aarch64	3 right of 3	0.88 s	all right	yes
-global-entangle	noread: main-dbg	linux-aarch64	3 right of 3	13.38 s	all right	yes
-global-entangle	noread: pr5-dbg	linux-aarch64	3 right of 3	14.29 s	all right	yes
+global-entangle	local: pr5-dbg	linux-aarch64	3 right of 3	29.74 s	all right	yes
+global-entangle	noread: main	linux-aarch64	3 right of 3	0.85 s	all right	yes
+global-entangle	noread: pr5	linux-aarch64	3 right of 3	0.87 s	all right	yes
+global-entangle	noread: main-dbg	linux-aarch64	3 right of 3	13.49 s	all right	yes
+global-entangle	noread: pr5-dbg	linux-aarch64	3 right of 3	14.57 s	all right	yes
 global-entangle	cas: main, procs 4	linux-aarch64	0 right of 3; 3 wrong	-	refused swaps in round 1 of most runs	-
 global-entangle	cas rounds refused, main	linux-aarch64	r1x3	-	r1 in most runs	yes
-global-entangle	cas: pr5, procs 4	linux-aarch64	3 right of 3	1.63 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
+global-entangle	cas: pr5, procs 4	linux-aarch64	3 right of 3	1.62 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
 global-entangle	cas rounds refused, pr5	linux-aarch64	none	-	no r1	yes
 global-entangle	cas: pr43, procs 4	linux-aarch64	0 right of 3; 3 wrong	-	refused swaps in round 1 of most runs	-
 global-entangle	cas rounds refused, pr43	linux-aarch64	r1x3	-	r1 in most runs	yes
-global-entangle	cas: pr43+pr5, procs 4	linux-aarch64	3 right of 3	1.64 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
+global-entangle	cas: pr43+pr5, procs 4	linux-aarch64	3 right of 3	1.63 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
 global-entangle	cas rounds refused, pr43+pr5	linux-aarch64	none	-	no r1	yes
 global-entangle	cas: pr57, procs 4	linux-aarch64	0 right of 3; 3 wrong	-	refused swaps in round 1 of most runs	-
 global-entangle	cas rounds refused, pr57	linux-aarch64	r1x3	-	r1 in most runs	yes

@@ -1,22 +1,22 @@
-wb217, debug runtime	crashed	29517	SIGABRT: Assertion depth <= thread->currentDepth failed.	15	134
-wb217, debug runtime	crashed	24111	SIGABRT: Assertion depth <= thread->currentDepth failed.	13	134
-wb217, debug runtime	crashed	28903	SIGABRT: Assertion depth <= thread->currentDepth failed.	13	134
-wb217b nowrite, release (control)	right	1671		27	0
+wb217, debug runtime	crashed	32613	SIGABRT: Assertion depth <= thread->currentDepth failed.	14	134
+wb217, debug runtime	crashed	28423	SIGABRT: Assertion depth <= thread->currentDepth failed.	14	134
+wb217, debug runtime	crashed	29743	SIGABRT: Assertion depth <= thread->currentDepth failed.	14	134
+wb217b nowrite, release (control)	right	1669		25	0
 wb217b write, release	hung	60000	killed at 60 s	44	137
-wb217b nowrite, release (control)	right	1672		26	0
+wb217b nowrite, release (control)	right	1668		24	0
+wb217b write, release	hung	60000	killed at 60 s	41	137
+wb217b nowrite, release (control)	right	1667		26	0
 wb217b write, release	hung	60000	killed at 60 s	44	137
-wb217b nowrite, release (control)	right	1673		26	0
+wb217b nowrite, release (control)	right	1668		24	0
 wb217b write, release	hung	60000	killed at 60 s	44	137
-wb217b nowrite, release (control)	right	1671		26	0
-wb217b write, release	crashed	338	SIGSEGV in Chunk_125 < Parallel_run < MLton_threadFunc < libc.so.6+0x857bc	23	139
-wb217b nowrite, release (control)	right	1673		26	0
-wb217b write, release	hung	60000	killed at 60 s	43	137
-lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	30	137
-lost work: forkrightgc, release (the right branch collects)	right	1628		17	0
-lost work: forkpure, release (no collection in the fork)	right	524		14	0
-lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	27	137
-lost work: forkrightgc, release (the right branch collects)	right	1627		15	0
-lost work: forkpure, release (no collection in the fork)	right	525		13	0
+wb217b nowrite, release (control)	right	1669		26	0
+wb217b write, release	hung	60000	killed at 60 s	44	137
 lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	29	137
-lost work: forkrightgc, release (the right branch collects)	right	1628		13	0
-lost work: forkpure, release (no collection in the fork)	right	533		16	0
+lost work: forkrightgc, release (the right branch collects)	right	1625		16	0
+lost work: forkpure, release (no collection in the fork)	right	441		13	0
+lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	31	137
+lost work: forkrightgc, release (the right branch collects)	right	1625		15	0
+lost work: forkpure, release (no collection in the fork)	right	441		13	0
+lost work: forkleftgc, release (the left branch collects)	hung	20000	killed at 20 s	29	137
+lost work: forkrightgc, release (the right branch collects)	right	1625		17	0
+lost work: forkpure, release (no collection in the fork)	right	441		13	0

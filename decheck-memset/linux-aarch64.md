@@ -1,16 +1,16 @@
 ### The debug runtime's synch-depths table without a memset (upstream PR 245): before and after the merge, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-23 01:25 UTC, 13 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-24 02:56 UTC, 21 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | trivial, debug runtime, before, procs 2 | 0 right of 3; 3 crashed (killed over 1000 MB x3) | - | killed over the cap: the start-up memset touches 8 GB (Linux: 2,025-2,093 MB when a 2 GB watchdog killed it) | yes |
-| trivial, debug runtime, after, procs 2 | 3 right of 3 | 0.00 s | right, a few MB (Linux and macOS: about 3 MB) | yes |
-| trivial, debug runtime, main, procs 2 | 3 right of 3 | 0.00 s | right, a few MB (Linux and macOS: about 3 MB) | yes |
+| trivial, debug runtime, after, procs 2 | 3 right of 3 | 0.01 s | right, a few MB (Linux and macOS: about 3 MB) | yes |
+| trivial, debug runtime, main, procs 2 | 3 right of 3 | 0.01 s | right, a few MB (Linux and macOS: about 3 MB) | yes |
 
 Expectations (manifest.sh, guard): 3 of 3 rows match.
 
-- before: peak memory per run (MB): 1027, 1001, 1037.
+- before: peak memory per run (MB): 1031, 1019, 1037.
 - after: peak memory per run (MB): 3, 3, 3.
 - main: peak memory per run (MB): 3, 3, 3.
 - `trivial a b` compiled with `-debug-runtime true`, run at `@mpl procs 2`, 3 runs per side, under a 1000 MB cap on the process tree (sampled every 0.05 s). Right: exit 0 and the arguments printed.

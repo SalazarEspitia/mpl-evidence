@@ -1,6 +1,6 @@
 ### toBignum's assertion and an IntInf's pin and mark bits, debug runtime (upstream PR 259, issue 257): before and after the merge, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-23 01:39 UTC, 331 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-24 03:13 UTC, 334 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-23 
 | pin, debug runtime, after, procs 1 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
 | markpr, debug runtime, after, procs 1 | 5 right of 5 | 1.01 s | right: prints 0 | yes |
 | pin, debug runtime, after, procs 4 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, after, procs 4 | 5 right of 5 | 0.38 s | right: prints 0 | yes |
+| markpr, debug runtime, after, procs 4 | 5 right of 5 | 0.39 s | right: prints 0 | yes |
 | pin, debug runtime, main, procs 1 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
 | markpr, debug runtime, main, procs 1 | 5 right of 5 | 0.91 s | right: prints 0 | yes |
 | pin, debug runtime, main, procs 4 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |

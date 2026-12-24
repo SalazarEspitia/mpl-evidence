@@ -1,0 +1,6 @@
+lgc-tospace-entry	stress, early, release: main	linux-aarch64	150 right of 150	1.79 s	rarely wrong (a kept cell holds a newer allocation); a run here may show none	no (soft): bad>=1
+lgc-tospace-entry	stress, early, release: 83	linux-aarch64	150 right of 150	1.78 s	right	yes
+lgc-tospace-entry	stress, early, release: 82	linux-aarch64	50 right of 50	1.78 s	rarely wrong or crashed, as main	yes
+lgc-tospace-entry	stress, early, release: 82 + 83	linux-aarch64	50 right of 50	1.77 s	right	yes
+lgc-tospace-entry	stress, early, debug runtime: main	linux-aarch64	2 right of 2	19.27 s	right in these few runs, no assertion	yes
+lgc-tospace-entry	stress, early, debug runtime: 83	linux-aarch64	2 right of 2	22.93 s	right, no assertion	yes
