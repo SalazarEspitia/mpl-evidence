@@ -1,78 +1,78 @@
-group A, release: main, procs 2	crashed	4034	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	43	139
-group A, release: hdr, procs 2	right	12152		43	0
-group A, release: hdr52, procs 2	right	13461		43	0
-group A, release: hdr52nts, procs 2	right	13117		43	0
-group A, release: main, procs 4	crashed	8723	SIGSEGV	83	139
-group A, release: hdr, procs 4	wrong	12460	entanglements 5488947 local-gcs 422128 pinned-bytes 1581008	83	0
-group A, release: hdr52, procs 4	right	12011		84	0
-group A, release: hdr52nts, procs 4	right	11525		84	0
-group A, release: main, procs 8	crashed	1812	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	26	139
-group A, release: hdr, procs 8	crashed	2903	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	44	139
-group A, release: hdr52, procs 8	right	13275		125	0
-group A, release: hdr52nts, procs 8	right	14122		85	0
-group A, release: main, procs 2	crashed	7790	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	43	139
-group A, release: hdr, procs 2	crashed	10886	exit 1	43	1
-group A, release: hdr52, procs 2	right	13129		43	0
-group A, release: hdr52nts, procs 2	right	12617		43	0
-group A, release: main, procs 4	wrong	11447	entanglements 5299503 local-gcs 380584 pinned-bytes 1583504	84	0
-group A, release: hdr, procs 4	wrong	11144	entanglements 5056182 local-gcs 383272 pinned-bytes 1581424	84	0
-group A, release: hdr52, procs 4	right	11263		63	0
-group A, release: hdr52nts, procs 4	right	12189		84	0
-group A, release: main, procs 8	crashed	8539	exit 1	64	1
-group A, release: hdr, procs 8	crashed	309	SIGSEGV in make_entangled < make_entangled < manage_entangled < Chunk_7	5	139
-group A, release: hdr52, procs 8	wrong	13206	entanglements 5917980 local-gcs 1115446 pinned-bytes 1428968	124	0
-group A, release: hdr52nts, procs 8	right	13835		125	0
-group A, release: main, procs 2	crashed	7383	SIGSEGV in isObjptrInToSpace < tryUnpinOrKeepPinned < HM_foreachPublic < HM_HHC_collectLocal	44	139
-group A, release: hdr, procs 2	crashed	9445	SIGSEGV in Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0xabf2b	43	139
-group A, release: hdr52, procs 2	right	12903		43	0
-group A, release: hdr52nts, procs 2	right	13022		43	0
-group A, release: main, procs 4	wrong	12288	entanglements 5664021 local-gcs 401101 pinned-bytes 1590000	64	0
-group A, release: hdr, procs 4	right	12018		83	0
-group A, release: hdr52, procs 4	right	12528		84	0
-group A, release: hdr52nts, procs 4	right	11884		64	0
-group A, release: main, procs 8	crashed	5407	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	26	139
-group A, release: hdr, procs 8	crashed	2828	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	43	139
-group A, release: hdr52, procs 8	wrong	10334	entanglements 4774812 local-gcs 881783 pinned-bytes 1270848	86	0
-group A, release: hdr52nts, procs 8	right	12717		124	0
-group A, release: main, procs 2	right	12333		43	0
-group A, release: hdr, procs 2	right	13082		43	0
-group A, release: hdr52, procs 2	right	12445		43	0
-group A, release: hdr52nts, procs 2	right	12792		43	0
-group A, release: main, procs 4	crashed	7890	SIGSEGV	83	139
-group A, release: hdr, procs 4	crashed	4911	SIGSEGV	83	139
-group A, release: hdr52, procs 4	right	12594		83	0
-group A, release: hdr52nts, procs 4	right	13813		83	0
-group A, release: main, procs 8	crashed	5300	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	46	139
-group A, release: hdr, procs 8	crashed	6613	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	65	139
-group A, release: hdr52, procs 8	right	13995		105	0
-group A, release: hdr52nts, procs 8	right	13723		85	0
-group A, release: main, procs 2	right	12585		43	0
-group A, release: hdr, procs 2	crashed	10309	SIGSEGV in Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0xabf2b	43	139
-group A, release: hdr52, procs 2	right	12889		43	0
-group A, release: hdr52nts, procs 2	right	13201		43	0
-group A, release: main, procs 4	wrong	12337	entanglements 5707784 local-gcs 411911 pinned-bytes 1587792	84	0
-group A, release: hdr, procs 4	wrong	11857	entanglements 5204308 local-gcs 409042 pinned-bytes 1586768	64	0
-group A, release: hdr52, procs 4	right	12624		64	0
-group A, release: hdr52nts, procs 4	right	12153		83	0
-group A, release: main, procs 8	crashed	12619	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	102	139
-group A, release: hdr, procs 8	crashed	12542	SIGSEGV	121	139
-group A, release: hdr52, procs 8	right	13667		125	0
-group A, release: hdr52nts, procs 8	right	13624		105	0
-control (r in the parent's heap): main, procs 4	right	13682		86	0
-control (r in the parent's heap): hdr, procs 4	right	15189		86	0
-control (r in the parent's heap): hdr52, procs 4	right	14788		85	0
-control (r in the parent's heap): main, procs 8	right	15867		108	0
-control (r in the parent's heap): hdr, procs 8	right	16958		128	0
-control (r in the parent's heap): hdr52, procs 8	right	17244		128	0
-control (r in the parent's heap): main, procs 4	right	14927		65	0
-control (r in the parent's heap): hdr, procs 4	right	14878		86	0
-control (r in the parent's heap): hdr52, procs 4	right	14941		85	0
-control (r in the parent's heap): main, procs 8	right	16403		128	0
-control (r in the parent's heap): hdr, procs 8	right	15795		108	0
-control (r in the parent's heap): hdr52, procs 8	right	16786		128	0
-group A, debug runtime: main, procs 2	right	12750		21	0
-group A, debug runtime: hdr, procs 2	right	12837		21	0
-group A, debug runtime: hdr52, procs 2	right	12583		21	0
-group A, debug runtime: main, procs 2	right	12713		21	0
-group A, debug runtime: hdr, procs 2	right	12883		21	0
-group A, debug runtime: hdr52, procs 2	right	12787		21	0
+group A, release: main, procs 2	crashed	4049	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	43	139
+group A, release: hdr, procs 2	crashed	7706	SIGSEGV in forwardHHObjptr < foreachObjptrInObject.constprop.0.isra.0 < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	43	139
+group A, release: hdr52, procs 2	right	12625		43	0
+group A, release: hdr52nts, procs 2	right	11813		43	0
+group A, release: main, procs 4	crashed	10316	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	83	139
+group A, release: hdr, procs 4	crashed	5025	SIGSEGV in Chunk_7 < Parallel_run < MLton_threadFunc < libc.so.6+0xabf2b	62	139
+group A, release: hdr52, procs 4	right	12826		64	0
+group A, release: hdr52nts, procs 4	right	12224		83	0
+group A, release: main, procs 8	wrong	9019	entanglements 3510203 local-gcs 765575 pinned-bytes 1055736	82	0
+group A, release: hdr, procs 8	crashed	9904	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	64	139
+group A, release: hdr52, procs 8	wrong	12669	entanglements 4655907 local-gcs 1047509 pinned-bytes 1420232	105	0
+group A, release: hdr52nts, procs 8	right	14462		105	0
+group A, release: main, procs 2	right	12535		43	0
+group A, release: hdr, procs 2	right	12604		43	0
+group A, release: hdr52, procs 2	right	12570		43	0
+group A, release: hdr52nts, procs 2	right	12097		43	0
+group A, release: main, procs 4	crashed	7259	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	83	139
+group A, release: hdr, procs 4	wrong	10408	entanglements 5042583 local-gcs 354718 pinned-bytes 1423368	84	0
+group A, release: hdr52, procs 4	right	11183		83	0
+group A, release: hdr52nts, procs 4	right	12544		83	0
+group A, release: main, procs 8	crashed	1417	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	26	139
+group A, release: hdr, procs 8	crashed	1874	SIGSEGV	24	139
+group A, release: hdr52, procs 8	right	13303		123	0
+group A, release: hdr52nts, procs 8	right	14252		125	0
+group A, release: main, procs 2	right	11819		43	0
+group A, release: hdr, procs 2	crashed	6769	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	43	139
+group A, release: hdr52, procs 2	right	13064		43	0
+group A, release: hdr52nts, procs 2	right	13130		43	0
+group A, release: main, procs 4	wrong	11501	entanglements 6196945 local-gcs 382787 pinned-bytes 1590096	84	0
+group A, release: hdr, procs 4	crashed	7385	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	83	139
+group A, release: hdr52, procs 4	right	11797		83	0
+group A, release: hdr52nts, procs 4	right	12498		83	0
+group A, release: main, procs 8	crashed	2736	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	43	139
+group A, release: hdr, procs 8	crashed	1466	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	25	139
+group A, release: hdr52, procs 8	right	13176		104	0
+group A, release: hdr52nts, procs 8	right	13303		124	0
+group A, release: main, procs 2	right	11907		43	0
+group A, release: hdr, procs 2	right	12131		43	0
+group A, release: hdr52, procs 2	right	12480		43	0
+group A, release: hdr52nts, procs 2	right	12426		43	0
+group A, release: main, procs 4	wrong	11694	entanglements 5709978 local-gcs 392160 pinned-bytes 1577072	83	0
+group A, release: hdr, procs 4	wrong	12472	entanglements 6088773 local-gcs 410384 pinned-bytes 1587280	83	0
+group A, release: hdr52, procs 4	right	12987		84	0
+group A, release: hdr52nts, procs 4	right	13202		64	0
+group A, release: main, procs 8	crashed	1539	SIGSEGV in HM_HH_rememberAtLevel < make_entangled < manage_entangled < Chunk_7	26	139
+group A, release: hdr, procs 8	wrong	11468	entanglements 5290616 local-gcs 974381 pinned-bytes 1360776	101	0
+group A, release: hdr52, procs 8	right	13511		105	0
+group A, release: hdr52nts, procs 8	right	14026		125	0
+group A, release: main, procs 2	right	12646		43	0
+group A, release: hdr, procs 2	right	11482		43	0
+group A, release: hdr52, procs 2	right	12154		43	0
+group A, release: hdr52nts, procs 2	right	12994		43	0
+group A, release: main, procs 4	right	11352		83	0
+group A, release: hdr, procs 4	crashed	11975	exit 1	84	1
+group A, release: hdr52, procs 4	wrong	10628	entanglements 4725387 local-gcs 352385 pinned-bytes 1424488	83	0
+group A, release: hdr52nts, procs 4	right	11601		83	0
+group A, release: main, procs 8	crashed	1449	SIGSEGV in isObjptrInToSpace < tryUnpinOrKeepPinned < HM_foreachPublic < HM_HHC_collectLocal	24	139
+group A, release: hdr, procs 8	crashed	9263	exit 1	66	1
+group A, release: hdr52, procs 8	right	13763		144	0
+group A, release: hdr52nts, procs 8	right	13788		125	0
+control (r in the parent's heap): main, procs 4	right	14943		85	0
+control (r in the parent's heap): hdr, procs 4	right	15067		66	0
+control (r in the parent's heap): hdr52, procs 4	right	15953		85	0
+control (r in the parent's heap): main, procs 8	right	16705		128	0
+control (r in the parent's heap): hdr, procs 8	right	17706		108	0
+control (r in the parent's heap): hdr52, procs 8	right	17298		128	0
+control (r in the parent's heap): main, procs 4	right	14430		85	0
+control (r in the parent's heap): hdr, procs 4	right	14939		86	0
+control (r in the parent's heap): hdr52, procs 4	right	15105		85	0
+control (r in the parent's heap): main, procs 8	right	15712		108	0
+control (r in the parent's heap): hdr, procs 8	right	16829		107	0
+control (r in the parent's heap): hdr52, procs 8	right	17197		127	0
+group A, debug runtime: main, procs 2	right	12216		21	0
+group A, debug runtime: hdr, procs 2	right	12378		21	0
+group A, debug runtime: hdr52, procs 2	right	11982		21	0
+group A, debug runtime: main, procs 2	right	12214		21	0
+group A, debug runtime: hdr, procs 2	right	11876		21	0
+group A, debug runtime: hdr52, procs 2	right	12490		21	0

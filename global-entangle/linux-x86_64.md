@@ -1,32 +1,32 @@
 ### The depth-0 hole through entanglement: upstream main 1928961be against fork PR 5
 
-Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-23 01:18 UTC, 452 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-24 03:29 UTC, 645 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | global: main | 0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x3) | - | crashes (SIGSEGV) or loses cells in most runs | yes |
-| global: pr5 | 3 right of 3 | 1.28 s | all right | yes |
-| global: main-dbg | 0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x2, SIGABRT: Assertion p) | - | fails a debug check (a freed chunk's magic) or loses cells in most runs | yes |
-| global: pr5-dbg | 3 right of 3 | 15.69 s | all right | yes |
-| local: main | 0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x3) | - | crashes (SIGSEGV) or loses cells in most runs | yes |
-| local: pr5 | 3 right of 3 | 1.25 s | all right | yes |
+| global: pr5 | 3 right of 3 | 2.34 s | all right | yes |
+| global: main-dbg | 0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x3) | - | fails a debug check (a freed chunk's magic) or loses cells in most runs | yes |
+| global: pr5-dbg | 3 right of 3 | 27.25 s | all right | yes |
+| local: main | 0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x2, SIGSEGV) | - | crashes (SIGSEGV) or loses cells in most runs | yes |
+| local: pr5 | 3 right of 3 | 2.35 s | all right | yes |
 | local: main-dbg | 0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x3) | - | fails a debug check (a freed chunk's magic) or loses cells in most runs | yes |
-| local: pr5-dbg | 3 right of 3 | 15.06 s | all right | yes |
-| noread: main | 3 right of 3 | 0.43 s | all right | yes |
-| noread: pr5 | 3 right of 3 | 0.43 s | all right | yes |
-| noread: main-dbg | 3 right of 3 | 9.11 s | all right | yes |
-| noread: pr5-dbg | 3 right of 3 | 8.26 s | all right | yes |
+| local: pr5-dbg | 3 right of 3 | 30.97 s | all right | yes |
+| noread: main | 3 right of 3 | 0.88 s | all right | yes |
+| noread: pr5 | 3 right of 3 | 0.94 s | all right | yes |
+| noread: main-dbg | 3 right of 3 | 17.06 s | all right | yes |
+| noread: pr5-dbg | 3 right of 3 | 17.28 s | all right | yes |
 | cas: main, procs 4 | 0 right of 3; 3 wrong | - | refused swaps in round 1 of most runs | - |
-| cas rounds refused, main | r1x3, r12x1 | - | r1 in most runs | yes |
-| cas: pr5, procs 4 | 3 right of 3 | 1.35 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
+| cas rounds refused, main | r1x3, r9x1 | - | r1 in most runs | yes |
+| cas: pr5, procs 4 | 3 right of 3 | 1.87 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
 | cas rounds refused, pr5 | none | - | no r1 | yes |
 | cas: pr43, procs 4 | 0 right of 3; 3 wrong | - | refused swaps in round 1 of most runs | - |
-| cas rounds refused, pr43 | r1x3 | - | r1 in most runs | yes |
-| cas: pr43+pr5, procs 4 | 3 right of 3 | 1.35 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
+| cas rounds refused, pr43 | r1x3, r4x1 | - | r1 in most runs | yes |
+| cas: pr43+pr5, procs 4 | 3 right of 3 | 1.87 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
 | cas rounds refused, pr43+pr5 | none | - | no r1 | yes |
 | cas: pr57, procs 4 | 0 right of 3; 3 wrong | - | refused swaps in round 1 of most runs | - |
 | cas rounds refused, pr57 | r1x3 | - | r1 in most runs | yes |
-| cas: pr57+pr5, procs 4 | 3 right of 3 | 1.47 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
+| cas: pr57+pr5, procs 4 | 3 right of 3 | 1.99 s | no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip) | - |
 | cas rounds refused, pr57+pr5 | none | - | no r1 | yes |
 
 Expectations (manifest.sh, finding): 18 of 18 rows match.
@@ -48,11 +48,11 @@ Peak memory per run (MB, from /usr/bin/time -v): largest 72; each run's in runs.
 
 ```
 global: main run 1: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
-local: main run 1: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+local: main run 1: SIGSEGV, fault address 0x400, frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
 global: main run 2: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
-local: main run 2: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+local: main run 2: SIGSEGV, fault address 0x400, frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
 global: main run 3: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
-local: main run 3: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
+local: main run 3: SIGSEGV, fault address 0x4b0, frames: none
 ```
 </details>
 

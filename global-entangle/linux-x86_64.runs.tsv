@@ -1,54 +1,54 @@
-global: main	crashed	142	SIGSEGV in forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	6	139
-global: pr5	right	1230		11	0
-global: main-dbg	crashed	44295	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	6	134
-global: pr5-dbg	right	15692		12	0
-local: main	crashed	129	SIGSEGV in forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	6	139
-local: pr5	right	1168		11	0
-local: main-dbg	crashed	38049	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	7	134
-local: pr5-dbg	right	15040		12	0
-noread: main	right	426		11	0
-noread: pr5	right	435		11	0
-noread: main-dbg	right	8588		12	0
-noread: pr5-dbg	right	7686		11	0
-global: pr5	right	1357		12	0
-global: main	crashed	132	SIGSEGV in forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	6	139
-global: pr5-dbg	right	13021		11	0
-global: main-dbg	crashed	36047	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	7	134
-local: pr5	right	1246		11	0
-local: main	crashed	125	SIGSEGV in forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	6	139
-local: pr5-dbg	right	15121		11	0
-local: main-dbg	crashed	35152	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	7	134
-noread: pr5	right	404		10	0
-noread: main	right	448		10	0
-noread: pr5-dbg	right	8256		11	0
-noread: main-dbg	right	9111		10	0
-global: main	crashed	133	SIGSEGV in forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	6	139
-global: pr5	right	1279		11	0
-global: main-dbg	crashed	35328	SIGABRT: Assertion p < chunk->limit failed.	6	134
-global: pr5-dbg	right	15704		11	0
-local: main	crashed	123	SIGSEGV in forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	6	139
-local: pr5	right	1265		11	0
-local: main-dbg	crashed	34941	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	7	134
-local: pr5-dbg	right	15065		11	0
-noread: main	right	406		10	0
-noread: pr5	right	446		10	0
-noread: main-dbg	right	9709		11	0
-noread: pr5-dbg	right	9027		11	0
-cas: main, procs 4	wrong	1365	lostcas-stress.sml: 1 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
-cas: pr5, procs 4	right	1349		69	0
-cas: pr43, procs 4	wrong	1389	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
-cas: pr43+pr5, procs 4	right	1306		65	0
-cas: pr57, procs 4	wrong	1451	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
-cas: pr57+pr5, procs 4	right	1436		62	0
-cas: pr57+pr5, procs 4	right	1468		65	0
-cas: pr57, procs 4	wrong	1424	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
-cas: pr43+pr5, procs 4	right	1366		72	0
-cas: pr43, procs 4	wrong	1336	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	61	0
-cas: pr5, procs 4	right	1355		66	0
-cas: main, procs 4	wrong	1351	lostcas-stress.sml: 2 of 30 rounds with a claimed-lost swap, 2 with a refused swap, 0 with a done-re	62	0
-cas: main, procs 4	wrong	1327	lostcas-stress.sml: 1 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	61	0
-cas: pr5, procs 4	right	1375		66	0
-cas: pr43, procs 4	wrong	1358	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
-cas: pr43+pr5, procs 4	right	1355		65	0
-cas: pr57, procs 4	wrong	1488	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
-cas: pr57+pr5, procs 4	right	1474		69	0
+global: main	crashed	205	SIGSEGV in forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	6	139
+global: pr5	right	2225		12	0
+global: main-dbg	crashed	49667	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	6	134
+global: pr5-dbg	right	27250		12	0
+local: main	crashed	177	SIGSEGV in forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	6	139
+local: pr5	right	2428		10	0
+local: main-dbg	crashed	37577	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	7	134
+local: pr5-dbg	right	37046		11	0
+noread: main	right	968		10	0
+noread: pr5	right	868		11	0
+noread: main-dbg	right	18867		11	0
+noread: pr5-dbg	right	14716		11	0
+global: pr5	right	2364		9	0
+global: main	crashed	188	SIGSEGV in forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	6	139
+global: pr5-dbg	right	33785		12	0
+global: main-dbg	crashed	37299	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	7	134
+local: pr5	right	2354		10	0
+local: main	crashed	171	SIGSEGV in forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	6	139
+local: pr5-dbg	right	28644		11	0
+local: main-dbg	crashed	36580	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	6	134
+noread: pr5	right	936		10	0
+noread: main	right	879		11	0
+noread: pr5-dbg	right	18449		12	0
+noread: main-dbg	right	14390		12	0
+global: main	crashed	180	SIGSEGV in forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect	6	139
+global: pr5	right	2342		10	0
+global: main-dbg	crashed	37050	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	7	134
+global: pr5-dbg	right	24629		11	0
+local: main	crashed	179	SIGSEGV	6	139
+local: pr5	right	2342		12	0
+local: main-dbg	crashed	37055	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	6	134
+local: pr5-dbg	right	30966		12	0
+noread: main	right	845		10	0
+noread: pr5	right	994		11	0
+noread: main-dbg	right	17058		11	0
+noread: pr5-dbg	right	17280		12	0
+cas: main, procs 4	wrong	1845	lostcas-stress.sml: 2 of 30 rounds with a claimed-lost swap, 2 with a refused swap, 0 with a done-re	62	0
+cas: pr5, procs 4	right	1902		69	0
+cas: pr43, procs 4	wrong	1880	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
+cas: pr43+pr5, procs 4	right	1854		69	0
+cas: pr57, procs 4	wrong	1996	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
+cas: pr57+pr5, procs 4	right	1994		69	0
+cas: pr57+pr5, procs 4	right	1980		65	0
+cas: pr57, procs 4	wrong	1952	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
+cas: pr43+pr5, procs 4	right	1870		69	0
+cas: pr43, procs 4	wrong	1851	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
+cas: pr5, procs 4	right	1872		62	0
+cas: main, procs 4	wrong	1821	lostcas-stress.sml: 1 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
+cas: main, procs 4	wrong	1849	lostcas-stress.sml: 1 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
+cas: pr5, procs 4	right	1841		65	0
+cas: pr43, procs 4	wrong	1837	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 2 with a refused swap, 0 with a done-re	62	0
+cas: pr43+pr5, procs 4	right	1875		72	0
+cas: pr57, procs 4	wrong	2005	lostcas-stress.sml: 0 of 30 rounds with a claimed-lost swap, 1 with a refused swap, 0 with a done-re	62	0
+cas: pr57+pr5, procs 4	right	2020		66	0

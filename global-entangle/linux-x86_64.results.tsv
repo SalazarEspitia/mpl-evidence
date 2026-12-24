@@ -1,24 +1,24 @@
 global-entangle	global: main	linux-x86_64	0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x3)	-	crashes (SIGSEGV) or loses cells in most runs	yes
-global-entangle	global: pr5	linux-x86_64	3 right of 3	1.28 s	all right	yes
-global-entangle	global: main-dbg	linux-x86_64	0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x2, SIGABRT: Assertion p)	-	fails a debug check (a freed chunk's magic) or loses cells in most runs	yes
-global-entangle	global: pr5-dbg	linux-x86_64	3 right of 3	15.69 s	all right	yes
-global-entangle	local: main	linux-x86_64	0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x3)	-	crashes (SIGSEGV) or loses cells in most runs	yes
-global-entangle	local: pr5	linux-x86_64	3 right of 3	1.25 s	all right	yes
+global-entangle	global: pr5	linux-x86_64	3 right of 3	2.34 s	all right	yes
+global-entangle	global: main-dbg	linux-x86_64	0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x3)	-	fails a debug check (a freed chunk's magic) or loses cells in most runs	yes
+global-entangle	global: pr5-dbg	linux-x86_64	3 right of 3	27.25 s	all right	yes
+global-entangle	local: main	linux-x86_64	0 right of 3; 3 crashed (SIGSEGV in forwardHHObjptr x2, SIGSEGV)	-	crashes (SIGSEGV) or loses cells in most runs	yes
+global-entangle	local: pr5	linux-x86_64	3 right of 3	2.35 s	all right	yes
 global-entangle	local: main-dbg	linux-x86_64	0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x3)	-	fails a debug check (a freed chunk's magic) or loses cells in most runs	yes
-global-entangle	local: pr5-dbg	linux-x86_64	3 right of 3	15.06 s	all right	yes
-global-entangle	noread: main	linux-x86_64	3 right of 3	0.43 s	all right	yes
-global-entangle	noread: pr5	linux-x86_64	3 right of 3	0.43 s	all right	yes
-global-entangle	noread: main-dbg	linux-x86_64	3 right of 3	9.11 s	all right	yes
-global-entangle	noread: pr5-dbg	linux-x86_64	3 right of 3	8.26 s	all right	yes
+global-entangle	local: pr5-dbg	linux-x86_64	3 right of 3	30.97 s	all right	yes
+global-entangle	noread: main	linux-x86_64	3 right of 3	0.88 s	all right	yes
+global-entangle	noread: pr5	linux-x86_64	3 right of 3	0.94 s	all right	yes
+global-entangle	noread: main-dbg	linux-x86_64	3 right of 3	17.06 s	all right	yes
+global-entangle	noread: pr5-dbg	linux-x86_64	3 right of 3	17.28 s	all right	yes
 global-entangle	cas: main, procs 4	linux-x86_64	0 right of 3; 3 wrong	-	refused swaps in round 1 of most runs	-
-global-entangle	cas rounds refused, main	linux-x86_64	r1x3, r12x1	-	r1 in most runs	yes
-global-entangle	cas: pr5, procs 4	linux-x86_64	3 right of 3	1.35 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
+global-entangle	cas rounds refused, main	linux-x86_64	r1x3, r9x1	-	r1 in most runs	yes
+global-entangle	cas: pr5, procs 4	linux-x86_64	3 right of 3	1.87 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
 global-entangle	cas rounds refused, pr5	linux-x86_64	none	-	no r1	yes
 global-entangle	cas: pr43, procs 4	linux-x86_64	0 right of 3; 3 wrong	-	refused swaps in round 1 of most runs	-
-global-entangle	cas rounds refused, pr43	linux-x86_64	r1x3	-	r1 in most runs	yes
-global-entangle	cas: pr43+pr5, procs 4	linux-x86_64	3 right of 3	1.35 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
+global-entangle	cas rounds refused, pr43	linux-x86_64	r1x3, r4x1	-	r1 in most runs	yes
+global-entangle	cas: pr43+pr5, procs 4	linux-x86_64	3 right of 3	1.87 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
 global-entangle	cas rounds refused, pr43+pr5	linux-x86_64	none	-	no r1	yes
 global-entangle	cas: pr57, procs 4	linux-x86_64	0 right of 3; 3 wrong	-	refused swaps in round 1 of most runs	-
 global-entangle	cas rounds refused, pr57	linux-x86_64	r1x3	-	r1 in most runs	yes
-global-entangle	cas: pr57+pr5, procs 4	linux-x86_64	3 right of 3	1.47 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
+global-entangle	cas: pr57+pr5, procs 4	linux-x86_64	3 right of 3	1.99 s	no refused swap in round 1 (a later round may refuse one: on x86-64, the fast-path skip)	-
 global-entangle	cas rounds refused, pr57+pr5	linux-x86_64	none	-	no r1	yes
