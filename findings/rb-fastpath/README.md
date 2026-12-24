@@ -3,12 +3,12 @@
 **Upstream (MPLLang/mpl):** no issue or PR yet (it is to go up as a PR only). Related to
 [issue 287](https://github.com/MPLLang/mpl/issues/287): fork PR 52 closes that issue's window inside the barrier and
 lists this fast path as what it leaves open. **Fork PR (SalazarEspitia/mpl):**
-[PR 58](https://github.com/SalazarEspitia/mpl/pull/58) (branch `fix-rb-fastpath-acquire`, two commits on upstream
-main ad125186b: 986770e0d adds the primitive, d5ba2d9c3 uses it in the fast path).
+[PR 58](https://github.com/SalazarEspitia/mpl/pull/58) (branch `fix-rb-fastpath-acquire`: 986770e0d adds the
+primitive, d5ba2d9c3 uses it in the fast path; upstream `main` 41dbc1ad9 is merged in since 2026-12-21).
 
-**Run:** `./ev run rb-fastpath` (or `./run.sh` here). It builds upstream `main` ad125186b, fork PR 58's head
-d5ba2d9c3, fork PR 52's head 26ac51fac and the two merged, if they aren't built yet, then prints the table and writes
-it to `out/results.md`.
+**Run:** `./ev run rb-fastpath` (or `./run.sh` here). It builds upstream `main` 41dbc1ad9, fork PR 58's head
+1ee3820ec, fork PR 52's head a925ba3fe and the two merged, if they aren't built yet, then prints the table and writes
+it to `out/results.md`. Until 2026-12-21 it ran `main` ad125186b, d5ba2d9c3 and 26ac51fac.
 
 **Claim.** When a task reads a pointer from a ref or an array (`!r`, `Array.sub` on pointers) with entanglement
 detection on, the default, the compiled code inlines a fast path that loads the field, then the header of `r`, and
@@ -54,10 +54,10 @@ The header test, the branch and the slow path are unchanged.
 
 | build | what |
 |---|---|
-| `main` (`ad12`) | upstream `main` ad125186b |
-| `fix` (`rbf`) | fork PR 58's head d5ba2d9c3 (on ad125186b) |
-| `p52` | fork PR 52's head 26ac51fac (`fix-src-acq-window`, on ad125186b) |
-| `p52+fix` (`p52rbf`) | 26ac51fac with d5ba2d9c3 merged in |
+| `main` (`up-41db`) | upstream `main` 41dbc1ad9 |
+| `fix` (`rbf-1ee3`) | fork PR 58's head 1ee3820ec (that `main` merged in) |
+| `p52` (`p52-a925`) | fork PR 52's head a925ba3fe (`fix-src-acq-window`, that `main` merged in) |
+| `p52+fix` (`p52rbf-1ee3`) | a925ba3fe with 1ee3820ec merged in |
 
 With GCC 14 or later as the C compiler (Linux x86-64's runner has GCC 15), `rbrepro`, `srcacq` and three of the
 parallel-ml-bench programs don't compile without `-cc-opt -Wno-error=incompatible-pointer-types`

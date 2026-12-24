@@ -1,15 +1,16 @@
 # F1: a compare-and-swap reported done that wasn't (an object forwarded, its field not yet written back)
 
-**Upstream (MPLLang/mpl):** no issue or PR yet; the change is stacked on the fixes for
-[issue 285](https://github.com/MPLLang/mpl/issues/285) (upstream PR [291](https://github.com/MPLLang/mpl/pull/291))
-and [issue 287](https://github.com/MPLLang/mpl/issues/287). **Fork PR (SalazarEspitia/mpl):**
-[PR 57](https://github.com/SalazarEspitia/mpl/pull/57) (branch `fix-cas-forwarded`: fork PR 43 and fork PR 52 merged,
-plus two commits).
+**Upstream (MPLLang/mpl):** no issue or PR yet; the change needs the fixes for
+[issue 285](https://github.com/MPLLang/mpl/issues/285) (upstream PR [291](https://github.com/MPLLang/mpl/pull/291),
+merged 2026-12-21) and [issue 287](https://github.com/MPLLang/mpl/issues/287). **Fork PR (SalazarEspitia/mpl):**
+[PR 57](https://github.com/SalazarEspitia/mpl/pull/57) (branch `fix-cas-forwarded`: fork PR 52, with upstream `main`
+41dbc1ad9 merged in, plus two commits; fork PR 43 is in `main` as PR 291).
 
-**Run:** `./ev run cas-forwarded` (or `./run.sh` here). It builds upstream `main` 1928961be, fork PR 57's head
-4253ecfdc (on 1928961be, with fork PR 52's one try in the window), and two test-only builds with a delay probe
-(below), if they aren't built yet, then prints the table and writes it to `out/results.md`. Until 2026-12-16 the
-folder ran the earlier head 617a1228c against `main` ad125186b (the first rows of "Expected").
+**Run:** `./ev run cas-forwarded` (or `./run.sh` here). It builds upstream `main` 41dbc1ad9, fork PR 57's head
+bec5c25b3 (two commits on fork PR 52's head a925ba3fe), and two test-only builds with a delay (below), if they aren't
+built yet, then prints the table and writes it to `out/results.md`. From 2026-12-16 to 2026-12-21 the folder ran the
+head 4253ecfdc against `main` 1928961be, and before that 617a1228c against ad125186b (the rows of "Expected" say
+which).
 
 **Claim.** `MLton.Parallel.compareAndSwap` on a field that holds a boxed value can report a swap as done (its result
 equals the expected value) when it wasn't, and the program loses the new value. PR 57's repair makes every such swap
@@ -27,15 +28,16 @@ swaps a fresh value into every slot while local collections run; the summary lin
 done and not done (claimed-lost) and with one done and reported refused (done-refused). A row is right when both are 0
 (refused swaps in round 1 are issue 285's lost store, not F1, and are not read). Arguments: `ROUNDS N WARM`.
 
-The window is narrow, so two builds add the delay probe `probe-f1-delay` (fork 882eaddf8, test only, never for
-merging): with `MPL_F1_DELAY=2000` it spins before each first-phase write-back.
+The window is narrow, so two builds add a delay (fork branches `probe41-delay-52` 39f519021 and `probe41-delay-57`
+50ff9c540, 882eaddf8's delay put before the swap of upstream PR 291; test only, never for merging): with
+`MPL_F1_DELAY=2000` it spins before each first-phase write-back.
 
 | build | what |
 |---|---|
-| `d4352` | fork PR 43 + fork PR 52, without the repair (d296d4558, on ad125186b, before PR 52's one try), + the delay probe |
-| `dfold` | fork PR 57's head + the delay probe (`dfold-4253` in `common/refs.sh`) |
-| `f57` | fork PR 57's head 4253ecfdc (no probe; `f57-4253`) |
-| `main` | upstream 1928961be (`up-1928`) |
+| `d52` | fork PR 52's head a925ba3fe, without the repair, + the delay (`d52-a925` in `common/refs.sh`; until 2026-12-21 `d4352`: fork PRs 43 and 52, d296d4558) |
+| `dfold` | fork PR 57's head + the delay (`dfold-bec5`) |
+| `f57` | fork PR 57's head bec5c25b3 (no delay; `f57-bec5`) |
+| `main` | upstream 41dbc1ad9 (`up-41db`) |
 
 The folder also runs issue 287's program (`../src-acq/srcacq.mlb`, `arr 10 5000 700 1000 1 8 0 0`) on PR 57, since
 the repair sits inside PR 52's window; `f57nts` is the same build with `-cc-opt -fno-tree-sink`.

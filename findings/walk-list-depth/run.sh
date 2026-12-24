@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Walk bug 1, a suspect bit cleared too early: fork PR 55 (fix-walk-list-depth c9184d549, change (a): make_entangled
-# lists a reached mutable object no deeper than its own heap) against upstream main ad125186b, on Linux.
+# Walk bug 1, a suspect bit cleared too early: fork PR 55 (fix-walk-list-depth 8575f56d7, change (a): make_entangled
+# lists a reached mutable object no deeper than its own heap) against upstream main 41dbc1ad9, on Linux.
 #   walkclear ROUNDS WALK      bug 1's reproducer (WALK 0: the control, no walk); lost 0 is right
 #   walkgap ROUNDS WALK RD     the same with a gap of two depths (RD 1 or 2: the reader's fork depth)
 # Release runtime at procs 4 and 8 (the program needs three tasks running at once), debug runtime at procs 4.
@@ -13,7 +13,7 @@ EV_TLIMIT=120
 ev_init walk-list-depth "Walk bug 1: main against fork PR 55 (change (a))"
 CC=(-cc-opt -Wno-error=incompatible-pointer-types)
 for b in main w55; do
-  r=$b; [ $b = main ] && r=ad12
+  case $b in main) r=up-41db ;; *) r=w55-8575 ;; esac   # the builds' names in common/refs.sh
   m=$(ev_mpl $r) || exit 1
   for p in walkclear walkgap; do
     ev_compile "$m" "$p.$b" "$HERE/$p.mlb" "${CC[@]}" || exit 1
@@ -48,5 +48,5 @@ for b in main w55; do
   ev_row "control (no walk): walkclear, $b, procs 4" "right"
   ev_row "control (no walk): walkgap, $b, procs 4" "right"
 done
-ev_note "Builds: main = upstream ad125186b; w55 = fix-walk-list-depth c9184d549 (fork PR 55, one commit on ad125186b). A run is right when the program's summary line says lost 0."
+ev_note "Builds: main = upstream 41dbc1ad9; w55 = fix-walk-list-depth 8575f56d7 (fork PR 55: one commit, main 41dbc1ad9 merged in). A run is right when the program's summary line says lost 0."
 ev_finish

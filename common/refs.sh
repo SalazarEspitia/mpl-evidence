@@ -142,24 +142,26 @@ ev_def f57f5-4253 6d01f20148d12704c94afb2e01a31944db144d94 \
   "fork:4253ecfdc8c6c58492747448aa353a54992e9266 + fork:2ce57177095ff78a09ea61d8bab865167aa08d3c" \
   "fork PR 57 4253ecfdc + fix-boot-depth0-chunk 2ce571770 (fork PR 5)"
 
-# --- depth0-root-heap/ (issue 115): the three designs' heads, each on upstream main 5677a3830
+# --- depth0-root-heap/ (issue 115): the three designs' heads, each on upstream main 5677a3830 (E until 2026-12-21
+#     at 561d10e69, before a grown stack's chunk counted towards the next collection; option 1 at 3e1420b2a, the
+#     same code)
 ev_def d0-a 499e0ee2dbdd8e677095060a763cbb7f9ab3a7b5 \
   "fork:a5113860bfb3de1cf3783a97f9d6fd3daf4222fa" \
   "gc-depth0-before-scheduler (fork PR 23, design A)"
-ev_def d0-e 9988fe3017caedcf3f3878282b7e1c76675e83b5 \
-  "fork:561d10e6955bdc1f0bf18056e604681f4ead419c" \
-  "gc-depth0-one-heap (fork PR 34, design E)"
-ev_def d0-o1 ef18397ce3c118711f55938770d5d44ed65b430c \
-  "fork:3e1420b2adaad7cf0bc6b6334f1012cd0bc0b427" \
-  "gc-depth0-callbacks-in-caller (fork PR 35, option 1)"
+ev_def d0-e 4d3b976143151563bc4951978ebf4988c42cd959 \
+  "fork:21f18616466fafe0a290d978c6c0c16e165ded60" \
+  "gc-depth0-one-heap 21f186164 (fork PR 34, design E)"
+ev_def d0-o1 b407a493fc158fb3d9b00442b45bde4c4e10ea5d \
+  "fork:dcb5323d6baebe7bbf23da0b0f90ee9ded433299" \
+  "gc-depth0-callbacks-in-caller dcb5323d6 (fork PR 35, option 1)"
 
 # --- gc-statistics/ (issue 106): fork PRs 24-29, each as it stands on the fork (24 and 29 on upstream main
 #     5677a3830; 25 on 24, 26 on 25, 27 on 26, 28 on 27)
-ev_def gcs-24 2251693a6e2e64728a15f1b80992c2d41ec5e3ac "fork:c7c2fab2d5541b2a8944ce69452333ab4aad5d47" "gc-current-heap-size (fork PR 24)"
-ev_def gcs-25 f0a748a45bc9549dd45d34cd9b7388f79e8715d3 "fork:7e63fd3556ecc8f3a0b29d373b1b5b8c5d928a48" "gc-max-heap-size (fork PR 25)"
-ev_def gcs-26 8eb9cf9254059c6aca3896ae14641574201fc58d "fork:26f5e6b7420f7f9ff8eb94a83c3a88f2596926c0" "gc-summary-heap-size (fork PR 26)"
-ev_def gcs-27 dc7c2fecdf940fdd39c46e852421bceeef881696 "fork:1b10d0add357634b9018ec717b243464a57151c0" "gc-cpu-time (fork PR 27)"
-ev_def gcs-28 23ad974aa2a4501cd77841fd1d1f20f6e0010a07 "fork:b8aac140ff518ecc79f3a57ebeaea3df15dddddc" "gc-retire-dead-stats (fork PR 28)"
+ev_def gcs-24 a901a7fbaad43c184a58062dce28df4b1479abda "fork:6f729043693dfb1e4f7e5b15b300acf496866ec4" "gc-current-heap-size 6f7290436 (fork PR 24)"
+ev_def gcs-25 b3ed6df550f5b4f9d8fdaf61da963f6cc5425dc7 "fork:daf0b4f033115b6981888bd6eadd6161c8b8800c" "gc-max-heap-size daf0b4f03 (fork PR 25)"
+ev_def gcs-26 75d9979ad6119e678fc4bb079fcbdfe0f7a127b5 "fork:b5935445ca4f8c120e672fe4f1669a8a7b1a9835" "gc-summary-heap-size b5935445c (fork PR 26)"
+ev_def gcs-27 d0fe4ee1267965046900a6c5b149f41c4ce589de "fork:35f7db4577efdf2d961f62f1786a2ec0f3155d80" "gc-cpu-time 35f7db457 (fork PR 27)"
+ev_def gcs-28 0a277a63ca5c910c864bf000afa533f98965ad7c "fork:3aee0f618cdcc3585e4f56aab21928ab6b57bc1d" "gc-retire-dead-stats 3aee0f618 (fork PR 28)"
 ev_def gcs-29 e55d4ae3595a57e69ff6a12413abf99cad471ce7 "fork:7aafbf3b49759465b0048e9d8fc3780b3971ed4c" "gc-stat-counter-fixes (fork PR 29)"
 
 # --- groups-empty/ (upstream PR 314) and array-copy-barriers/ (upstream PR 315): upstream main e356252d5 and, on it,
@@ -298,6 +300,56 @@ ev_def p52rbf 41f8a13d3d3f2dbd13d8c84705231aa06a2d1f96 \
   "fork:26ac51fac811faf1e46b9169f8401782663e5a44 + fork:d5ba2d9c3002ca91ce53480e6d74ba79445de8c4" \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58)"
 
+# --- the fork branches moved onto upstream main 41dbc1ad9 on 2026-12-21 (fork PRs 52, 55, 56, 58 and 79: main merged
+#     in; 54 and 36 rebased; 57 rebuilt on 52), as findings/src-acq/, cas-forwarded/, header-atomics/,
+#     walk-list-depth/, root-entry-rfixed/, rb-fastpath/, cc-rootlist-entangled/, write-barrier-cc-rootlist/ and
+#     stale-suspects/ run them since then. Main has upstream PRs 272, 273, 278, 290-293 and 297 by now, so none of them
+#     is merged in separately any more. The definitions above stay for the results made with them.
+ev_def up-41db 36c0dfdb76bed52e363d310f06530d98f73eb333 "up:41dbc1ad9dc1bea9e97898f9a84aa973d7a9e202" "upstream main 41dbc1ad9 (PR 292's merge)"
+ev_def p52-a925 0c5785df794b49a594b48192b4e9d4144b58037d "fork:a925ba3fe24d1aea7a699d293d681a1b4a5da251" \
+  "fix-src-acq-window a925ba3fe (fork PR 52, main 41dbc1ad9 merged in)"
+ev_def f57-bec5 e197f4c095ee69e87a140af4590880b12d4f3f86 "fork:bec5c25b393bb824bc2c49e2ade9af66fad94a7a" \
+  "fix-cas-forwarded bec5c25b3 (fork PR 57: two commits on fork PR 52 a925ba3fe)"
+ev_def d52-a925 123176307abd44794a2b9c1922ea87358e24298d "fork:39f5190216cc57837184eb8d21dd69c9a6c8f65f" \
+  "fork PR 52 a925ba3fe + a delay before each write-back of a moved address (probe41-delay-52, test only)"
+ev_def dfold-bec5 da79bc1c2f0ceb90286029030c2b98d821b68922 "fork:50ff9c540e9603d9042c2aa422a506b07aa27bf6" \
+  "fork PR 57 bec5c25b3 + the same delay (probe41-delay-57, test only)"
+ev_def hdr-74b8 2362126c5ecb0008defa0263d2554e2bf8eaafcf "fork:74b860c55917d58c88bfb944c33c04e0ebf5ae87" \
+  "fix-hdr-atomics 74b860c55 (fork PR 54, rebased onto main 41dbc1ad9)"
+ev_def hdr52-74b8 f94ee8440510d595d4b04673501ad04d709dc926 \
+  "fork:74b860c55917d58c88bfb944c33c04e0ebf5ae87 + fork:a925ba3fe24d1aea7a699d293d681a1b4a5da251" \
+  "fix-hdr-atomics + fix-src-acq-window (fork PRs 54 and 52, on main 41dbc1ad9)"
+ev_def w55-8575 e8beb605868b865b36ccaf531567e285d1d740c0 "fork:8575f56d75987cd5d44c2d21f7e0ea072f75250f" \
+  "fix-walk-list-depth 8575f56d7 (fork PR 55, main 41dbc1ad9 merged in)"
+ev_def r56-b9ba d7dddef4e1593096804b247bb83bea9d93b25c8b "fork:b9baf1ff80edbd74af6aa072bb764bbeb95d0c98" \
+  "fix-root-entry-rfixed b9baf1ff8 (fork PR 56, main 41dbc1ad9 merged in)"
+ev_def rbf-1ee3 281a03d1fbb0ce0e97115571e99b90737334d038 "fork:1ee3820eca890ca9fbb75bf0afae60cdeada4250" \
+  "fix-rb-fastpath-acquire 1ee3820ec (fork PR 58, main 41dbc1ad9 merged in)"
+ev_def p52rbf-1ee3 651c9c68a712a04fe9f8d24100ada19b106da7a8 \
+  "fork:a925ba3fe24d1aea7a699d293d681a1b4a5da251 + fork:1ee3820eca890ca9fbb75bf0afae60cdeada4250" \
+  "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58, on main 41dbc1ad9)"
+ev_def p79-78a3 4adab76d3d4d93a098115ec8f34c12af559c33c7 "fork:78a3ff44a8603af47d87ad5615a1fe4ec46b7e27" \
+  "fix-cc-stack-lifetime 78a3ff44a (fork PR 79, main 41dbc1ad9 merged in)"
+ev_def ccj-main-41db 2c93ba6b0518c3a9708a63ceeab0e7d8470ec1c7 \
+  "up:41dbc1ad9dc1bea9e97898f9a84aa973d7a9e202 + fork:2956b8626e7588a839531b46aab30a04288c88a6" \
+  "upstream main 41dbc1ad9 + probe-cc-join (test only)"
+ev_def ccj-pr79-41db a376dcf7a37fee4e6dfb8ab67b5f42aa4a254b95 \
+  "fork:78a3ff44a8603af47d87ad5615a1fe4ec46b7e27 + fork:ba233082d975254eae3ccb98299c0db33b6efe39" \
+  "fix-cc-stack-lifetime 78a3ff44a (fork PR 79) + probe-cc-join-pr79 (test only)"
+ev_def weak-80de 71eca3e95e1fd1762c30ae4181ee59c9a9b580dd "fork:80de01a21e7fd34f84167fb049615f20640034eb" \
+  "cc-suspects-weakcells 80de01a21 (fork PR 36, rebased onto main 41dbc1ad9)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
+
+# --- lgc-tospace-entry/: fork PRs 83 and 82 at their heads (each with upstream main 41dbc1ad9 merged in), and the two
+#     merged, for the stress test of cross-task reads during the owner's collections
+ev_def t83-e56d 38d978e26c1412df214c957bb9d44b04c96bea3f "fork:e56dced85e8d37065569eae71733de101f4a9327" \
+  "fix-lgc-tospace-entry e56dced85 (fork PR 83, main 41dbc1ad9 merged in)"
+ev_def s82-83fb e6ff5f679c38a770b63e0512030c5d6bdf6d0966 "fork:83fbbe534f5019a2fbf7f9197feef79c7eaf958d" \
+  "fix-cc-chain-suspect 83fbbe534 (fork PR 82, main 41dbc1ad9 merged in)"
+ev_def s82t83-41db 0c500d0ce2f64b569804885069c14346e7815342 \
+  "fork:83fbbe534f5019a2fbf7f9197feef79c7eaf958d + fork:e56dced85e8d37065569eae71733de101f4a9327" \
+  "fix-cc-chain-suspect + fix-lgc-tospace-entry (fork PRs 82 and 83, on main 41dbc1ad9)"
+

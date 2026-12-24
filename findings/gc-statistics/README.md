@@ -10,15 +10,16 @@ check that holds on its own build:
 
 | Fork PR | Branch, head | What it adds or fixes | Its check here |
 |---|---|---|---|
-| 24 | `gc-current-heap-size` c7c2fab2d | `MPL.GC.currentHeapSize`: the blocks the runtime holds | `check1`: after building a tree of 4M leaves, the figure lies between the tree's own size (305 MiB at 80 bytes a leaf) and the program's peak memory |
-| 25 | `gc-max-heap-size` 7e63fd355 (on 24) | `MPL.GC.maxHeapSize`: the peak of the blocks in use | `heapsize`: the peak at most the peak memory and within 20% of it; a reader's smallest value during the churn not below the tree's size |
-| 26 | `gc-summary-heap-size` 26f5e6b74 (on 25) | gc-summary's heap section: the size at exit and at its peak | the same, and gc-summary's `heap in use, peak` within 20% of the peak memory |
-| 27 | `gc-cpu-time` 1b10d0add (on 26) | each processor's CPU time in gc-summary, the concurrent collections' own | `check5`: a local and a concurrent CPU-time line per processor, no GC share above 100% |
-| 28 | `gc-retire-dead-stats` b8aac140f (on 27) | the statistics nothing updates are removed | `check4-removed` (uses `bytesPromoted`) doesn't compile with it and does with main; `check4`'s JSON summary parses and has fewer fields per thread |
+| 24 | `gc-current-heap-size` 6f7290436 | `MPL.GC.currentHeapSize`: the blocks the runtime holds | `check1`: after building a tree of 4M leaves, the figure lies between the tree's own size (305 MiB at 80 bytes a leaf) and the program's peak memory |
+| 25 | `gc-max-heap-size` daf0b4f03 (on 24) | `MPL.GC.maxHeapSize`: the peak of the blocks in use | `heapsize`: the peak at most the peak memory and within 20% of it; a reader's smallest value during the churn not below the tree's size |
+| 26 | `gc-summary-heap-size` b5935445c (on 25) | gc-summary's heap section: the size at exit and at its peak | the same, and gc-summary's `heap in use, peak` within 20% of the peak memory |
+| 27 | `gc-cpu-time` 35f7db457 (on 26) | each processor's CPU time in gc-summary, the concurrent collections' own | `check5`: a local and a concurrent CPU-time line per processor, no GC share above 100% |
+| 28 | `gc-retire-dead-stats` 3aee0f618 (on 27) | the statistics nothing updates are removed | `check4-removed` (uses `bytesPromoted`) doesn't compile with it and does with main; `check4`'s JSON summary parses and has fewer fields per thread |
 | 29 | `gc-stat-counter-fixes` 7aafbf3b4 | two counters that drift: the local collections' bytes in scope, and the live-block counter | `check5`: the bytes in scope, summed over gc-summary, smaller than main's |
 
-24 and 29 are on upstream main 5677a3830; each PR is built as it stands on the fork, and every check compares
-with main 5677a3830.
+24 and 29 are on upstream main 5677a3830 (24 to 28 at their heads since 2026-12-21; until then the earlier c7c2fab2d,
+7e63fd355, 26f5e6b74, 1b10d0add and b8aac140f, before the block counters became atomic stores); each PR is built as
+it stands on the fork, and every check compares with main 5677a3830.
 
 **The programs** (the owner's `repro/cases/i106/`, unchanged): `check1` (a tree built in parallel, then dropped
 and churned; prints `currentHeapSize` after each phase), `heapsize` (the same with `maxHeapSize`, a churn with the

@@ -1,0 +1,61 @@
+rc11  lgc-protocol                   expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+arm8  lgc-protocol                   expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+imm   lgc-protocol                   expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+tso   lgc-protocol                   expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+rc11  lgc-no-reader-fence            expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+arm8  lgc-no-reader-fence            expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+imm   lgc-no-reader-fence            expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+tso   lgc-no-reader-fence            expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+rc11  lgc-no-reader-fence-enter-rlx  expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+arm8  lgc-no-reader-fence-enter-rlx  expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+imm   lgc-no-reader-fence-enter-rlx  expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+tso   lgc-no-reader-fence-enter-rlx  expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+rc11  lgc-no-collector-fence         expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+arm8  lgc-no-collector-fence         expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+imm   lgc-no-collector-fence         expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+tso   lgc-no-collector-fence         expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+rc11  lgc-leave-relaxed              expect=err ERROR    as-expected execs=1 blocked=1 rc=42 Error: Safety violation!
+arm8  lgc-leave-relaxed              expect=err ERROR    as-expected execs=1 blocked=1 rc=42 Error: Safety violation!
+imm   lgc-leave-relaxed              expect=err ERROR    as-expected execs=1 blocked=1 rc=42 Error: Safety violation!
+tso   lgc-leave-relaxed              expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+rc11  lgc-cas-window                 expect=ok  no-error as-expected execs=8 blocked=3 rc=0 
+arm8  lgc-cas-window                 expect=ok  no-error as-expected execs=8 blocked=3 rc=0 
+imm   lgc-cas-window                 expect=ok  no-error as-expected execs=8 blocked=3 rc=0 
+tso   lgc-cas-window                 expect=ok  no-error as-expected execs=8 blocked=3 rc=0 
+rc11  lgc-cas-no-window              expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+arm8  lgc-cas-no-window              expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+imm   lgc-cas-no-window              expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+tso   lgc-cas-no-window              expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+rc11  lgc-two-windows                expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+arm8  lgc-two-windows                expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+imm   lgc-two-windows                expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+tso   lgc-two-windows                expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+rc11  lgc-two-windows-enter-rlx      expect=err ERROR    as-expected execs=3 blocked=3 rc=42 Error: Safety violation!
+arm8  lgc-two-windows-enter-rlx      expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+imm   lgc-two-windows-enter-rlx      expect=err ERROR    as-expected execs=3 blocked=3 rc=42 Error: Safety violation!
+tso   lgc-two-windows-enter-rlx      expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+rc11  cc-protocol                    expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+arm8  cc-protocol                    expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+imm   cc-protocol                    expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+tso   cc-protocol                    expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+rc11  cc-no-wait                     expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+arm8  cc-no-wait                     expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+imm   cc-no-wait                     expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+tso   cc-no-wait                     expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+rc11  cc-no-collector-fence          expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+arm8  cc-no-collector-fence          expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+imm   cc-no-collector-fence          expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+tso   cc-no-collector-fence          expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+rc11  cc-handoff-relaxed             expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+arm8  cc-handoff-relaxed             expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+imm   cc-handoff-relaxed             expect=err ERROR    as-expected execs=0 blocked=0 rc=42 Error: Safety violation!
+tso   cc-handoff-relaxed             expect=ok  no-error as-expected execs=5 blocked=2 rc=0 
+rc11  cc-two-windows                 expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+arm8  cc-two-windows                 expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+imm   cc-two-windows                 expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+tso   cc-two-windows                 expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+rc11  cc-two-windows-enter-rlx       expect=err ERROR    as-expected execs=3 blocked=3 rc=42 Error: Safety violation!
+arm8  cc-two-windows-enter-rlx       expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+imm   cc-two-windows-enter-rlx       expect=err ERROR    as-expected execs=3 blocked=3 rc=42 Error: Safety violation!
+tso   cc-two-windows-enter-rlx       expect=ok  no-error as-expected execs=7 blocked=5 rc=0 
+60 rows, 60 as expected, 0 not

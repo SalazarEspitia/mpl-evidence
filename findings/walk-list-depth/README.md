@@ -3,9 +3,9 @@
 **Upstream (MPLLang/mpl):** no issue or PR yet. **Fork PR (SalazarEspitia/mpl):**
 [PR 55](https://github.com/SalazarEspitia/mpl/pull/55) (branch `fix-walk-list-depth`, change (a)).
 
-**Run:** `./ev run walk-list-depth` (or `./run.sh` here). It builds upstream `main` ad125186b and fork PR 55's head
-c9184d549 (one commit on ad125186b) if they aren't built yet, then prints the table and writes it to
-`out/results.md`.
+**Run:** `./ev run walk-list-depth` (or `./run.sh` here). It builds upstream `main` 41dbc1ad9 and fork PR 55's head
+8575f56d7 (one commit, that `main` merged in) if they aren't built yet, then prints the table and writes it to
+`out/results.md`. Until 2026-12-21 it ran `main` ad125186b and the earlier head c9184d549.
 
 **Claim.** On `main`, a write into an entangled object can be lost: the program writes a value through one task and
 reads back the old one through another, with no error. With change (a) no round loses it, on the release and the

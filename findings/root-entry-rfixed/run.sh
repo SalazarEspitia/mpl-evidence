@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Walk bug 2, a re-walked root with no remembered entry: fork PR 56 (fix-root-entry-rfixed 076b8f6c2: RFixed, the
+# Walk bug 2, a re-walked root with no remembered entry: fork PR 56 (fix-root-entry-rfixed b9baf1ff8: RFixed, the
 # walk's root gets a remembered-set entry whenever it is managed, then the guard for the debug assertion) against
-# upstream main ad125186b, on Linux.
+# upstream main 41dbc1ad9, on Linux.
 #   rootentry ROUNDS REWALK [YLEN]   the reproducer (REWALK 0: the control); damaged 0 invalid 0 is right
 #   rootimm ROUNDS REWALK            the same with an immutable root
 #   stalesrc write                   a program for the debug assertion after the root's entry: a stale PIN_ANY source
@@ -19,7 +19,7 @@ EV_TLIMIT=120
 ev_init root-entry-rfixed "Walk bug 2: main against fork PR 56 (RFixed)"
 CC=(-cc-opt -Wno-error=incompatible-pointer-types)
 for b in main r56; do
-  r=$b; [ $b = main ] && r=ad12
+  case $b in main) r=up-41db ;; *) r=r56-b9ba ;; esac   # the builds' names in common/refs.sh
   m=$(ev_mpl $r) || exit 1
   for p in rootentry rootimm; do
     ev_compile "$m" "$p.$b" "$HERE/$p.mlb" "${CC[@]}" || exit 1
@@ -65,5 +65,5 @@ for b in main r56; do
   ev_row "control (no re-walk): rootimm, $b, procs 4" "right"
 done
 for b in main r56; do ev_row "stalesrc, debug runtime: $b, procs 4" "right, but for a few stops at decheck.c, on both builds"; done
-ev_note "Builds: main = upstream ad125186b; r56 = fix-root-entry-rfixed 076b8f6c2 (fork PR 56, two commits on ad125186b). rootentry/rootimm are right when the summary line says damaged 0 invalid 0; stalesrc when it reaches its last line."
+ev_note "Builds: main = upstream 41dbc1ad9; r56 = fix-root-entry-rfixed b9baf1ff8 (fork PR 56: two commits, main 41dbc1ad9 merged in). rootentry/rootimm are right when the summary line says damaged 0 invalid 0; stalesrc when it reaches its last line."
 ev_finish

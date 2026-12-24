@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # The read barrier's inlined fast path loads the field and the header with two plain loads, so the header can be read
 # first (by the C compiler, or by an arm64 processor) and an entangled read skips the barrier. Fork PR 58
-# (fix-rb-fastpath-acquire d5ba2d9c3, build rbf) loads the field with an acquire load; upstream main ad125186b (build
-# ad12) is "main". Parts (PARTS):
+# (fix-rb-fastpath-acquire 1ee3820ec, build rbf-1ee3) loads the field with an acquire load; upstream main 41dbc1ad9
+# (build up-41db) is "main". Parts (PARTS):
 #   compile  rbmp.sml compiled by each build with this machine's C compiler (-keep g -keep o; -cc-opt -g for the line
 #            table), at MPL's default -O1 and at -O2: in the reader's loop, is the field loaded before or after the
 #            header test, and with which instruction? One row per build and level.
@@ -17,7 +17,7 @@
 #            objects are disassembled and check_fastpath.py classifies the order of each fast path's two loads.
 #            Compiles only.
 #   287      issue 287's program (../src-acq/srcacq.mlb, "arr 10 5000 700 1000 1 8 0 0") at procs 4 and 8 on fork
-#            PR 52 (p52, the fix for that issue's window) and on fork PR 52 with fork PR 58 merged in (p52rbf),
+#            PR 52 (p52-a925, the fix for that issue's window) and on it with fork PR 58 merged in (p52rbf-1ee3),
 #            builds alternating.
 # With GCC 14 or later as the C compiler, rbrepro, srcacq and three parallel-ml-bench programs need
 # -cc-opt -Wno-error=incompatible-pointer-types (upstream issue 283: GCC 14 rejects a pointer compare-and-swap in
@@ -36,7 +36,7 @@ PROCS=${PROCS:-2}
 WIT_ARGS=${WIT_ARGS:-wit 200 5000}
 SRUNS=${SRUNS:-8}
 NAMES="main fix"
-bld() { case $1 in main) echo ad12 ;; fix) echo rbf ;; esac; }
+bld() { case $1 in main) echo up-41db ;; fix) echo rbf-1ee3 ;; esac; }
 CC=(-cc-opt -Wno-error=incompatible-pointer-types)
 case $(uname -m) in x86_64|amd64) VIBE=vibe-amd64; ARCH=x86_64 ;; *) VIBE=vibe-arm64; ARCH=arm64 ;; esac
 
@@ -228,13 +228,13 @@ low-d-decomp max-indep-set mcss msort-strings nearest-nbrs ocaml-binarytrees5 oc
 raytracer suffix-array tinykaboom triangle-count wc"
   c=$(ev_cores); JOBS=${JOBS:-$([ "$c" -gt 4 ] && echo 4 || echo "$c")}
   # MPL's examples: the build's src/examples (common/build.sh keeps them), or beside a compiler given by the caller
-  M=$(ev_mpl ad12) || exit 1
+  M=$(ev_mpl up-41db) || exit 1
   bd=$(cd "$(dirname "$M")/.." && pwd)
   EXD=${EX_SRC:-}
   if [ -z "$EXD" ]; then
     if [ -d "$bd/src/examples/src" ]; then EXD=$bd/src/examples; elif [ -d "$bd/../examples/src" ]; then EXD=$(cd "$bd/../examples" && pwd); fi
   fi
-  [ -n "$EXD" ] || { ev_say "scan: no examples/ for ad12; set EX_SRC"; EXAMPLES=""; }
+  [ -n "$EXD" ] || { ev_say "scan: no examples/ for up-41db; set EX_SRC"; EXAMPLES=""; }
 
   S=$EV_O/src; mkdir -p "$S"
   fetch() {  # URL REV DIR
@@ -284,8 +284,8 @@ raytracer suffix-array tinykaboom triangle-count wc"
     # the header tests), or in the native assembly (header tests of 0x40000000; arm64 with the fix: ldar)
     if [ "$cg" = vibe ]; then
       n=$(cat "$d/$name".[0-9]*.s 2>/dev/null | grep -c -E '(#0x40000000|\$1073741824|\$0x40000000)([^0-9a-fx]|$)')
-      [ "$key" = rbf ] && [ $ARCH = arm64 ] && n=$(grep -c -E '[[:space:]]ldar[[:space:]]' "$d/$name.odis")
-    elif [ "$key" = rbf ]; then
+      [ "$key" = rbf-1ee3 ] && [ $ARCH = arm64 ] && n=$(grep -c -E '[[:space:]]ldar[[:space:]]' "$d/$name.odis")
+    elif [ "$key" = rbf-1ee3 ]; then
       n=$(cat "$d/$name".[0-9]*.c 2>/dev/null | grep -c 'CPointer_loadObjptrAcquire (')
     else
       n=$(cat "$d/$name".[0-9]*.c 2>/dev/null | grep -c -E 'Word64_andb \(O\(Word64, .*, -8\), (\(Word64\)\()?0x40000000')
@@ -354,19 +354,19 @@ EOF
   done
   cp "$D"/*.total "$EV_O/runs/scan/" 2>/dev/null
   ccv=$(cc --version 2>/dev/null | head -1); clv=$(clang --version 2>/dev/null | head -1)
-  ev_note "scan: cc is \`${ccv:-?}\`$([ -n "$clv" ] && echo "; clang is \`$clv\`"); objdump is \`$(objdump --version 2>/dev/null | head -1)\`; $JOBS compiles at once. Programs: MPL's examples at ad125186b (the build's src/examples) and parallel-ml-bench ${PML_REV:0:9} (mpllib ${LIB_REV:0:9}). Unordered = HEADER_FIRST + LDP, and PLAIN_FIELD_FIRST on arm64 (x86-64 keeps loads in order). \"Truth\" counts the fast paths in the generated C or assembly; fewer found means the C compiler merged or removed whole fast paths. Per program: runs/scan/BUILD-CG/NAME/ (check.txt, listing.txt with 8 instructions before each HEADER_FIRST or ACQ_FIRST_UNMATCHED case, truth, compile.log; on x86-64 the disassembly, odis.gz)."
+  ev_note "scan: cc is \`${ccv:-?}\`$([ -n "$clv" ] && echo "; clang is \`$clv\`"); objdump is \`$(objdump --version 2>/dev/null | head -1)\`; $JOBS compiles at once. Programs: MPL's examples at 41dbc1ad9 (the build's src/examples) and parallel-ml-bench ${PML_REV:0:9} (mpllib ${LIB_REV:0:9}). Unordered = HEADER_FIRST + LDP, and PLAIN_FIELD_FIRST on arm64 (x86-64 keeps loads in order). \"Truth\" counts the fast paths in the generated C or assembly; fewer found means the C compiler merged or removed whole fast paths. Per program: runs/scan/BUILD-CG/NAME/ (check.txt, listing.txt with 8 instructions before each HEADER_FIRST or ACQ_FIRST_UNMATCHED case, truth, compile.log; on x86-64 the disassembly, odis.gz)."
 fi
 
 if part 287; then
   EV_TLIMIT=300
-  for b in p52 p52rbf; do
+  for b in p52-a925 p52rbf-1ee3; do
     m=$(ev_mpl $b) || exit 1
     ev_compile "$m" "srcacq.$b" "$HERE/../src-acq/srcacq.mlb" -detect-entanglement true "${CC[@]}" || exit 1
   done
   A="arr 10 5000 700 1000 1 8 0 0"
-  lab() { [ $1 = p52 ] && echo "p52" || echo "p52+fix"; }
+  lab() { [ $1 = p52-a925 ] && echo "p52" || echo "p52+fix"; }
   # shellcheck disable=SC2086
-  for i in $(seq 1 "$SRUNS"); do for p in 4 8; do for b in p52 p52rbf; do
+  for i in $(seq 1 "$SRUNS"); do for p in 4 8; do for b in p52-a925 p52rbf-1ee3; do
     ev_run "issue 287's program: $(lab $b), procs $p" '^srcacq .* ok$' "$EV_O/bin/srcacq.$b" @mpl procs "$p" -- $A
   done; done; done
   for p in 4 8; do
@@ -378,5 +378,5 @@ if part 287; then
   EV_TLIMIT=120
 fi
 
-ev_note "Builds: main = upstream ad125186b; fix = fix-rb-fastpath-acquire d5ba2d9c3 (fork PR 58, on ad125186b): the fast path's field load is an acquire load (CPointer_loadObjptrAcquire in C; ldar in vibe-arm64; a plain mov in vibe-amd64); p52 = fix-src-acq-window 26ac51fac (fork PR 52); p52+fix = p52 with d5ba2d9c3 merged in."
+ev_note "Builds: main = upstream 41dbc1ad9; fix = fix-rb-fastpath-acquire 1ee3820ec (fork PR 58, main 41dbc1ad9 merged in): the fast path's field load is an acquire load (CPointer_loadObjptrAcquire in C; ldar in vibe-arm64; a plain mov in vibe-amd64); p52 = fix-src-acq-window a925ba3fe (fork PR 52); p52+fix = p52 with 1ee3820ec merged in."
 ev_finish
