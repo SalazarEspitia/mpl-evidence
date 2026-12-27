@@ -339,6 +339,27 @@ ev_def ccj-pr79-41db a376dcf7a37fee4e6dfb8ab67b5f42aa4a254b95 \
 ev_def weak-80de 71eca3e95e1fd1762c30ae4181ee59c9a9b580dd "fork:80de01a21e7fd34f84167fb049615f20640034eb" \
   "cc-suspects-weakcells 80de01a21 (fork PR 36, rebased onto main 41dbc1ad9)"
 
+# --- TEMPORARY (branch tmp-ccd, not for merging), for tmp/ccd-*/: upstream main 45d66a4e0; onto it, two candidate fixes of the concurrent collection's
+#     filter (cand-cc-depth, cand-cc-one-chain) and fork PR 84 (the debug runtime's heartbeat walks), alone and together
+ev_def up-45d6 9daa86063da3469cd6a67fef81d324036a39f9c7 \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059" \
+  "upstream main 45d66a4e0 (PR 296's merge)"
+ev_def ccd-depth 9fa3c72a246549ed87c308aa81e9f7fe72ec17d7 \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:2b94ac9dedd3d99e745643c108b244dd2aca0d5f" \
+  "upstream main 45d66a4e0 + cand-cc-depth"
+ev_def ccd-one 76caef749bc98cd2c911d1725646d4dd4e74fefe \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:87a302415989d4cdaa9da62ff2d8fa55bbdf0752" \
+  "upstream main 45d66a4e0 + cand-cc-one-chain"
+ev_def ccd-p84 35f560af481f6ba6fb6a4da38b63fbd8cd6f08eb \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:80954c8309fd40b28725988efa688af473f752fe" \
+  "upstream main 45d66a4e0 + fork PR 84"
+ev_def ccd-depthdbg bf1dbee65628661b0110e963f2481782c7cc9416 \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:2b94ac9dedd3d99e745643c108b244dd2aca0d5f + fork:80954c8309fd40b28725988efa688af473f752fe" \
+  "upstream main 45d66a4e0 + cand-cc-depth + fork PR 84"
+ev_def ccd-onedbg 6db320ff9b50ec1b86f689ce6a2be0c85185f785 \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:87a302415989d4cdaa9da62ff2d8fa55bbdf0752 + fork:80954c8309fd40b28725988efa688af473f752fe" \
+  "upstream main 45d66a4e0 + cand-cc-one-chain + fork PR 84"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi

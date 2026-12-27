@@ -1,0 +1,7 @@
+$(SML_LIB)/basis/basis.mlb
+$(SML_LIB)/basis/mlton.mlb
+$(SML_LIB)/basis/fork-join.mlb
+$(SML_LIB)/basis/mpl.mlb
+ann "allowFFI true" in addr.sml end
+common.sml
+ann "allowFFI true" in b2.sml end
