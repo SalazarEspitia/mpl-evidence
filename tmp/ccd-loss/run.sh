@@ -5,6 +5,7 @@
 #   ccd-loss            onecc (one collection, plain ML) at procs 2 and 4, its control, lost (two overlapping collections, plain ML), and e, b2, f0 and f5
 #                       (the same with a helper that sees the heaps: a round is kept, lost, or missed when the case didn't arise), release runtime;
 #                       then a2 (one collection) with the debug runtime, all three builds with PR 84, without which such runs can stall
+#   ccd-lostctl         lost and its control (the array stays reachable from the second collection's heap), main only, in turn; the failed runs' output
 #   ccd-heartbeat       100 MB live in the debug runtime at the default heartbeat, main against p84
 #   ccd-suite-X         MPL's examples (release and debug) and MLton's regression suite, main against X (p84, depth, one)
 #   ccd-suitedbg-X      the regression suite on the debug runtime, main against X
@@ -56,6 +57,14 @@ ccd-loss)
   BD="p84 depthdbg onedbg"; EV_TLIMIT=100; ok=1; for b in $BD; do comp "a2.$b" "$b" a2.mlb -debug true -- addr-b2.c || ok=0; done
   [ $ok = 1 ] && { rows "a2, debug runtime, procs 4" "$BD" $(( (N + 1) / 2 )) ' lost 0 ' a2 "p84=loses data or crashes|depthdbg=loses nothing|onedbg=loses nothing" -- @mpl procs 4 -- 5 2 1 1000000; rounds "a2, debug runtime, procs 4" "$BD"; }
   ;;
+ccd-lostctl)
+  EV_TLIMIT=60; EV_KEEP=failed
+  if comp lost.main main lost.mlb && comp lostctl.main main lostctl.mlb; then
+    for i in $(seq 1 "$N"); do for v in "lost:lost, procs 4" "lostctl:lost control, procs 4"; do
+      ev_run "${v#*:}" '^right' "$EV_O/bin/${v%%:*}.main" @mpl procs 4 --; done; done
+    ev_row "lost, procs 4" "fails in some runs"; ev_row "lost control, procs 4" "right in every run"
+    for f in "$EV_O"/runs/lost*.txt; do [ -s "$f" ] && ev_say "$(basename "$f" .txt): $(grep -a -v '^segv-bt' "$f" | tail -2 | tr '\n' ' ' | cut -c1-200)"; done
+  fi ;;
 ccd-heartbeat)
   EV_TLIMIT=90; for b in main p84; do comp "bigheap.$b" "$b" bigheap.mlb -debug-runtime true || true; done
   [ $BAD = 0 ] && rows "100 MB live, debug runtime" "main p84" 3 '^bigheap .* len ok' bigheap "main=hung on 4 KiB chunks|p84=right in every run" -- @mpl procs 4 -- 100 40 ;;
