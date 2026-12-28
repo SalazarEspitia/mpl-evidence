@@ -7,6 +7,7 @@
 #   rbt-suitevibe  the regression suite with the native code generator, acq against prim
 #   sqc-fix        copies of arrays of pointers (array-copy-par, fmtblocks) on main 45d66a4e0 (main), upstream PR 315 (r315) and the copy as an
 #                  SML loop in the basis library (loop); the loop also on the debug runtime
+#   sqc-dbg        array-copy-par with loop on the debug runtime at procs 1, with a longer time limit (sqc-fix's 120 s was too short on x86-64)
 #   sqc-suite      as rbt-suite, main 45d66a4e0 against loop
 # Exits with 1 when something other than main isn't as expected.
 # Settings: RUNS (5: witness runs per row; twice that for sqc-fix's array-copy-par), WIT ("200 5000"), FMT_N (1000000), GENS, and common/lib.sh's,
@@ -87,6 +88,11 @@ case $NAME in
   rbt-suite) EX_FLAVOURS="rel dbg" pair examples examples examples main prim; REG_FLAGS="${NOERR[*]}" pair "regression suite" regsuite suite main prim ;;
   rbt-suitevibe) REG_FLAGS="-codegen $VIBE" pair "regression suite, $VIBE" regsuite suite acq prim ;;
   sqc-fix) sqc_fix ;;
+  sqc-dbg) EV_TLIMIT=900; q="$TMPF/sqc-fix/src"; o="array-copy-par, debug runtime, procs 1, loop"
+    if m=$(ev_mpl sqc-loop) && ev_compile "$m" array-copy-par.loop.dbg "$q/array-copy-par.mlb" "${NOERR[@]}" -debug-runtime true; then
+      for i in 1 2 3; do ev_run "$o" '^same as expected$' "$q/acp.sh" "$EV_O/bin/array-copy-par.loop.dbg" @mpl procs 1 --; done
+      ev_row "$o" "right in every run"; allright "$o" || BAD=1
+    else BAD=1; fi ;;
   sqc-suite) EX_FLAVOURS="rel dbg" pair examples examples examples main loop; REG_FLAGS="${NOERR[*]}" pair "regression suite" regsuite suite main loop ;;
   *) echo "run.sh: unknown folder $NAME" >&2; exit 2 ;;
 esac
