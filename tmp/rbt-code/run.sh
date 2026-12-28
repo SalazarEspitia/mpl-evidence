@@ -9,6 +9,9 @@
 #                  SML loop in the basis library (loop); the loop also on the debug runtime
 #   sqc-dbg        array-copy-par on the debug runtime at procs 1: loop, r315, and loop with fork PR 84 (the debug runtime's heartbeat walks), in turn
 #   sqc-suite      as rbt-suite, main 45d66a4e0 against loop
+#   pcl-wit        the parallel suspect clear (upstream issue 261): main 45d66a4e0 against pcl-fix (no local collection of the clear set's depth
+#                  during the clear), in turn: the witness at procs 4 and 8 (PCL_N runs each, 200; only crashes count here, main's skips don't)
+#                  and the parallel-clear program t3 (PCL_T runs per row, 10)
 # Exits with 1 when something other than main isn't as expected.
 # Settings: RUNS (5: witness runs per row; twice that for sqc-fix's array-copy-par), WIT ("200 5000"), FMT_N (1000000), GENS, and common/lib.sh's,
 #   examples.sh's (EX_*) and regsuite.sh's (REG_*).
@@ -17,7 +20,7 @@ TMPF=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 . "$TMPF/../common/lib.sh"
 NAME=${RBT_FOLDER:-rbt-code}; N=${RUNS:-5}; BAD=0
 case $(uname -m) in x86_64|amd64) VIBE=vibe-amd64; ARCH=x86_64 ;; *) VIBE=vibe-arm64; ARCH=arm64 ;; esac
-build_of() { case $NAME-$1 in rbt-*-main) echo up-41db ;; rbt-*-acq) echo rbf-1ee3 ;; rbt-*) echo "rbt-$1" ;; sqc-*-main) echo up-45d6 ;; *) echo "sqc-$1" ;; esac; }
+build_of() { case $NAME-$1 in rbt-*-main) echo up-41db ;; rbt-*-acq) echo rbf-1ee3 ;; rbt-*) echo "rbt-$1" ;; sqc-*-main|pcl-*-main) echo up-45d6 ;; pcl-*) echo pcl-fix ;; *) echo "sqc-$1" ;; esac; }
 NOERR=(-cc-opt -Wno-error=incompatible-pointer-types)   # GCC 14 and later (upstream issue 283)
 gen() { case $1 in c) F=("${NOERR[@]}") ;; clang) F=(-cc clang "${NOERR[@]}") ;; vibe) F=(-codegen $VIBE) ;; esac; }
 ev_init "$NAME" "Temporary: $NAME"
@@ -83,8 +86,19 @@ sqc_fix() {
   cut -f1 "$EV_O/runs.tsv" | awk '!s[$0]++' > "$EV_O/rows.txt"
   while read -r r; do case $r in *", main") ev_row "$r" "wrong" ;; *) ev_row "$r" "right in every run"; allright "$r" || BAD=1 ;; esac; done < "$EV_O/rows.txt"
 }
+pcl_wit() {
+  local b i p r c n=${PCL_N:-200}
+  for b in main fix; do m=$(ev_mpl "$(build_of $b)") && ev_compile "$m" "wit.$b" "$TMPF/rbt-code/src/rbrepro.mlb" "${NOERR[@]}" && ev_compile "$m" "t3.$b" "$TMPF/pcl-wit/src/t3.mlb" "${NOERR[@]}" || { BAD=1; return; }; done
+  for i in $(seq 1 "$n"); do for p in 4 8; do for b in main fix; do
+    ev_run "witness, procs $p, $b" '^rbrepro wit .* rounds ' "$EV_O/bin/wit.$b" @mpl procs $p -- wit ${WIT:-200 5000}; done; done; done
+  for i in $(seq 1 "${PCL_T:-10}"); do for c in "plain 2" "plain 4" "half 2"; do for b in main fix; do
+    ev_run "t3 ${c% *}, procs ${c#* }, $b" '^t3 .* bad 0$' "$EV_O/bin/t3.$b" @mpl procs ${c#* } -- ${c% *} 12000 1000 2000 1000 left; done; done; done
+  cut -f1 "$EV_O/runs.tsv" | awk '!s[$0]++' > "$EV_O/rows.txt"
+  while read -r r; do case $r in *", main") ev_row "$r" "crashes in some runs" ;; *) ev_row "$r" "right in every run"; allright "$r" || BAD=1 ;; esac; done < "$EV_O/rows.txt"
+}
 case $NAME in
   rbt-code) rbt_code ;;
+  pcl-wit) pcl_wit ;;
   rbt-suite) EX_FLAVOURS="rel dbg" pair examples examples examples main prim; REG_FLAGS="${NOERR[*]}" pair "regression suite" regsuite suite main prim ;;
   rbt-suitevibe) REG_FLAGS="-codegen $VIBE" pair "regression suite, $VIBE" regsuite suite acq prim ;;
   sqc-fix) sqc_fix ;;
