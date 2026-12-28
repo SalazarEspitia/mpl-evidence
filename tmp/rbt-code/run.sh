@@ -7,7 +7,7 @@
 #   rbt-suitevibe  the regression suite with the native code generator, acq against prim
 #   sqc-fix        copies of arrays of pointers (array-copy-par, fmtblocks) on main 45d66a4e0 (main), upstream PR 315 (r315) and the copy as an
 #                  SML loop in the basis library (loop); the loop also on the debug runtime
-#   sqc-dbg        array-copy-par with loop on the debug runtime at procs 1, with a longer time limit (sqc-fix's 120 s was too short on x86-64)
+#   sqc-dbg        array-copy-par on the debug runtime at procs 1: loop, r315, and loop with fork PR 84 (the debug runtime's heartbeat walks), in turn
 #   sqc-suite      as rbt-suite, main 45d66a4e0 against loop
 # Exits with 1 when something other than main isn't as expected.
 # Settings: RUNS (5: witness runs per row; twice that for sqc-fix's array-copy-par), WIT ("200 5000"), FMT_N (1000000), GENS, and common/lib.sh's,
@@ -88,11 +88,13 @@ case $NAME in
   rbt-suite) EX_FLAVOURS="rel dbg" pair examples examples examples main prim; REG_FLAGS="${NOERR[*]}" pair "regression suite" regsuite suite main prim ;;
   rbt-suitevibe) REG_FLAGS="-codegen $VIBE" pair "regression suite, $VIBE" regsuite suite acq prim ;;
   sqc-fix) sqc_fix ;;
-  sqc-dbg) EV_TLIMIT=900; q="$TMPF/sqc-fix/src"; o="array-copy-par, debug runtime, procs 1, loop"
-    if m=$(ev_mpl sqc-loop) && ev_compile "$m" array-copy-par.loop.dbg "$q/array-copy-par.mlb" "${NOERR[@]}" -debug-runtime true; then
-      for i in 1 2 3; do ev_run "$o" '^same as expected$' "$q/acp.sh" "$EV_O/bin/array-copy-par.loop.dbg" @mpl procs 1 --; done
-      ev_row "$o" "right in every run"; allright "$o" || BAD=1
-    else BAD=1; fi ;;
+  sqc-dbg) EV_TLIMIT=400; q="$TMPF/sqc-fix/src"; B="loop r315 loop84"
+    for b in $B; do m=$(ev_mpl "sqc-$b") && ev_compile "$m" "array-copy-par.$b.dbg" "$q/array-copy-par.mlb" "${NOERR[@]}" -debug-runtime true || BAD=1; done
+    if [ $BAD = 0 ]; then for i in $(seq 1 "${DBG_RUNS:-3}"); do for b in $B; do   # the output as it comes, so that a run stopped at the limit shows how far it got
+        ev_run "array-copy-par, debug runtime, procs 1, $b" "^$(sed -n '$p' "$q/array-copy-par.expected.txt" | sed 's/[][().*]/\\&/g')\$" "$EV_O/bin/array-copy-par.$b.dbg" @mpl procs 1 --; done; done
+      for b in $B; do o="array-copy-par, debug runtime, procs 1, $b"; ev_row "$o" "right in every run"; allright "$o" || BAD=1
+        for f in "$EV_O"/runs/*procs_1__$b.*.txt; do cmp -s "$f" "$q/array-copy-par.expected.txt" || { ev_say "$(basename "$f"): $(wc -l < "$f") lines, not the expected output"; BAD=1; }; done; done
+    fi; ev_note "CPU: $(grep -m1 'model name' /proc/cpuinfo 2>/dev/null | sed 's/.*: //')" ;;
   sqc-suite) EX_FLAVOURS="rel dbg" pair examples examples examples main loop; REG_FLAGS="${NOERR[*]}" pair "regression suite" regsuite suite main loop ;;
   *) echo "run.sh: unknown folder $NAME" >&2; exit 2 ;;
 esac

@@ -354,6 +354,9 @@ ev_def sqc-r315 8e4ff7f9185d42900b1d7ba32efe68ee8ba87dfe \
   "upstream main 45d66a4e0 + fix-seqcopy-barrier 5e5780335 (upstream PR 315)"
 ev_def sqc-loop 55aca6e7e1f0e2fd45abfd92ccca23d60019995e "fork:5f2400600d8257251535b1129f8d9f0fbae07f18" \
   "exp-seqcopy-loop 5f2400600 (on upstream main 45d66a4e0)"
+ev_def sqc-loop84 9a8e8be7377fd76b454755a2f68cc6acb919f933 \
+  "fork:5f2400600d8257251535b1129f8d9f0fbae07f18 + fork:80954c8309fd40b28725988efa688af473f752fe" \
+  "exp-seqcopy-loop 5f2400600 + fix-dbg-heartbeat-walk 80954c830 (fork PR 84)"
 
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
