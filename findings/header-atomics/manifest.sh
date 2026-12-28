@@ -7,9 +7,9 @@ CLAIM="the runtime reads object headers with plain loads while other threads cha
 UPSTREAM="issue 287 (related)"
 FORK_PR="54 (branch fix-hdr-atomics)"
 UPSTREAM_PR="-"
-BUILDS="up-41db hdr-74b8 hdr52-74b8"
+BUILDS="up-41db hdr-74b8 hdr52-1603"
 PLATFORMS="linux-x86_64 linux-aarch64"
-EXPECTED_LINUX="Since 2026-12-21 the folder runs main 41dbc1ad9, fork PR 54's head 74b860c55 and it with fork PR 52 a925ba3fe (before, ad125186b, 45d944582 and 26ac51fac, whose results follow). CI 2026-12-04 (4-core runners): main and the branch alone fail at procs 4 and 8 in every run (procs 2: x86-64 3 and 2 of 5 right, aarch64 5 of 5); hdr52 aarch64 15 of 15 right, x86-64 13 of 15 (2 wrong at procs 8: GCC's -ftree-sink), 15 of 15 with -fno-tree-sink; debug procs 2: main and hdr 1 of 2 right on x86-64, hdr52 1 of 2 (x86-64) and 2 of 2 (aarch64); the control right everywhere"
+EXPECTED_LINUX="Since 2026-12-28 the folder runs main 41dbc1ad9, fork PR 54's head 74b860c55 and it with fork PR 52 16033e420 (from 2026-12-21, with a925ba3fe; before, ad125186b, 45d944582 and 26ac51fac, whose results follow). CI 2026-12-04 (4-core runners): main and the branch alone fail at procs 4 and 8 in every run (procs 2: x86-64 3 and 2 of 5 right, aarch64 5 of 5); hdr52 aarch64 15 of 15 right, x86-64 13 of 15 (2 wrong at procs 8: GCC's -ftree-sink), 15 of 15 with -fno-tree-sink; debug procs 2: main and hdr 1 of 2 right on x86-64, hdr52 1 of 2 (x86-64) and 2 of 2 (aarch64); the control right everywhere"
 EXPECTED_MACOS="not on CI here; the owner's Mac (2026-12-04): main 2 of 2 segfaults at procs 4; the branch alone 3 of 3 failed at procs 4; with PR 52 15 of 15 right, debug 2 of 2"
 MINUTES="10-25"
 

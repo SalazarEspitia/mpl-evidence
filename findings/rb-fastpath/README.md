@@ -7,7 +7,7 @@ lists this fast path as what it leaves open. **Fork PR (SalazarEspitia/mpl):**
 primitive, d5ba2d9c3 uses it in the fast path; upstream `main` 41dbc1ad9 is merged in since 2026-12-21).
 
 **Run:** `./ev run rb-fastpath` (or `./run.sh` here). It builds upstream `main` 41dbc1ad9, fork PR 58's head
-1ee3820ec, fork PR 52's head a925ba3fe and the two merged, if they aren't built yet, then prints the table and writes
+1ee3820ec, fork PR 52's head 16033e420 and the two merged, if they aren't built yet, then prints the table and writes
 it to `out/results.md`. Until 2026-12-21 it ran `main` ad125186b, d5ba2d9c3 and 26ac51fac.
 
 **Claim.** When a task reads a pointer from a ref or an array (`!r`, `Array.sub` on pointers) with entanglement
@@ -56,8 +56,8 @@ The header test, the branch and the slow path are unchanged.
 |---|---|
 | `main` (`up-41db`) | upstream `main` 41dbc1ad9 |
 | `fix` (`rbf-1ee3`) | fork PR 58's head 1ee3820ec (that `main` merged in) |
-| `p52` (`p52-a925`) | fork PR 52's head a925ba3fe (`fix-src-acq-window`, that `main` merged in) |
-| `p52+fix` (`p52rbf-1ee3`) | a925ba3fe with 1ee3820ec merged in |
+| `p52` (`p52-1603`) | fork PR 52's head 16033e420 (`fix-src-acq-window`, on that `main`) |
+| `p52+fix` (`p52rbf-1603`) | 16033e420 with 1ee3820ec merged in |
 
 With GCC 14 or later as the C compiler (Linux x86-64's runner has GCC 15), `rbrepro`, `srcacq` and three of the
 parallel-ml-bench programs don't compile without `-cc-opt -Wno-error=incompatible-pointer-types`
