@@ -339,6 +339,22 @@ ev_def ccj-pr79-41db a376dcf7a37fee4e6dfb8ab67b5f42aa4a254b95 \
 ev_def weak-80de 71eca3e95e1fd1762c30ae4181ee59c9a9b580dd "fork:80de01a21e7fd34f84167fb049615f20640034eb" \
   "cc-suspects-weakcells 80de01a21 (fork PR 36, rebased onto main 41dbc1ad9)"
 
+# --- TEMPORARY (branch tmp-rbt, not for merging), for tmp/rbt-*/ and tmp/sqc-*/: fork PR 59 on fork PR 58 (rel), and PR 59's release store as a
+#     compiler primitive instead (prim), beside up-41db and rbf-1ee3 above; upstream main 45d66a4e0, on it upstream PR 315's head, and the
+#     Array.copy fix as an SML loop in the basis library
+ev_def rbt-rel 8cb911d44c269a61ed3732d174e145139223c602 \
+  "fork:1ee3820eca890ca9fbb75bf0afae60cdeada4250 + fork:6e7b6072aad54df341b6f5e011ab07a13da2e436" \
+  "fix-rb-fastpath-acquire 1ee3820ec (fork PR 58) + fix-rb-fastpath-release 6e7b6072a (fork PR 59)"
+ev_def rbt-prim 5e840206ff0d8dac7c7948c78e61030b9b34c5d1 "fork:42b127b6d223de1baa61138344f420db04db4a96" \
+  "exp-rb-release-prim 42b127b6d (on 1ee3820ec)"
+ev_def up-45d6 9daa86063da3469cd6a67fef81d324036a39f9c7 "up:45d66a4e02212a4f142479490f28f71154cbd059" \
+  "upstream main 45d66a4e0 (PR 296's merge)"
+ev_def sqc-r315 8e4ff7f9185d42900b1d7ba32efe68ee8ba87dfe \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:5e5780335f90b315bf5676ae43e7ede799b4ed86" \
+  "upstream main 45d66a4e0 + fix-seqcopy-barrier 5e5780335 (upstream PR 315)"
+ev_def sqc-loop 55aca6e7e1f0e2fd45abfd92ccca23d60019995e "fork:5f2400600d8257251535b1129f8d9f0fbae07f18" \
+  "exp-seqcopy-loop 5f2400600 (on upstream main 45d66a4e0)"
+
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
