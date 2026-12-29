@@ -1,34 +1,44 @@
-parallel-clear-nolgc	t3 plain, procs 1, early: main, procs 1	linux-aarch64	5 right of 5	4.74 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
-parallel-clear-nolgc	probe t3 plain, procs 1, early: main, procs 1	linux-aarch64	0 of 5 runs freed a chunk under a suspect entry (0 chunks)	-	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
-parallel-clear-nolgc	t3 plain, procs 1, early: route, procs 1	linux-aarch64	5 right of 5	4.73 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
+parallel-clear-nolgc	t3 plain, procs 1, early: main, procs 1	linux-aarch64	5 right of 5	4.31 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
+parallel-clear-nolgc	probe t3 plain, procs 1, early: main, procs 1	linux-aarch64	1 of 5 runs freed a chunk under a suspect entry (76 chunks)	-	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
+parallel-clear-nolgc	t3 plain, procs 1, early: route, procs 1	linux-aarch64	5 right of 5	4.31 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
 parallel-clear-nolgc	probe t3 plain, procs 1, early: route, procs 1	linux-aarch64	0 of 5 runs freed a chunk under a suspect entry (0 chunks)	-	right; the probe never fires (macOS: 0 of 90 runs)	yes
-parallel-clear-nolgc	t3 plain, procs 2: main, procs 2	linux-aarch64	2 right of 5; 3 crashed (SIGSEGV in Assignable_writeBarrier x3)	3.83 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
-parallel-clear-nolgc	probe t3 plain, procs 2: main, procs 2	linux-aarch64	2 of 5 runs freed a chunk under a suspect entry (6387 chunks)	-	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	yes
-parallel-clear-nolgc	t3 plain, procs 2: route, procs 2	linux-aarch64	5 right of 5	3.84 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
+parallel-clear-nolgc	t3 plain, procs 2: main, procs 2	linux-aarch64	2 right of 5; 3 crashed (SIGSEGV in Assignable_writeBarrier x3)	3.90 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
+parallel-clear-nolgc	probe t3 plain, procs 2: main, procs 2	linux-aarch64	2 of 5 runs freed a chunk under a suspect entry (3949 chunks)	-	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	yes
+parallel-clear-nolgc	t3 plain, procs 2: route, procs 2	linux-aarch64	5 right of 5	3.91 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
 parallel-clear-nolgc	probe t3 plain, procs 2: route, procs 2	linux-aarch64	0 of 5 runs freed a chunk under a suspect entry (0 chunks)	-	right; the probe never fires (macOS: 0 of 90 runs)	yes
-parallel-clear-nolgc	t3 plain, procs 4: main, procs 4	linux-aarch64	5 right of 5	3.83 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
-parallel-clear-nolgc	probe t3 plain, procs 4: main, procs 4	linux-aarch64	5 of 5 runs freed a chunk under a suspect entry (15089 chunks)	-	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
-parallel-clear-nolgc	t3 plain, procs 4: route, procs 4	linux-aarch64	5 right of 5	3.82 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
+parallel-clear-nolgc	t3 plain, procs 4: main, procs 4	linux-aarch64	3 right of 5; 2 crashed (SIGSEGV in Assignable_writeBarrier x2)	3.89 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
+parallel-clear-nolgc	probe t3 plain, procs 4: main, procs 4	linux-aarch64	3 of 5 runs freed a chunk under a suspect entry (6139 chunks)	-	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
+parallel-clear-nolgc	t3 plain, procs 4: route, procs 4	linux-aarch64	5 right of 5	3.86 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
 parallel-clear-nolgc	probe t3 plain, procs 4: route, procs 4	linux-aarch64	0 of 5 runs freed a chunk under a suspect entry (0 chunks)	-	right; the probe never fires (macOS: 0 of 90 runs)	yes
-parallel-clear-nolgc	t3 half, procs 1, early: main, procs 1	linux-aarch64	5 right of 5	4.80 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
+parallel-clear-nolgc	t3 half, procs 1, early: main, procs 1	linux-aarch64	5 right of 5	4.38 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
 parallel-clear-nolgc	probe t3 half, procs 1, early: main, procs 1	linux-aarch64	0 of 5 runs freed a chunk under a suspect entry (0 chunks)	-	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
-parallel-clear-nolgc	t3 half, procs 1, early: route, procs 1	linux-aarch64	5 right of 5	4.80 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
+parallel-clear-nolgc	t3 half, procs 1, early: route, procs 1	linux-aarch64	5 right of 5	4.37 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
 parallel-clear-nolgc	probe t3 half, procs 1, early: route, procs 1	linux-aarch64	0 of 5 runs freed a chunk under a suspect entry (0 chunks)	-	right; the probe never fires (macOS: 0 of 90 runs)	yes
-parallel-clear-nolgc	t3 half, procs 2: main, procs 2	linux-aarch64	2 right of 5; 3 crashed (SIGSEGV in Assignable_writeBarrier x3)	3.90 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
-parallel-clear-nolgc	probe t3 half, procs 2: main, procs 2	linux-aarch64	2 of 5 runs freed a chunk under a suspect entry (13663 chunks)	-	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	yes
-parallel-clear-nolgc	t3 half, procs 2: route, procs 2	linux-aarch64	5 right of 5	3.90 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
+parallel-clear-nolgc	t3 half, procs 2: main, procs 2	linux-aarch64	3 right of 5; 2 crashed (SIGSEGV in Assignable_writeBarrier x2)	3.95 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
+parallel-clear-nolgc	probe t3 half, procs 2: main, procs 2	linux-aarch64	3 of 5 runs freed a chunk under a suspect entry (11121 chunks)	-	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	yes
+parallel-clear-nolgc	t3 half, procs 2: route, procs 2	linux-aarch64	5 right of 5	3.92 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
 parallel-clear-nolgc	probe t3 half, procs 2: route, procs 2	linux-aarch64	0 of 5 runs freed a chunk under a suspect entry (0 chunks)	-	right; the probe never fires (macOS: 0 of 90 runs)	yes
-parallel-clear-nolgc	t3 tree, procs 4: main, procs 4	linux-aarch64	5 right of 5	0.85 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
+parallel-clear-nolgc	t3 tree, procs 4: main, procs 4	linux-aarch64	5 right of 5	0.73 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
 parallel-clear-nolgc	probe t3 tree, procs 4: main, procs 4	linux-aarch64	0 of 5 runs freed a chunk under a suspect entry (0 chunks)	-	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
-parallel-clear-nolgc	t3 tree, procs 4: route, procs 4	linux-aarch64	5 right of 5	0.86 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
+parallel-clear-nolgc	t3 tree, procs 4: route, procs 4	linux-aarch64	5 right of 5	0.73 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
 parallel-clear-nolgc	probe t3 tree, procs 4: route, procs 4	linux-aarch64	0 of 5 runs freed a chunk under a suspect entry (0 chunks)	-	right; the probe never fires (macOS: 0 of 90 runs)	yes
-parallel-clear-nolgc	t3 big, procs 2: main, procs 2	linux-aarch64	5 right of 5	4.52 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
+parallel-clear-nolgc	t3 big, procs 2: main, procs 2	linux-aarch64	5 right of 5	3.89 s	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
 parallel-clear-nolgc	probe t3 big, procs 2: main, procs 2	linux-aarch64	0 of 5 runs freed a chunk under a suspect entry (0 chunks)	-	right; the probe fires in most plain and half cells (macOS: 6 of 9 cells)	-
-parallel-clear-nolgc	t3 big, procs 2: route, procs 2	linux-aarch64	5 right of 5	4.50 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
+parallel-clear-nolgc	t3 big, procs 2: route, procs 2	linux-aarch64	5 right of 5	3.86 s	right; the probe never fires (macOS: 0 of 90 runs)	yes
 parallel-clear-nolgc	probe t3 big, procs 2: route, procs 2	linux-aarch64	0 of 5 runs freed a chunk under a suspect entry (0 chunks)	-	right; the probe never fires (macOS: 0 of 90 runs)	yes
-parallel-clear-nolgc	t3 debug plain, procs 1, early: main, procs 1	linux-aarch64	1 right of 2; 1 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed.)	65.05 s	main fails 0 == chunk->numSuspects (HM_freeChunkWithInfo) (macOS: every run)	yes
-parallel-clear-nolgc	t3 debug plain, procs 1, early: route, procs 1	linux-aarch64	2 right of 2	66.37 s	right (macOS: every run at procs 1 and half procs 2)	-
-parallel-clear-nolgc	t3 debug half, procs 1, early: main, procs 1	linux-aarch64	1 right of 2; 1 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed.)	66.95 s	main fails 0 == chunk->numSuspects (HM_freeChunkWithInfo) (macOS: every run)	yes
-parallel-clear-nolgc	t3 debug half, procs 1, early: route, procs 1	linux-aarch64	2 right of 2	67.44 s	right (macOS: every run at procs 1 and half procs 2)	-
+parallel-clear-nolgc	t3 debug plain, procs 1, early: main, procs 1	linux-aarch64	2 right of 2	54.23 s	main fails 0 == chunk->numSuspects (HM_freeChunkWithInfo) (macOS: every run)	no (soft): bad>=1
+parallel-clear-nolgc	t3 debug plain, procs 1, early: route, procs 1	linux-aarch64	2 right of 2	54.64 s	right (macOS: every run at procs 1 and half procs 2)	-
+parallel-clear-nolgc	t3 debug half, procs 1, early: main, procs 1	linux-aarch64	0 right of 2; 2 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed. x2)	-	main fails 0 == chunk->numSuspects (HM_freeChunkWithInfo) (macOS: every run)	yes
+parallel-clear-nolgc	t3 debug half, procs 1, early: route, procs 1	linux-aarch64	2 right of 2	55.40 s	right (macOS: every run at procs 1 and half procs 2)	-
 parallel-clear-nolgc	t3 debug half, procs 2: main, procs 2	linux-aarch64	0 right of 2; 2 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed. x2)	-	main fails 0 == chunk->numSuspects (HM_freeChunkWithInfo) (macOS: every run)	yes
-parallel-clear-nolgc	t3 debug half, procs 2: route, procs 2	linux-aarch64	1 right of 2; 1 hung	176.13 s	right (macOS: every run at procs 1 and half procs 2)	no (soft): right=all
+parallel-clear-nolgc	t3 debug half, procs 2: route, procs 2	linux-aarch64	2 right of 2	530.98 s	right (macOS: every run at procs 1 and half procs 2)	yes
+parallel-clear-nolgc	fork PR 87, t3 plain, procs 2: main45	linux-aarch64	6 right of 10; 4 crashed (SIGSEGV in Assignable_writeBarrier x4)	3.89 s	Linux: crashes in some runs (writer and reader on aarch64: rarely)	yes
+parallel-clear-nolgc	fork PR 87, t3 plain, procs 2: 87	linux-aarch64	10 right of 10	3.91 s	right	yes
+parallel-clear-nolgc	fork PR 87, t3 plain, procs 4: main45	linux-aarch64	4 right of 10; 6 crashed (SIGSEGV in Assignable_writeBarrier x6)	3.83 s	Linux: crashes in some runs (writer and reader on aarch64: rarely)	yes
+parallel-clear-nolgc	fork PR 87, t3 plain, procs 4: 87	linux-aarch64	10 right of 10	3.87 s	right	yes
+parallel-clear-nolgc	fork PR 87, t3 half, procs 2: main45	linux-aarch64	4 right of 10; 6 crashed (SIGSEGV in Assignable_writeBarrier x6)	3.91 s	Linux: crashes in some runs (writer and reader on aarch64: rarely)	yes
+parallel-clear-nolgc	fork PR 87, t3 half, procs 2: 87	linux-aarch64	10 right of 10	3.96 s	right	yes
+parallel-clear-nolgc	fork PR 87, writer and reader, procs 4: main45	linux-aarch64	50 right of 50	1.10 s	Linux: crashes in some runs (writer and reader on aarch64: rarely)	-
+parallel-clear-nolgc	fork PR 87, writer and reader, procs 4: 87	linux-aarch64	50 right of 50	1.11 s	right	yes
+parallel-clear-nolgc	fork PR 87, writer and reader, procs 8: main45	linux-aarch64	50 right of 50	1.31 s	Linux: crashes in some runs (writer and reader on aarch64: rarely)	-
+parallel-clear-nolgc	fork PR 87, writer and reader, procs 8: 87	linux-aarch64	50 right of 50	1.37 s	right	yes

@@ -1,30 +1,30 @@
 ### An entangled push into a finished CC's root list against its free, forced by a probe: upstream main 41dbc1ad9 against fork PR 79
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-24 03:03 UTC, 416 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-29 04:39 UTC, 400 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | off: main | 5 right of 5 | 0.04 s | all right | yes |
 | off: pr79 | 5 right of 5 | 0.04 s | all right | yes |
 | off: main-dbg | 5 right of 5 | 0.49 s | all right | yes |
-| off: pr79-dbg | 5 right of 5 | 0.49 s | all right | yes |
+| off: pr79-dbg | 5 right of 5 | 0.48 s | all right | yes |
 | otheroff: main | 5 right of 5 | 0.04 s | all right | yes |
 | otheroff: pr79 | 5 right of 5 | 0.04 s | all right | yes |
-| otheroff: main-dbg | 5 right of 5 | 0.64 s | all right | yes |
+| otheroff: main-dbg | 5 right of 5 | 0.61 s | all right | yes |
 | otheroff: pr79-dbg | 5 right of 5 | 0.63 s | all right | yes |
-| same: main | 5 right of 5 | 0.06 s | all right | - |
+| same: main | 5 right of 5 | 0.05 s | all right | - |
 | probe counts, same, main | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
 | same: pr79 | 5 right of 5 | 0.06 s | all right | yes |
 | probe counts, same, pr79 | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| same: main-dbg | 5 right of 5 | 4.53 s | all right | - |
+| same: main-dbg | 5 right of 5 | 3.87 s | all right | - |
 | probe counts, same, main-dbg | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| same: pr79-dbg | 5 right of 5 | 4.64 s | all right | yes |
+| same: pr79-dbg | 5 right of 5 | 3.98 s | all right | yes |
 | probe counts, same, pr79-dbg | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| other: main | 2 right of 5; 3 crashed (SIGSEGV in localFreeBlocks x2, SIGSEGV in HM_storeInChunkListWithPurpose) | 0.06 s | crashes (SIGSEGV in the barrier's push) in most runs | yes |
-| probe counts, other, main | path forced (counts printed) in 2 of 5 runs; not shown 3 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
+| other: main | 0 right of 5; 5 crashed (SIGSEGV in HM_storeInChunkListWithPurpose x2, SIGSEGV in localFreeBlocks x3) | - | crashes (SIGSEGV in the barrier's push) in most runs | yes |
+| probe counts, other, main | path forced (counts printed) in 0 of 5 runs; not shown 5 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
 | other: pr79 | 5 right of 5 | 0.05 s | all right | yes |
 | probe counts, other, pr79 | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
-| other: main-dbg | 0 right of 5; 5 crashed (SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed. x5) | - | crashes or fails a debug check in most runs (the push into the freed list) | - |
+| other: main-dbg | 0 right of 5; 5 crashed (SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed. x4, SIGABRT: Assertion chunk->frontier <= chunk->limit failed.) | - | crashes or fails a debug check in most runs (the push into the freed list) | - |
 | probe counts, other, main-dbg | path forced (counts printed) in 0 of 5 runs; not shown 5 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
 | other: pr79-dbg | 5 right of 5 | 1.07 s | all right | yes |
 | probe counts, other, pr79-dbg | path forced (counts printed) in 5 of 5 runs; not shown 0 (a crash prints no counts) | - | the path forced in every run that prints its counts | - |
@@ -34,7 +34,7 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-24 
 | probe counts, uaf, pr79 | the push resumed at the free in 5 of 5 runs | - | the push resumes at the free in every run that gets that far | - |
 | uaf: main-dbg | 0 right of 5; 5 crashed (SIGSEGV in CC_stack_push x5) | - | crashes or fails a debug check in most runs (the push into the freed list) | - |
 | probe counts, uaf, main-dbg | the push resumed at the free in 5 of 5 runs | - | the push resumes at the free in every run that gets that far | - |
-| uaf: pr79-dbg | 5 right of 5 | 1.09 s | all right | yes |
+| uaf: pr79-dbg | 5 right of 5 | 1.00 s | all right | yes |
 | probe counts, uaf, pr79-dbg | the push resumed at the free in 5 of 5 runs | - | the push resumes at the free in every run that gets that far | - |
 
 Expectations (manifest.sh, finding): 16 of 16 rows match.
@@ -45,22 +45,25 @@ Builds:
 - `ccj-main-41db`: `upstream main 41dbc1ad9 + probe-cc-join (test only)` (up:41dbc1ad9dc1bea9e97898f9a84aa973d7a9e202 + fork:2956b8626e7588a839531b46aab30a04288c88a6), tree 2c93ba6b0, built by common/build.sh (fresh)
 - `ccj-pr79-41db`: `fix-cc-stack-lifetime 78a3ff44a (fork PR 79) + probe-cc-join-pr79 (test only)` (fork:78a3ff44a8603af47d87ad5615a1fe4ec46b7e27 + fork:ba233082d975254eae3ccb98299c0db33b6efe39), tree a376dcf7a, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 32; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 40; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (13)</summary>
+<details><summary>Crashes with a backtrace (16)</summary>
 
 ```
-other: main run 1: SIGSEGV, fault address 0x3c000000a0, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+other: main run 1: SIGSEGV, fault address 0x1, frames: HM_storeInChunkListWithPurpose < Assignable_writeBarrier < Chunk_21 < Parallel_run
 uaf: main run 1: SIGSEGV, fault address (nil), frames: Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc
 uaf: main-dbg run 1: SIGSEGV, fault address (nil), frames: CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
+other: main run 2: SIGSEGV, fault address 0x74000000a0, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+other: main-dbg run 2: SIGABRT, fault address 0xff2db8b84000, frames: none
 uaf: main run 2: SIGSEGV, fault address (nil), frames: Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc
 uaf: main-dbg run 2: SIGSEGV, fault address (nil), frames: CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
-other: main run 3: SIGSEGV, fault address 0xa0, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
+other: main run 3: SIGSEGV, fault address 0x1, frames: HM_storeInChunkListWithPurpose < Assignable_writeBarrier < Chunk_21 < Parallel_run
 uaf: main run 3: SIGSEGV, fault address (nil), frames: Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc
 uaf: main-dbg run 3: SIGSEGV, fault address (nil), frames: CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
+other: main run 4: SIGSEGV, fault address 0x19000000a0, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
 uaf: main run 4: SIGSEGV, fault address (nil), frames: Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc
 uaf: main-dbg run 4: SIGSEGV, fault address (nil), frames: CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
-other: main run 5: SIGSEGV, fault address 0x1, frames: HM_storeInChunkListWithPurpose < Assignable_writeBarrier < Chunk_21 < Parallel_run
+other: main run 5: SIGSEGV, fault address 0x65000000a0, frames: localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList
 uaf: main run 5: SIGSEGV, fault address (nil), frames: Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc
 uaf: main-dbg run 5: SIGSEGV, fault address (nil), frames: CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier
 ```
