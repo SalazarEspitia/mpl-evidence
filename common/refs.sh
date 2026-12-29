@@ -166,14 +166,15 @@ ev_def gcs-28 0a277a63ca5c910c864bf000afa533f98965ad7c "fork:3aee0f618cdcc3585e4
 ev_def gcs-29 e55d4ae3595a57e69ff6a12413abf99cad471ce7 "fork:7aafbf3b49759465b0048e9d8fc3780b3971ed4c" "gc-stat-counter-fixes (fork PR 29)"
 
 # --- groups-empty/ (upstream PR 314) and array-copy-barriers/ (upstream PR 315): upstream main e356252d5 and, on it,
-#     the heads of fork PRs 21 (a compiler change; until 2026-12-21 f2a77a3eb on 5677a3830) and 60
+#     the heads of fork PRs 21 (a compiler change; until 2026-12-21 f2a77a3eb on 5677a3830) and 60 (seqcopy: its first
+#     version, in the runtime; its head since 2026-12-29 is seqloop, below)
 ev_def up-e356 4b562d689ea6e3a556492f718da770141a6489fc "up:e356252d528992b0f170fd05dd09487fa7ac805e" "upstream main e356252d5"
 ev_def ge 99f591b82dbec64a4008abd52323bc3162a9214b \
   "fork:a7548d9d40b4d417e56892f87d8d4db0e97bb3cf" \
   "fix-groups-empty a7548d9d4 (fork PR 21)"
 ev_def seqcopy 27f98558692258cf8eedb030f9c39e597130c6a4 \
   "fork:5e5780335f90b315bf5676ae43e7ede799b4ed86" \
-  "fix-seqcopy-barrier 5e5780335 (fork PR 60)"
+  "fix-seqcopy-barrier 5e5780335 (fork PR 60, its first version)"
 
 # --- splittypes-cas/: fork PR 10's head, on upstream main 5677a3830 (a compiler change)
 ev_def st 1a7d5951d58ed169a97c5d4a0e5ac6b775196bcd \
@@ -396,6 +397,8 @@ ev_def vcas-1989 4a9a562eacb3d0a750cc836176cdd0c9e6ff98f8 "fork:198904085fc069bb
   "fix-vibe-arm64-ignored-cas 198904085 (fork PR 86, one commit on main 45d66a4e0)"
 ev_def pcl-e882 c58b7ead5ea750400f02fdd300d23476b08f8017 "fork:e8823b2b6e1787e0ec152a4481843911950d10bd" \
   "fix-parclear-no-lgc e8823b2b6 (fork PR 87, one commit on main 45d66a4e0)"
+ev_def seqloop 55aca6e7e1f0e2fd45abfd92ccca23d60019995e "fork:5f2400600d8257251535b1129f8d9f0fbae07f18" \
+  "fix-seqcopy-barrier 5f2400600 (fork PR 60, one commit on main 45d66a4e0)"
 
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
