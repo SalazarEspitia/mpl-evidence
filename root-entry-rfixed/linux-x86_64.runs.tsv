@@ -1,116 +1,116 @@
-rootentry, release: main, procs 4	right	22		27	0
-rootimm, release: main, procs 4	right	22		27	0
-rootentry, release: main, procs 4, 100 rounds	right	185		33	0
-rootimm, release: main, procs 4, 100 rounds	right	184		28	0
-rootentry, release: r56, procs 4	right	162		28	0
-rootentry, release: r56, procs 8	right	197		52	0
-rootentry, release: r56, procs 4, small Y	right	63		31	0
-rootimm, release: r56, procs 4	right	162		35	0
-rootentry, release: main, procs 4	right	21		23	0
-rootimm, release: main, procs 4	right	22		27	0
-rootentry, release: main, procs 4, 100 rounds	right	169		33	0
-rootimm, release: main, procs 4, 100 rounds	right	172		33	0
-rootentry, release: r56, procs 4	right	156		33	0
-rootentry, release: r56, procs 8	right	235		55	0
-rootentry, release: r56, procs 4, small Y	right	63		34	0
-rootimm, release: r56, procs 4	right	158		33	0
-rootentry, release: main, procs 4	right	20		21	0
-rootimm, release: main, procs 4	right	20		22	0
-rootentry, release: main, procs 4, 100 rounds	right	177		28	0
-rootimm, release: main, procs 4, 100 rounds	right	183		29	0
-rootentry, release: r56, procs 4	right	159		28	0
-rootentry, release: r56, procs 8	right	204		51	0
-rootentry, release: r56, procs 4, small Y	right	62		33	0
-rootimm, release: r56, procs 4	right	155		34	0
-rootentry, debug runtime: main, procs 4	crashed	56268	SIGABRT: Assertion 0 == chunk->numSuspects failed.	16	134
-rootentry, debug runtime: r56, procs 4	right	3163		30	0
-rootentry, debug runtime: r56, procs 8	right	3396		53	0
-rootimm, debug runtime: r56, procs 4	right	3030		29	0
-rootentry, debug runtime: main, procs 4	crashed	35685	SIGABRT: Assertion 0 == chunk->numSuspects failed.	16	134
-rootentry, debug runtime: r56, procs 4	right	3246		30	0
-rootentry, debug runtime: r56, procs 8	right	3533		52	0
-rootimm, debug runtime: r56, procs 4	right	3109		29	0
-control (no re-walk): rootentry, main, procs 4	right	86		34	0
-control (no re-walk): rootimm, main, procs 4	right	89		34	0
-control (no re-walk): rootentry, r56, procs 4	right	84		33	0
-control (no re-walk): rootimm, r56, procs 4	right	88		34	0
-stalesrc, debug runtime: main, procs 4	right	126		9	0
-stalesrc, debug runtime: r56, procs 4	right	130		8	0
-stalesrc, debug runtime: main, procs 4	right	126		9	0
-stalesrc, debug runtime: r56, procs 4	right	127		11	0
+rootentry, release: main, procs 4	right	22		23	0
+rootimm, release: main, procs 4	right	19		22	0
+rootentry, release: main, procs 4, 100 rounds	right	186		27	0
+rootimm, release: main, procs 4, 100 rounds	right	187		33	0
+rootentry, release: r56, procs 4	right	177		35	0
+rootentry, release: r56, procs 8	right	258		52	0
+rootentry, release: r56, procs 4, small Y	right	71		32	0
+rootimm, release: r56, procs 4	right	175		29	0
+rootentry, release: main, procs 4	right	21		22	0
+rootimm, release: main, procs 4	right	22		23	0
+rootentry, release: main, procs 4, 100 rounds	right	195		29	0
+rootimm, release: main, procs 4, 100 rounds	right	204		29	0
+rootentry, release: r56, procs 4	right	176		34	0
+rootentry, release: r56, procs 8	right	222		51	0
+rootentry, release: r56, procs 4, small Y	right	70		33	0
+rootimm, release: r56, procs 4	right	179		35	0
+rootentry, release: main, procs 4	right	21		22	0
+rootimm, release: main, procs 4	right	21		22	0
+rootentry, release: main, procs 4, 100 rounds	right	192		29	0
+rootimm, release: main, procs 4, 100 rounds	right	192		28	0
+rootentry, release: r56, procs 4	right	168		28	0
+rootentry, release: r56, procs 8	right	213		52	0
+rootentry, release: r56, procs 4, small Y	right	71		33	0
+rootimm, release: r56, procs 4	right	169		28	0
+rootentry, debug runtime: main, procs 4	crashed	62647	SIGABRT: Assertion 0 == chunk->numSuspects failed.	16	134
+rootentry, debug runtime: r56, procs 4	right	3171		29	0
+rootentry, debug runtime: r56, procs 8	right	4072		53	0
+rootimm, debug runtime: r56, procs 4	right	3170		29	0
+rootentry, debug runtime: main, procs 4	crashed	37926	SIGABRT: Assertion 0 == chunk->numSuspects failed.	16	134
+rootentry, debug runtime: r56, procs 4	right	3480		29	0
+rootentry, debug runtime: r56, procs 8	right	4355		53	0
+rootimm, debug runtime: r56, procs 4	right	3374		29	0
+control (no re-walk): rootentry, main, procs 4	right	95		29	0
+control (no re-walk): rootimm, main, procs 4	right	93		28	0
+control (no re-walk): rootentry, r56, procs 4	right	96		34	0
+control (no re-walk): rootimm, r56, procs 4	right	100		33	0
+stalesrc, debug runtime: main, procs 4	right	128		8	0
+stalesrc, debug runtime: r56, procs 4	right	132		10	0
 stalesrc, debug runtime: main, procs 4	right	127		9	0
-stalesrc, debug runtime: r56, procs 4	right	126		7	0
-stalesrc, debug runtime: main, procs 4	right	134		10	0
-stalesrc, debug runtime: r56, procs 4	right	130		9	0
-stalesrc, debug runtime: main, procs 4	right	126		8	0
-stalesrc, debug runtime: r56, procs 4	right	127		9	0
-stalesrc, debug runtime: main, procs 4	right	127		9	0
-stalesrc, debug runtime: r56, procs 4	right	134		11	0
-stalesrc, debug runtime: main, procs 4	right	126		10	0
-stalesrc, debug runtime: r56, procs 4	right	127		10	0
-stalesrc, debug runtime: main, procs 4	right	127		11	0
-stalesrc, debug runtime: r56, procs 4	right	130		9	0
-stalesrc, debug runtime: main, procs 4	right	129		11	0
-stalesrc, debug runtime: r56, procs 4	right	131		10	0
-stalesrc, debug runtime: main, procs 4	right	127		11	0
 stalesrc, debug runtime: r56, procs 4	right	126		9	0
 stalesrc, debug runtime: main, procs 4	right	126		9	0
-stalesrc, debug runtime: r56, procs 4	right	127		11	0
-stalesrc, debug runtime: main, procs 4	right	127		8	0
-stalesrc, debug runtime: r56, procs 4	right	127		9	0
-stalesrc, debug runtime: main, procs 4	right	129		10	0
-stalesrc, debug runtime: r56, procs 4	right	127		11	0
-stalesrc, debug runtime: main, procs 4	right	127		11	0
-stalesrc, debug runtime: r56, procs 4	right	130		10	0
-stalesrc, debug runtime: main, procs 4	right	126		10	0
-stalesrc, debug runtime: r56, procs 4	right	130		10	0
-stalesrc, debug runtime: main, procs 4	right	127		10	0
-stalesrc, debug runtime: r56, procs 4	right	127		9	0
-stalesrc, debug runtime: main, procs 4	right	130		8	0
-stalesrc, debug runtime: r56, procs 4	right	126		10	0
-stalesrc, debug runtime: main, procs 4	right	129		11	0
-stalesrc, debug runtime: r56, procs 4	right	131		9	0
-stalesrc, debug runtime: main, procs 4	right	129		9	0
-stalesrc, debug runtime: r56, procs 4	right	131		11	0
-stalesrc, debug runtime: main, procs 4	right	130		9	0
-stalesrc, debug runtime: r56, procs 4	right	127		11	0
-stalesrc, debug runtime: main, procs 4	right	127		11	0
-stalesrc, debug runtime: r56, procs 4	right	126		9	0
-stalesrc, debug runtime: main, procs 4	right	127		10	0
-stalesrc, debug runtime: r56, procs 4	right	127		9	0
-stalesrc, debug runtime: main, procs 4	right	126		8	0
-stalesrc, debug runtime: r56, procs 4	right	126		9	0
-stalesrc, debug runtime: main, procs 4	right	127		9	0
 stalesrc, debug runtime: r56, procs 4	right	127		8	0
-stalesrc, debug runtime: main, procs 4	right	126		10	0
-stalesrc, debug runtime: r56, procs 4	right	126		10	0
-stalesrc, debug runtime: main, procs 4	right	130		11	0
-stalesrc, debug runtime: r56, procs 4	right	126		10	0
-stalesrc, debug runtime: main, procs 4	right	130		11	0
-stalesrc, debug runtime: r56, procs 4	right	130		11	0
-stalesrc, debug runtime: main, procs 4	right	127		10	0
-stalesrc, debug runtime: r56, procs 4	right	126		9	0
-stalesrc, debug runtime: main, procs 4	right	130		9	0
-stalesrc, debug runtime: r56, procs 4	right	131		9	0
-stalesrc, debug runtime: main, procs 4	right	129		10	0
-stalesrc, debug runtime: r56, procs 4	right	127		10	0
-stalesrc, debug runtime: main, procs 4	right	126		11	0
-stalesrc, debug runtime: r56, procs 4	right	126		10	0
-stalesrc, debug runtime: main, procs 4	right	129		8	0
-stalesrc, debug runtime: r56, procs 4	right	130		9	0
+stalesrc, debug runtime: main, procs 4	right	128		8	0
+stalesrc, debug runtime: r56, procs 4	right	128		9	0
 stalesrc, debug runtime: main, procs 4	right	126		8	0
-stalesrc, debug runtime: r56, procs 4	right	131		10	0
-stalesrc, debug runtime: main, procs 4	right	127		10	0
-stalesrc, debug runtime: r56, procs 4	right	131		9	0
-stalesrc, debug runtime: main, procs 4	right	131		9	0
-stalesrc, debug runtime: r56, procs 4	right	127		11	0
-stalesrc, debug runtime: main, procs 4	right	127		11	0
-stalesrc, debug runtime: r56, procs 4	right	126		10	0
-stalesrc, debug runtime: main, procs 4	right	127		8	0
-stalesrc, debug runtime: r56, procs 4	right	127		11	0
-stalesrc, debug runtime: main, procs 4	right	125		10	0
-stalesrc, debug runtime: r56, procs 4	right	126		9	0
+stalesrc, debug runtime: r56, procs 4	right	130		10	0
+stalesrc, debug runtime: main, procs 4	right	128		9	0
+stalesrc, debug runtime: r56, procs 4	right	128		9	0
+stalesrc, debug runtime: main, procs 4	right	132		11	0
+stalesrc, debug runtime: r56, procs 4	right	127		8	0
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	130		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
 stalesrc, debug runtime: main, procs 4	right	127		9	0
-stalesrc, debug runtime: r56, procs 4	right	126		9	0
-stalesrc, debug runtime: main, procs 4	right	130		9	0
-stalesrc, debug runtime: r56, procs 4	right	126		10	0
+stalesrc, debug runtime: r56, procs 4	right	131		9	0
+stalesrc, debug runtime: main, procs 4	right	127		11	0
+stalesrc, debug runtime: r56, procs 4	right	128		9	0
+stalesrc, debug runtime: main, procs 4	right	126		9	0
+stalesrc, debug runtime: r56, procs 4	right	128		8	0
+stalesrc, debug runtime: main, procs 4	right	128		9	0
+stalesrc, debug runtime: r56, procs 4	right	127		8	0
+stalesrc, debug runtime: main, procs 4	right	129		9	0
+stalesrc, debug runtime: r56, procs 4	right	127		10	0
+stalesrc, debug runtime: main, procs 4	right	126		8	0
+stalesrc, debug runtime: r56, procs 4	right	129		9	0
+stalesrc, debug runtime: main, procs 4	right	132		11	0
+stalesrc, debug runtime: r56, procs 4	right	126		8	0
+stalesrc, debug runtime: main, procs 4	right	126		9	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	126		9	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	126		8	0
+stalesrc, debug runtime: main, procs 4	right	127		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	127		11	0
+stalesrc, debug runtime: r56, procs 4	right	127		8	0
+stalesrc, debug runtime: main, procs 4	right	128		11	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	128		9	0
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	127		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	127		9	0
+stalesrc, debug runtime: r56, procs 4	right	127		10	0
+stalesrc, debug runtime: main, procs 4	right	127		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	132		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		11	0
+stalesrc, debug runtime: main, procs 4	right	128		10	0
+stalesrc, debug runtime: r56, procs 4	right	131		10	0
+stalesrc, debug runtime: main, procs 4	right	128		9	0
+stalesrc, debug runtime: r56, procs 4	right	127		8	0
+stalesrc, debug runtime: main, procs 4	right	127		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		10	0
+stalesrc, debug runtime: main, procs 4	right	127		9	0
+stalesrc, debug runtime: r56, procs 4	right	127		10	0
+stalesrc, debug runtime: main, procs 4	right	131		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		9	0
+stalesrc, debug runtime: main, procs 4	right	127		10	0
+stalesrc, debug runtime: r56, procs 4	right	130		9	0
+stalesrc, debug runtime: main, procs 4	right	131		10	0
+stalesrc, debug runtime: r56, procs 4	right	127		10	0
+stalesrc, debug runtime: main, procs 4	right	130		10	0
+stalesrc, debug runtime: r56, procs 4	right	131		11	0
+stalesrc, debug runtime: main, procs 4	right	131		9	0
+stalesrc, debug runtime: r56, procs 4	right	128		10	0
+stalesrc, debug runtime: main, procs 4	right	126		10	0
+stalesrc, debug runtime: r56, procs 4	right	132		10	0
+stalesrc, debug runtime: main, procs 4	right	128		11	0
+stalesrc, debug runtime: r56, procs 4	right	128		10	0
+stalesrc, debug runtime: main, procs 4	right	128		9	0
+stalesrc, debug runtime: r56, procs 4	right	131		10	0

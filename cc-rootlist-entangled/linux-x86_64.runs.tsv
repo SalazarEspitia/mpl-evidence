@@ -1,100 +1,100 @@
-off: main	right	51		17	0
-off: pr79	right	49		19	0
-off: main-dbg	right	742		17	0
-off: pr79-dbg	right	737		18	0
+off: main	right	49		16	0
+off: pr79	right	50		16	0
+off: main-dbg	right	683		13	0
+off: pr79-dbg	right	720		13	0
 otheroff: main	right	58		12	0
 otheroff: pr79	right	58		12	0
-otheroff: main-dbg	right	982		15	0
-otheroff: pr79-dbg	right	1003		13	0
-same: main	right	78		27	0
-same: pr79	right	79		25	0
-same: main-dbg	right	6337		28	0
-same: pr79-dbg	right	6518		28	0
-other: main	crashed	341	SIGSEGV in localFreeBlocks < allocateBlocksWithPurpose < HM_getFreeChunkWithPurpose < allocateChunkInConcList	28	139
-other: pr79	right	91		35	0
-other: main-dbg	crashed	29358	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	24	134
-other: pr79-dbg	right	1574		22	0
-uaf: main	crashed	334	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	32	139
-uaf: pr79	right	99		33	0
-uaf: main-dbg	crashed	26174	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	23	139
-uaf: pr79-dbg	right	1609		23	0
-off: pr79	right	47		10	0
-off: main	right	49		18	0
-off: pr79-dbg	right	702		15	0
-off: main-dbg	right	732		13	0
-otheroff: pr79	right	59		11	0
-otheroff: main	right	57		12	0
-otheroff: pr79-dbg	right	936		16	0
-otheroff: main-dbg	right	894		14	0
-same: pr79	right	78		25	0
-same: main	right	78		26	0
-same: pr79-dbg	right	7182		29	0
-same: main-dbg	right	6702		28	0
-other: pr79	right	75		29	0
-other: main	right	74		29	0
-other: pr79-dbg	right	1586		24	0
-other: main-dbg	crashed	25313	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	22	134
-uaf: pr79	right	81		33	0
-uaf: main	crashed	322	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	29	139
-uaf: pr79-dbg	right	1716		24	0
-uaf: main-dbg	crashed	25691	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	25	139
-off: main	right	59		12	0
-off: pr79	right	48		12	0
-off: main-dbg	right	664		15	0
-off: pr79-dbg	right	735		14	0
-otheroff: main	right	59		12	0
-otheroff: pr79	right	58		11	0
-otheroff: main-dbg	right	960		15	0
-otheroff: pr79-dbg	right	926		13	0
-same: main	right	81		28	0
-same: pr79	right	78		25	0
-same: main-dbg	right	6142		28	0
-same: pr79-dbg	right	5999		29	0
-other: main	right	75		30	0
-other: pr79	right	75		29	0
-other: main-dbg	crashed	25353	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	22	134
-other: pr79-dbg	right	1584		24	0
-uaf: main	crashed	339	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	32	139
-uaf: pr79	right	94		27	0
-uaf: main-dbg	crashed	25725	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	22	139
-uaf: pr79-dbg	right	1622		22	0
-off: pr79	right	48		11	0
-off: main	right	49		13	0
-off: pr79-dbg	right	771		14	0
-off: main-dbg	right	734		13	0
-otheroff: pr79	right	59		11	0
-otheroff: main	right	61		14	0
-otheroff: pr79-dbg	right	991		15	0
-otheroff: main-dbg	right	946		15	0
-same: pr79	right	77		26	0
-same: main	right	79		26	0
-same: pr79-dbg	right	5849		28	0
-same: main-dbg	right	5956		30	0
-other: pr79	right	75		29	0
-other: main	right	74		30	0
-other: pr79-dbg	right	1471		22	0
-other: main-dbg	crashed	25575	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	24	134
-uaf: pr79	right	75		30	0
-uaf: main	crashed	339	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	32	139
-uaf: pr79-dbg	right	1699		24	0
-uaf: main-dbg	crashed	26065	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	26	139
-off: main	right	57		13	0
-off: pr79	right	50		19	0
-off: main-dbg	right	740		20	0
-off: pr79-dbg	right	723		15	0
-otheroff: main	right	60		15	0
-otheroff: pr79	right	59		12	0
-otheroff: main-dbg	right	931		15	0
-otheroff: pr79-dbg	right	909		13	0
-same: main	right	79		26	0
+otheroff: main-dbg	right	959		14	0
+otheroff: pr79-dbg	right	930		14	0
+same: main	right	79		29	0
+same: pr79	right	78		27	0
+same: main-dbg	right	5679		31	0
+same: pr79-dbg	right	7704		30	0
+other: main	crashed	345	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	28	139
+other: pr79	right	82		22	0
+other: main-dbg	crashed	42849	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	23	134
+other: pr79-dbg	right	1662		24	0
+uaf: main	crashed	318	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	28	139
+uaf: pr79	right	94		36	0
+uaf: main-dbg	crashed	29797	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	22	139
+uaf: pr79-dbg	right	1475		22	0
+off: pr79	right	49		11	0
+off: main	right	47		10	0
+off: pr79-dbg	right	697		13	0
+off: main-dbg	right	691		12	0
+otheroff: pr79	right	57		11	0
+otheroff: main	right	58		11	0
+otheroff: pr79-dbg	right	896		13	0
+otheroff: main-dbg	right	934		17	0
 same: pr79	right	79		26	0
-same: main-dbg	right	8181		32	0
-same: pr79-dbg	right	8717		32	0
-other: main	right	84		32	0
-other: pr79	right	76		30	0
-other: main-dbg	crashed	25305	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	23	134
-other: pr79-dbg	right	1583		23	0
-uaf: main	crashed	333	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	32	139
-uaf: pr79	right	81		22	0
-uaf: main-dbg	crashed	25459	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	23	139
-uaf: pr79-dbg	right	1714		22	0
+same: main	right	78		25	0
+same: pr79-dbg	right	8715		34	0
+same: main-dbg	right	5849		29	0
+other: pr79	right	74		29	0
+other: main	crashed	340	SIGSEGV in HM_storeInChunkListWithPurpose < Assignable_writeBarrier < Chunk_21 < Parallel_run	31	139
+other: pr79-dbg	right	1694		24	0
+other: main-dbg	crashed	25625	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	22	134
+uaf: pr79	right	82		21	0
+uaf: main	crashed	324	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	28	139
+uaf: pr79-dbg	right	1565		22	0
+uaf: main-dbg	crashed	25476	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	23	139
+off: main	right	58		15	0
+off: pr79	right	47		10	0
+off: main-dbg	right	807		13	0
+off: pr79-dbg	right	917		13	0
+otheroff: main	right	85		12	0
+otheroff: pr79	right	60		11	0
+otheroff: main-dbg	right	882		16	0
+otheroff: pr79-dbg	right	929		14	0
+same: main	right	82		28	0
+same: pr79	right	79		27	0
+same: main-dbg	right	6721		30	0
+same: pr79-dbg	right	5969		28	0
+other: main	crashed	342	SIGSEGV in HM_storeInChunkListWithPurpose < Assignable_writeBarrier < Chunk_21 < Parallel_run	29	139
+other: pr79	right	109		38	0
+other: main-dbg	crashed	29604	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	23	134
+other: pr79-dbg	right	1691		23	0
+uaf: main	crashed	324	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	28	139
+uaf: pr79	right	79		20	0
+uaf: main-dbg	crashed	25856	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	22	139
+uaf: pr79-dbg	right	1538		23	0
+off: pr79	right	48		10	0
+off: main	right	48		10	0
+off: pr79-dbg	right	725		12	0
+off: main-dbg	right	728		13	0
+otheroff: pr79	right	59		12	0
+otheroff: main	right	58		11	0
+otheroff: pr79-dbg	right	923		14	0
+otheroff: main-dbg	right	926		13	0
+same: pr79	right	78		25	0
+same: main	right	78		27	0
+same: pr79-dbg	right	5583		31	0
+same: main-dbg	right	7427		29	0
+other: pr79	right	77		29	0
+other: main	right	82		32	0
+other: pr79-dbg	right	1443		22	0
+other: main-dbg	crashed	29285	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	21	134
+uaf: pr79	right	87		21	0
+uaf: main	crashed	326	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	29	139
+uaf: pr79-dbg	right	1633		24	0
+uaf: main-dbg	crashed	25340	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	23	139
+off: main	right	49		15	0
+off: pr79	right	49		10	0
+off: main-dbg	right	825		11	0
+off: pr79-dbg	right	702		15	0
+otheroff: main	right	59		12	0
+otheroff: pr79	right	59		11	0
+otheroff: main-dbg	right	919		15	0
+otheroff: pr79-dbg	right	968		16	0
+same: main	right	80		26	0
+same: pr79	right	80		26	0
+same: main-dbg	right	6133		29	0
+same: pr79-dbg	right	7639		32	0
+other: main	crashed	343	SIGSEGV in HM_storeInChunkListWithPurpose < Assignable_writeBarrier < Chunk_21 < Parallel_run	31	139
+other: pr79	right	94		25	0
+other: main-dbg	crashed	26661	SIGABRT: Assertion HM_getChunkStart(chunk) <= newFrontier failed.	24	134
+other: pr79-dbg	right	1782		24	0
+uaf: main	crashed	338	SIGSEGV in Assignable_writeBarrier < Chunk_21 < Parallel_run < MLton_threadFunc	31	139
+uaf: pr79	right	86		20	0
+uaf: main-dbg	crashed	26421	SIGSEGV in CC_stack_push < CC_addToStack < HM_HH_addRootForCollector < Assignable_writeBarrier	24	139
+uaf: pr79-dbg	right	1618		23	0

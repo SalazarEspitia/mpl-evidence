@@ -1,16 +1,16 @@
 ### Array.copy of pointers without the barriers: upstream main against fork PR 60
 
-Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-24 03:03 UTC, 97 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 04:38 UTC, 74 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| fmtblocks slice, main, procs 4 | 0 right of 3; 3 crashed (SIGSEGV in saveNoForward x2, SIGSEGV in tryMarkAndAddToWorkList) | - | crashes in the first round, in every run (macOS: SIGSEGV, SIGBUS or SIGABRT) | yes |
-| fmtblocks update, main, procs 4 | 3 right of 3 | 5.79 s | all right (the control: the same lines through the write barrier) | yes |
-| fmtblocks slice, fix, procs 4 | 3 right of 3 | 5.95 s | all right | yes |
+| fmtblocks slice, main, procs 4 | 0 right of 3; 3 crashed (SIGSEGV in makeInitialElem, SIGSEGV in tryMarkAndAddToWorkList x2) | - | crashes in the first round, in every run (macOS: SIGSEGV, SIGBUS or SIGABRT) | yes |
+| fmtblocks update, main, procs 4 | 3 right of 3 | 4.23 s | all right (the control: the same lines through the write barrier) | yes |
+| fmtblocks slice, fix, procs 4 | 3 right of 3 | 4.26 s | all right | yes |
 | array-copy-par, main, procs 1 | 0 right of 3; 3 crashed (SIGABRT x3) | - | crashes in every run (macOS: SIGSEGV, SIGBUS or SIGABRT; Linux: SIGABRT) | yes |
-| array-copy-par, fix, procs 1 | 3 right of 3 | 4.62 s | all right: the .ok's output | yes |
-| array-copy-par, main, procs 4 | 0 right of 3; 3 crashed (SIGSEGV in saveNoForward x2, SIGSEGV in tryMarkAndAddToWorkList) | - | crashes in every run (macOS: SIGSEGV, SIGBUS or SIGABRT; Linux: SIGABRT) | yes |
-| array-copy-par, fix, procs 4 | 3 right of 3 | 4.05 s | all right: the .ok's output | yes |
+| array-copy-par, fix, procs 1 | 3 right of 3 | 3.55 s | all right: the .ok's output | yes |
+| array-copy-par, main, procs 4 | 0 right of 3; 3 crashed (SIGSEGV in saveNoForward, SIGABRT, SIGSEGV in tryMarkAndAddToWorkList) | - | crashes in every run (macOS: SIGSEGV, SIGBUS or SIGABRT; Linux: SIGABRT) | yes |
+| array-copy-par, fix, procs 4 | 3 right of 3 | 3.03 s | all right: the .ok's output | yes |
 
 Expectations (manifest.sh, finding): 7 of 7 rows match.
 
@@ -22,17 +22,16 @@ Builds:
 - `seqcopy`: `fix-seqcopy-barrier 5e5780335 (fork PR 60)` (fork:5e5780335f90b315bf5676ae43e7ede799b4ed86), tree 27f985586, built by common/build.sh (fresh)
 - `up-e356`: `upstream main e356252d5` (up:e356252d528992b0f170fd05dd09487fa7ac805e), tree 4b562d689, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 1498; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 1493; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (6)</summary>
+<details><summary>Crashes with a backtrace (5)</summary>
 
 ```
-fmtblocks slice, main, procs 4 run 1: SIGSEGV, fault address (nil), frames: saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots
-fmtblocks slice, main, procs 4 run 2: SIGSEGV, fault address 0x564f51bde120, frames: tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot
-fmtblocks slice, main, procs 4 run 3: SIGSEGV, fault address 0x80000030, frames: saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots
+fmtblocks slice, main, procs 4 run 1: SIGSEGV, fault address (nil), frames: makeInitialElem < CC_workList_push < markLoop < CC_collectWithRoots
+fmtblocks slice, main, procs 4 run 2: SIGSEGV, fault address 0x562149c24b20, frames: tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot
+fmtblocks slice, main, procs 4 run 3: SIGSEGV, fault address 0x563a0e53eb20, frames: tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot
 array-copy-par, main, procs 4 run 1: SIGSEGV, fault address 0x30, frames: saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots
-array-copy-par, main, procs 4 run 2: SIGSEGV, fault address 0x56083c6b8b50, frames: tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot
-array-copy-par, main, procs 4 run 3: SIGSEGV, fault address 0x30, frames: saveNoForward < tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots
+array-copy-par, main, procs 4 run 3: SIGSEGV, fault address 0x5623f697e640, frames: tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot
 ```
 </details>
 

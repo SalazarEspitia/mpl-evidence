@@ -1,15 +1,15 @@
-src-acq	group A, release: main, procs 2	linux-x86_64	3 right of 5; 1 crashed (SIGSEGV in isObjptrInToSpace); 1 wrong	15.27 s	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	group A, release: p52, procs 2	linux-x86_64	5 right of 5	16.24 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
-src-acq	group A, release: p52nts, procs 2	linux-x86_64	5 right of 5	16.46 s	right (p52 with -cc-opt -fno-tree-sink)	yes
-src-acq	group A, release: main, procs 4	linux-x86_64	0 right of 5; 3 crashed (SIGSEGV x2, SIGSEGV in Chunk_7); 2 wrong	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	group A, release: p52, procs 4	linux-x86_64	4 right of 5; 1 wrong	15.45 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	no (soft): right=all
-src-acq	group A, release: p52nts, procs 4	linux-x86_64	5 right of 5	15.44 s	right (p52 with -cc-opt -fno-tree-sink)	yes
-src-acq	group A, release: main, procs 8	linux-x86_64	0 right of 5; 4 crashed (exit 1 x2, SIGSEGV, SIGSEGV in HM_HH_rememberAtLevel); 1 hung	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
-src-acq	group A, release: p52, procs 8	linux-x86_64	4 right of 5; 1 wrong	17.88 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	no (soft): right=all
-src-acq	group A, release: p52nts, procs 8	linux-x86_64	5 right of 5	17.10 s	right (p52 with -cc-opt -fno-tree-sink)	yes
-src-acq	control (r in the parent's heap): main, procs 4	linux-x86_64	3 right of 3	19.93 s	right (Linux 20 of 20, macOS 6 of 6)	yes
-src-acq	control (r in the parent's heap): p52, procs 4	linux-x86_64	3 right of 3	20.29 s	right	yes
-src-acq	control (r in the parent's heap): main, procs 8	linux-x86_64	3 right of 3	22.39 s	right (Linux 20 of 20, macOS 6 of 6)	yes
-src-acq	control (r in the parent's heap): p52, procs 8	linux-x86_64	3 right of 3	23.62 s	right	yes
-src-acq	group A, debug runtime: main, procs 2	linux-x86_64	3 right of 3	20.03 s	stops at an assertion (CHUNK_MAGIC or numSuspects; Linux 4 of 4 at procs 2)	no (soft): bad>=1
-src-acq	group A, debug runtime: p52, procs 2	linux-x86_64	3 right of 3	19.88 s	right, no assertion	yes
+src-acq	group A, release: main, procs 2	linux-x86_64	2 right of 5; 3 crashed (SIGSEGV in forwardHHObjptr, SIGSEGV in Assignable_writeBarrier, SIGSEGV in HM_HH_rememberAtLevel)	22.81 s	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: p52, procs 2	linux-x86_64	5 right of 5	24.11 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
+src-acq	group A, release: p52nts, procs 2	linux-x86_64	5 right of 5	24.33 s	right (p52 with -cc-opt -fno-tree-sink)	yes
+src-acq	group A, release: main, procs 4	linux-x86_64	1 right of 5; 3 crashed (SIGSEGV in forwardHHObjptr, exit 1, SIGSEGV in Chunk_7); 1 wrong	21.95 s	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: p52, procs 4	linux-x86_64	5 right of 5	22.07 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
+src-acq	group A, release: p52nts, procs 4	linux-x86_64	5 right of 5	22.19 s	right (p52 with -cc-opt -fno-tree-sink)	yes
+src-acq	group A, release: main, procs 8	linux-x86_64	0 right of 5; 4 crashed (exit 1 x2, SIGSEGV in make_entangled, SIGSEGV in Chunk_7); 1 wrong	-	fails: crashes, Fail: Sequence.length or WRONG (Linux 48 of 50 runs, macOS 7 of 9)	yes
+src-acq	group A, release: p52, procs 8	linux-x86_64	5 right of 5	22.09 s	right (x86-64: some runs WRONG at procs 8, the fast-path order)	yes
+src-acq	group A, release: p52nts, procs 8	linux-x86_64	5 right of 5	22.81 s	right (p52 with -cc-opt -fno-tree-sink)	yes
+src-acq	control (r in the parent's heap): main, procs 4	linux-x86_64	3 right of 3	17.31 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	control (r in the parent's heap): p52, procs 4	linux-x86_64	3 right of 3	18.10 s	right	yes
+src-acq	control (r in the parent's heap): main, procs 8	linux-x86_64	3 right of 3	19.84 s	right (Linux 20 of 20, macOS 6 of 6)	yes
+src-acq	control (r in the parent's heap): p52, procs 8	linux-x86_64	3 right of 3	20.94 s	right	yes
+src-acq	group A, debug runtime: main, procs 2	linux-x86_64	0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x2, SIGABRT: Assertion !hasFwdPtr(objptrToPointer(new_ptr, NULL)) failed.)	-	stops at an assertion (CHUNK_MAGIC or numSuspects; Linux 4 of 4 at procs 2)	yes
+src-acq	group A, debug runtime: p52, procs 2	linux-x86_64	3 right of 3	46.92 s	right, no assertion	yes

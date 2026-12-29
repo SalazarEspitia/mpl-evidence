@@ -1,6 +1,6 @@
 ### gc-summary's live statistics and its JSON (upstream PR 255): before and after the merge, and main
 
-Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-24 03:18 UTC, 23 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 05:02 UTC, 22 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -12,9 +12,9 @@ Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-24 03
 | gc-summary text, after: counter lines | lines of live counters per run: 4; of always-0 counters: 0 | - | live counter lines (4 per run on macOS and Linux), no always-0 ones | yes |
 | gc-summary json, after | 1 right of 1 | 0.07 s | right | yes |
 | gc-summary json, after: the JSON file | per run: parses | - | parses | yes |
-| gc-summary text, main | 1 right of 1 | 0.07 s | right | yes |
+| gc-summary text, main | 1 right of 1 | 0.08 s | right | yes |
 | gc-summary text, main: counter lines | lines of live counters per run: 4; of always-0 counters: 0 | - | live counter lines (4 per run on macOS and Linux), no always-0 ones | yes |
-| gc-summary json, main | 1 right of 1 | 0.07 s | right | yes |
+| gc-summary json, main | 1 right of 1 | 0.08 s | right | yes |
 | gc-summary json, main: the JSON file | per run: parses | - | parses | yes |
 
 Expectations (manifest.sh, guard): 10 of 10 rows match.

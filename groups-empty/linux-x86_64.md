@@ -1,6 +1,6 @@
 ### restrictAllocInBlock and big static transfers: upstream main against fork PR 21
 
-Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-24 03:10 UTC, 38 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 04:47 UTC, 37 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -23,5 +23,5 @@ Builds:
 - `ge`: `fix-groups-empty a7548d9d4 (fork PR 21)` (fork:a7548d9d40b4d417e56892f87d8d4db0e97bb3cf), tree 99f591b82, built by common/build.sh (fresh)
 - `up-e356`: `upstream main e356252d5` (up:e356252d528992b0f170fd05dd09487fa7ac805e), tree 4b562d689, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 671; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 672; each run's in runs.tsv.
 

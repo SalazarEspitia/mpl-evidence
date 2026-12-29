@@ -1,6 +1,6 @@
 ### Blocks aligned to the block size (upstream PR 251): before and after the merge, and main
 
-Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-24 03:11 UTC, 24 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 04:52 UTC, 30 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -35,12 +35,14 @@ Builds:
 - `up-2543`: `upstream main 254325b59 (PR 251's merge; before PR 255)` (up:254325b5946f609f76458f0d9509a3206e0521cd), tree b577879ec, built by common/build.sh (fresh)
 - `up-f541`: `upstream main f541b82d5 (PR 245's merge; before PR 251)` (up:f541b82d53a2cd498288fcbd0f30a18d6acf3bc5), tree 2af54e920, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 4; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 3; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (3)</summary>
+<details><summary>Crashes with a backtrace (5)</summary>
 
 ```
+block-size 32K, before, procs 4 run 1: SIGSEGV, fault address (nil), frames: none
 block-size 32K, before, procs 4 run 2: SIGSEGV, fault address (nil), frames: none
+block-size 64K, before, procs 4 run 1: SIGSEGV, fault address (nil), frames: none
 block-size 64K, before, procs 4 run 2: SIGSEGV, fault address (nil), frames: none
 block-size 128K, before, procs 4 run 2: SIGSEGV, fault address (nil), frames: none
 ```
