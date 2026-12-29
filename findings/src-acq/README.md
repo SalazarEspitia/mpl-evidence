@@ -3,7 +3,7 @@
 **Upstream (MPLLang/mpl):** [issue 287](https://github.com/MPLLang/mpl/issues/287); upstream PR: none. **Fork PR
 (SalazarEspitia/mpl):** [PR 52](https://github.com/SalazarEspitia/mpl/pull/52) (branch `fix-src-acq-window`).
 
-**Run:** `./ev run src-acq` (or `./run.sh` here). It builds upstream `main` 41dbc1ad9 and fork PR 52's head a925ba3fe
+**Run:** `./ev run src-acq` (or `./run.sh` here). It builds upstream `main` 41dbc1ad9 and fork PR 52's head 16033e420
 (that `main` merged in) if they aren't built yet, and runs `srcacq` (the issue's program) with entanglement
 detection, release and debug runtime, the builds alternating. Until 2026-12-21 it ran `main` 8fc581924, where the
 issue was reported, and the earlier head 26ac51fac on ad125186b: the results below are theirs unless they say

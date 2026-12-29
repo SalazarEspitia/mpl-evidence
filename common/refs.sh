@@ -73,8 +73,9 @@ ev_def base  59cb3af8e2ad282f9c99325911b4b8bcd4fccd64 "fork:5336a5cc46110cb6523b
 ev_def weak  e8ed213808db8682c93c56183bbfe762b1f54f6e "fork:c08f29257f96ddf372c922937de3727da9dfad7d" "cc-suspects-weakcells"
 ev_def weak0 9dd8bc485f39b7fe17adeac96c0ab21b39d9934e "fork:f57e866d8ae6ab2a5e02ea46c17a2ab25d4adc5e" "cc-suspects-weakcells~1"
 ev_def hint  7735f378e8c5d4c36091c7099e42dfb8fecd4343 "fork:757d675aa961e69ae45e163c7ab91a9ecdc3c926" "heapaddr-hint"
-# fork PR 39's head since 2026-12-22, two commits on upstream main 1928961be (before: 0ef5648c1 on 5677a3830)
-ev_def ebr   3646a349d6f6615b243466faf754efbdef0386b0 "fork:a1021df8cbfe8c369cc28462d257777b928cca66" "gc-ebr-align a1021df8c (fork PR 39)"
+# fork PR 39's head since 2026-12-23, three commits on upstream main 1928961be, the last two only comments (before:
+# a1021df8c, the same code; 0ef5648c1 on 5677a3830)
+ev_def ebr   68259975863288cc66ac821eebbef2d05d141fee "fork:227c5c596fb4b64c67efc1852200c76812cb766f" "gc-ebr-align 227c5c596 (fork PR 39)"
 
 # --- upstream main after PR 267, and fork PR 5 (the boot chunk) merged onto it
 ev_def up-dc5d fc31b98461886fb65188c70618f067ff483be162 \
@@ -339,10 +340,6 @@ ev_def ccj-pr79-41db a376dcf7a37fee4e6dfb8ab67b5f42aa4a254b95 \
 ev_def weak-80de 71eca3e95e1fd1762c30ae4181ee59c9a9b580dd "fork:80de01a21e7fd34f84167fb049615f20640034eb" \
   "cc-suspects-weakcells 80de01a21 (fork PR 36, rebased onto main 41dbc1ad9)"
 
-# --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
-#     head this way, for the folders' run.sh)
-if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
-
 # --- lgc-tospace-entry/: fork PRs 83 and 82 at their heads (each with upstream main 41dbc1ad9 merged in), and the two
 #     merged, for the stress test of cross-task reads during the owner's collections
 ev_def t83-e56d 38d978e26c1412df214c957bb9d44b04c96bea3f "fork:e56dced85e8d37065569eae71733de101f4a9327" \
@@ -353,3 +350,53 @@ ev_def s82t83-41db 0c500d0ce2f64b569804885069c14346e7815342 \
   "fork:83fbbe534f5019a2fbf7f9197feef79c7eaf958d + fork:e56dced85e8d37065569eae71733de101f4a9327" \
   "fix-cc-chain-suspect + fix-lgc-tospace-entry (fork PRs 82 and 83, on main 41dbc1ad9)"
 
+# --- fork heads that moved after the block above, and new fork PRs (2026-12-28). Fork PRs 52 and 57 since 2026-12-24:
+#     the read barrier's slow path loads the field before it tests the suspect bit (57 rebuilt on the new 52); fork PRs
+#     83 to 87. findings/src-acq/, cas-forwarded/, header-atomics/, rb-fastpath/, lgc-tospace-entry/, cc-filter-depth/,
+#     dbg-heartbeat-walk/, vibe-ignored-cas/ and parallel-clear-nolgc/ run these. The definitions above stay for the
+#     results made with them.
+ev_def up-45d6 9daa86063da3469cd6a67fef81d324036a39f9c7 "up:45d66a4e02212a4f142479490f28f71154cbd059" "upstream main 45d66a4e0 (PR 296's merge)"
+ev_def p52-1603 83838025b0003e74dc4d29cbdc688ceebf9af0d2 "fork:16033e4205be0d3e269068fa00f3031da5c55451" \
+  "fix-src-acq-window 16033e420 (fork PR 52, on main 41dbc1ad9)"
+ev_def f57-b964 63f70afdd4f92d98e52876c905e96e72da9485b3 "fork:b964d1d1183a6f731968762bf2491ded233aec05" \
+  "fix-cas-forwarded b964d1d11 (fork PR 57: two commits on fork PR 52 16033e420)"
+ev_def d52-1603 6156d712dc65c49de2692abb1883fce59956a24a \
+  "fork:16033e4205be0d3e269068fa00f3031da5c55451 + fork:39f5190216cc57837184eb8d21dd69c9a6c8f65f" \
+  "fork PR 52 16033e420 + a delay before each write-back of a moved address (probe41-delay-52, test only)"
+ev_def dfold-b964 edc5344744ef54ad576b016ef70066fff2d68f60 \
+  "fork:b964d1d1183a6f731968762bf2491ded233aec05 + fork:50ff9c540e9603d9042c2aa422a506b07aa27bf6" \
+  "fork PR 57 b964d1d11 + the same delay (probe41-delay-57, test only)"
+ev_def hdr52-1603 b31a24e4922c77c3fe0d0484a2e4b3229470957e \
+  "fork:74b860c55917d58c88bfb944c33c04e0ebf5ae87 + fork:16033e4205be0d3e269068fa00f3031da5c55451" \
+  "fix-hdr-atomics + fix-src-acq-window (fork PRs 54 and 52, on main 41dbc1ad9)"
+ev_def p52rbf-1603 71c0c712e0904845f6f73e907f3726514e0de44e \
+  "fork:16033e4205be0d3e269068fa00f3031da5c55451 + fork:1ee3820eca890ca9fbb75bf0afae60cdeada4250" \
+  "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58, on main 41dbc1ad9)"
+ev_def t83-c259 bf58f72afcc7d885b4bdcf8b54a986eeae13aa6a "fork:c259c8eb999975cc63914a699e87de2c24351cb8" \
+  "fix-lgc-tospace-entry c259c8eb9 (fork PR 83, one commit on main 45d66a4e0)"
+ev_def t83p52-45d6 3756db015f83c772443a823d47977c1328e9a2b5 \
+  "fork:c259c8eb999975cc63914a699e87de2c24351cb8 + fork:16033e4205be0d3e269068fa00f3031da5c55451" \
+  "fix-lgc-tospace-entry + fix-src-acq-window (fork PRs 83 and 52, on main 45d66a4e0)"
+ev_def t83v1-45d6 b7a77e2f0ad366cedb1ac4bbc5df73d6949e52c4 \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:e56dced85e8d37065569eae71733de101f4a9327" \
+  "upstream main 45d66a4e0 + fork PR 83's first version e56dced85"
+ev_def s82-45d6 5410c1214b6055764f26152d8792cb26e2941309 \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:83fbbe534f5019a2fbf7f9197feef79c7eaf958d" \
+  "upstream main 45d66a4e0 + fix-cc-chain-suspect 83fbbe534 (fork PR 82)"
+ev_def s82t83-45d6 f5d36008b47cd3994a146307fcfff615b8dac2d3 \
+  "fork:c259c8eb999975cc63914a699e87de2c24351cb8 + fork:83fbbe534f5019a2fbf7f9197feef79c7eaf958d" \
+  "fix-lgc-tospace-entry + fix-cc-chain-suspect (fork PRs 83 and 82, on main 45d66a4e0)"
+ev_def dbghb-45d6 35f560af481f6ba6fb6a4da38b63fbd8cd6f08eb \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:80954c8309fd40b28725988efa688af473f752fe" \
+  "upstream main 45d66a4e0 + fix-dbg-heartbeat-walk 80954c830 (fork PR 84)"
+ev_def ccfd-45d6 9fa3c72a246549ed87c308aa81e9f7fe72ec17d7 \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:2b94ac9dedd3d99e745643c108b244dd2aca0d5f" \
+  "upstream main 45d66a4e0 + fix-cc-filter-depth 2b94ac9de (fork PR 85)"
+ev_def vcas-1989 4a9a562eacb3d0a750cc836176cdd0c9e6ff98f8 "fork:198904085fc069bb0337cf26d614e30c16827579" \
+  "fix-vibe-arm64-ignored-cas 198904085 (fork PR 86, one commit on main 45d66a4e0)"
+ev_def pcl-e882 c58b7ead5ea750400f02fdd300d23476b08f8017 "fork:e8823b2b6e1787e0ec152a4481843911950d10bd" \
+  "fix-parclear-no-lgc e8823b2b6 (fork PR 87, one commit on main 45d66a4e0)"
+
+# --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
+#     head this way, for the folders' run.sh)
+if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi

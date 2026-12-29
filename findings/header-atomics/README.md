@@ -6,7 +6,7 @@ only through the code it touches. **Fork PR (SalazarEspitia/mpl):**
 `main` 41dbc1ad9).
 
 **Run:** `./ev run header-atomics` (or `./run.sh` here). It builds upstream `main` 41dbc1ad9, fork PR 54's head
-74b860c55, and that head merged with fork PR 52's head a925ba3fe, if they aren't built yet, then prints the table and
+74b860c55, and that head merged with fork PR 52's head 16033e420, if they aren't built yet, then prints the table and
 writes it to `out/results.md`. Until 2026-12-21 it ran `main` ad125186b, 45d944582 and 26ac51fac; the results below are
 theirs unless they say otherwise. In the rebase one commit dropped out: upstream PR 291 stores a copy's address with a
 compare-and-swap, where the branch had made the two stores release stores.

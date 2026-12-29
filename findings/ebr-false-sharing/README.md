@@ -17,7 +17,7 @@ blocks 128-byte aligned made an entanglement-heavy program 22 to 40% faster on L
 - Which blocks end up on one line depends on the allocations made before, so on the build and the number of
   processors. The same code ran 39% slower at 4 processors and 15% faster at 5.
 
-**The change.** Fork PR 39 (`gc-ebr-align` a1021df8c, two commits on upstream main 1928961be; the second only shortens
+**The change.** Fork PR 39 (`gc-ebr-align` 227c5c596, three commits on upstream main 1928961be; the last two only shorten
 a comment, and the timings below are the first's, dcc2b1365; until 2026-12-22 this folder ran 0ef5648c1, the same
 change on 5677a3830): the three blocks come from `posix_memalign` at 128 bytes, sizes
 rounded up. Nothing else changes. It was first written as fb5828e01 on 73b576a61 (kept on the fork as

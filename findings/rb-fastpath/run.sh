@@ -17,7 +17,7 @@
 #            objects are disassembled and check_fastpath.py classifies the order of each fast path's two loads.
 #            Compiles only.
 #   287      issue 287's program (../src-acq/srcacq.mlb, "arr 10 5000 700 1000 1 8 0 0") at procs 4 and 8 on fork
-#            PR 52 (p52-a925, the fix for that issue's window) and on it with fork PR 58 merged in (p52rbf-1ee3),
+#            PR 52 (p52-1603, the fix for that issue's window) and on it with fork PR 58 merged in (p52rbf-1603),
 #            builds alternating.
 # With GCC 14 or later as the C compiler, rbrepro, srcacq and three parallel-ml-bench programs need
 # -cc-opt -Wno-error=incompatible-pointer-types (upstream issue 283: GCC 14 rejects a pointer compare-and-swap in
@@ -359,14 +359,14 @@ fi
 
 if part 287; then
   EV_TLIMIT=300
-  for b in p52-a925 p52rbf-1ee3; do
+  for b in p52-1603 p52rbf-1603; do
     m=$(ev_mpl $b) || exit 1
     ev_compile "$m" "srcacq.$b" "$HERE/../src-acq/srcacq.mlb" -detect-entanglement true "${CC[@]}" || exit 1
   done
   A="arr 10 5000 700 1000 1 8 0 0"
-  lab() { [ $1 = p52-a925 ] && echo "p52" || echo "p52+fix"; }
+  lab() { [ $1 = p52-1603 ] && echo "p52" || echo "p52+fix"; }
   # shellcheck disable=SC2086
-  for i in $(seq 1 "$SRUNS"); do for p in 4 8; do for b in p52-a925 p52rbf-1ee3; do
+  for i in $(seq 1 "$SRUNS"); do for p in 4 8; do for b in p52-1603 p52rbf-1603; do
     ev_run "issue 287's program: $(lab $b), procs $p" '^srcacq .* ok$' "$EV_O/bin/srcacq.$b" @mpl procs "$p" -- $A
   done; done; done
   for p in 4 8; do
@@ -378,5 +378,5 @@ if part 287; then
   EV_TLIMIT=120
 fi
 
-ev_note "Builds: main = upstream 41dbc1ad9; fix = fix-rb-fastpath-acquire 1ee3820ec (fork PR 58, main 41dbc1ad9 merged in): the fast path's field load is an acquire load (CPointer_loadObjptrAcquire in C; ldar in vibe-arm64; a plain mov in vibe-amd64); p52 = fix-src-acq-window a925ba3fe (fork PR 52); p52+fix = p52 with 1ee3820ec merged in."
+ev_note "Builds: main = upstream 41dbc1ad9; fix = fix-rb-fastpath-acquire 1ee3820ec (fork PR 58, main 41dbc1ad9 merged in): the fast path's field load is an acquire load (CPointer_loadObjptrAcquire in C; ldar in vibe-arm64; a plain mov in vibe-amd64); p52 = fix-src-acq-window 16033e420 (fork PR 52); p52+fix = p52 with 1ee3820ec merged in."
 ev_finish

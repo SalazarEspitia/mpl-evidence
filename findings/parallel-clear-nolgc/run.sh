@@ -4,13 +4,16 @@
 # probe prints at exit "probe: chunks freed with suspect entries N (entries M)": N > 0 means a chunk was freed while
 # suspect entries still pointed into it (the window was hit). The debug runtime of main fails PR 278's assertion
 # 0 == chunk->numSuspects in HM_freeChunkWithInfo when it happens.
-# Usage: ./run.sh    Settings: RUNS (5 per release row), DRUNS (2 per debug row), D_TLIMIT (900 s), MPL_PCMAIN,
-# MPL_PCNOLGC, and those of common/lib.sh.
+# Then fork PR 87 (fix-parclear-no-lgc e8823b2b6: the proposal on upstream main 45d66a4e0) against that main, without the
+# probe: crashes only. "writer and reader" is ../rb-fastpath/'s rbrepro, "wit 200 5000": one task stores new arrays into
+# 5,000 refs while its sibling reads them, 200 times; here a run is right when it ends (its counts are about another bug).
+# Usage: ./run.sh    Settings: RUNS (5 per release row), DRUNS (2 per debug row), D_TLIMIT (900 s), WRUNS (50 per writer
+# and reader row), HRUNS (10 per t3 row of fork PR 87), MPL_PCMAIN, MPL_PCNOLGC, and those of common/lib.sh.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
 EV_KEEP=all
-RUNS=${RUNS:-5}; DRUNS=${DRUNS:-2}
+RUNS=${RUNS:-5}; DRUNS=${DRUNS:-2}; WRUNS=${WRUNS:-50}; HRUNS=${HRUNS:-10}
 if [ "$(ev_cores)" -ge 4 ]; then P=4; else P=3; fi
 R2="collection-threshold-ratio 2.0 min-collection-size 64K"
 ev_init parallel-clear-nolgc "The parallel join clear (issue 261): main 8fc581924 against the maintainer's proposal, with a probe"
@@ -19,6 +22,13 @@ for b in main route; do
   M=$(ev_mpl "$n") || exit 1
   ev_compile "$M" "t3.$b" "$HERE/t3.mlb" || exit 1
   ev_compile "$M" "t3.$b.dbg" "$HERE/t3.mlb" -debug true || exit 1
+done
+NOERR=(-cc-opt -Wno-error=incompatible-pointer-types)   # GCC 14 and later, upstream issue 283
+for b in main45 87; do
+  case $b in main45) n=up-45d6 ;; 87) n=pcl-e882 ;; esac
+  M=$(ev_mpl "$n") || exit 1
+  ev_compile "$M" "t3.$b" "$HERE/t3.mlb" "${NOERR[@]}" || exit 1
+  ev_compile "$M" "wit.$b" "$HERE/../rb-fastpath/rbrepro.mlb" "${NOERR[@]}" || exit 1
 done
 CELLS=(
   "plain, procs 1, early|1|$R2|plain 12000 1000 2000 1000 left"
@@ -67,5 +77,15 @@ for c in "${CELLS[@]}"; do
   ev_row "t3 debug $lab: route, procs $p" "right (macOS: every run at procs 1 and half procs 2)"
 done
 EV_TLIMIT=$TL0
-ev_note "\`t3 VARIANT N ROUNDS POST GRAIN SHAPE\` (stale-suspects' program), $RUNS runs per release row, $DRUNS per debug row (limit ${D_TLIMIT:-900} s), builds alternating; \"early\" is \`@mpl $R2\`. Right: exit 0 and \`bad 0\`. main = upstream main 8fc581924 + the probe; route = the same + try-parclear-no-lgc (the thread's minimum local-collection depth raised above the clear set's depth from the take until the set is deleted)."
+for i in $(seq 1 "$HRUNS"); do for c in "plain 2" "plain $P" "half 2"; do for b in main45 87; do
+  ev_run "fork PR 87, t3 ${c% *}, procs ${c#* }: $b" '^t3 .* bad 0$' "$EV_O/bin/t3.$b" @mpl procs "${c#* }" -- "${c% *}" 12000 1000 2000 1000 left
+done; done; done
+for i in $(seq 1 "$WRUNS"); do for p in 4 8; do for b in main45 87; do
+  ev_run "fork PR 87, writer and reader, procs $p: $b" '^rbrepro wit .* rounds ' "$EV_O/bin/wit.$b" @mpl procs $p -- wit 200 5000
+done; done; done
+for r in "t3 plain, procs 2" "t3 plain, procs $P" "t3 half, procs 2" "writer and reader, procs 4" "writer and reader, procs 8"; do
+  ev_row "fork PR 87, $r: main45" "Linux: crashes in some runs (writer and reader on aarch64: rarely)"
+  ev_row "fork PR 87, $r: 87" "right"
+done
+ev_note "\`t3 VARIANT N ROUNDS POST GRAIN SHAPE\` (stale-suspects' program), $RUNS runs per release row, $DRUNS per debug row (limit ${D_TLIMIT:-900} s), builds alternating; \"early\" is \`@mpl $R2\`. Right: exit 0 and \`bad 0\`. main = upstream main 8fc581924 + the probe; route = the same + try-parclear-no-lgc (the thread's minimum local-collection depth raised above the clear set's depth from the take until the set is deleted). The rows named fork PR 87 have no probe: main45 = upstream main 45d66a4e0; 87 = fix-parclear-no-lgc e8823b2b6 (fork PR 87, the same change on it)."
 ev_finish
