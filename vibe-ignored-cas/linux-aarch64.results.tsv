@@ -5,16 +5,16 @@ vibe-ignored-cas	every type, vibe-arm64, release, procs 4: main	linux-aarch64	0 
 vibe-ignored-cas	every type, vibe-arm64, debug runtime, procs 4: main	linux-aarch64	0 right of 2; 2 wrong	-	wrong in every run	yes
 vibe-ignored-cas	example, vibe-arm64: 86	linux-aarch64	2 right of 2	0.00 s	right (prints 1 1)	yes
 vibe-ignored-cas	every type, vibe-arm64, release, procs 1: 86	linux-aarch64	2 right of 2	0.10 s	right	yes
-vibe-ignored-cas	every type, vibe-arm64, debug runtime, procs 1: 86	linux-aarch64	2 right of 2	3.14 s	right	yes
-vibe-ignored-cas	every type, vibe-arm64, release, procs 4: 86	linux-aarch64	2 right of 2	0.05 s	right	yes
-vibe-ignored-cas	every type, vibe-arm64, debug runtime, procs 4: 86	linux-aarch64	2 right of 2	0.81 s	right	yes
+vibe-ignored-cas	every type, vibe-arm64, debug runtime, procs 1: 86	linux-aarch64	2 right of 2	3.21 s	right	yes
+vibe-ignored-cas	every type, vibe-arm64, release, procs 4: 86	linux-aarch64	2 right of 2	0.04 s	right	yes
+vibe-ignored-cas	every type, vibe-arm64, debug runtime, procs 4: 86	linux-aarch64	2 right of 2	0.79 s	right	yes
 vibe-ignored-cas	example, c: main	linux-aarch64	2 right of 2	0.00 s	right (prints 1 1)	yes
 vibe-ignored-cas	every type, c, release, procs 1: main	linux-aarch64	2 right of 2	0.10 s	right	yes
-vibe-ignored-cas	every type, c, debug runtime, procs 1: main	linux-aarch64	2 right of 2	3.24 s	right	yes
-vibe-ignored-cas	every type, c, release, procs 4: main	linux-aarch64	2 right of 2	0.05 s	right	yes
-vibe-ignored-cas	every type, c, debug runtime, procs 4: main	linux-aarch64	2 right of 2	0.80 s	right	yes
+vibe-ignored-cas	every type, c, debug runtime, procs 1: main	linux-aarch64	2 right of 2	3.21 s	right	yes
+vibe-ignored-cas	every type, c, release, procs 4: main	linux-aarch64	2 right of 2	0.04 s	right	yes
+vibe-ignored-cas	every type, c, debug runtime, procs 4: main	linux-aarch64	2 right of 2	0.77 s	right	yes
 vibe-ignored-cas	example, c: 86	linux-aarch64	2 right of 2	0.00 s	right (prints 1 1)	yes
 vibe-ignored-cas	every type, c, release, procs 1: 86	linux-aarch64	2 right of 2	0.10 s	right	yes
-vibe-ignored-cas	every type, c, debug runtime, procs 1: 86	linux-aarch64	2 right of 2	3.28 s	right	yes
-vibe-ignored-cas	every type, c, release, procs 4: 86	linux-aarch64	2 right of 2	0.05 s	right	yes
-vibe-ignored-cas	every type, c, debug runtime, procs 4: 86	linux-aarch64	2 right of 2	0.79 s	right	yes
+vibe-ignored-cas	every type, c, debug runtime, procs 1: 86	linux-aarch64	2 right of 2	3.29 s	right	yes
+vibe-ignored-cas	every type, c, release, procs 4: 86	linux-aarch64	2 right of 2	0.04 s	right	yes
+vibe-ignored-cas	every type, c, debug runtime, procs 4: 86	linux-aarch64	2 right of 2	0.80 s	right	yes

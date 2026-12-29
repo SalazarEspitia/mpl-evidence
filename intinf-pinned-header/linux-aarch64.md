@@ -1,19 +1,19 @@
 ### toBignum's assertion and an IntInf's pin and mark bits, debug runtime (upstream PR 259, issue 257): before and after the merge, and main
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-29 04:41 UTC, 343 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-29 06:33 UTC, 351 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | pin, debug runtime, before, procs 1 | 0 right of 5; 5 crashed (SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed. x5) | - | toBignum's assertion fails (Linux: the pin bits) | yes |
-| markpr, debug runtime, before, procs 1 | 5 right of 5 | 1.60 s | right (Linux) | - |
+| markpr, debug runtime, before, procs 1 | 5 right of 5 | 1.59 s | right (Linux) | - |
 | pin, debug runtime, before, procs 4 | 5 right of 5 | 0.01 s | right on Linux at procs 4; macOS: the assertion (5 of 5) | - |
 | markpr, debug runtime, before, procs 4 | 0 right of 5; 5 crashed (SIGABRT: Assertion bp->header == GC_INTINF_HEADER failed. x5) | - | toBignum's assertion fails (Linux: 3 of 3 at procs 4; the mark bit) | yes |
 | pin, debug runtime, after, procs 1 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, after, procs 1 | 5 right of 5 | 1.59 s | right: prints 0 | yes |
+| markpr, debug runtime, after, procs 1 | 5 right of 5 | 1.58 s | right: prints 0 | yes |
 | pin, debug runtime, after, procs 4 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
 | markpr, debug runtime, after, procs 4 | 5 right of 5 | 0.56 s | right: prints 0 | yes |
 | pin, debug runtime, main, procs 1 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
-| markpr, debug runtime, main, procs 1 | 5 right of 5 | 1.33 s | right: prints 0 | yes |
+| markpr, debug runtime, main, procs 1 | 5 right of 5 | 1.34 s | right: prints 0 | yes |
 | pin, debug runtime, main, procs 4 | 5 right of 5 | 0.01 s | right: prints 2^100 + 2 | yes |
 | markpr, debug runtime, main, procs 4 | 5 right of 5 | 0.52 s | right: prints 0 | yes |
 

@@ -1,60 +1,60 @@
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	crashed	1567	compile fails: TypeError (SSA)	630	1
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	crashed	1536	compile fails: SplitTypes.transform.conTycon: dummy	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2448	compile fails: TypeError (SSA)	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2574	compile fails: SplitTypes.transform.conTycon: dummy	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2431	compile fails: SplitTypes.transform.conTycon: dummy	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	right	4		2	0
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	right	4		2	0
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2389	compile fails: SplitTypes.transform.conTycon: dummy	630	1
 passes off (the reference), main	right	3		2	0
-splitTypes on, main	crashed	1532	compile fails: SplitTypes.transform.conTycon: dummy	630	1
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	right	2		2	0
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	right	2		2	0
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	crashed	1537	compile fails: SplitTypes.transform.conTycon: dummy	630	1
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	crashed	1557	compile fails: TypeError (SSA)	630	1
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	crashed	1578	compile fails: TypeError (SSA)	630	1
-passes off (the reference), main	right	3		2	0
-splitTypes on, main	crashed	1555	compile fails: SplitTypes.TypeInfo.mergeFresh: Inconsistent tycons in val global	630	1
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	crashed	1541	compile fails: SplitTypes.TypeInfo.mergeFresh: Inconsistent tycons in val global	630	1
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	right	2		2	0
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	crashed	1561	compile fails: TypeError (SSA)	630	1
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	crashed	1537	compile fails: Fail: st_0 has no RemoveUnused	630	1
-passes off (the reference), main	right	3		2	0
-splitTypes on, main	crashed	1632	compile fails: Fail: st_0 has no RemoveUnused	630	1
-passes off (the reference), main	right	2		2	0
-splitTypes on, main	crashed	1572	compile fails: TypeError (SSA)	630	1
-passes off (the reference), fix	right	2		2	0
-splitTypes on, fix	right	2		2	0
-passes off (the reference), fix	right	3		2	0
-splitTypes on, fix	right	2		2	0
-passes off (the reference), fix	right	2		2	0
-splitTypes on, fix	right	2		2	0
-passes off (the reference), fix	right	2		2	0
-splitTypes on, fix	right	3		2	0
-passes off (the reference), fix	right	2		2	0
-splitTypes on, fix	right	3		2	0
-passes off (the reference), fix	right	2		2	0
-splitTypes on, fix	right	2		2	0
-passes off (the reference), fix	right	2		2	0
-splitTypes on, fix	right	3		2	0
-passes off (the reference), fix	right	3		2	0
-splitTypes on, fix	right	2		2	0
-passes off (the reference), fix	right	2		2	0
-splitTypes on, fix	right	3		2	0
-passes off (the reference), fix	right	2		2	0
-splitTypes on, fix	right	3		2	0
-passes off (the reference), fix	right	3		2	0
-splitTypes on, fix	right	2		2	0
-passes off (the reference), fix	right	2		2	0
-splitTypes on, fix	right	2		2	0
+splitTypes on, main	crashed	2418	compile fails: TypeError (SSA)	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2422	compile fails: TypeError (SSA)	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2436	compile fails: SplitTypes.TypeInfo.mergeFresh: Inconsistent tycons in val global	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2582	compile fails: SplitTypes.TypeInfo.mergeFresh: Inconsistent tycons in val global	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	right	4		2	0
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2525	compile fails: TypeError (SSA)	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2452	compile fails: Fail: st_0 has no RemoveUnused	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2477	compile fails: Fail: st_0 has no RemoveUnused	630	1
+passes off (the reference), main	right	4		2	0
+splitTypes on, main	crashed	2437	compile fails: TypeError (SSA)	630	1
 passes off (the reference), fix	right	3		2	0
 splitTypes on, fix	right	3		2	0
-passes off (the reference), fix	right	2		2	0
+passes off (the reference), fix	right	4		2	0
+splitTypes on, fix	right	4		2	0
+passes off (the reference), fix	right	4		2	0
 splitTypes on, fix	right	3		2	0
-passes off (the reference), fix	right	2		2	0
-splitTypes on, fix	right	2		2	0
+passes off (the reference), fix	right	4		2	0
+splitTypes on, fix	right	3		2	0
+passes off (the reference), fix	right	3		2	0
+splitTypes on, fix	right	4		2	0
+passes off (the reference), fix	right	4		2	0
+splitTypes on, fix	right	4		2	0
+passes off (the reference), fix	right	5		2	0
+splitTypes on, fix	right	4		2	0
+passes off (the reference), fix	right	3		2	0
+splitTypes on, fix	right	5		2	0
+passes off (the reference), fix	right	3		2	0
+splitTypes on, fix	right	4		2	0
+passes off (the reference), fix	right	3		2	0
+splitTypes on, fix	right	4		2	0
+passes off (the reference), fix	right	4		2	0
+splitTypes on, fix	right	5		2	0
+passes off (the reference), fix	right	3		2	0
+splitTypes on, fix	right	4		2	0
+passes off (the reference), fix	right	4		2	0
+splitTypes on, fix	right	4		2	0
+passes off (the reference), fix	right	4		2	0
+splitTypes on, fix	right	4		2	0
+passes off (the reference), fix	right	4		2	0
+splitTypes on, fix	right	4		2	0

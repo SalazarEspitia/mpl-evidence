@@ -1,6 +1,6 @@
 ### vibe-arm64 leaves out a compare-and-swap whose result is unused: main against fork PR 86
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-29 04:38 UTC, 106 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-29 06:33 UTC, 99 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -11,19 +11,19 @@ Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-29 
 | every type, vibe-arm64, debug runtime, procs 4: main | 0 right of 2; 2 wrong | - | wrong in every run | yes |
 | example, vibe-arm64: 86 | 2 right of 2 | 0.00 s | right (prints 1 1) | yes |
 | every type, vibe-arm64, release, procs 1: 86 | 2 right of 2 | 0.10 s | right | yes |
-| every type, vibe-arm64, debug runtime, procs 1: 86 | 2 right of 2 | 3.14 s | right | yes |
-| every type, vibe-arm64, release, procs 4: 86 | 2 right of 2 | 0.05 s | right | yes |
-| every type, vibe-arm64, debug runtime, procs 4: 86 | 2 right of 2 | 0.81 s | right | yes |
+| every type, vibe-arm64, debug runtime, procs 1: 86 | 2 right of 2 | 3.21 s | right | yes |
+| every type, vibe-arm64, release, procs 4: 86 | 2 right of 2 | 0.04 s | right | yes |
+| every type, vibe-arm64, debug runtime, procs 4: 86 | 2 right of 2 | 0.79 s | right | yes |
 | example, c: main | 2 right of 2 | 0.00 s | right (prints 1 1) | yes |
 | every type, c, release, procs 1: main | 2 right of 2 | 0.10 s | right | yes |
-| every type, c, debug runtime, procs 1: main | 2 right of 2 | 3.24 s | right | yes |
-| every type, c, release, procs 4: main | 2 right of 2 | 0.05 s | right | yes |
-| every type, c, debug runtime, procs 4: main | 2 right of 2 | 0.80 s | right | yes |
+| every type, c, debug runtime, procs 1: main | 2 right of 2 | 3.21 s | right | yes |
+| every type, c, release, procs 4: main | 2 right of 2 | 0.04 s | right | yes |
+| every type, c, debug runtime, procs 4: main | 2 right of 2 | 0.77 s | right | yes |
 | example, c: 86 | 2 right of 2 | 0.00 s | right (prints 1 1) | yes |
 | every type, c, release, procs 1: 86 | 2 right of 2 | 0.10 s | right | yes |
-| every type, c, debug runtime, procs 1: 86 | 2 right of 2 | 3.28 s | right | yes |
-| every type, c, release, procs 4: 86 | 2 right of 2 | 0.05 s | right | yes |
-| every type, c, debug runtime, procs 4: 86 | 2 right of 2 | 0.79 s | right | yes |
+| every type, c, debug runtime, procs 1: 86 | 2 right of 2 | 3.29 s | right | yes |
+| every type, c, release, procs 4: 86 | 2 right of 2 | 0.04 s | right | yes |
+| every type, c, debug runtime, procs 4: 86 | 2 right of 2 | 0.80 s | right | yes |
 
 Expectations (manifest.sh, finding): 20 of 20 rows match.
 

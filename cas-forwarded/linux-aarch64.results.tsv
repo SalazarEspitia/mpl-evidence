@@ -1,9 +1,9 @@
 cas-forwarded	delay, release: d52, procs 4	linux-aarch64	0 right of 3; 3 wrong	-	wrong (rounds with a swap reported done and not done)	yes
-cas-forwarded	delay, release: dfold, procs 4	linux-aarch64	3 right of 3	3.26 s	right	yes
-cas-forwarded	delay, debug runtime: dfold, procs 4	linux-aarch64	2 right of 2	19.05 s	right	yes
-cas-forwarded	no delay, release: main, procs 4	linux-aarch64	3 right of 3	5.53 s	right in most runs: the window is narrow (before upstream PRs 291 and 297: wrong in round 1, issue 285's lost store)	-
-cas-forwarded	no delay, release: f57, procs 4	linux-aarch64	3 right of 3	5.87 s	right	yes
-cas-forwarded	issue 287's program, release: f57, procs 4	linux-aarch64	5 right of 5	15.69 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
-cas-forwarded	issue 287's program, release: f57nts, procs 4	linux-aarch64	5 right of 5	16.71 s	right (f57 with -cc-opt -fno-tree-sink)	yes
-cas-forwarded	issue 287's program, release: f57, procs 8	linux-aarch64	5 right of 5	16.64 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
-cas-forwarded	issue 287's program, release: f57nts, procs 8	linux-aarch64	5 right of 5	17.19 s	right (f57 with -cc-opt -fno-tree-sink)	yes
+cas-forwarded	delay, release: dfold, procs 4	linux-aarch64	3 right of 3	3.29 s	right	yes
+cas-forwarded	delay, debug runtime: dfold, procs 4	linux-aarch64	2 right of 2	12.64 s	right	yes
+cas-forwarded	no delay, release: main, procs 4	linux-aarch64	3 right of 3	5.55 s	right in most runs: the window is narrow (before upstream PRs 291 and 297: wrong in round 1, issue 285's lost store)	-
+cas-forwarded	no delay, release: f57, procs 4	linux-aarch64	3 right of 3	5.93 s	right	yes
+cas-forwarded	issue 287's program, release: f57, procs 4	linux-aarch64	5 right of 5	11.44 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
+cas-forwarded	issue 287's program, release: f57nts, procs 4	linux-aarch64	5 right of 5	11.39 s	right (f57 with -cc-opt -fno-tree-sink)	yes
+cas-forwarded	issue 287's program, release: f57, procs 8	linux-aarch64	5 right of 5	12.16 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
+cas-forwarded	issue 287's program, release: f57nts, procs 8	linux-aarch64	5 right of 5	12.04 s	right (f57 with -cc-opt -fno-tree-sink)	yes

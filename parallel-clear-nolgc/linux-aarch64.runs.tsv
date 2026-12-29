@@ -1,342 +1,342 @@
-t3 plain, procs 1, early: main, procs 1	right	4303		5	0
-t3 plain, procs 1, early: route, procs 1	right	4290		5	0
-t3 plain, procs 1, early: route, procs 1	right	4309		5	0
-t3 plain, procs 1, early: main, procs 1	right	4303		5	0
-t3 plain, procs 1, early: main, procs 1	right	4312		5	0
-t3 plain, procs 1, early: route, procs 1	right	4306		5	0
-t3 plain, procs 1, early: route, procs 1	right	4333		5	0
-t3 plain, procs 1, early: main, procs 1	right	4310		5	0
-t3 plain, procs 1, early: main, procs 1	right	4311		5	0
-t3 plain, procs 1, early: route, procs 1	right	4302		5	0
-t3 plain, procs 2: main, procs 2	right	3904		8	0
-t3 plain, procs 2: route, procs 2	right	3906		9	0
-t3 plain, procs 2: route, procs 2	right	3912		9	0
-t3 plain, procs 2: main, procs 2	crashed	792	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
-t3 plain, procs 2: main, procs 2	crashed	780	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
-t3 plain, procs 2: route, procs 2	right	3911		8	0
-t3 plain, procs 2: route, procs 2	right	3877		9	0
-t3 plain, procs 2: main, procs 2	right	3898		8	0
-t3 plain, procs 2: main, procs 2	crashed	614	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
-t3 plain, procs 2: route, procs 2	right	3869		9	0
-t3 plain, procs 4: main, procs 4	crashed	3201	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	14	139
-t3 plain, procs 4: route, procs 4	right	3914		13	0
-t3 plain, procs 4: route, procs 4	right	3849		14	0
-t3 plain, procs 4: main, procs 4	crashed	530	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
-t3 plain, procs 4: main, procs 4	right	3894		13	0
-t3 plain, procs 4: route, procs 4	right	3836		14	0
-t3 plain, procs 4: route, procs 4	right	3937		13	0
+t3 plain, procs 1, early: main, procs 1	right	4770		5	0
+t3 plain, procs 1, early: route, procs 1	right	4719		5	0
+t3 plain, procs 1, early: route, procs 1	right	4751		6	0
+t3 plain, procs 1, early: main, procs 1	right	4774		6	0
+t3 plain, procs 1, early: main, procs 1	right	4765		5	0
+t3 plain, procs 1, early: route, procs 1	right	4729		5	0
+t3 plain, procs 1, early: route, procs 1	right	4743		5	0
+t3 plain, procs 1, early: main, procs 1	right	4773		5	0
+t3 plain, procs 1, early: main, procs 1	right	4740		5	0
+t3 plain, procs 1, early: route, procs 1	right	4743		5	0
+t3 plain, procs 2: main, procs 2	crashed	670	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+t3 plain, procs 2: route, procs 2	right	3896		9	0
+t3 plain, procs 2: route, procs 2	right	3907		8	0
+t3 plain, procs 2: main, procs 2	crashed	319	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
+t3 plain, procs 2: main, procs 2	crashed	516	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
+t3 plain, procs 2: route, procs 2	right	3939		9	0
+t3 plain, procs 2: route, procs 2	right	3917		9	0
+t3 plain, procs 2: main, procs 2	right	3925		8	0
+t3 plain, procs 2: main, procs 2	right	3914		8	0
+t3 plain, procs 2: route, procs 2	right	3909		9	0
+t3 plain, procs 4: main, procs 4	right	3843		13	0
+t3 plain, procs 4: route, procs 4	right	3905		15	0
+t3 plain, procs 4: route, procs 4	right	3886		14	0
+t3 plain, procs 4: main, procs 4	crashed	2399	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
+t3 plain, procs 4: main, procs 4	right	3880		15	0
+t3 plain, procs 4: route, procs 4	right	3864		15	0
+t3 plain, procs 4: route, procs 4	right	3861		15	0
 t3 plain, procs 4: main, procs 4	right	3890		13	0
-t3 plain, procs 4: main, procs 4	right	3848		14	0
-t3 plain, procs 4: route, procs 4	right	3863		14	0
-t3 half, procs 1, early: main, procs 1	right	4383		6	0
-t3 half, procs 1, early: route, procs 1	right	4389		6	0
-t3 half, procs 1, early: route, procs 1	right	4351		6	0
-t3 half, procs 1, early: main, procs 1	right	4359		6	0
-t3 half, procs 1, early: main, procs 1	right	4370		6	0
-t3 half, procs 1, early: route, procs 1	right	4341		6	0
-t3 half, procs 1, early: route, procs 1	right	4367		6	0
-t3 half, procs 1, early: main, procs 1	right	4376		6	0
-t3 half, procs 1, early: main, procs 1	right	4399		6	0
-t3 half, procs 1, early: route, procs 1	right	4377		6	0
-t3 half, procs 2: main, procs 2	right	3953		8	0
-t3 half, procs 2: route, procs 2	right	3909		9	0
-t3 half, procs 2: route, procs 2	right	3924		9	0
-t3 half, procs 2: main, procs 2	crashed	247	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
-t3 half, procs 2: main, procs 2	right	3932		8	0
-t3 half, procs 2: route, procs 2	right	3917		9	0
-t3 half, procs 2: route, procs 2	right	3903		9	0
-t3 half, procs 2: main, procs 2	right	3969		8	0
-t3 half, procs 2: main, procs 2	crashed	431	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
-t3 half, procs 2: route, procs 2	right	3927		9	0
-t3 tree, procs 4: main, procs 4	right	735		219	0
-t3 tree, procs 4: route, procs 4	right	768		180	0
-t3 tree, procs 4: route, procs 4	right	726		185	0
-t3 tree, procs 4: main, procs 4	right	749		198	0
-t3 tree, procs 4: main, procs 4	right	710		186	0
-t3 tree, procs 4: route, procs 4	right	733		187	0
-t3 tree, procs 4: route, procs 4	right	740		191	0
-t3 tree, procs 4: main, procs 4	right	733		159	0
-t3 tree, procs 4: main, procs 4	right	712		187	0
-t3 tree, procs 4: route, procs 4	right	732		170	0
-t3 big, procs 2: main, procs 2	right	3887		1006	0
-t3 big, procs 2: route, procs 2	right	3966		967	0
-t3 big, procs 2: route, procs 2	right	3858		977	0
-t3 big, procs 2: main, procs 2	right	3903		980	0
-t3 big, procs 2: main, procs 2	right	3893		975	0
-t3 big, procs 2: route, procs 2	right	3861		975	0
-t3 big, procs 2: route, procs 2	right	3774		992	0
-t3 big, procs 2: main, procs 2	right	3852		983	0
-t3 big, procs 2: main, procs 2	right	3856		1007	0
-t3 big, procs 2: route, procs 2	right	3924		974	0
-t3 debug plain, procs 1, early: main, procs 1	right	55096		7	0
-t3 debug plain, procs 1, early: route, procs 1	right	54984		7	0
-t3 debug plain, procs 1, early: main, procs 1	right	53372		7	0
-t3 debug plain, procs 1, early: route, procs 1	right	54291		6	0
-t3 debug half, procs 1, early: main, procs 1	crashed	85416	SIGABRT: Assertion 0 == chunk->numSuspects failed.	7	134
-t3 debug half, procs 1, early: route, procs 1	right	55319		7	0
-t3 debug half, procs 1, early: main, procs 1	crashed	50270	SIGABRT: Assertion 0 == chunk->numSuspects failed.	7	134
-t3 debug half, procs 1, early: route, procs 1	right	55487		7	0
-t3 debug half, procs 2: main, procs 2	crashed	29791	SIGABRT: Assertion 0 == chunk->numSuspects failed.	5	134
-t3 debug half, procs 2: route, procs 2	right	874879		161	0
-t3 debug half, procs 2: main, procs 2	crashed	31903	SIGABRT: Assertion 0 == chunk->numSuspects failed.	5	134
-t3 debug half, procs 2: route, procs 2	right	187086		134	0
-fork PR 87, t3 plain, procs 2: main45	right	3934		8	0
-fork PR 87, t3 plain, procs 2: 87	right	3884		8	0
-fork PR 87, t3 plain, procs 4: main45	crashed	807	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
-fork PR 87, t3 plain, procs 4: 87	right	3818		13	0
-fork PR 87, t3 half, procs 2: main45	crashed	611	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
-fork PR 87, t3 half, procs 2: 87	right	3967		8	0
-fork PR 87, t3 plain, procs 2: main45	right	3877		8	0
-fork PR 87, t3 plain, procs 2: 87	right	3908		8	0
-fork PR 87, t3 plain, procs 4: main45	right	3831		13	0
-fork PR 87, t3 plain, procs 4: 87	right	3863		13	0
-fork PR 87, t3 half, procs 2: main45	crashed	532	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
-fork PR 87, t3 half, procs 2: 87	right	3944		8	0
-fork PR 87, t3 plain, procs 2: main45	crashed	614	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
-fork PR 87, t3 plain, procs 2: 87	right	3924		9	0
-fork PR 87, t3 plain, procs 4: main45	crashed	658	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	13	139
-fork PR 87, t3 plain, procs 4: 87	right	3877		13	0
-fork PR 87, t3 half, procs 2: main45	crashed	623	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
-fork PR 87, t3 half, procs 2: 87	right	3963		8	0
-fork PR 87, t3 plain, procs 2: main45	crashed	613	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
-fork PR 87, t3 plain, procs 2: 87	right	3897		8	0
-fork PR 87, t3 plain, procs 4: main45	right	3829		13	0
-fork PR 87, t3 plain, procs 4: 87	right	3870		13	0
-fork PR 87, t3 half, procs 2: main45	right	3915		8	0
-fork PR 87, t3 half, procs 2: 87	right	3974		8	0
-fork PR 87, t3 plain, procs 2: main45	right	3902		8	0
-fork PR 87, t3 plain, procs 2: 87	right	3914		8	0
-fork PR 87, t3 plain, procs 4: main45	crashed	662	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
-fork PR 87, t3 plain, procs 4: 87	right	3893		13	0
-fork PR 87, t3 half, procs 2: main45	right	3906		8	0
-fork PR 87, t3 half, procs 2: 87	right	3971		8	0
-fork PR 87, t3 plain, procs 2: main45	crashed	618	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
-fork PR 87, t3 plain, procs 2: 87	right	3911		8	0
-fork PR 87, t3 plain, procs 4: main45	right	3907		13	0
-fork PR 87, t3 plain, procs 4: 87	right	3857		13	0
-fork PR 87, t3 half, procs 2: main45	crashed	432	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
-fork PR 87, t3 half, procs 2: 87	right	3964		8	0
-fork PR 87, t3 plain, procs 2: main45	right	3880		8	0
-fork PR 87, t3 plain, procs 2: 87	right	3901		8	0
-fork PR 87, t3 plain, procs 4: main45	crashed	1183	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
-fork PR 87, t3 plain, procs 4: 87	right	3877		15	0
-fork PR 87, t3 half, procs 2: main45	crashed	425	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
-fork PR 87, t3 half, procs 2: 87	right	3998		8	0
-fork PR 87, t3 plain, procs 2: main45	crashed	613	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
-fork PR 87, t3 plain, procs 2: 87	right	3932		8	0
-fork PR 87, t3 plain, procs 4: main45	crashed	1178	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	13	139
-fork PR 87, t3 plain, procs 4: 87	right	3865		13	0
-fork PR 87, t3 half, procs 2: main45	right	3916		8	0
-fork PR 87, t3 half, procs 2: 87	right	3935		8	0
-fork PR 87, t3 plain, procs 2: main45	right	3904		8	0
-fork PR 87, t3 plain, procs 2: 87	right	3882		8	0
-fork PR 87, t3 plain, procs 4: main45	right	3837		13	0
-fork PR 87, t3 plain, procs 4: 87	right	3886		13	0
-fork PR 87, t3 half, procs 2: main45	right	3894		8	0
-fork PR 87, t3 half, procs 2: 87	right	3960		8	0
-fork PR 87, t3 plain, procs 2: main45	right	3880		8	0
-fork PR 87, t3 plain, procs 2: 87	right	3920		8	0
-fork PR 87, t3 plain, procs 4: main45	crashed	658	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	14	139
-fork PR 87, t3 plain, procs 4: 87	right	3855		13	0
-fork PR 87, t3 half, procs 2: main45	crashed	430	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+t3 plain, procs 4: main, procs 4	right	3879		13	0
+t3 plain, procs 4: route, procs 4	right	3879		13	0
+t3 half, procs 1, early: main, procs 1	right	4828		6	0
+t3 half, procs 1, early: route, procs 1	right	4819		6	0
+t3 half, procs 1, early: route, procs 1	right	4829		6	0
+t3 half, procs 1, early: main, procs 1	right	4815		6	0
+t3 half, procs 1, early: main, procs 1	right	4822		6	0
+t3 half, procs 1, early: route, procs 1	right	4793		6	0
+t3 half, procs 1, early: route, procs 1	right	4840		6	0
+t3 half, procs 1, early: main, procs 1	right	4827		6	0
+t3 half, procs 1, early: main, procs 1	right	4827		6	0
+t3 half, procs 1, early: route, procs 1	right	4802		6	0
+t3 half, procs 2: main, procs 2	right	3981		8	0
+t3 half, procs 2: route, procs 2	right	4010		9	0
+t3 half, procs 2: route, procs 2	right	3977		9	0
+t3 half, procs 2: main, procs 2	crashed	278	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+t3 half, procs 2: main, procs 2	crashed	203	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+t3 half, procs 2: route, procs 2	right	4004		9	0
+t3 half, procs 2: route, procs 2	right	3993		8	0
+t3 half, procs 2: main, procs 2	crashed	172	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
+t3 half, procs 2: main, procs 2	right	3956		8	0
+t3 half, procs 2: route, procs 2	right	3981		9	0
+t3 tree, procs 4: main, procs 4	right	859		178	0
+t3 tree, procs 4: route, procs 4	right	826		181	0
+t3 tree, procs 4: route, procs 4	right	846		174	0
+t3 tree, procs 4: main, procs 4	right	827		196	0
+t3 tree, procs 4: main, procs 4	right	848		201	0
+t3 tree, procs 4: route, procs 4	right	853		173	0
+t3 tree, procs 4: route, procs 4	right	884		178	0
+t3 tree, procs 4: main, procs 4	right	837		195	0
+t3 tree, procs 4: main, procs 4	right	863		227	0
+t3 tree, procs 4: route, procs 4	right	861		173	0
+t3 big, procs 2: main, procs 2	right	4538		1020	0
+t3 big, procs 2: route, procs 2	right	4525		1023	0
+t3 big, procs 2: route, procs 2	right	4539		1021	0
+t3 big, procs 2: main, procs 2	right	4562		1011	0
+t3 big, procs 2: main, procs 2	right	4557		1011	0
+t3 big, procs 2: route, procs 2	right	4532		1023	0
+t3 big, procs 2: route, procs 2	right	4570		1012	0
+t3 big, procs 2: main, procs 2	right	4537		1020	0
+t3 big, procs 2: main, procs 2	right	4550		1019	0
+t3 big, procs 2: route, procs 2	right	4542		1014	0
+t3 debug plain, procs 1, early: main, procs 1	right	64983		7	0
+t3 debug plain, procs 1, early: route, procs 1	right	65844		7	0
+t3 debug plain, procs 1, early: main, procs 1	right	66937		7	0
+t3 debug plain, procs 1, early: route, procs 1	right	65214		7	0
+t3 debug half, procs 1, early: main, procs 1	crashed	68158	SIGABRT: Assertion 0 == chunk->numSuspects failed.	7	134
+t3 debug half, procs 1, early: route, procs 1	right	66581		7	0
+t3 debug half, procs 1, early: main, procs 1	crashed	32553	SIGABRT: Assertion 0 == chunk->numSuspects failed.	7	134
+t3 debug half, procs 1, early: route, procs 1	right	66860		7	0
+t3 debug half, procs 2: main, procs 2	crashed	27411	SIGABRT: Assertion 0 == chunk->numSuspects failed.	5	134
+t3 debug half, procs 2: route, procs 2	right	201497		99	0
+t3 debug half, procs 2: main, procs 2	crashed	28892	SIGABRT: Assertion 0 == chunk->numSuspects failed.	5	134
+t3 debug half, procs 2: route, procs 2	hung	900000	killed at 900 s	96	137
+fork PR 87, t3 plain, procs 2: main45	right	3901		8	0
+fork PR 87, t3 plain, procs 2: 87	right	3887		8	0
+fork PR 87, t3 plain, procs 4: main45	crashed	1909	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
+fork PR 87, t3 plain, procs 4: 87	right	3841		13	0
+fork PR 87, t3 half, procs 2: main45	right	3977		8	0
 fork PR 87, t3 half, procs 2: 87	right	3978		8	0
-fork PR 87, writer and reader, procs 4: main45	right	1124		12	0
-fork PR 87, writer and reader, procs 4: 87	right	1114		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1291		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1370		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1105		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1102		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1384		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1384		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1104		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1098		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1270		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1357		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1084		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1087		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1269		23	0
-fork PR 87, writer and reader, procs 8: 87	right	1389		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1095		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1112		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1322		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1389		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1126		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1097		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1320		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1420		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1113		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1103		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1345		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1424		20	0
-fork PR 87, writer and reader, procs 4: main45	right	1124		12	0
-fork PR 87, writer and reader, procs 4: 87	right	1103		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1348		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1412		20	0
-fork PR 87, writer and reader, procs 4: main45	right	1101		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1115		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1348		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1385		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1113		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1101		12	0
-fork PR 87, writer and reader, procs 8: main45	right	1313		24	0
-fork PR 87, writer and reader, procs 8: 87	right	1368		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1141		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1131		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1322		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1366		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1129		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1133		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1309		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1370		20	0
-fork PR 87, writer and reader, procs 4: main45	right	1126		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1123		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1287		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1374		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1103		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1107		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1358		20	0
-fork PR 87, writer and reader, procs 8: 87	right	1349		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1091		14	0
-fork PR 87, writer and reader, procs 4: 87	right	1089		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1355		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1349		20	0
-fork PR 87, writer and reader, procs 4: main45	right	1120		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1127		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1313		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1375		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1124		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1117		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1266		23	0
-fork PR 87, writer and reader, procs 8: 87	right	1380		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1192		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1111		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1278		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1305		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1090		12	0
-fork PR 87, writer and reader, procs 4: 87	right	1109		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1348		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1365		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1091		12	0
-fork PR 87, writer and reader, procs 4: 87	right	1102		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1314		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1406		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1100		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1119		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1316		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1362		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1103		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1108		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1306		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1420		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1101		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1106		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1305		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1347		20	0
-fork PR 87, writer and reader, procs 4: main45	right	1101		12	0
-fork PR 87, writer and reader, procs 4: 87	right	1105		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1346		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1353		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1120		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1093		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1344		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1322		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1088		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1137		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1292		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1372		20	0
-fork PR 87, writer and reader, procs 4: main45	right	1118		12	0
-fork PR 87, writer and reader, procs 4: 87	right	1096		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1268		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1352		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1096		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1090		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1283		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1453		20	0
-fork PR 87, writer and reader, procs 4: main45	right	1104		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1090		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1303		20	0
-fork PR 87, writer and reader, procs 8: 87	right	1387		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1107		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1094		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1293		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1384		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1105		12	0
-fork PR 87, writer and reader, procs 4: 87	right	1111		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1352		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1380		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1099		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1119		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1310		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1395		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1112		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1142		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1283		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1482		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1095		12	0
-fork PR 87, writer and reader, procs 4: 87	right	1096		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1313		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1401		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1100		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1121		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1409		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1361		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1104		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1102		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1282		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1288		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1140		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1110		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1283		20	0
-fork PR 87, writer and reader, procs 8: 87	right	1359		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1086		12	0
-fork PR 87, writer and reader, procs 4: 87	right	1116		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1318		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1356		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1089		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1107		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1301		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1393		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1098		12	0
-fork PR 87, writer and reader, procs 4: 87	right	1114		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1335		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1335		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1077		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1102		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1311		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1333		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1097		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1085		11	0
+fork PR 87, t3 plain, procs 2: main45	crashed	656	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
+fork PR 87, t3 plain, procs 2: 87	right	3912		8	0
+fork PR 87, t3 plain, procs 4: main45	right	3859		13	0
+fork PR 87, t3 plain, procs 4: 87	right	3851		13	0
+fork PR 87, t3 half, procs 2: main45	right	3997		8	0
+fork PR 87, t3 half, procs 2: 87	right	3993		8	0
+fork PR 87, t3 plain, procs 2: main45	crashed	665	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+fork PR 87, t3 plain, procs 2: 87	right	3903		8	0
+fork PR 87, t3 plain, procs 4: main45	crashed	1243	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	13	139
+fork PR 87, t3 plain, procs 4: 87	right	3896		13	0
+fork PR 87, t3 half, procs 2: main45	right	3975		8	0
+fork PR 87, t3 half, procs 2: 87	right	3980		8	0
+fork PR 87, t3 plain, procs 2: main45	crashed	650	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+fork PR 87, t3 plain, procs 2: 87	right	3937		8	0
+fork PR 87, t3 plain, procs 4: main45	right	3895		13	0
+fork PR 87, t3 plain, procs 4: 87	right	3858		13	0
+fork PR 87, t3 half, procs 2: main45	crashed	465	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
+fork PR 87, t3 half, procs 2: 87	right	3973		8	0
+fork PR 87, t3 plain, procs 2: main45	right	3919		8	0
+fork PR 87, t3 plain, procs 2: 87	right	3899		8	0
+fork PR 87, t3 plain, procs 4: main45	right	3889		13	0
+fork PR 87, t3 plain, procs 4: 87	right	3880		13	0
+fork PR 87, t3 half, procs 2: main45	right	3966		8	0
+fork PR 87, t3 half, procs 2: 87	right	3951		8	0
+fork PR 87, t3 plain, procs 2: main45	right	3883		8	0
+fork PR 87, t3 plain, procs 2: 87	right	3873		8	0
+fork PR 87, t3 plain, procs 4: main45	crashed	416	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	13	139
+fork PR 87, t3 plain, procs 4: 87	right	3892		13	0
+fork PR 87, t3 half, procs 2: main45	right	3993		8	0
+fork PR 87, t3 half, procs 2: 87	right	3993		8	0
+fork PR 87, t3 plain, procs 2: main45	crashed	645	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+fork PR 87, t3 plain, procs 2: 87	right	3910		8	0
+fork PR 87, t3 plain, procs 4: main45	right	3868		13	0
+fork PR 87, t3 plain, procs 4: 87	right	3887		13	0
+fork PR 87, t3 half, procs 2: main45	right	3964		8	0
+fork PR 87, t3 half, procs 2: 87	right	4000		8	0
+fork PR 87, t3 plain, procs 2: main45	crashed	653	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	8	139
+fork PR 87, t3 plain, procs 2: 87	right	3903		8	0
+fork PR 87, t3 plain, procs 4: main45	right	3836		13	0
+fork PR 87, t3 plain, procs 4: 87	right	3871		13	0
+fork PR 87, t3 half, procs 2: main45	right	3955		8	0
+fork PR 87, t3 half, procs 2: 87	right	3958		8	0
+fork PR 87, t3 plain, procs 2: main45	right	3907		8	0
+fork PR 87, t3 plain, procs 2: 87	right	3902		8	0
+fork PR 87, t3 plain, procs 4: main45	crashed	728	SIGSEGV in Assignable_writeBarrier < Chunk_2 < MLton_threadFunc < MLton_main	13	139
+fork PR 87, t3 plain, procs 4: 87	right	3850		13	0
+fork PR 87, t3 half, procs 2: main45	crashed	468	SIGSEGV in Chunk_2 < MLton_threadFunc < MLton_main < libc.so.6+0x284c4	8	139
+fork PR 87, t3 half, procs 2: 87	right	3967		8	0
+fork PR 87, t3 plain, procs 2: main45	crashed	673	SIGSEGV in Assignable_writeBarrier < Chunk_2 < Parallel_run < MLton_threadFunc	8	139
+fork PR 87, t3 plain, procs 2: 87	right	3884		8	0
+fork PR 87, t3 plain, procs 4: main45	right	3838		13	0
+fork PR 87, t3 plain, procs 4: 87	right	3860		13	0
+fork PR 87, t3 half, procs 2: main45	right	3969		8	0
+fork PR 87, t3 half, procs 2: 87	right	3964		8	0
+fork PR 87, writer and reader, procs 4: main45	right	1152		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1158		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1413		23	0
+fork PR 87, writer and reader, procs 8: 87	right	1405		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1143		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1167		11	0
 fork PR 87, writer and reader, procs 8: main45	right	1360		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1394		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1168		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1089		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1242		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1330		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1094		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1098		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1279		20	0
-fork PR 87, writer and reader, procs 8: 87	right	1389		20	0
-fork PR 87, writer and reader, procs 4: main45	right	1105		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1126		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1357		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1344		20	0
-fork PR 87, writer and reader, procs 4: main45	right	1119		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1101		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1378		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1356		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1082		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1129		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1286		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1350		19	0
-fork PR 87, writer and reader, procs 4: main45	right	1102		12	0
-fork PR 87, writer and reader, procs 4: 87	right	1110		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1307		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1383		18	0
-fork PR 87, writer and reader, procs 4: main45	right	1102		13	0
-fork PR 87, writer and reader, procs 4: 87	right	1098		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1308		22	0
-fork PR 87, writer and reader, procs 8: 87	right	1387		20	0
-fork PR 87, writer and reader, procs 4: main45	right	1119		13	0
+fork PR 87, writer and reader, procs 8: 87	right	1465		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1137		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1142		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1411		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1401		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1167		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1172		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1384		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1334		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1133		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1141		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1395		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1395		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1146		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1166		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1457		21	0
+fork PR 87, writer and reader, procs 8: 87	right	1388		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1158		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1148		12	0
+fork PR 87, writer and reader, procs 8: main45	right	1365		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1393		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1138		12	0
+fork PR 87, writer and reader, procs 4: 87	right	1147		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1376		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1520		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1139		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1128		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1385		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1345		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1131		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1146		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1369		23	0
+fork PR 87, writer and reader, procs 8: 87	right	1433		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1147		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1156		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1364		21	0
+fork PR 87, writer and reader, procs 8: 87	right	1463		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1146		12	0
+fork PR 87, writer and reader, procs 4: 87	right	1152		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1358		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1456		19	0
+fork PR 87, writer and reader, procs 4: main45	crashed	373	SIGSEGV in freeUnionFind < EBR_leaveQuiescentState < GC_collect < Chunk_1	12	139
+fork PR 87, writer and reader, procs 4: 87	right	1133		12	0
+fork PR 87, writer and reader, procs 8: main45	right	1303		21	0
+fork PR 87, writer and reader, procs 8: 87	right	1493		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1150		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1147		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1376		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1437		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1126		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1130		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1393		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1446		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1160		12	0
+fork PR 87, writer and reader, procs 4: 87	right	1140		12	0
+fork PR 87, writer and reader, procs 8: main45	right	1382		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1427		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1134		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1128		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1349		21	0
+fork PR 87, writer and reader, procs 8: 87	right	1472		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1160		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1131		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1425		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1435		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1172		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1141		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1425		23	0
+fork PR 87, writer and reader, procs 8: 87	right	1442		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1165		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1146		10	0
+fork PR 87, writer and reader, procs 8: main45	right	1321		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1376		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1145		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1138		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1378		23	0
+fork PR 87, writer and reader, procs 8: 87	right	1415		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1139		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1169		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1403		21	0
+fork PR 87, writer and reader, procs 8: 87	right	1409		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1186		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1128		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1379		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1421		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1153		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1144		12	0
+fork PR 87, writer and reader, procs 8: main45	right	1401		21	0
+fork PR 87, writer and reader, procs 8: 87	right	1457		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1154		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1125		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1417		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1381		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1170		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1140		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1395		23	0
+fork PR 87, writer and reader, procs 8: 87	right	1432		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1148		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1145		12	0
+fork PR 87, writer and reader, procs 8: main45	right	1331		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1380		21	0
+fork PR 87, writer and reader, procs 4: main45	right	1143		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1130		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1342		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1389		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1138		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1128		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1388		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1475		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1152		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1147		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1373		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1455		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1132		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1146		12	0
+fork PR 87, writer and reader, procs 8: main45	right	1330		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1444		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1134		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1120		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1405		21	0
+fork PR 87, writer and reader, procs 8: 87	right	1402		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1117		12	0
 fork PR 87, writer and reader, procs 4: 87	right	1119		11	0
-fork PR 87, writer and reader, procs 8: main45	right	1283		21	0
-fork PR 87, writer and reader, procs 8: 87	right	1374		20	0
+fork PR 87, writer and reader, procs 8: main45	right	1367		23	0
+fork PR 87, writer and reader, procs 8: 87	right	1434		21	0
+fork PR 87, writer and reader, procs 4: main45	right	1138		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1174		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1384		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1415		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1136		12	0
+fork PR 87, writer and reader, procs 4: 87	right	1131		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1447		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1468		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1143		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1135		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1351		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1456		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1158		12	0
+fork PR 87, writer and reader, procs 4: 87	right	1115		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1333		23	0
+fork PR 87, writer and reader, procs 8: 87	right	1472		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1145		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1127		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1382		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1410		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1169		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1126		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1324		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1435		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1148		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1142		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1412		23	0
+fork PR 87, writer and reader, procs 8: 87	right	1380		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1150		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1139		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1325		23	0
+fork PR 87, writer and reader, procs 8: 87	right	1416		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1157		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1153		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1390		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1439		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1176		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1138		10	0
+fork PR 87, writer and reader, procs 8: main45	right	1367		21	0
+fork PR 87, writer and reader, procs 8: 87	right	1406		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1161		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1145		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1324		21	0
+fork PR 87, writer and reader, procs 8: 87	right	1466		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1139		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1168		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1375		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1410		20	0
+fork PR 87, writer and reader, procs 4: main45	crashed	828	SIGSEGV in freeUnionFind < EBR_leaveQuiescentState < GC_collect < Chunk_3	12	139
+fork PR 87, writer and reader, procs 4: 87	right	1123		10	0
+fork PR 87, writer and reader, procs 8: main45	right	1351		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1436		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1166		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1166		11	0
+fork PR 87, writer and reader, procs 8: main45	crashed	831	SIGSEGV in freeUnionFind < EBR_leaveQuiescentState < GC_collect < Chunk_1	21	139
+fork PR 87, writer and reader, procs 8: 87	right	1459		20	0
+fork PR 87, writer and reader, procs 4: main45	right	1147		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1158		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1395		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1482		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1161		12	0
+fork PR 87, writer and reader, procs 4: 87	right	1144		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1381		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1520		19	0
+fork PR 87, writer and reader, procs 4: main45	right	1134		13	0
+fork PR 87, writer and reader, procs 4: 87	right	1161		11	0
+fork PR 87, writer and reader, procs 8: main45	right	1352		22	0
+fork PR 87, writer and reader, procs 8: 87	right	1442		19	0
