@@ -51,6 +51,16 @@ makes fewer runs of the writer and reader, 50 a row):
 | `t3 plain` | 4 | 9 of 20 | 0 of 20 | 0 of 20 |
 | `t3 half` | 2 | 11 of 20 | 0 of 20 | 0 of 20 |
 
+And on GitHub's Linux runners (4 cores, 2026-12-29, this folder's run):
+
+| program | procs | x86-64: main | 87 | 88 | aarch64: main | 87 | 88 |
+|---|---|---|---|---|---|---|---|
+| writer and reader | 4 | 0 of 50 | 0 of 50 | 0 of 50 | 0 of 50 | 0 of 50 | 0 of 50 |
+| writer and reader | 8 | 1 of 50 | 0 of 50 | 0 of 50 | 1 of 50 | 0 of 50 | 0 of 50 |
+| `t3 plain` | 2 | 7 of 10 | 0 of 10 | 0 of 10 | 6 of 10 | 0 of 10 | 0 of 10 |
+| `t3 plain` | 4 | 5 of 10 | 0 of 10 | 0 of 10 | 2 of 10 | 0 of 10 | 0 of 10 |
+| `t3 half` | 2 | 3 of 10 | 0 of 10 | 0 of 10 | 4 of 10 | 0 of 10 | 0 of 10 |
+
 ---
 
 I used AI coding assistants (large language models) to help investigate this, build the reproducer and write this text. I've verified it myself and reviewed it.
