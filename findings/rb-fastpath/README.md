@@ -77,12 +77,12 @@ earlier commits faf05bc08 (C) and d0eca883a (native code generators, the scan), 
 | the same, macOS (Apple clang, the owner's Mac) | field first, plain `ldr` (in the witness's loop clang puts the header first) | field first, `ldapr` |
 | witness, Linux x86-64 | a skip in every run: 1,206, 1,447, 1,128 per 10^6 rounds (2026-12-02), 6,428, 6,944, 6,267, 6,041, 6,516 (2026-12-05); every skip confirmed | 0 in 5 runs |
 | witness, Linux aarch64 | 0 in 8 runs | 0 in 5 runs |
-| witness, macOS (the owner's Mac, procs 2, 4, 8) | 306 in 30 runs with Apple clang (1-22 per run), 2,036 with GCC 16; not run on CI | 0 in 30 runs with each |
-| witness, `vibe-amd64` (Linux) and `vibe-arm64` (Linux; the owner's Mac) | 0 in 5 runs each (field first; on arm64 a plain `ldr`); 0 in 30 runs on the Mac | 0 (`ldar` in all 159 fast paths of `rbmp` on arm64) |
+| witness, macOS (the owner's Mac, procs 2, 4, 8) | 306 in 30 runs with Apple clang (1-22 per run), 2,036 with GCC 16; on CI see below | 0 in 30 runs with each |
+| witness, `vibe-amd64` (Linux) and `vibe-arm64` (Linux; the owner's Mac) | 0 in 5 runs each (field first; on arm64 a plain `ldr`); 0 in 30 runs on the Mac; a skip in 5 of 5 on GitHub's macOS runner (below) | 0 (`ldar` in all 159 fast paths of `rbmp` on arm64) |
 | scan, Linux x86-64 | GCC 15.2: 10,324 of 10,332 header first; clang 21.1: 8,455 of 10,119 found; `vibe-amd64`: 0 (field first). The CI table has 10,326 and 8,462: its checker was this one but for calls, which this one follows by the ABI (rerun on that run's disassembly) | 0 unordered with each; the second check (below): every fast path has its own object's load first |
 | scan, Linux aarch64 | every fast path unordered: GCC 13.3 and `vibe-arm64` a plain field load first, clang 18.1 9,187 header first | 0 unordered with each, by the first checker only (218 ACQ_FIRST_UNMATCHED with GCC 13.3, 6 with clang 18.1; below) |
 | scan, macOS arm64 (CI) | Apple clang 21: 7,647 header first, 2,473 plain of 10,120 found; `vibe-arm64` every fast path plain | 0 unordered with each, by the first checker only (8 ACQ_FIRST_UNMATCHED with Apple clang; below) |
-| issue 287's program, Linux x86-64 | on `p52`: wrong in 2 of 8 runs at procs 4 and 2 of 8 at procs 8 | on `p52+fix`: 16 of 16 right |
+| issue 287's program, Linux x86-64 | on `p52`: wrong in 2 of 8 runs at procs 4 and 2 of 8 at procs 8; 2026-12-28, 3 of 8 and 4 of 8 | on `p52+fix`: 16 of 16 right, both times |
 | issue 287's program, Linux aarch64 | on `p52`: 16 of 16 right | 16 of 16 right |
 
 Why the rows differ:
@@ -97,8 +97,10 @@ Why the rows differ:
   core. So `main`'s aarch64 witness row is expected right, and its scan rows unordered.
 - **macOS:** with MPL's default Apple clang, the skip rounds on the owner's Mac read no bad value; damage (a reader
   reading reused memory in 14 of 67 skip rounds) was seen only with GCC 16 as the C compiler, on a build that also
-  had fixes for issues 287 and 281 (whose failures otherwise end the runs first). The macOS witness rows have not run
-  on CI before this folder, so its expectation for `main` is soft.
+  had fixes for issues 287 and 281 (whose failures otherwise end the runs first). On GitHub's
+  macOS runner (2026-12-28) `main` skipped in every witness run, 14,093 to 34,953 per 10^6 rounds with Apple clang
+  and 7,470 to 20,356 with `vibe-arm64`, whose fast path has the field first with a plain `ldr`: there the processor
+  reorders the two loads. The fix skipped in none.
 - **The scan:** "found" can be below the fast paths counted in the C where clang merged or removed whole fast paths.
   On arm64 a few of the fix's fast paths fall in the checker's class ACQ_FIRST_UNMATCHED (an acquire load comes first
   on every path into the header test, but the object pointer came from another block); they are not counted as

@@ -9,7 +9,7 @@ FORK_PR="86 (branch fix-vibe-arm64-ignored-cas)"
 UPSTREAM_PR="-"
 BUILDS="up-45d6 vcas-1989"
 PLATFORMS="linux-aarch64 darwin-arm64"
-EXPECTED_LINUX="aarch64 only (x86-64 has no vibe-arm64): as on macOS; first run by this folder on CI"
+EXPECTED_LINUX="aarch64 only (x86-64 has no vibe-arm64): as on macOS, on GitHub's runner (2026-12-28), in every row"
 EXPECTED_MACOS="the owner's Mac (2026-12-27): vibe-arm64 on main wrong in 6 of 6 runs (release and debug runtimes, procs 1, 4 and 8; 91,480 to 142,200 checks wrong a run), with fork PR 86 6 of 6 right; the C code generator 6 of 6 right on both. The five-line example prints 0 0 on main and 1 1 with fork PR 86"
 MINUTES="5-15"
 

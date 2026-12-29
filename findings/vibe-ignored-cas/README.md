@@ -26,6 +26,8 @@ objects), with swaps that succeed and that fail, other values live across them, 
 | `casall`, C | 6 of 6 | 6 of 6 |
 | `cas`, `vibe-arm64` | prints `0 0` | prints `1 1` |
 
+This folder on CI (2026-12-28) gave the same in every row, on Linux aarch64 and macOS arm64.
+
 **Not here** (in fork PR 86): the assembly of programs that ignore no such result (identical), and MLton's regression
 suite with `vibe-arm64` (the same as `main`).
 

@@ -35,7 +35,10 @@ allocates before the join, so the CC ends first. Both need at least 2 processors
 | GitHub's Linux aarch64 runners (2026-12-27) | 2 | 0 of 20 | 20 of 20 |
 | | 4 | 1 of 20 | 20 of 20 |
 | the owner's Mac (2026-12-26) | 2 and 6 | 0 of 20 | 20 of 20 |
-| the control, Linux, both architectures | 4 | 20 of 20 on each | not run then |
+| this folder on CI (2026-12-28): Linux x86-64, Linux aarch64, macOS arm64 | 2 | 0 of 20 on each | 20 of 20 on each |
+| | 4 | 0, 1 and 0 of 20 | 20 of 20 on each |
+| the control, Linux, both architectures (2026-12-27) | 4 | 20 of 20 on each | not run then |
+| the control, this folder on CI, all three platforms | 4 | 10 of 10 on each | 10 of 10 on each |
 
 **What it doesn't fix.** Two CCs of the same chain that overlap can also free reachable objects. That is a separate bug,
 as frequent with this change as without, and not in this folder.

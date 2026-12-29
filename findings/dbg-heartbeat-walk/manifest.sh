@@ -9,7 +9,7 @@ FORK_PR="84 (branch fix-dbg-heartbeat-walk)"
 UPSTREAM_PR="-"
 BUILDS="up-45d6 dbghb-45d6"
 PLATFORMS="linux-x86_64 linux-aarch64"
-EXPECTED_LINUX="GitHub's runners (2026-12-27), 100 MB live, 90 s limit: main finished 0 of 3 runs on each architecture, fork PR 84 3 of 3 (median 7 s on x86-64, 9 s on aarch64). With a longer heartbeat (heartbeat-us 5000) main is expected to finish too"
+EXPECTED_LINUX="GitHub's runners (2026-12-27), 100 MB live, 90 s limit: main finished 0 of 3 runs on each architecture, fork PR 84 3 of 3 (median 7 s on x86-64, 9 s on aarch64). This folder (2026-12-28): the same, and with a longer heartbeat (heartbeat-us 5000) main finished 3 of 3 on each"
 EXPECTED_MACOS="not on CI here (chunks are 16 KiB there, so it takes a larger heap); the owner's Mac, 300 MB live, 60 s limit: main 0 of 3, fork PR 84 3 of 3 in 7 s each"
 MINUTES="8-15"
 

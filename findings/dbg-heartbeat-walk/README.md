@@ -24,6 +24,8 @@ list's length. The folder also runs a small heap, and the large one with a longe
 |---|---|---|
 | GitHub's Linux x86-64 runners (2026-12-27), 100 MB live, 90 s limit | 0 of 3 | 3 of 3, median 7 s |
 | GitHub's Linux aarch64 runners (2026-12-27), the same | 0 of 3 | 3 of 3, median 9 s |
+| this folder on CI (2026-12-28), Linux x86-64 and aarch64, the same | 0 of 3 on each | 3 of 3 on each, median 7 s and 8 s |
+| the same, with `heartbeat-us 5000` | 3 of 3 on each | 3 of 3 on each |
 | the owner's Mac, 300 MB live, 60 s limit (`main` 41dbc1ad9) | 0 of 3 | 3 of 3, 7 s each |
 
 macOS isn't on CI here: its chunks are 16 KiB, so it takes a larger heap to stall.
