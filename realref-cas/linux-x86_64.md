@@ -1,6 +1,6 @@
 ### The real-ref CAS fix on Linux with the runner's gcc
 
-Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 05:01 UTC, 85 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 06:16 UTC, 96 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|

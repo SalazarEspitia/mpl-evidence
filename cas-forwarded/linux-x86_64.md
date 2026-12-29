@@ -1,18 +1,18 @@
 ### F1: the compare-and-swap repair (fork PR 57), with and without a delay
 
-Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 05:02 UTC, 483 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 06:21 UTC, 376 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | delay, release: d52, procs 4 | 0 right of 3; 3 wrong | - | wrong (rounds with a swap reported done and not done) | yes |
-| delay, release: dfold, procs 4 | 3 right of 3 | 3.38 s | right | yes |
-| delay, debug runtime: dfold, procs 4 | 2 right of 2 | 20.28 s | right | yes |
-| no delay, release: main, procs 4 | 3 right of 3 | 5.91 s | right in most runs: the window is narrow (before upstream PRs 291 and 297: wrong in round 1, issue 285's lost store) | - |
-| no delay, release: f57, procs 4 | 3 right of 3 | 6.20 s | right | yes |
-| issue 287's program, release: f57, procs 4 | 4 right of 5; 1 wrong | 15.94 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | - |
-| issue 287's program, release: f57nts, procs 4 | 5 right of 5 | 15.12 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
-| issue 287's program, release: f57, procs 8 | 3 right of 5; 2 wrong | 16.94 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | - |
-| issue 287's program, release: f57nts, procs 8 | 5 right of 5 | 17.68 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
+| delay, release: dfold, procs 4 | 3 right of 3 | 3.04 s | right | yes |
+| delay, debug runtime: dfold, procs 4 | 2 right of 2 | 10.44 s | right | yes |
+| no delay, release: main, procs 4 | 3 right of 3 | 4.76 s | right in most runs: the window is narrow (before upstream PRs 291 and 297: wrong in round 1, issue 285's lost store) | - |
+| no delay, release: f57, procs 4 | 3 right of 3 | 5.01 s | right | yes |
+| issue 287's program, release: f57, procs 4 | 5 right of 5 | 13.03 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | - |
+| issue 287's program, release: f57nts, procs 4 | 5 right of 5 | 13.09 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
+| issue 287's program, release: f57, procs 8 | 4 right of 5; 1 wrong | 13.09 s | right (x86-64: some runs wrong, GCC's fast-path reordering) | - |
+| issue 287's program, release: f57nts, procs 8 | 5 right of 5 | 13.01 s | right (f57 with -cc-opt -fno-tree-sink) | yes |
 
 Expectations (manifest.sh, finding): 6 of 6 rows match.
 
@@ -24,5 +24,5 @@ Builds:
 - `f57-b964`: `fix-cas-forwarded b964d1d11 (fork PR 57: two commits on fork PR 52 16033e420)` (fork:b964d1d1183a6f731968762bf2491ded233aec05), tree 63f70afdd, built by common/build.sh (fresh)
 - `up-41db`: `upstream main 41dbc1ad9 (PR 292's merge)` (up:41dbc1ad9dc1bea9e97898f9a84aa973d7a9e202), tree 36c0dfdb7, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 162; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 144; each run's in runs.tsv.
 

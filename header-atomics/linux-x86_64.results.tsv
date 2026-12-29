@@ -1,21 +1,21 @@
-header-atomics	group A, release: main, procs 2	linux-x86_64	4 right of 5; 1 crashed (SIGSEGV in forwardHHObjptr)	12.39 s	fails some runs (287's window)	yes
-header-atomics	group A, release: hdr, procs 2	linux-x86_64	4 right of 5; 1 crashed (SIGSEGV in Chunk_7)	13.04 s	fails some runs, as main (the branch doesn't touch the window)	yes
-header-atomics	group A, release: hdr52, procs 2	linux-x86_64	5 right of 5	12.97 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
-header-atomics	group A, release: hdr52nts, procs 2	linux-x86_64	5 right of 5	12.97 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
-header-atomics	group A, release: main, procs 4	linux-x86_64	0 right of 5; 1 crashed (SIGSEGV); 4 wrong	-	fails some runs (287's window)	yes
-header-atomics	group A, release: hdr, procs 4	linux-x86_64	0 right of 5; 2 crashed (SIGSEGV in HM_HH_rememberAtLevel x2); 3 wrong	-	fails some runs, as main (the branch doesn't touch the window)	yes
-header-atomics	group A, release: hdr52, procs 4	linux-x86_64	5 right of 5	13.04 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
-header-atomics	group A, release: hdr52nts, procs 4	linux-x86_64	5 right of 5	13.51 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
-header-atomics	group A, release: main, procs 8	linux-x86_64	0 right of 5; 4 crashed (exit 1 x2, SIGSEGV in HM_HH_rememberAtLevel x2); 1 wrong	-	fails some runs (287's window)	yes
-header-atomics	group A, release: hdr, procs 8	linux-x86_64	0 right of 5; 5 crashed (exit 1 x4, SIGSEGV in HM_HH_rememberAtLevel)	-	fails some runs, as main (the branch doesn't touch the window)	yes
-header-atomics	group A, release: hdr52, procs 8	linux-x86_64	3 right of 5; 2 wrong	14.06 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	no (soft): right=all
-header-atomics	group A, release: hdr52nts, procs 8	linux-x86_64	5 right of 5	14.08 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
-header-atomics	control (r in the parent's heap): main, procs 4	linux-x86_64	2 right of 2	12.37 s	right	yes
-header-atomics	control (r in the parent's heap): hdr, procs 4	linux-x86_64	2 right of 2	12.08 s	right	yes
-header-atomics	control (r in the parent's heap): hdr52, procs 4	linux-x86_64	2 right of 2	12.62 s	right	yes
-header-atomics	control (r in the parent's heap): main, procs 8	linux-x86_64	2 right of 2	13.43 s	right	yes
-header-atomics	control (r in the parent's heap): hdr, procs 8	linux-x86_64	2 right of 2	14.17 s	right	yes
-header-atomics	control (r in the parent's heap): hdr52, procs 8	linux-x86_64	2 right of 2	14.66 s	right	yes
-header-atomics	group A, debug runtime: main, procs 2	linux-x86_64	1 right of 2; 1 crashed (SIGABRT: Assertion 0 == chunk->numSuspects failed.)	12.99 s	stops at an assertion in some runs	-
-header-atomics	group A, debug runtime: hdr, procs 2	linux-x86_64	2 right of 2	12.80 s	stops at an assertion in some runs	-
-header-atomics	group A, debug runtime: hdr52, procs 2	linux-x86_64	2 right of 2	12.73 s	right (x86-64: a wrong run, as in release)	yes
+header-atomics	group A, release: main, procs 2	linux-x86_64	4 right of 5; 1 crashed (SIGSEGV in forwardHHObjptr)	16.38 s	fails some runs (287's window)	yes
+header-atomics	group A, release: hdr, procs 2	linux-x86_64	4 right of 5; 1 crashed (SIGSEGV in HM_HH_rememberAtLevel)	16.66 s	fails some runs, as main (the branch doesn't touch the window)	yes
+header-atomics	group A, release: hdr52, procs 2	linux-x86_64	5 right of 5	16.79 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
+header-atomics	group A, release: hdr52nts, procs 2	linux-x86_64	5 right of 5	16.57 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
+header-atomics	group A, release: main, procs 4	linux-x86_64	0 right of 5; 3 crashed (SIGSEGV in Chunk_7, SIGSEGV in HM_HH_rememberAtLevel, SIGSEGV in forwardHHObjptr); 2 wrong	-	fails some runs (287's window)	yes
+header-atomics	group A, release: hdr, procs 4	linux-x86_64	0 right of 5; 5 crashed (SIGSEGV in forwardHHObjptr, SIGSEGV in Chunk_7 x2, SIGSEGV x2)	-	fails some runs, as main (the branch doesn't touch the window)	yes
+header-atomics	group A, release: hdr52, procs 4	linux-x86_64	5 right of 5	15.46 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	yes
+header-atomics	group A, release: hdr52nts, procs 4	linux-x86_64	5 right of 5	15.77 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
+header-atomics	group A, release: main, procs 8	linux-x86_64	0 right of 5; 5 crashed (exit 1 x2, SIGSEGV in HM_HH_rememberAtLevel x3)	-	fails some runs (287's window)	yes
+header-atomics	group A, release: hdr, procs 8	linux-x86_64	0 right of 5; 5 crashed (SIGSEGV in Chunk_7 x3, SIGSEGV in HM_HH_rememberAtLevel x2)	-	fails some runs, as main (the branch doesn't touch the window)	yes
+header-atomics	group A, release: hdr52, procs 8	linux-x86_64	2 right of 5; 3 wrong	17.11 s	right (x86-64: some runs wrong, GCC's fast-path reordering)	no (soft): right=all
+header-atomics	group A, release: hdr52nts, procs 8	linux-x86_64	5 right of 5	17.18 s	right (hdr52 with -cc-opt -fno-tree-sink)	yes
+header-atomics	control (r in the parent's heap): main, procs 4	linux-x86_64	2 right of 2	20.91 s	right	yes
+header-atomics	control (r in the parent's heap): hdr, procs 4	linux-x86_64	2 right of 2	20.11 s	right	yes
+header-atomics	control (r in the parent's heap): hdr52, procs 4	linux-x86_64	2 right of 2	21.12 s	right	yes
+header-atomics	control (r in the parent's heap): main, procs 8	linux-x86_64	2 right of 2	22.40 s	right	yes
+header-atomics	control (r in the parent's heap): hdr, procs 8	linux-x86_64	2 right of 2	23.05 s	right	yes
+header-atomics	control (r in the parent's heap): hdr52, procs 8	linux-x86_64	2 right of 2	24.27 s	right	yes
+header-atomics	group A, debug runtime: main, procs 2	linux-x86_64	2 right of 2	19.75 s	stops at an assertion in some runs	-
+header-atomics	group A, debug runtime: hdr, procs 2	linux-x86_64	2 right of 2	19.45 s	stops at an assertion in some runs	-
+header-atomics	group A, debug runtime: hdr52, procs 2	linux-x86_64	2 right of 2	17.84 s	right (x86-64: a wrong run, as in release)	yes

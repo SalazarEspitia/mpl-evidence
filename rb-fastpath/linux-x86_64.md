@@ -1,6 +1,6 @@
 ### Read barrier fast path: the header test ahead of the field load (main) and the acquire field load (fork PR 58)
 
-Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 05:02 UTC, 1107 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 06:35 UTC, 1042 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -9,31 +9,31 @@ Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 05
 | compile: fix, rbmp, -O1 (MPL's default) | copy 1: field first (mov), copy 2: field first (mov) | - | field first, with an acquire load (x86-64 mov, arm64 ldar or ldapr) | yes |
 | compile: fix, rbmp, -O2 | copy 1: field first (mov), copy 2: field first (mov) | - | field first, with an acquire load (x86-64 mov, arm64 ldar or ldapr) | yes |
 | witness: main, procs 2 | 0 right of 5; 5 wrong | - | skips in every run: 1,128-1,447 per 10^6 rounds (CI 2026-12-02, 3 runs), 6,041-6,944 (CI 2026-12-05, 5 runs) | yes |
-| skips per run (witness): main | 1405 of 1000000 (1405 confirmed); 1331 of 1000000 (1331 confirmed); 1066 of 1000000 (1066 confirmed); 882 of 1000000 (882 confirmed); 853 of 1000000 (853 confirmed) | - | - | - |
-| witness: fix, procs 2 | 5 right of 5 | 0.45 s | no skip | yes |
+| skips per run (witness): main | 1749 of 1000000 (1749 confirmed); 2215 of 1000000 (2215 confirmed); 2336 of 1000000 (2336 confirmed); 1899 of 1000000 (1899 confirmed); 3500 of 1000000 (3500 confirmed) | - | - | - |
+| witness: fix, procs 2 | 5 right of 5 | 0.43 s | no skip | yes |
 | skips per run (witness): fix | 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed) | - | - | - |
 | vibe: main, vibe-amd64, ldar instructions in rbmp's assembly | 0 | - | 0 | yes |
 | vibe: fix, vibe-amd64, ldar instructions in rbmp's assembly | 0 | - | 0 (x86-64: a plain mov, kept in order by x86-TSO) | yes |
-| vibe witness: main, vibe-amd64, procs 2 | 5 right of 5 | 0.45 s | no skip (field first in all 159 fast paths of rbmp; 5 runs, CI 2026-12-05) | yes |
+| vibe witness: main, vibe-amd64, procs 2 | 5 right of 5 | 0.43 s | no skip (field first in all 159 fast paths of rbmp; 5 runs, CI 2026-12-05) | yes |
 | skips per run (vibe witness): main | 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed) | - | - | - |
-| vibe witness: fix, vibe-amd64, procs 2 | 5 right of 5 | 0.45 s | no skip | yes |
+| vibe witness: fix, vibe-amd64, procs 2 | 5 right of 5 | 0.42 s | no skip | yes |
 | skips per run (vibe witness): fix | 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed); 0 of 1000000 (0 confirmed) | - | - | - |
-| scan: main, c, fast paths | unordered 10324 of 10332 found (truth 10332) in 37 programs: FIELD_FIRST=6 FIELD_FIRST_PATHS=2 HEADER_FIRST=10324 (111 s) | - | header first in 10,324 of 10,332 (GCC 15.2, CI 2026-12-05, this checker rerun on its disassembly) | yes |
+| scan: main, c, fast paths | unordered 10324 of 10332 found (truth 10332) in 37 programs: FIELD_FIRST=6 FIELD_FIRST_PATHS=2 HEADER_FIRST=10324 (110 s) | - | header first in 10,324 of 10,332 (GCC 15.2, CI 2026-12-05, this checker rerun on its disassembly) | yes |
 | scan: main, c, compile failures | 0 | - | 0 | yes |
-| scan: main, clang, fast paths | unordered 8455 of 10119 found (truth 10332) in 37 programs: FIELD_FIRST=1657 FIELD_FIRST_PATHS=7 HEADER_FIRST=8455; found below truth: ex-coins 188/192; ex-dedup 135/139; ex-dmm 224/233; ex-fib 163/166; ex-msort 170/173; ex-nn 228/236; ex-nqueens 168/171; ex-primes 170/173; ex-random 165/168; ex-ray 185/191; ex-reverb 238/245; ex-seam-carve 262/267; ex-tokens 107/110; pml-bfs 384/393; pml-bfs-tree-entangled 381/388; pml-bignum-add 313/318; pml-centrality 377/386; pml-dedup-entangled 106/109; pml-delaunay 285/294; pml-dense-matmul 371/382; pml-grep 328/331; pml-integrate 328/333; pml-linefit 309/314; pml-low-d-decomp 369/376; pml-max-indep-set 375/384; pml-mcss 306/311; pml-msort-strings 319/323; pml-nearest-nbrs 306/317; pml-ocaml-binarytrees5 292/295; pml-ocaml-game-of-life 204/207; pml-primes 290/293; pml-quickhull 362/374; pml-raytracer 297/302; pml-suffix-array 363/370; pml-tinykaboom 370/375; pml-triangle-count 363/370; pml-wc 318/323 (107 s) | - | header first in 8,455 of 10,119 found (clang 21.1, CI 2026-12-05, this checker rerun on its disassembly) | yes |
+| scan: main, clang, fast paths | unordered 8455 of 10119 found (truth 10332) in 37 programs: FIELD_FIRST=1657 FIELD_FIRST_PATHS=7 HEADER_FIRST=8455; found below truth: ex-coins 188/192; ex-dedup 135/139; ex-dmm 224/233; ex-fib 163/166; ex-msort 170/173; ex-nn 228/236; ex-nqueens 168/171; ex-primes 170/173; ex-random 165/168; ex-ray 185/191; ex-reverb 238/245; ex-seam-carve 262/267; ex-tokens 107/110; pml-bfs 384/393; pml-bfs-tree-entangled 381/388; pml-bignum-add 313/318; pml-centrality 377/386; pml-dedup-entangled 106/109; pml-delaunay 285/294; pml-dense-matmul 371/382; pml-grep 328/331; pml-integrate 328/333; pml-linefit 309/314; pml-low-d-decomp 369/376; pml-max-indep-set 375/384; pml-mcss 306/311; pml-msort-strings 319/323; pml-nearest-nbrs 306/317; pml-ocaml-binarytrees5 292/295; pml-ocaml-game-of-life 204/207; pml-primes 290/293; pml-quickhull 362/374; pml-raytracer 297/302; pml-suffix-array 363/370; pml-tinykaboom 370/375; pml-triangle-count 363/370; pml-wc 318/323 (108 s) | - | header first in 8,455 of 10,119 found (clang 21.1, CI 2026-12-05, this checker rerun on its disassembly) | yes |
 | scan: main, clang, compile failures | 0 | - | 0 | yes |
-| scan: main, vibe-amd64, fast paths | unordered 0 of 10332 found (truth 10332) in 37 programs: FIELD_FIRST=10332 (74 s) | - | unordered 0 of 10,332: field first in every fast path, kept in order by x86-TSO | yes |
+| scan: main, vibe-amd64, fast paths | unordered 0 of 10332 found (truth 10332) in 37 programs: FIELD_FIRST=10332 (70 s) | - | unordered 0 of 10,332: field first in every fast path, kept in order by x86-TSO | yes |
 | scan: main, vibe-amd64, compile failures | 0 | - | 0 | yes |
-| scan: fix, c, fast paths | unordered 0 of 10332 found (truth 10332) in 37 programs: FIELD_FIRST=10122 FIELD_FIRST_PATHS=210 (125 s) | - | unordered 0: every fast path field first with an acquire load (x86-64: FIELD_FIRST or FIELD_FIRST_PATHS), a few ACQ_FIRST_UNMATCHED on arm64 | yes |
+| scan: fix, c, fast paths | unordered 0 of 10332 found (truth 10332) in 37 programs: FIELD_FIRST=10122 FIELD_FIRST_PATHS=210 (109 s) | - | unordered 0: every fast path field first with an acquire load (x86-64: FIELD_FIRST or FIELD_FIRST_PATHS), a few ACQ_FIRST_UNMATCHED on arm64 | yes |
 | scan: fix, c, compile failures | 0 | - | 0 | yes |
-| scan: fix, clang, fast paths | unordered 0 of 10323 found (truth 10332) in 37 programs: FIELD_FIRST=10318 FIELD_FIRST_PATHS=5; found below truth: ex-ray 190/191; ex-reverb 244/245; ex-seam-carve 266/267; pml-msort-strings 320/323; pml-quickhull 371/374 (113 s) | - | unordered 0: every fast path field first with an acquire load (x86-64: FIELD_FIRST or FIELD_FIRST_PATHS), a few ACQ_FIRST_UNMATCHED on arm64 | yes |
+| scan: fix, clang, fast paths | unordered 0 of 10323 found (truth 10332) in 37 programs: FIELD_FIRST=10318 FIELD_FIRST_PATHS=5; found below truth: ex-ray 190/191; ex-reverb 244/245; ex-seam-carve 266/267; pml-msort-strings 320/323; pml-quickhull 371/374 (105 s) | - | unordered 0: every fast path field first with an acquire load (x86-64: FIELD_FIRST or FIELD_FIRST_PATHS), a few ACQ_FIRST_UNMATCHED on arm64 | yes |
 | scan: fix, clang, compile failures | 0 | - | 0 | yes |
-| scan: fix, vibe-amd64, fast paths | unordered 0 of 10332 found (truth 10332) in 37 programs: FIELD_FIRST=10332 (73 s) | - | unordered 0: every fast path field first with an acquire load (x86-64: FIELD_FIRST or FIELD_FIRST_PATHS), a few ACQ_FIRST_UNMATCHED on arm64 | yes |
+| scan: fix, vibe-amd64, fast paths | unordered 0 of 10332 found (truth 10332) in 37 programs: FIELD_FIRST=10332 (67 s) | - | unordered 0: every fast path field first with an acquire load (x86-64: FIELD_FIRST or FIELD_FIRST_PATHS), a few ACQ_FIRST_UNMATCHED on arm64 | yes |
 | scan: fix, vibe-amd64, compile failures | 0 | - | 0 | yes |
-| issue 287's program: p52, procs 4 | 8 right of 8 | 13.38 s | wrong in some runs: 2 of 8 at each procs (CI 2026-12-05); 0 of 15 at procs 8 with -cc-opt -fno-tree-sink (../src-acq/) | no (soft): bad>=1 |
-| issue 287's program: p52+fix, procs 4 | 8 right of 8 | 13.38 s | right (x86-64 and aarch64 8 of 8 at each procs, CI 2026-12-05) | yes |
-| issue 287's program: p52, procs 8 | 6 right of 8; 2 wrong | 13.11 s | wrong in some runs: 2 of 8 at each procs (CI 2026-12-05); 0 of 15 at procs 8 with -cc-opt -fno-tree-sink (../src-acq/) | yes |
-| issue 287's program: p52+fix, procs 8 | 8 right of 8 | 13.45 s | right (x86-64 and aarch64 8 of 8 at each procs, CI 2026-12-05) | yes |
+| issue 287's program: p52, procs 4 | 8 right of 8 | 12.43 s | wrong in some runs: 2 of 8 at each procs (CI 2026-12-05); 0 of 15 at procs 8 with -cc-opt -fno-tree-sink (../src-acq/) | no (soft): bad>=1 |
+| issue 287's program: p52+fix, procs 4 | 8 right of 8 | 12.54 s | right (x86-64 and aarch64 8 of 8 at each procs, CI 2026-12-05) | yes |
+| issue 287's program: p52, procs 8 | 5 right of 8; 3 wrong | 12.41 s | wrong in some runs: 2 of 8 at each procs (CI 2026-12-05); 0 of 15 at procs 8 with -cc-opt -fno-tree-sink (../src-acq/) | yes |
+| issue 287's program: p52+fix, procs 8 | 8 right of 8 | 12.08 s | right (x86-64 and aarch64 8 of 8 at each procs, CI 2026-12-05) | yes |
 
 Expectations (manifest.sh, finding): 25 of 26 rows match; 1 don't (0 on a hard expectation).
 
@@ -48,5 +48,5 @@ Builds:
 - `rbf-1ee3`: `fix-rb-fastpath-acquire 1ee3820ec (fork PR 58, main 41dbc1ad9 merged in)` (fork:1ee3820eca890ca9fbb75bf0afae60cdeada4250), tree 281a03d1f, built by common/build.sh (fresh)
 - `up-41db`: `upstream main 41dbc1ad9 (PR 292's merge)` (up:41dbc1ad9dc1bea9e97898f9a84aa973d7a9e202), tree 36c0dfdb7, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 145; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 144; each run's in runs.tsv.
 

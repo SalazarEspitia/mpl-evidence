@@ -1,15 +1,15 @@
 ### The debug runtime with a large live heap at the default heartbeat: main against fork PR 84
 
-Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 04:48 UTC, 347 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 06:21 UTC, 354 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | 100 MB live, default heartbeat: main | 0 right of 3; 3 hung | - | hung | yes |
-| 100 MB live, default heartbeat: 84 | 3 right of 3 | 6.91 s | right | yes |
-| 10 MB live, default heartbeat: main | 3 right of 3 | 0.20 s | right | yes |
-| 10 MB live, default heartbeat: 84 | 3 right of 3 | 0.19 s | right | yes |
-| 100 MB live, heartbeat-us 5000: main | 3 right of 3 | 7.18 s | right | yes |
-| 100 MB live, heartbeat-us 5000: 84 | 3 right of 3 | 6.01 s | right | - |
+| 100 MB live, default heartbeat: 84 | 3 right of 3 | 7.32 s | right | yes |
+| 10 MB live, default heartbeat: main | 3 right of 3 | 0.14 s | right | yes |
+| 10 MB live, default heartbeat: 84 | 3 right of 3 | 0.14 s | right | yes |
+| 100 MB live, heartbeat-us 5000: main | 3 right of 3 | 8.79 s | right | yes |
+| 100 MB live, heartbeat-us 5000: 84 | 3 right of 3 | 6.84 s | right | - |
 
 Expectations (manifest.sh, finding): 5 of 5 rows match.
 
@@ -19,5 +19,5 @@ Builds:
 - `dbghb-45d6`: `upstream main 45d66a4e0 + fix-dbg-heartbeat-walk 80954c830 (fork PR 84)` (up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:80954c8309fd40b28725988efa688af473f752fe), tree 35f560af4, built by common/build.sh (fresh)
 - `up-45d6`: `upstream main 45d66a4e0 (PR 296's merge)` (up:45d66a4e02212a4f142479490f28f71154cbd059), tree 9daa86063, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 158; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 152; each run's in runs.tsv.
 

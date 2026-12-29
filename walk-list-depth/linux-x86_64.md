@@ -1,6 +1,6 @@
 ### Walk bug 1: main against fork PR 55 (change (a))
 
-Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 04:53 UTC, 95 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 06:26 UTC, 125 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -11,17 +11,17 @@ Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 04
 | walkgap, release: main, procs 4, rd 1 | 0 right of 3; 3 wrong | - | wrong (writes lost) | yes |
 | walkclear, debug runtime: main, procs 4 | 0 right of 2; 2 wrong | - | wrong (writes lost), no assertion | yes |
 | walkgap, debug runtime: main, procs 4, rd 2 | 0 right of 2; 2 wrong | - | wrong (writes lost), no assertion | yes |
-| control (no walk): walkclear, main, procs 4 | 1 right of 1 | 0.19 s | right | yes |
-| control (no walk): walkgap, main, procs 4 | 1 right of 1 | 0.19 s | right | yes |
-| walkclear, release: w55, procs 4 | 3 right of 3 | 0.19 s | right (0 lost) | yes |
-| walkgap, release: w55, procs 4, rd 2 | 3 right of 3 | 0.19 s | right (0 lost) | yes |
-| walkclear, release: w55, procs 8 | 3 right of 3 | 0.23 s | right (0 lost) | yes |
-| walkgap, release: w55, procs 8, rd 2 | 3 right of 3 | 0.23 s | right (0 lost) | yes |
-| walkgap, release: w55, procs 4, rd 1 | 3 right of 3 | 0.19 s | right (0 lost) | yes |
-| walkclear, debug runtime: w55, procs 4 | 2 right of 2 | 3.67 s | right, no assertion | yes |
-| walkgap, debug runtime: w55, procs 4, rd 2 | 2 right of 2 | 3.69 s | right, no assertion | yes |
-| control (no walk): walkclear, w55, procs 4 | 1 right of 1 | 0.19 s | right | yes |
-| control (no walk): walkgap, w55, procs 4 | 1 right of 1 | 0.20 s | right | yes |
+| control (no walk): walkclear, main, procs 4 | 1 right of 1 | 0.24 s | right | yes |
+| control (no walk): walkgap, main, procs 4 | 1 right of 1 | 0.25 s | right | yes |
+| walkclear, release: w55, procs 4 | 3 right of 3 | 0.24 s | right (0 lost) | yes |
+| walkgap, release: w55, procs 4, rd 2 | 3 right of 3 | 0.25 s | right (0 lost) | yes |
+| walkclear, release: w55, procs 8 | 3 right of 3 | 0.31 s | right (0 lost) | yes |
+| walkgap, release: w55, procs 8, rd 2 | 3 right of 3 | 0.31 s | right (0 lost) | yes |
+| walkgap, release: w55, procs 4, rd 1 | 3 right of 3 | 0.24 s | right (0 lost) | yes |
+| walkclear, debug runtime: w55, procs 4 | 2 right of 2 | 4.89 s | right, no assertion | yes |
+| walkgap, debug runtime: w55, procs 4, rd 2 | 2 right of 2 | 5.01 s | right, no assertion | yes |
+| control (no walk): walkclear, w55, procs 4 | 1 right of 1 | 0.25 s | right | yes |
+| control (no walk): walkgap, w55, procs 4 | 1 right of 1 | 0.26 s | right | yes |
 
 Expectations (manifest.sh, finding): 18 of 18 rows match.
 

@@ -1,17 +1,17 @@
 ### A local collection drops a pinned object's remembered entry: main against fork PR 83
 
-Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 05:08 UTC, 1087 s.
+Platform: `linux-x86_64` (Linux 7.0.0-1024-azure x86_64, 4 cores), 2026-12-29 06:43 UTC, 1105 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| stress, early, release: main | 149 right of 150; 1 crashed (SIGSEGV in forwardHHObjptr) | 1.80 s | rarely wrong (a kept cell holds a newer allocation); a run here may show none | yes |
-| stress, early, release: 83 | 150 right of 150 | 1.80 s | never wrong; a rare crash (issue 287) | yes |
-| stress, early, release: 83 + 52 | 50 right of 50 | 1.93 s | right | yes |
-| stress, early, release: 83, first version | 50 right of 50 | 1.79 s | never wrong; a rare crash (issue 287) | yes |
-| stress, early, release: 82 | 50 right of 50 | 1.78 s | rarely wrong or crashed, as main | yes |
-| stress, early, release: 82 + 83 | 50 right of 50 | 1.79 s | never wrong; a rare crash (issue 287) | yes |
-| stress, early, debug runtime: main | 2 right of 2 | 16.14 s | right in these few runs, no assertion | yes |
-| stress, early, debug runtime: 83 | 2 right of 2 | 23.12 s | right, no assertion | yes |
+| stress, early, release: main | 147 right of 150; 1 crashed (SIGSEGV in forwardHHObjptr); 2 wrong | 1.74 s | rarely wrong (a kept cell holds a newer allocation); a run here may show none | yes |
+| stress, early, release: 83 | 150 right of 150 | 1.76 s | never wrong; a rare crash (issue 287) | yes |
+| stress, early, release: 83 + 52 | 50 right of 50 | 1.80 s | right | yes |
+| stress, early, release: 83, first version | 50 right of 50 | 1.75 s | never wrong; a rare crash (issue 287) | yes |
+| stress, early, release: 82 | 49 right of 50; 1 wrong | 1.75 s | rarely wrong or crashed, as main | yes |
+| stress, early, release: 82 + 83 | 50 right of 50 | 1.74 s | never wrong; a rare crash (issue 287) | yes |
+| stress, early, debug runtime: main | 2 right of 2 | 22.83 s | right in these few runs, no assertion | yes |
+| stress, early, debug runtime: 83 | 2 right of 2 | 24.02 s | right, no assertion | yes |
 
 Expectations (manifest.sh, finding): 8 of 8 rows match.
 
@@ -25,12 +25,12 @@ Builds:
 - `t83v1-45d6`: `upstream main 45d66a4e0 + fork PR 83's first version e56dced85` (up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:e56dced85e8d37065569eae71733de101f4a9327), tree b7a77e2f0, built by common/build.sh (fresh)
 - `up-45d6`: `upstream main 45d66a4e0 (PR 296's merge)` (up:45d66a4e02212a4f142479490f28f71154cbd059), tree 9daa86063, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 466; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 464; each run's in runs.tsv.
 
 <details><summary>Crashes with a backtrace (1)</summary>
 
 ```
-stress, early, release: main run 74: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_handlerEnterHeapOfThread
+stress, early, release: main run 128: SIGSEGV, fault address (nil), frames: forwardHHObjptr < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect
 ```
 </details>
 

@@ -1,8 +1,8 @@
-lgc-tospace-entry	stress, early, release: main	linux-x86_64	149 right of 150; 1 crashed (SIGSEGV in forwardHHObjptr)	1.80 s	rarely wrong (a kept cell holds a newer allocation); a run here may show none	yes
-lgc-tospace-entry	stress, early, release: 83	linux-x86_64	150 right of 150	1.80 s	never wrong; a rare crash (issue 287)	yes
-lgc-tospace-entry	stress, early, release: 83 + 52	linux-x86_64	50 right of 50	1.93 s	right	yes
-lgc-tospace-entry	stress, early, release: 83, first version	linux-x86_64	50 right of 50	1.79 s	never wrong; a rare crash (issue 287)	yes
-lgc-tospace-entry	stress, early, release: 82	linux-x86_64	50 right of 50	1.78 s	rarely wrong or crashed, as main	yes
-lgc-tospace-entry	stress, early, release: 82 + 83	linux-x86_64	50 right of 50	1.79 s	never wrong; a rare crash (issue 287)	yes
-lgc-tospace-entry	stress, early, debug runtime: main	linux-x86_64	2 right of 2	16.14 s	right in these few runs, no assertion	yes
-lgc-tospace-entry	stress, early, debug runtime: 83	linux-x86_64	2 right of 2	23.12 s	right, no assertion	yes
+lgc-tospace-entry	stress, early, release: main	linux-x86_64	147 right of 150; 1 crashed (SIGSEGV in forwardHHObjptr); 2 wrong	1.74 s	rarely wrong (a kept cell holds a newer allocation); a run here may show none	yes
+lgc-tospace-entry	stress, early, release: 83	linux-x86_64	150 right of 150	1.76 s	never wrong; a rare crash (issue 287)	yes
+lgc-tospace-entry	stress, early, release: 83 + 52	linux-x86_64	50 right of 50	1.80 s	right	yes
+lgc-tospace-entry	stress, early, release: 83, first version	linux-x86_64	50 right of 50	1.75 s	never wrong; a rare crash (issue 287)	yes
+lgc-tospace-entry	stress, early, release: 82	linux-x86_64	49 right of 50; 1 wrong	1.75 s	rarely wrong or crashed, as main	yes
+lgc-tospace-entry	stress, early, release: 82 + 83	linux-x86_64	50 right of 50	1.74 s	never wrong; a rare crash (issue 287)	yes
+lgc-tospace-entry	stress, early, debug runtime: main	linux-x86_64	2 right of 2	22.83 s	right in these few runs, no assertion	yes
+lgc-tospace-entry	stress, early, debug runtime: 83	linux-x86_64	2 right of 2	24.02 s	right, no assertion	yes
