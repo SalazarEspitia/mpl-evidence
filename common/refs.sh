@@ -374,6 +374,12 @@ ev_def p52rbf-1603 71c0c712e0904845f6f73e907f3726514e0de44e \
   "fix-src-acq-window + fix-rb-fastpath-acquire (fork PRs 52 and 58, on main 41dbc1ad9)"
 ev_def t83-c259 bf58f72afcc7d885b4bdcf8b54a986eeae13aa6a "fork:c259c8eb999975cc63914a699e87de2c24351cb8" \
   "fix-lgc-tospace-entry c259c8eb9 (fork PR 83, one commit on main 45d66a4e0)"
+ev_def t83p52-45d6 3756db015f83c772443a823d47977c1328e9a2b5 \
+  "fork:c259c8eb999975cc63914a699e87de2c24351cb8 + fork:16033e4205be0d3e269068fa00f3031da5c55451" \
+  "fix-lgc-tospace-entry + fix-src-acq-window (fork PRs 83 and 52, on main 45d66a4e0)"
+ev_def t83v1-45d6 b7a77e2f0ad366cedb1ac4bbc5df73d6949e52c4 \
+  "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:e56dced85e8d37065569eae71733de101f4a9327" \
+  "upstream main 45d66a4e0 + fork PR 83's first version e56dced85"
 ev_def s82-45d6 5410c1214b6055764f26152d8792cb26e2941309 \
   "up:45d66a4e02212a4f142479490f28f71154cbd059 + fork:83fbbe534f5019a2fbf7f9197feef79c7eaf958d" \
   "upstream main 45d66a4e0 + fix-cc-chain-suspect 83fbbe534 (fork PR 82)"
