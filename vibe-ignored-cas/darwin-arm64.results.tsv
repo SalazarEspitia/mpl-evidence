@@ -1,0 +1,20 @@
+vibe-ignored-cas	example, vibe-arm64: main	darwin-arm64	0 right of 2; 2 wrong	-	wrong (prints 0 0)	yes
+vibe-ignored-cas	every type, vibe-arm64, release, procs 1: main	darwin-arm64	0 right of 2; 2 wrong	-	wrong in every run	yes
+vibe-ignored-cas	every type, vibe-arm64, debug runtime, procs 1: main	darwin-arm64	0 right of 2; 2 wrong	-	wrong in every run	yes
+vibe-ignored-cas	every type, vibe-arm64, release, procs 4: main	darwin-arm64	0 right of 2; 2 wrong	-	wrong in every run	yes
+vibe-ignored-cas	every type, vibe-arm64, debug runtime, procs 4: main	darwin-arm64	0 right of 2; 2 wrong	-	wrong in every run	yes
+vibe-ignored-cas	example, vibe-arm64: 86	darwin-arm64	2 right of 2	0.04 s	right (prints 1 1)	yes
+vibe-ignored-cas	every type, vibe-arm64, release, procs 1: 86	darwin-arm64	2 right of 2	0.13 s	right	yes
+vibe-ignored-cas	every type, vibe-arm64, debug runtime, procs 1: 86	darwin-arm64	2 right of 2	1.03 s	right	yes
+vibe-ignored-cas	every type, vibe-arm64, release, procs 4: 86	darwin-arm64	2 right of 2	0.09 s	right	yes
+vibe-ignored-cas	every type, vibe-arm64, debug runtime, procs 4: 86	darwin-arm64	2 right of 2	0.43 s	right	yes
+vibe-ignored-cas	example, c: main	darwin-arm64	2 right of 2	0.03 s	right (prints 1 1)	yes
+vibe-ignored-cas	every type, c, release, procs 1: main	darwin-arm64	2 right of 2	0.11 s	right	yes
+vibe-ignored-cas	every type, c, debug runtime, procs 1: main	darwin-arm64	2 right of 2	0.96 s	right	yes
+vibe-ignored-cas	every type, c, release, procs 4: main	darwin-arm64	2 right of 2	0.08 s	right	yes
+vibe-ignored-cas	every type, c, debug runtime, procs 4: main	darwin-arm64	2 right of 2	0.53 s	right	yes
+vibe-ignored-cas	example, c: 86	darwin-arm64	2 right of 2	0.03 s	right (prints 1 1)	yes
+vibe-ignored-cas	every type, c, release, procs 1: 86	darwin-arm64	2 right of 2	0.12 s	right	yes
+vibe-ignored-cas	every type, c, debug runtime, procs 1: 86	darwin-arm64	2 right of 2	0.84 s	right	yes
+vibe-ignored-cas	every type, c, release, procs 4: 86	darwin-arm64	2 right of 2	0.08 s	right	yes
+vibe-ignored-cas	every type, c, debug runtime, procs 4: 86	darwin-arm64	2 right of 2	0.41 s	right	yes

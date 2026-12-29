@@ -1,27 +1,37 @@
-stale-suspects	msvspots: base, procs 2	darwin-arm64	10 right of 10	5.58 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	-
-stale-suspects	msvspots: weak, procs 2	darwin-arm64	10 right of 10	5.57 s	all right (80 of 80 on that machine)	yes
-stale-suspects	msvspots: base, procs 3	darwin-arm64	10 right of 10	4.62 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	-
-stale-suspects	msvspots: weak, procs 3	darwin-arm64	10 right of 10	4.44 s	all right (80 of 80 on that machine)	yes
-stale-suspects	msvspots: base, procs 3, frequent collections	darwin-arm64	10 right of 10	10.26 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	-
-stale-suspects	msvspots: weak, procs 3, frequent collections	darwin-arm64	10 right of 10	10.41 s	all right (80 of 80 on that machine)	yes
-stale-suspects	parallel clear: base, plain, procs 1, early collections	darwin-arm64	5 right of 5	4.35 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, plain, procs 1, early collections	darwin-arm64	5 right of 5	4.68 s	all right	yes
-stale-suspects	parallel clear: base, plain, procs 2	darwin-arm64	5 right of 5	4.27 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, plain, procs 2	darwin-arm64	5 right of 5	4.51 s	all right	yes
-stale-suspects	parallel clear: base, plain, procs 3	darwin-arm64	5 right of 5	4.55 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, plain, procs 3	darwin-arm64	5 right of 5	4.90 s	all right	yes
-stale-suspects	parallel clear: base, half, procs 1, early collections	darwin-arm64	5 right of 5	4.55 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, half, procs 1, early collections	darwin-arm64	5 right of 5	4.62 s	all right	yes
-stale-suspects	parallel clear: base, half, procs 2	darwin-arm64	5 right of 5	4.22 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, half, procs 2	darwin-arm64	5 right of 5	4.41 s	all right	yes
-stale-suspects	parallel clear: base, tree, procs 3	darwin-arm64	5 right of 5	0.79 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, tree, procs 3	darwin-arm64	5 right of 5	0.83 s	all right	yes
-stale-suspects	parallel clear: base, big, procs 2	darwin-arm64	5 right of 5	3.96 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
-stale-suspects	parallel clear: weak, big, procs 2	darwin-arm64	5 right of 5	3.77 s	all right	yes
-stale-suspects	parallel clear: stale entries weak cells met and dropped, all runs	darwin-arm64	3644656 pointing into freed chunks, 0 at forwarded objects	-	above 0: each is a write the base makes into freed or moved memory (about 200,000 in one plain run at 2 processors)	yes
-stale-suspects	heap placement: default	darwin-arm64	15 right of 15	3.63 s	Linux: in between (24 of 50 right on our 16-core (32-thread) x86-64 machine); macOS: right (5 of 5)	-
-stale-suspects	heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	darwin-arm64	15 right of 15	3.57 s	all right (Linux 50 of 50, macOS 5 of 5)	yes
-stale-suspects	heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	darwin-arm64	2 right of 15; 13 crashed (SIGSEGV in CC_filterPinned x7, SIGSEGV in Parallel_run x2, SIGSEGV in MLton_threadFunc x4)	3.68 s	crashes in most runs (Linux 4 of 50 right, macOS 2 of 5)	yes
-stale-suspects	wcspace: main, deep, procs 3	darwin-arm64	3 right of 5; 2 crashed (SIGSEGV in HM_foreachPublic x2)	17.72 s	crashes in some runs; Linux: not measured right; macOS: wrong results too (bad N, Subscript), as on every build there	-
-stale-suspects	wcspace: base, deep, procs 3	darwin-arm64	5 right of 5	19.33 s	mostly right at procs 4, crashes in some runs at 8 and more; Linux: not measured right	-
-stale-suspects	wcspace: weak, deep, procs 3	darwin-arm64	4 right of 5; 1 crashed (SIGBUS in allocateBlocksWithPurpose)	19.28 s	right, but for a rare crash (localFreeBlocks); Linux: not measured right	-
+stale-suspects	msvspots: base, procs 2	darwin-arm64	10 right of 10	6.11 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	-
+stale-suspects	msvspots: main, procs 2	darwin-arm64	10 right of 10	6.19 s	all right (upstream PRs 277 and 278 are in)	yes
+stale-suspects	msvspots: weak, procs 2	darwin-arm64	10 right of 10	5.83 s	all right (80 of 80 on that machine)	yes
+stale-suspects	msvspots: base, procs 3	darwin-arm64	10 right of 10	4.64 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	-
+stale-suspects	msvspots: main, procs 3	darwin-arm64	10 right of 10	4.47 s	all right (upstream PRs 277 and 278 are in)	yes
+stale-suspects	msvspots: weak, procs 3	darwin-arm64	10 right of 10	4.29 s	all right (80 of 80 on that machine)	yes
+stale-suspects	msvspots: base, procs 3, frequent collections	darwin-arm64	10 right of 10	10.24 s	Linux: crashes in most runs (32 of 80 right on our 16-core (32-thread) x86-64 machine); macOS: mostly right	-
+stale-suspects	msvspots: main, procs 3, frequent collections	darwin-arm64	10 right of 10	9.76 s	all right (upstream PRs 277 and 278 are in)	yes
+stale-suspects	msvspots: weak, procs 3, frequent collections	darwin-arm64	10 right of 10	10.28 s	all right (80 of 80 on that machine)	yes
+stale-suspects	parallel clear: base, plain, procs 1, early collections	darwin-arm64	5 right of 5	4.53 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: main, plain, procs 1, early collections	darwin-arm64	5 right of 5	5.14 s	as the base: the counts of upstream PR 278 don't cover this path (on our 16-core machine a build of it crashed in 4-5 of 10 plain runs at procs 2 and 4)	-
+stale-suspects	parallel clear: weak, plain, procs 1, early collections	darwin-arm64	5 right of 5	5.93 s	all right	yes
+stale-suspects	parallel clear: base, plain, procs 2	darwin-arm64	5 right of 5	5.16 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: main, plain, procs 2	darwin-arm64	5 right of 5	4.89 s	as the base: the counts of upstream PR 278 don't cover this path (on our 16-core machine a build of it crashed in 4-5 of 10 plain runs at procs 2 and 4)	-
+stale-suspects	parallel clear: weak, plain, procs 2	darwin-arm64	5 right of 5	5.13 s	all right	yes
+stale-suspects	parallel clear: base, plain, procs 3	darwin-arm64	5 right of 5	4.78 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: main, plain, procs 3	darwin-arm64	5 right of 5	5.29 s	as the base: the counts of upstream PR 278 don't cover this path (on our 16-core machine a build of it crashed in 4-5 of 10 plain runs at procs 2 and 4)	-
+stale-suspects	parallel clear: weak, plain, procs 3	darwin-arm64	5 right of 5	5.66 s	all right	yes
+stale-suspects	parallel clear: base, half, procs 1, early collections	darwin-arm64	5 right of 5	5.09 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: main, half, procs 1, early collections	darwin-arm64	5 right of 5	5.14 s	as the base: the counts of upstream PR 278 don't cover this path (on our 16-core machine a build of it crashed in 4-5 of 10 plain runs at procs 2 and 4)	-
+stale-suspects	parallel clear: weak, half, procs 1, early collections	darwin-arm64	5 right of 5	5.79 s	all right	yes
+stale-suspects	parallel clear: base, half, procs 2	darwin-arm64	5 right of 5	5.13 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: main, half, procs 2	darwin-arm64	5 right of 5	5.25 s	as the base: the counts of upstream PR 278 don't cover this path (on our 16-core machine a build of it crashed in 4-5 of 10 plain runs at procs 2 and 4)	-
+stale-suspects	parallel clear: weak, half, procs 2	darwin-arm64	5 right of 5	5.71 s	all right	yes
+stale-suspects	parallel clear: base, tree, procs 3	darwin-arm64	5 right of 5	1.28 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: main, tree, procs 3	darwin-arm64	5 right of 5	0.98 s	as the base: the counts of upstream PR 278 don't cover this path (on our 16-core machine a build of it crashed in 4-5 of 10 plain runs at procs 2 and 4)	-
+stale-suspects	parallel clear: weak, tree, procs 3	darwin-arm64	5 right of 5	1.35 s	all right	yes
+stale-suspects	parallel clear: base, big, procs 2	darwin-arm64	5 right of 5	8.06 s	mostly right; on Linux some crashes in the plain rows with 2 or more processors (2 of 6 on our 16-core (32-thread) machine)	-
+stale-suspects	parallel clear: main, big, procs 2	darwin-arm64	5 right of 5	6.42 s	as the base: the counts of upstream PR 278 don't cover this path (on our 16-core machine a build of it crashed in 4-5 of 10 plain runs at procs 2 and 4)	-
+stale-suspects	parallel clear: weak, big, procs 2	darwin-arm64	5 right of 5	6.59 s	all right	yes
+stale-suspects	parallel clear: stale entries weak cells met and dropped, all runs	darwin-arm64	3478253 pointing into freed chunks, 0 at forwarded objects	-	above 0: each is a write the base makes into freed or moved memory (about 200,000 in one plain run at 2 processors)	yes
+stale-suspects	heap placement: default	darwin-arm64	15 right of 15	5.60 s	Linux: in between (24 of 50 right on our 16-core (32-thread) x86-64 machine); macOS: right (5 of 5)	-
+stale-suspects	heap placement: bit 30 clear (MPL_HEAP_HINT=0x300000000000)	darwin-arm64	15 right of 15	5.84 s	all right (Linux 50 of 50, macOS 5 of 5)	yes
+stale-suspects	heap placement: bit 30 set (MPL_HEAP_HINT=0x300040000000)	darwin-arm64	2 right of 15; 13 crashed (SIGSEGV in CC_filterPinned x4, SIGSEGV in MLton_threadFunc x4, SIGSEGV in Parallel_run x5)	5.27 s	crashes in most runs (Linux 4 of 50 right, macOS 2 of 5)	yes
+stale-suspects	wcspace: main, deep, procs 3	darwin-arm64	5 right of 5	22.17 s	41dbc1ad9: not run before 2026-12-21; it has upstream PR 272, the fix of most crashes seen here. Linux, main dc5ddf163: not measured right; macOS: wrong results too (bad N, Subscript), as on every build there	-
+stale-suspects	wcspace: base, deep, procs 3	darwin-arm64	4 right of 5; 1 crashed (SIGSEGV in allocateBlocksWithPurpose)	22.95 s	mostly right at procs 4, crashes in some runs at 8 and more; Linux: not measured right	-
+stale-suspects	wcspace: weak, deep, procs 3	darwin-arm64	5 right of 5	22.46 s	right, but for a rare crash (localFreeBlocks); Linux: not measured right	-

@@ -1,10 +1,10 @@
 ### The frontier invariant and a stale bytesNeeded, debug runtime (upstream PR 252, issue 213): before and after the merge, and main
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-23 03:53 UTC, 23 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-29 09:16 UTC, 25 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
-| stale-bytes-needed, debug runtime, before, procs 3 | 1 right of 10; 9 crashed (SIGABRT: Assertion failed: (invariantForMutatorFrontier (s)) x9) | 0.09 s | invariantForMutatorFrontier's assertion fails in some runs, a race (Linux: 0 of 3 right; macOS: 1 of 13 right) | yes |
+| stale-bytes-needed, debug runtime, before, procs 3 | 1 right of 10; 9 crashed (SIGABRT: Assertion failed: (invariantForMutatorFrontier (s)) x9) | 0.10 s | invariantForMutatorFrontier's assertion fails in some runs, a race (Linux: 0 of 3 right; macOS: 1 of 13 right) | yes |
 | stale-bytes-needed, debug runtime, after, procs 3 | 10 right of 10 | 0.07 s | right in every run (Linux: 3 of 3; macOS: 10 of 10) | yes |
 | stale-bytes-needed, debug runtime, main, procs 3 | 10 right of 10 | 0.05 s | right in every run (Linux: 3 of 3; macOS: 10 of 10) | yes |
 

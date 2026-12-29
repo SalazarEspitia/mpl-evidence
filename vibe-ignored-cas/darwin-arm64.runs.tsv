@@ -1,0 +1,40 @@
+example, vibe-arm64: main	wrong	22	0 0	2	0
+every type, vibe-arm64, release, procs 1: main	wrong	487	casall WRONG	4	0
+every type, vibe-arm64, debug runtime, procs 1: main	wrong	2357	casall WRONG	4	0
+every type, vibe-arm64, release, procs 4: main	wrong	1211	casall WRONG	25	0
+every type, vibe-arm64, debug runtime, procs 4: main	wrong	2627	casall WRONG	18	0
+example, vibe-arm64: 86	right	31		2	0
+every type, vibe-arm64, release, procs 1: 86	right	109		4	0
+every type, vibe-arm64, debug runtime, procs 1: 86	right	844		4	0
+every type, vibe-arm64, release, procs 4: 86	right	75		19	0
+every type, vibe-arm64, debug runtime, procs 4: 86	right	411		22	0
+example, c: main	right	30		2	0
+every type, c, release, procs 1: main	right	102		4	0
+every type, c, debug runtime, procs 1: main	right	928		4	0
+every type, c, release, procs 4: main	right	83		18	0
+every type, c, debug runtime, procs 4: main	right	611		17	0
+example, c: 86	right	38		2	0
+every type, c, release, procs 1: 86	right	114		4	0
+every type, c, debug runtime, procs 1: 86	right	779		4	0
+every type, c, release, procs 4: 86	right	69		19	0
+every type, c, debug runtime, procs 4: 86	right	433		20	0
+example, vibe-arm64: main	wrong	28	0 0	2	0
+every type, vibe-arm64, release, procs 1: main	wrong	443	casall WRONG	4	0
+every type, vibe-arm64, debug runtime, procs 1: main	wrong	2168	casall WRONG	4	0
+every type, vibe-arm64, release, procs 4: main	wrong	1212	casall WRONG	20	0
+every type, vibe-arm64, debug runtime, procs 4: main	wrong	2684	casall WRONG	18	0
+example, vibe-arm64: 86	right	43		2	0
+every type, vibe-arm64, release, procs 1: 86	right	150		4	0
+every type, vibe-arm64, debug runtime, procs 1: 86	right	1208		4	0
+every type, vibe-arm64, release, procs 4: 86	right	99		22	0
+every type, vibe-arm64, debug runtime, procs 4: 86	right	442		18	0
+example, c: main	right	35		2	0
+every type, c, release, procs 1: main	right	114		4	0
+every type, c, debug runtime, procs 1: main	right	987		4	0
+every type, c, release, procs 4: main	right	77		17	0
+every type, c, debug runtime, procs 4: main	right	442		18	0
+example, c: 86	right	30		2	0
+every type, c, release, procs 1: 86	right	116		4	0
+every type, c, debug runtime, procs 1: 86	right	900		4	0
+every type, c, release, procs 4: 86	right	100		23	0
+every type, c, debug runtime, procs 4: 86	right	394		21	0

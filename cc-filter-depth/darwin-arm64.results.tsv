@@ -1,0 +1,6 @@
+cc-filter-depth	one collection, procs 2: main	darwin-arm64	1 right of 20; 11 crashed (SIGBUS in tryMarkAndAddToWorkList x5, SIGABRT, SIGSEGV in tryMarkAndAddToWorkList x5); 8 wrong	0.22 s	wrong or crashed in nearly every run	yes
+cc-filter-depth	one collection, procs 2: 85	darwin-arm64	20 right of 20	0.23 s	right	yes
+cc-filter-depth	one collection, procs 4: main	darwin-arm64	0 right of 20; 1 crashed (SIGBUS in tryMarkAndAddToWorkList); 19 wrong	-	wrong or crashed in nearly every run	yes
+cc-filter-depth	one collection, procs 4: 85	darwin-arm64	20 right of 20	0.26 s	right	yes
+cc-filter-depth	control, procs 4: main	darwin-arm64	10 right of 10	0.52 s	right	yes
+cc-filter-depth	control, procs 4: 85	darwin-arm64	10 right of 10	0.50 s	right	yes

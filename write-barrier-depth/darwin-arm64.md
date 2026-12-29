@@ -1,15 +1,15 @@
 ### Write barrier: an unpin depth deeper than the writing thread (upstream main)
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-23 04:22 UTC, 222 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-29 10:00 UTC, 172 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
 | wb217, debug runtime | 0 right of 3; 3 crashed (SIGABRT: Assertion failed: (depth <= thread->currentDepth) x3) | - | every run stops on the assertion `depth <= thread->currentDepth` (macOS arm64: 3 of 3) | yes |
-| wb217b nowrite, release (control) | 5 right of 5 | 1.69 s | all right (macOS arm64: 5 of 5) | yes |
-| wb217b write, release | 0 right of 5; 3 crashed (SIGSEGV in Chunk_121 x2, SIGSEGV in Parallel_run); 2 hung | - | crashes or hangs (macOS arm64: 5 of 5 SIGSEGV) | yes |
+| wb217b nowrite, release (control) | 5 right of 5 | 1.71 s | all right (macOS arm64: 5 of 5) | yes |
+| wb217b write, release | 0 right of 5; 4 crashed (SIGSEGV in Parallel_run x2, SIGSEGV in MLton_threadFunc, SIGSEGV in Chunk_121); 1 hung | - | crashes or hangs (macOS arm64: 5 of 5 SIGSEGV) | yes |
 | lost work: forkleftgc, release (the left branch collects) | 0 right of 3; 3 hung | - | hangs (the join never comes) or crashes: macOS 13 of 13 (12 hung, 1 SIGSEGV), Linux 5 of 5 hung | yes |
-| lost work: forkrightgc, release (the right branch collects) | 3 right of 3 | 1.64 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
-| lost work: forkpure, release (no collection in the fork) | 3 right of 3 | 1.13 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
+| lost work: forkrightgc, release (the right branch collects) | 3 right of 3 | 1.66 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
+| lost work: forkpure, release (no collection in the fork) | 3 right of 3 | 1.38 s | all right (macOS 13 of 13, Linux 3 of 3) | yes |
 
 Expectations (manifest.sh, finding): 6 of 6 rows match.
 
@@ -21,11 +21,12 @@ Builds:
 
 Peak memory per run (MB, from /usr/bin/time -l): largest 46; each run's in runs.tsv.
 
-<details><summary>Crashes with a backtrace (3)</summary>
+<details><summary>Crashes with a backtrace (4)</summary>
 
 ```
-wb217b write, release run 1: SIGSEGV, fault address 0x8, frames: Chunk_121 < Parallel_run < MLton_threadFunc < _pthread_start
-wb217b write, release run 2: SIGSEGV, fault address 0x8, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
+wb217b write, release run 2: SIGSEGV, fault address 0xe7, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
+wb217b write, release run 3: SIGSEGV, fault address 0x8, frames: MLton_threadFunc < MLton_threadFunc < MLton_main < start
+wb217b write, release run 4: SIGSEGV, fault address 0x8, frames: Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start
 wb217b write, release run 5: SIGSEGV, fault address 0x8, frames: Chunk_121 < Parallel_run < MLton_threadFunc < _pthread_start
 ```
 </details>

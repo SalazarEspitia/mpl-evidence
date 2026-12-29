@@ -1,6 +1,6 @@
 ### gc-summary's live statistics and its JSON (upstream PR 255): before and after the merge, and main
 
-Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-23 02:24 UTC, 16 s.
+Platform: `darwin-arm64` (Darwin 25.6.0 arm64, 3 cores), 2026-12-29 07:51 UTC, 13 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -26,5 +26,5 @@ Builds:
 - `up-18ad`: `upstream main 18add3dc5 (PR 255's merge; before PR 254)` (up:18add3dc562c07cd3eb7fe1e65a45f7c5a4ec79a), tree 05661c3d7, built by common/build.sh (reused)
 - `up-2543`: `upstream main 254325b59 (PR 251's merge; before PR 255)` (up:254325b5946f609f76458f0d9509a3206e0521cd), tree b577879ec, built by common/build.sh (reused)
 
-Peak memory per run (MB, from /usr/bin/time -l): largest 30; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -l): largest 34; each run's in runs.tsv.
 

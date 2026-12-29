@@ -2,7 +2,7 @@ folder: write-barrier-cc-rootlist
 kind: finding
 platform: darwin-arm64
 rows with expectations: 12
-match: 12
-do not match: 0
+match: 11
+do not match: 1
 hard mismatches: 0
 status: pass
