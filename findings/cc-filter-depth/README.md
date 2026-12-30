@@ -1,7 +1,7 @@
 # A concurrent collection frees reachable objects when its heap's depth drops before the filter
 
-**Upstream (MPLLang/mpl):** no issue or PR yet. **Fork PR (SalazarEspitia/mpl):**
-[PR 85](https://github.com/SalazarEspitia/mpl/pull/85) (branch `fix-cc-filter-depth`, a draft).
+**Upstream (MPLLang/mpl):** [PR 316](https://github.com/MPLLang/mpl/pull/316) (open; no issue). **Fork PR (SalazarEspitia/mpl):**
+[PR 85](https://github.com/SalazarEspitia/mpl/pull/85) (branch `fix-cc-filter-depth`).
 
 **Run:** `./ev run cc-filter-depth` (or `./run.sh` here). It builds upstream `main` 45d66a4e0 and the same with fork
 PR 85's head 2b94ac9de merged in, if they aren't built yet, then prints the table and writes it to `out/results.md`.
@@ -41,7 +41,8 @@ allocates before the join, so the CC ends first. Both need at least 2 processors
 | the control, this folder on CI, all three platforms | 4 | 10 of 10 on each | 10 of 10 on each |
 
 **What it doesn't fix.** Two CCs of the same chain that overlap can also free reachable objects. That is a separate bug,
-as frequent with this change as without, and not in this folder.
+as frequent with this change as without: [issue 317](https://github.com/MPLLang/mpl/issues/317), in
+[`cc-chain-overlap`](../cc-chain-overlap/).
 
 **Not here** (in fork PR 85): time and memory, MLton's regression suite and MPL's examples, and the count of the entries
 the filter drops.

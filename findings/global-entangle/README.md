@@ -1,6 +1,6 @@
 # The depth-0 hole through entanglement
 
-**Upstream (MPLLang/mpl):** upstream PR [297](https://github.com/MPLLang/mpl/pull/297) (open); related to
+**Upstream (MPLLang/mpl):** upstream PR [297](https://github.com/MPLLang/mpl/pull/297) (merged 2026-12-20, c19004b8c); related to
 [issue 115](https://github.com/MPLLang/mpl/issues/115). **Fork PR (SalazarEspitia/mpl):**
 [PR 5](https://github.com/SalazarEspitia/mpl/pull/5) (branch `fix-boot-depth0-chunk`). The same root heap is the
 subject of [`boot-depth0-chunk/`](../boot-depth0-chunk/) (memory) and [`depth0-root-heap/`](../depth0-root-heap/).

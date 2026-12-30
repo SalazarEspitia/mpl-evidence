@@ -1,6 +1,6 @@
 # A compare-and-swap on a real ref doesn't compile with the C codegen
 
-**Upstream (MPLLang/mpl):** PR [295](https://github.com/MPLLang/mpl/pull/295), open (no issue). **Fork PR
+**Upstream (MPLLang/mpl):** PR [295](https://github.com/MPLLang/mpl/pull/295) (merged 2026-12-07, 3c6935eb2) (no issue). **Fork PR
 (SalazarEspitia/mpl):** [PR 53](https://github.com/SalazarEspitia/mpl/pull/53) (branch `fix-realref-cas`, the review
 copy).
 

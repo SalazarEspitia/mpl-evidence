@@ -1,7 +1,7 @@
 # Debug write barrier: NULL passed to traverseAndCheck
 
 **Upstream (MPLLang/mpl):** [issue 286](https://github.com/MPLLang/mpl/issues/286); upstream PR
-[290](https://github.com/MPLLang/mpl/pull/290), open. **Fork PR (SalazarEspitia/mpl):**
+[290](https://github.com/MPLLang/mpl/pull/290) (merged 2026-12-20, 8dc850396). **Fork PR (SalazarEspitia/mpl):**
 [PR 46](https://github.com/SalazarEspitia/mpl/pull/46) (branch `fix-wb-traverse-null`).
 
 **Run:** `./ev run write-barrier-null` (or `./run.sh` here). It builds upstream `main` 8fc581924 (`m8fc`) and fork PR
