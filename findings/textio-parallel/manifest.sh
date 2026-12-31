@@ -9,7 +9,7 @@ FORK_PR="-"
 UPSTREAM_PR="-"
 BUILDS="up-45d6"
 PLATFORMS="linux-x86_64 linux-aarch64 darwin-arm64"
-EXPECTED_LINUX="not run yet with this folder. The issue's program before it, on main 41dbc1ad9, x86-64: right in 0 of 60 runs"
+EXPECTED_LINUX="GitHub's runners (2026-12-30, procs 4): write, read and lock right in 0 of 10 runs in every row on both; posix and outside 10 of 10; the forced order 4 of 10 on x86-64 and 5 of 10 on aarch64, its control 10 of 10; lost output in 0 of 10 runs on x86-64 and 1 of 10 on aarch64; the addExnMessager and atExit writes lost in 10 of 10; 523 MB after 60,000 output streams. The issue's program before this folder, on main 41dbc1ad9, x86-64: right in 0 of 60 runs"
 EXPECTED_MACOS="the owner's Mac (2026-12-30, procs 4 and 8): write, read and lock right in 0 of 10 runs in every row; posix and outside 10 of 10; the forced order 0 of 10, its control 10 of 10; lost output in 3 of 10 runs at procs 4 and 10 of 10 at procs 8; the addExnMessager and atExit writes lost in 10 of 10; 320 MB after 60,000 output streams"
 MINUTES="5-20"
 

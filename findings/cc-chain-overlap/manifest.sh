@@ -9,7 +9,7 @@ FORK_PR="-"
 UPSTREAM_PR="-"
 BUILDS="up-45d6"
 PLATFORMS="linux-x86_64 linux-aarch64 darwin-arm64"
-EXPECTED_LINUX="not run yet with this folder. The issue's program before it, procs 4: 15 of 30 runs right on x86-64, 17 of 30 on aarch64; its control 20 of 20 on each"
+EXPECTED_LINUX="GitHub's runners (2026-12-30, procs 4): the issue's program right in 20 of 20 runs on x86-64 and 11 of 20 on aarch64, the filter's other case in 0 of 10 on each; with max-cc-chain-length 1 and in the control all right. The issue's program before this folder, procs 4: 15 of 30 runs right on x86-64, 17 of 30 on aarch64; its control 20 of 20 on each"
 EXPECTED_MACOS="the owner's Mac (2026-12-30, procs 4): the issue's program right in 3 of 20 runs, the filter's other case in 0 of 10; with max-cc-chain-length 1 all right (20 of 20, 10 of 10); the control 10 of 10"
 MINUTES="5-20"
 

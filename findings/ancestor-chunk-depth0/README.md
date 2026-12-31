@@ -24,8 +24,10 @@ elements 100,000 times. It prints `5050`. Compiled with `-default-type int64`.
 |---|---|---|---|
 | the owner's Mac (2026-12-30, 3 runs each) | 1 | 4 MB | 537 MB |
 | | 4 | 8 to 15 MB | 539 MB |
-
-Linux: not run yet.
+| GitHub's Linux x86-64 runner (2026-12-30, 3 runs each) | 1 | 4 MB | 605 to 606 MB |
+| | 4 | 9 to 44 MB | 606 MB |
+| GitHub's Linux aarch64 runner (2026-12-30, 3 runs each) | 1 | 4 MB | 605 MB |
+| | 4 | 9 MB | 606 MB |
 
 **Not here:** the fixes that issue 310 discusses.
 

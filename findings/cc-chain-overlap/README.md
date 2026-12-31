@@ -30,8 +30,13 @@ But the heap that the first CC is collecting can also point to the object, and t
 | | procs | `lost` | `lost`, chain length 1 | `lostctl` | `filter` | `filter`, chain length 1 |
 |---|---|---|---|---|---|---|
 | the owner's Mac (2026-12-30) | 4 | 3 of 20 | 20 of 20 | 10 of 10 | 0 of 10 | 10 of 10 |
+| GitHub's Linux x86-64 runner (2026-12-30) | 4 | 20 of 20 | 20 of 20 | 10 of 10 | 0 of 10 | 10 of 10 |
+| GitHub's Linux aarch64 runner (2026-12-30) | 4 | 11 of 20 | 20 of 20 | 10 of 10 | 0 of 10 | 10 of 10 |
 | Linux x86-64, before this folder (in the issue) | 4 | 15 of 30 | not run | 20 of 20 | not run | not run |
 | Linux aarch64, before this folder (in the issue) | 4 | 17 of 30 | not run | 20 of 20 | not run | not run |
+
+`lost` can be right in every run, as on x86-64 on 2026-12-30: the second CC has to start while the first is still running. `filter` failed in
+every run on all three platforms, so it is the one to look at first.
 
 On the Mac, the failures of `filter` were 9 crashes or exceptions and 1 `WRONG`; those of `lost`, 13 `WRONG` and 4 crashes or exceptions.
 

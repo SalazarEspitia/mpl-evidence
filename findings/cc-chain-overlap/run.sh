@@ -25,7 +25,7 @@ for i in $(seq 1 "$FRUNS"); do
   ev_run "the filter's other case, default" "^right $ROUNDS\$" "$B/filter" @mpl procs "$P" -- "$ROUNDS"
   ev_run "the filter's other case, chain length 1" "^right $ROUNDS\$" "$B/filter" @mpl procs "$P" max-cc-chain-length 1 -- "$ROUNDS"
 done
-ev_row "the issue's program, default" "wrong or crashed in many runs (it depends on timing)"
+ev_row "the issue's program, default" "wrong or crashed in some runs (it depends on timing)"
 ev_row "the issue's program, chain length 1" "right"
 ev_row "the control, default" "right"
 ev_row "the filter's other case, default" "wrong or crashed in most runs"

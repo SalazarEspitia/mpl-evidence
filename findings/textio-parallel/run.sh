@@ -40,8 +40,8 @@ ev_row "write, procs 1" "right"
 for p in $PROCS; do ev_row "posix, procs $p" "right"; done
 for p in $PROCS; do ev_row "lock, procs $p" "crashes: a lock doesn't help"; done
 for p in $PROCS; do ev_row "outside, procs $p" "right"; done
-ev_row "forced order, procs 4" "crashes"; ev_row "forced order, control, procs 4" "right"
-for p in $PROCS; do ev_row "lost output, procs $p" "exit code 0 with empty files in many runs"; done
+ev_row "forced order, procs 4" "crashes in many runs"; ev_row "forced order, control, procs 4" "right"
+for p in $PROCS; do ev_row "lost output, procs $p" "exit code 0 with empty files in some runs (it depends on timing)"; done
 ev_row "lost output, procs 1" "right"
 for k in addExnMessager atExit; do ev_row "$k's list, procs 4" "writes are lost, with exit code 0"; done
 for k in out in posix; do

@@ -51,7 +51,24 @@ Peak memory of `leak`, after 1,000 and after 60,000 opens:
 | input streams | 13 MB | 634 MB |
 | `Posix.IO`, the control | 3 MB | 4 MB |
 
-Linux: not run yet with this folder. The issue's program was right in 0 of 60 runs on Linux x86-64, on the main before this one (41dbc1ad9).
+GitHub's Linux runners (2026-12-30, procs 4; right runs):
+
+| | x86-64 | aarch64 |
+|---|---|---|
+| `write`, `read` | 0 of 10 each | 0 of 10 each |
+| `write`, `read`, debug runtime | 0 of 3 each | 0 of 3 each |
+| `posix`, `outside` | 10 of 10 each | 10 of 10 each |
+| `lock` | 0 of 10 | 0 of 10 |
+| `forced`, and its control | 4 of 10, 10 of 10 | 5 of 10, 10 of 10 |
+| `lostopen` | 10 of 10 | 9 of 10 |
+| `messager`, `atexit` | 0 of 10 each | 0 of 10 each |
+| `write`, `lostopen`, procs 1 | 10 of 10 each | 10 of 10 each |
+| peak memory of `leak`, 60,000 output streams | 523 MB | 523 MB |
+| the same, input streams | 647 MB | 646 MB |
+| the same, `Posix.IO` | 4 MB | 4 MB |
+
+Lost output depends on timing: it was common on the Mac and rare on these runners. The forced order fixes the order of the steps, but doesn't
+crash in every run on Linux.
 
 **Not here:** the fixes that issue 318 compares.
 
