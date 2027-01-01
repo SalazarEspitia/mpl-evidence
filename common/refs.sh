@@ -434,3 +434,18 @@ ev_def lh-cas c35ac1db2c7dde6413d6b96d43e44b83fcc4e666 "up:330541cb91e1e3aed2499
 ev_def p59 da64c8e546f80f441eb0e92a24dcf38f277a61a3 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:1ee3820eca890ca9fbb75bf0afae60cdeada4250 + fork:6e7b6072aad54df341b6f5e011ab07a13da2e436" "upstream main 330541cb9 + fork PRs 58 and 59"
 ev_def p71 0ea0154e8478005767a4df28c1100d7b638a86e8 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:a0504130c2d9db39b8e9062ac925690670b0b954" "upstream main 330541cb9 + fork PR 71"
 ev_def c11 c9cb30956d076ee3b6fe39ef70ac9a1a4c838f8e "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:6d6bce308545066b5691708ef5761d6b63faf048 + fork:123aa3e4784338f6f5174783f8589f3ae961b552 + fork:f99df0145d54e2075079906f8166fa6284d2e55d + fork:efca52cf1f543b86553147963e2dafa105d8c15c + fork:ade6213b3ff9f9995931b88fa003f04cd32b0f05 + fork:7ce611d3fa439918d18056a10bef82fcdc146ac7 + fork:04b367cf26886d771dccfce9364fe7b30a95e364" "upstream main 330541cb9 + fork PRs 48, 67-70, 72, 73 together"
+
+# --- TEMPORARY (branch tmp-alts, not for merging): approaches the fork PRs reject, built for comparison, on upstream main 330541cb9
+ev_def a52r 681835c6bcdb820736df25dac409ae3a7181a0b7 "fork:9673348095c57e41c4ac1613d5aac4d86e8b6ee7" "PR 52 alternative: retire every from-space chunk"
+ev_def a52v 6a2e658319ec3042a1729ba047da2ec410828423 "fork:c3e782cf1f5dba236acaf6bd7d9e0a68d8aecdfd" "PR 52 alternative: check the field again after pinning"
+ev_def a52b bda30cae10634690385690b5d4de0b7dbc04e251 "fork:ef7dfd8234a345be60c0f4c2637620ec3aa91886" "PR 52 alternative: both of these"
+ev_def a52d 1c94ec954bd28bc766f46394594357e6fdff9b5a "fork:b1d9b2d3a023f457235bd348b9f5286730fb5f0b" "PR 52 alternative: deletion barrier"
+ev_def a18 ebe06b1d0b0d309e135a785f4591f2cb37b7c946 "fork:7e4c26e2030d4dcceaf2079c11ec4661e9b29746" "PR 18 alternative: free at once"
+ev_def a56 5617dfb92a7fae687b9ac0369ed3870934485a53 "fork:e7991935f2d54be72df3267cb0e3faac5f380def" "PR 56 alternative: entry on any header change"
+ev_def a58m 7685159503e1f2ed7c0cb2515b5d7f8a66d4fd2c "fork:f3dd56bf47765f9c9085865b1d61af452f8a9544" "PR 58 alternative: membarrier in the writer"
+ev_def a59p 25b9367b8423bae00e7c58d7647c369dcce21a52 "fork:867d380652f7a280e6256c90d1d6bb0a7688c3f3" "PR 59 as a compiler primitive"
+ev_def a59f 99175206c7f5a9b9b0b7c1192f6ab85e0b779d58 "fork:c4e1932a3752f97ee838d11954c7df056680994a" "PR 59 alternative: release fence and relaxed store"
+ev_def a67 ce043c7e0c4ea34419548b13af47ed87af26b6a2 "fork:bce2e57b5c8a998a018c5b352916fe5387009381" "PR 67 alternative: release store"
+ev_def a69 3ad2a49ffab7fab1f871e097c02a210d37b1c399 "fork:e9020fc507f309155c77c7950ae044cc1e843d3c" "PR 69 + acquire load in HM_getLevelHead"
+ev_def p67 aa57a26348d30d4a6a0fcae26a557f69f7aa486f "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:123aa3e4784338f6f5174783f8589f3ae961b552" "upstream main 330541cb9 + fork PR 67"
+ev_def p69 7d47d50522c32aebe11a65e7de6daa4013d0b8a6 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:efca52cf1f543b86553147963e2dafa105d8c15c" "upstream main 330541cb9 + fork PR 69"
