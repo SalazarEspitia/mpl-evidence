@@ -403,3 +403,7 @@ ev_def seqloop 55aca6e7e1f0e2fd45abfd92ccca23d60019995e "fork:5f2400600d82572515
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
+
+# --- TEMPORARY (branch tmp-st10, not for merging): splittypes-cas on the main just before every program loads the scheduler
+ev_def main 45c8de2e57481fcca47800921a25874e7457645f "up:78177114ad3defe38188999c3ab511a945822421" "upstream main 78177114a"
+ev_def st fa456805eb1b09c45d4cf9b5d85bdbb7e8be2d09 "up:78177114ad3defe38188999c3ab511a945822421 + fork:0c0c65234e285edff6cca4f059b3c5644338e56e" "upstream main 78177114a + fix-splittypes-cas (fork PR 10)"
