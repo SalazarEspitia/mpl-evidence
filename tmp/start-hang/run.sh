@@ -16,6 +16,13 @@ for b in main pir; do
   done
 done
 B=$EV_O/bin
+# Where the start flag and the count are: in one 64-byte cache line or in two?
+for f in "$B"/empty.* "$B"/start.*; do
+  case $f in *.log) continue ;; esac
+  x=$(nm "$f" | awk '$3 == "Proc_beginInit" { print $1 }'); y=$(nm "$f" | awk '$3 == "Proc_initializedCount" { print $1 }')
+  if [ $((0x$x / 64)) = $((0x$y / 64)) ]; then l=one; else l=two; fi
+  ev_say "LAYOUT $(basename "$f"): flag $x, count $y, $l cache line(s)"
+done
 python3 "$HERE/starts.py" "$RUNS" 5 "$EV_O/runs.tsv" 46368 \
   "empty, debug, procs 2: main" "$B/empty.main-dbg" 2 "empty, debug, procs 2: pir" "$B/empty.pir-dbg" 2 \
   "fib, debug, procs 2: main" "$B/start.main-dbg" 2 "fib, debug, procs 2: pir" "$B/start.pir-dbg" 2 \
