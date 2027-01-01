@@ -254,14 +254,15 @@ jobs:
         with:
           pattern: builds-${{ inputs.platform }}-*
           path: ev-pack
-          merge-multiple: true
+          # each in its own folder: names of common/refs.sh with the same tree make the same file
+          merge-multiple: false
 
       - name: Unpack the builds
         env:
           P: ${{ inputs.platform }}
         run: |
           mkdir -p ".builds/$P"
-          for f in ev-pack/*.tgz; do [ -e "$f" ] && tar -C ".builds/$P" -xzf "$f"; done
+          for f in ev-pack/*.tgz ev-pack/*/*.tgz; do [ -e "$f" ] || continue; tar -C ".builds/$P" -xzf "$f"; done
           ls ".builds/$P"
 
       - name: Install what the programs need
