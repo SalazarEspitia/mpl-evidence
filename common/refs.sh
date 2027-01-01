@@ -405,3 +405,32 @@ ev_def seqloop 55aca6e7e1f0e2fd45abfd92ccca23d60019995e "fork:5f2400600d82572515
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
+
+# --- TEMPORARY (branch tmp-rest3305, not for merging): the folders' names, on upstream main 330541cb9 (the last definition counts)
+ev_def up-1928 7c61b88073334cbef83245a64e9f3ca370147099 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1" "upstream main 330541cb9"
+ev_def up-41db 7c61b88073334cbef83245a64e9f3ca370147099 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1" "upstream main 330541cb9"
+ev_def up-45d6 7c61b88073334cbef83245a64e9f3ca370147099 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1" "upstream main 330541cb9"
+ev_def ebr 86068484feefaf665ef3e27535a81b52c5c52ec3 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:227c5c596fb4b64c67efc1852200c76812cb766f" "upstream main 330541cb9 + fork PR 39"
+ev_def p52-1603 9faff38a3d8ddf5b450fe8c4b7068e1eaff92e03 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:16033e4205be0d3e269068fa00f3031da5c55451" "upstream main 330541cb9 + fork PR 52"
+ev_def f57-b964 f3fbf9093e2e4170c70d9045ec26d82d6e72acec "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:b964d1d1183a6f731968762bf2491ded233aec05" "upstream main 330541cb9 + fork PR 57"
+ev_def d52-1603 5c2f0f81ff7d195a485fb21b22b0319ba7c99f33 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:16033e4205be0d3e269068fa00f3031da5c55451 + fork:39f5190216cc57837184eb8d21dd69c9a6c8f65f" "upstream main 330541cb9 + fork PR 52 + delay"
+ev_def dfold-b964 acb04b2a42bf709bf6b94488c6fb057436a5a780 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:b964d1d1183a6f731968762bf2491ded233aec05 + fork:50ff9c540e9603d9042c2aa422a506b07aa27bf6" "upstream main 330541cb9 + fork PR 57 + delay"
+ev_def rbf-1ee3 d7562dab479539be194bdc645469dd33e6dc5ad9 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:1ee3820eca890ca9fbb75bf0afae60cdeada4250" "upstream main 330541cb9 + fork PR 58"
+ev_def p52rbf-1603 6a4ad46848e5cb175ee6f5638dfc8053d0b7eeb3 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:16033e4205be0d3e269068fa00f3031da5c55451 + fork:1ee3820eca890ca9fbb75bf0afae60cdeada4250" "upstream main 330541cb9 + fork PRs 52 and 58"
+ev_def hdr-74b8 d7faf3fe6527f3cb7c94646ca278326ac7e8a3fd "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:74b860c55917d58c88bfb944c33c04e0ebf5ae87" "upstream main 330541cb9 + fork PR 54"
+ev_def hdr52-1603 faf653055e68184ed2bf50973a171fbd45f8cdd9 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:74b860c55917d58c88bfb944c33c04e0ebf5ae87 + fork:16033e4205be0d3e269068fa00f3031da5c55451" "upstream main 330541cb9 + fork PRs 54 and 52"
+ev_def w55-8575 fb5e58cbb3f41b191b29a4c7b2ede6475d65342d "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:8575f56d75987cd5d44c2d21f7e0ea072f75250f" "upstream main 330541cb9 + fork PR 55"
+ev_def r56-b9ba 65bc21c0a0e6320d6eb32f5a7037b2f1cc7d76b3 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:b9baf1ff80edbd74af6aa072bb764bbeb95d0c98" "upstream main 330541cb9 + fork PR 56"
+ev_def t83-c259 05ded75f95f8dab943b4ae12c4db39470bd9339a "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:c259c8eb999975cc63914a699e87de2c24351cb8" "upstream main 330541cb9 + fork PR 83"
+ev_def s82-45d6 814dbb7ab40f130ae315e9843c1980a9ceec1305 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:83fbbe534f5019a2fbf7f9197feef79c7eaf958d" "upstream main 330541cb9 + fork PR 82"
+ev_def s82t83-45d6 1338094ec8e19a890a4189e6a4ba1f3592bc1f12 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:c259c8eb999975cc63914a699e87de2c24351cb8 + fork:83fbbe534f5019a2fbf7f9197feef79c7eaf958d" "upstream main 330541cb9 + fork PRs 83 and 82"
+ev_def t83p52-45d6 1806a597d237e5b692fb59aca0c7ba2f3cad53fe "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:c259c8eb999975cc63914a699e87de2c24351cb8 + fork:16033e4205be0d3e269068fa00f3031da5c55451" "upstream main 330541cb9 + fork PRs 83 and 52"
+ev_def t83v1-45d6 647cde05c3287610d866aea8be7734b00785b8da "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:e56dced85e8d37065569eae71733de101f4a9327" "upstream main 330541cb9 + fork PR 83's first version"
+ev_def vcas-1989 064408d04f7455984355794ae437a23b4e2ed022 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:198904085fc069bb0337cf26d614e30c16827579" "upstream main 330541cb9 + fork PR 86"
+ev_def pcl-e882 d49a4db7a547708165141598ea0db55a751281f1 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:e8823b2b6e1787e0ec152a4481843911950d10bd" "upstream main 330541cb9 + fork PR 87"
+ev_def pcl-2129 cc456d7b2beb2e0d5c5c0cb3ce48f3dd1d311554 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:2129a7cbfb0240054f172dcf17827141e598b6ad" "upstream main 330541cb9 + fork PR 88"
+ev_def lh-plain f8fc6d0f55edcd4bb85bb38649b36b53d21c261d "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:fe9104409642f6add51b0c4e1f15c8dc34e1c50b" "upstream main 330541cb9 + PR 71's probe, before its CAS"
+ev_def lh-cas c35ac1db2c7dde6413d6b96d43e44b83fcc4e666 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:a0504130c2d9db39b8e9062ac925690670b0b954 + fork:fe9104409642f6add51b0c4e1f15c8dc34e1c50b" "upstream main 330541cb9 + fork PR 71 + its probe"
+ev_def p59 da64c8e546f80f441eb0e92a24dcf38f277a61a3 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:1ee3820eca890ca9fbb75bf0afae60cdeada4250 + fork:6e7b6072aad54df341b6f5e011ab07a13da2e436" "upstream main 330541cb9 + fork PRs 58 and 59"
+ev_def p71 0ea0154e8478005767a4df28c1100d7b638a86e8 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:a0504130c2d9db39b8e9062ac925690670b0b954" "upstream main 330541cb9 + fork PR 71"
+ev_def c11 c9cb30956d076ee3b6fe39ef70ac9a1a4c838f8e "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:6d6bce308545066b5691708ef5761d6b63faf048 + fork:123aa3e4784338f6f5174783f8589f3ae961b552 + fork:f99df0145d54e2075079906f8166fa6284d2e55d + fork:efca52cf1f543b86553147963e2dafa105d8c15c + fork:ade6213b3ff9f9995931b88fa003f04cd32b0f05 + fork:7ce611d3fa439918d18056a10bef82fcdc146ac7 + fork:04b367cf26886d771dccfce9364fe7b30a95e364" "upstream main 330541cb9 + fork PRs 48, 67-70, 72, 73 together"
