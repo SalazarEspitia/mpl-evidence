@@ -1,0 +1,17 @@
+textio-parallel	write, procs 4	linux-x86_64	0 right of 10; 10 crashed (SIGSEGV in streams-par+0x439e0 x6, SIGSEGV in core x4)	-	crashes, or hangs until the time limit	yes
+textio-parallel	read, procs 4	linux-x86_64	0 right of 10; 7 crashed (SIGSEGV in streams-par+0x439e0 x5, SIGSEGV in core, SIGABRT); 3 hung	-	crashes, or hangs until the time limit	yes
+textio-parallel	write, debug runtime, procs 4	linux-x86_64	0 right of 3; 3 crashed (SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed. x3)	-	a failed assertion or a crash	yes
+textio-parallel	read, debug runtime, procs 4	linux-x86_64	0 right of 3; 3 crashed (SIGABRT: Assertion isObjptrInToSpace(fop, args) failed., SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed., SIGSEGV in streams-par.dbg+0x43560)	-	a failed assertion or a crash	yes
+textio-parallel	write, procs 1	linux-x86_64	10 right of 10	0.46 s	right	yes
+textio-parallel	posix, procs 4	linux-x86_64	10 right of 10	0.36 s	right	yes
+textio-parallel	lock, procs 4	linux-x86_64	0 right of 10; 10 crashed (SIGSEGV in core, SIGSEGV in streams-opt+0x4685b x9)	-	crashes: a lock doesn't help	yes
+textio-parallel	outside, procs 4	linux-x86_64	10 right of 10	0.38 s	right	yes
+textio-parallel	forced order, procs 4	linux-x86_64	3 right of 10; 7 crashed (SIGSEGV in forced+0x48fb3 x7)	0.10 s	crashes in many runs	yes
+textio-parallel	forced order, control, procs 4	linux-x86_64	10 right of 10	0.10 s	right	yes
+textio-parallel	lost output, procs 4	linux-x86_64	10 right of 10	0.83 s	exit code 0 with empty files in some runs (it depends on timing)	no (soft): bad>=1
+textio-parallel	lost output, procs 1	linux-x86_64	10 right of 10	0.84 s	right	yes
+textio-parallel	addExnMessager's list, procs 4	linux-x86_64	0 right of 10; 10 wrong	-	writes are lost, with exit code 0	yes
+textio-parallel	atExit's list, procs 4	linux-x86_64	0 right of 10; 10 wrong	-	writes are lost, with exit code 0	yes
+textio-parallel	memory, out, procs 1	linux-x86_64	11 MB after 1,000 opens, 523 MB after 60,000 (exit codes 0 and 0); grows by more than 64 MB: yes	-	grows	yes
+textio-parallel	memory, in, procs 1	linux-x86_64	13 MB after 1,000 opens, 648 MB after 60,000 (exit codes 0 and 0); grows by more than 64 MB: yes	-	grows	yes
+textio-parallel	memory, posix, procs 1	linux-x86_64	3 MB after 1,000 opens, 4 MB after 60,000 (exit codes 0 and 0); grows by more than 64 MB: no	-	doesn't grow	yes

@@ -1,6 +1,6 @@
-cc-filter-depth	one collection, procs 2: main	linux-x86_64	0 right of 20; 20 wrong	-	wrong or crashed in nearly every run	yes
+cc-filter-depth	one collection, procs 2: main	linux-x86_64	0 right of 20; 10 crashed (SIGSEGV in tryMarkAndAddToWorkList x10); 10 wrong	-	wrong or crashed in nearly every run	yes
 cc-filter-depth	one collection, procs 2: 85	linux-x86_64	20 right of 20	0.23 s	right	yes
 cc-filter-depth	one collection, procs 4: main	linux-x86_64	0 right of 20; 20 wrong	-	wrong or crashed in nearly every run	yes
-cc-filter-depth	one collection, procs 4: 85	linux-x86_64	20 right of 20	0.27 s	right	yes
-cc-filter-depth	control, procs 4: main	linux-x86_64	10 right of 10	0.49 s	right	yes
-cc-filter-depth	control, procs 4: 85	linux-x86_64	10 right of 10	0.49 s	right	yes
+cc-filter-depth	one collection, procs 4: 85	linux-x86_64	20 right of 20	0.28 s	right	yes
+cc-filter-depth	control, procs 4: main	linux-x86_64	10 right of 10	0.51 s	right	yes
+cc-filter-depth	control, procs 4: 85	linux-x86_64	10 right of 10	0.52 s	right	yes

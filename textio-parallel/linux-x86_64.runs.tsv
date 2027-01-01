@@ -1,0 +1,126 @@
+write, procs 4	crashed	420	SIGSEGV in streams-par+0x439e0 < libc.so.6+0x47dd0 < streams-par+0x1f70e < streams-par+0x14447	34	139
+read, procs 4	crashed	543	SIGSEGV in streams-par+0x439e0 < libc.so.6+0x47dd0 < streams-par+0x559c3 < streams-par+0x55e56	29	139
+posix, procs 4	right	357		45	0
+lock, procs 4	crashed	373	SIGSEGV in core < dumped	33	139
+outside, procs 4	right	385		45	0
+lost output, procs 4	right	818		119	0
+write, procs 1	right	457		14	0
+lost output, procs 1	right	842		17	0
+forced order, procs 4	crashed	214	SIGSEGV in forced+0x48fb3 < libc.so.6+0x47dd0 < forced+0x4eac0 < forced+0x4eeb1	8	139
+forced order, control, procs 4	right	101		8	0
+addExnMessager's list, procs 4	wrong	86	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	20	the write was LOST	18	0
+write, procs 4	crashed	352	SIGSEGV in core < dumped	30	139
+read, procs 4	hung	60000	killed at 60 s	37	137
+posix, procs 4	right	350		46	0
+lock, procs 4	crashed	353	SIGSEGV in streams-opt+0x4685b < libc.so.6+0x47dd0 < streams-opt+0x47b8c < streams-opt+0x491eb	33	139
+outside, procs 4	right	375		67	0
+lost output, procs 4	right	836		135	0
+write, procs 1	right	457		12	0
+lost output, procs 1	right	842		24	0
+forced order, procs 4	crashed	211	SIGSEGV in forced+0x48fb3 < libc.so.6+0x47dd0 < forced+0x4eac0 < forced+0x4eeb1	8	139
+forced order, control, procs 4	right	101		9	0
+addExnMessager's list, procs 4	wrong	76	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	18	the write was LOST	17	0
+write, procs 4	crashed	416	SIGSEGV in streams-par+0x439e0 < libc.so.6+0x47dd0 < streams-par+0x1f70e < streams-par+0x14447	40	139
+read, procs 4	crashed	531	SIGSEGV in streams-par+0x439e0 < libc.so.6+0x47dd0 < streams-par+0x559c3 < streams-par+0x55e56	27	139
+posix, procs 4	right	355		50	0
+lock, procs 4	crashed	359	SIGSEGV in streams-opt+0x4685b < libc.so.6+0x47dd0 < streams-opt+0x58843 < streams-opt+0x58cd6	31	139
+outside, procs 4	right	374		60	0
+lost output, procs 4	right	831		138	0
+write, procs 1	right	455		12	0
+lost output, procs 1	right	836		17	0
+forced order, procs 4	crashed	212	SIGSEGV in forced+0x48fb3 < libc.so.6+0x47dd0 < forced+0x4eac0 < forced+0x4eeb1	8	139
+forced order, control, procs 4	right	101		9	0
+addExnMessager's list, procs 4	wrong	76	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	19	the write was LOST	17	0
+write, procs 4	crashed	364	SIGSEGV in streams-par+0x439e0 < libc.so.6+0x47dd0 < streams-par+0x1f70e < streams-par+0x14447	32	139
+read, procs 4	crashed	534	SIGSEGV in core < dumped	30	139
+posix, procs 4	right	368		53	0
+lock, procs 4	crashed	389	SIGSEGV in streams-opt+0x4685b < libc.so.6+0x47dd0 < streams-opt+0x1d3ad < streams-opt+0x155ed	36	139
+outside, procs 4	right	389		47	0
+lost output, procs 4	right	827		141	0
+write, procs 1	right	460		13	0
+lost output, procs 1	right	840		17	0
+forced order, procs 4	right	102		8	0
+forced order, control, procs 4	right	102		8	0
+addExnMessager's list, procs 4	wrong	85	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	19	the write was LOST	17	0
+write, procs 4	crashed	385	SIGSEGV in core < dumped	35	139
+read, procs 4	crashed	535	SIGSEGV in streams-par+0x439e0 < libc.so.6+0x47dd0 < streams-par+0x559c3 < streams-par+0x55e56	29	139
+posix, procs 4	right	351		43	0
+lock, procs 4	crashed	362	SIGSEGV in streams-opt+0x4685b < libc.so.6+0x47dd0 < streams-opt+0x1d3ad < streams-opt+0x15407	32	139
+outside, procs 4	right	375		43	0
+lost output, procs 4	right	827		125	0
+write, procs 1	right	454		11	0
+lost output, procs 1	right	842		24	0
+forced order, procs 4	right	104		8	0
+forced order, control, procs 4	right	102		9	0
+addExnMessager's list, procs 4	wrong	84	LOST 50 of 50	22	0
+atExit's list, procs 4	wrong	18	the write was LOST	17	0
+write, procs 4	crashed	399	SIGSEGV in core < dumped	38	139
+read, procs 4	crashed	547	SIGABRT	30	134
+posix, procs 4	right	375		59	0
+lock, procs 4	crashed	348	SIGSEGV in streams-opt+0x4685b < libc.so.6+0x47dd0 < streams-opt+0x49647 < streams-opt+0x5d0ad	31	139
+outside, procs 4	right	364		46	0
+lost output, procs 4	right	833		144	0
+write, procs 1	right	460		12	0
+lost output, procs 1	right	839		15	0
+forced order, procs 4	right	100		8	0
+forced order, control, procs 4	right	102		8	0
+addExnMessager's list, procs 4	wrong	79	LOST 50 of 50	22	0
+atExit's list, procs 4	wrong	18	the write was LOST	17	0
+write, procs 4	crashed	326	SIGSEGV in streams-par+0x439e0 < libc.so.6+0x47dd0 < streams-par+0x44d0c < streams-par+0x4636b	26	139
+read, procs 4	hung	60000	killed at 60 s	52	137
+posix, procs 4	right	355		54	0
+lock, procs 4	crashed	382	SIGSEGV in streams-opt+0x4685b < libc.so.6+0x47dd0 < streams-opt+0x1d3ad < streams-opt+0x15407	36	139
+outside, procs 4	right	387		67	0
+lost output, procs 4	right	824		138	0
+write, procs 1	right	461		14	0
+lost output, procs 1	right	839		19	0
+forced order, procs 4	crashed	218	SIGSEGV in forced+0x48fb3 < libc.so.6+0x47dd0 < forced+0x4eac0 < forced+0x4eeb1	9	139
+forced order, control, procs 4	right	102		9	0
+addExnMessager's list, procs 4	wrong	74	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	20	the write was LOST	18	0
+write, procs 4	crashed	359	SIGSEGV in streams-par+0x439e0 < libc.so.6+0x47dd0 < streams-par+0x1f70e < streams-par+0x1462d	33	139
+read, procs 4	hung	60000	killed at 60 s	40	137
+posix, procs 4	right	354		58	0
+lock, procs 4	crashed	379	SIGSEGV in streams-opt+0x4685b < libc.so.6+0x47dd0 < streams-opt+0x1d3ad < streams-opt+0x15407	35	139
+outside, procs 4	right	389		57	0
+lost output, procs 4	right	830		139	0
+write, procs 1	right	459		15	0
+lost output, procs 1	right	862		18	0
+forced order, procs 4	crashed	260	SIGSEGV in forced+0x48fb3 < libc.so.6+0x47dd0 < forced+0x4eac0 < forced+0x4eeb1	8	139
+forced order, control, procs 4	right	108		8	0
+addExnMessager's list, procs 4	wrong	79	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	19	the write was LOST	17	0
+write, procs 4	crashed	354	SIGSEGV in streams-par+0x439e0 < libc.so.6+0x47dd0 < streams-par+0x1f70e < streams-par+0x14447	31	139
+read, procs 4	crashed	564	SIGSEGV in streams-par+0x439e0 < libc.so.6+0x47dd0 < streams-par+0x559c3 < streams-par+0x55e56	32	139
+posix, procs 4	right	369		44	0
+lock, procs 4	crashed	364	SIGSEGV in streams-opt+0x4685b < libc.so.6+0x47dd0 < streams-opt+0x47b8c < streams-opt+0x491eb	31	139
+outside, procs 4	right	374		45	0
+lost output, procs 4	right	824		124	0
+write, procs 1	right	459		13	0
+lost output, procs 1	right	838		18	0
+forced order, procs 4	crashed	213	SIGSEGV in forced+0x48fb3 < libc.so.6+0x47dd0 < forced+0x4eac0 < forced+0x4eeb1	8	139
+forced order, control, procs 4	right	105		9	0
+addExnMessager's list, procs 4	wrong	77	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	19	the write was LOST	17	0
+write, procs 4	crashed	359	SIGSEGV in core < dumped	32	139
+read, procs 4	crashed	585	SIGSEGV in streams-par+0x439e0 < libc.so.6+0x47dd0 < streams-par+0x559c3 < streams-par+0x55e56	34	139
+posix, procs 4	right	376		49	0
+lock, procs 4	crashed	343	SIGSEGV in streams-opt+0x4685b < libc.so.6+0x47dd0 < streams-opt+0x1d3ad < streams-opt+0x15407	29	139
+outside, procs 4	right	368		43	0
+lost output, procs 4	right	805		75	0
+write, procs 1	right	455		12	0
+lost output, procs 1	right	839		20	0
+forced order, procs 4	crashed	215	SIGSEGV in forced+0x48fb3 < libc.so.6+0x47dd0 < forced+0x4eac0 < forced+0x4eeb1	8	139
+forced order, control, procs 4	right	100		8	0
+addExnMessager's list, procs 4	wrong	80	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	20	the write was LOST	17	0
+write, debug runtime, procs 4	crashed	24069	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	24	134
+read, debug runtime, procs 4	crashed	30730	SIGABRT: Assertion isObjptrInToSpace(fop, args) failed.	32	134
+write, debug runtime, procs 4	crashed	23943	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	25	134
+read, debug runtime, procs 4	crashed	30516	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	24	134
+write, debug runtime, procs 4	crashed	23903	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	24	134
+read, debug runtime, procs 4	crashed	30489	SIGSEGV in streams-par.dbg+0x43560 < libc.so.6+0x47dd0 < streams-par.dbg+0x1e0e9 < streams-par.dbg+0x141ad	24	139
