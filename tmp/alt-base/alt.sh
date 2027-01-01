@@ -113,6 +113,15 @@ case $MODE in
     for p in 2 3; do for b in $BS; do ev_row "no round skips the barrier, procs $p: $b" "-"
       ev_row_text "skips, procs $p: $b" "$(cat "$EV_O"/runs/no_round_skips_the_barrier__procs_${p}__"$b".*.txt 2>/dev/null | sed -n 's/.*rounds \([0-9]*\) skips \([0-9]*\) .*/\2/p' | tr '\n' ' ')" "-"; done; done
     timed rdloop "$BS" "near far" 50000000 3 ;;
+  hello) # PR 10's text: the two programs of its description, on main and on the PR's head
+    for b in up-41db pr10; do m=$(ev_mpl "$b") || exit 1
+      for x in hello cas-con; do for k in off s1 s2 both; do
+        case $k in off) fl= ;; s1) fl="-enable-pass splitTypes1" ;; s2) fl="-enable-pass splitTypes2" ;; both) fl="-enable-pass splitTypes1 -enable-pass splitTypes2" ;; esac
+        o=$EV_O/bin/$x.$b.$k
+        # shellcheck disable=SC2086
+        if (cd "$HERE" && "$m" $fl -output "$o" $x.mlb) > "$EV_O/runs/$x.$b.$k.log" 2>&1; then r="prints $("$o" 2>&1 | head -2 | tr '\n' ' ')"
+        else r="compile fails: $(grep -a -o -E 'Fail: .*|[A-Za-z_0-9]+ has no .*|TypeError.*|bug found in.*' "$EV_O/runs/$x.$b.$k.log" | head -1 | cut -c1-120)"; fi
+        ev_row_text "$x, $k: $b" "$r" "-"; done; done; done ;;
   *) echo "unknown mode: $MODE" >&2; exit 2 ;;
 esac
 ev_finish
