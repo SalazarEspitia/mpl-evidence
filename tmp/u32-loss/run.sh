@@ -3,6 +3,7 @@
 #   u32-loss       PR 316 with its field as uint32_t (fix) against main: the program of findings/cc-filter-depth and its control; the fix on the debug runtime too
 #   u32-heartbeat  a large live heap in the debug runtime at the default heartbeat: main before PR 320 (old), fork PR 84 (p84), main now (new)
 #   u32-boot       fork PR 23's programs (no scheduler; work before it; calls from C), main before PR 321 (old) and now (new): the peak memory
+#   u32-callc      the same calls from C, and nested ones (C to ML to C to ML), on main now and on it with fork PR 23, 34 or 35
 #   u32-suite      MPL's examples (release and debug) and MLton's regression suite, main against the fix; u32-suitedbg: the suite on the debug runtime
 # Settings: RUNS (20, the u32-loss rows), and those of common/lib.sh, examples.sh (EX_*) and regsuite.sh (REG_*).
 set -u
@@ -10,7 +11,7 @@ SRC=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/src
 . "$SRC/../../../common/lib.sh"
 NAME=${U32_FOLDER:-u32-loss}; N=${RUNS:-20}; BAD=0
 ev_init "$NAME" "Checks on upstream main 330541cb9: $NAME"
-build_of() { case $1 in main|new) echo up-3305 ;; fix) echo u32-fix ;; old) echo up-45d6 ;; p84) echo dbghb-45d6 ;; esac; }
+build_of() { case $1 in main|new) echo up-3305 ;; fix) echo u32-fix ;; old) echo up-45d6 ;; p84) echo dbghb-45d6 ;; pr23) echo bt-23 ;; pr34) echo bt-34 ;; pr35) echo bt-35 ;; esac; }
 comp() { # comp OUT BUILD MLB ["FLAGS"] [FILE.c]
   local m; m=$(ev_mpl "$(build_of "$2")") || { BAD=1; return 1; }
   # shellcheck disable=SC2086
@@ -40,6 +41,19 @@ u32-boot)
     for i in 1 2 3; do ev_run "$p, procs $n: $b" '^[0-9]' "$EV_O/bin/$p.$b" @mpl procs $n --; done
     ev_row "$p, procs $n: $b" "right"
     ev_row_text "$p, procs $n: $b: peak memory" "$(awk -F'\t' -v r="$p, procs $n: $b" '$1 == r { printf "%s%s", s, $5; s = ", " }' "$EV_O/runs.tsv") MB" "-"; done; done; done ;;
+u32-callc)
+  EV_TLIMIT=120; B="new pr23 pr34 pr35"
+  for b in $B; do comp "export.$b" "$b" export.mlb "" export.c && comp "nestleak.$b" "$b" nestleak.mlb "" nestleak.c || exit 1; done
+  hh() { grep -a 'num hh currently in use' "$1" | awk '{ s += $NF } END { print (NR ? s : "-") }'; }
+  peaks() { awk -F'\t' -v r="$1" '$1 == r { printf "%s%s", s, $5; s = ", " }' "$EV_O/runs.tsv"; }
+  for p in 1 4; do
+    for b in $B; do for i in 1 2; do ev_run "calls from C, procs $p: $b" '^10000000 ' "$EV_O/bin/export.$b" @mpl procs $p --; done
+      ev_row "calls from C, procs $p: $b" "-"; ev_row_text "calls from C, procs $p: $b: peak memory" "$(peaks "calls from C, procs $p: $b") MB" "-"; done
+    for k in 1 5 10; do for b in $B; do l="nested calls, $((k * 100)) outer, procs $p: $b"
+      for i in 1 2; do ev_run "$l" "^$((k * 100)) " "$EV_O/bin/nestleak.$b" @mpl procs $p gc-summary -- $k; done
+      ev_row "$l" "right"; h=""; for f in "$EV_O/runs/$(echo "$l" | tr -c 'A-Za-z0-9._\n-' '_')".*.txt; do h="$h $(hh "$f")"; done
+      ev_row_text "$l: heaps in use; peak memory" "$h; $(peaks "$l") MB" "-"; done; done
+  done ;;
 u32-suite|u32-suitedbg)
   pair() { # pair LABEL TOOL TAG: main against the fix with common/TOOL.sh
     local lab=$1 tool=$2 tag=$3 s c rc r

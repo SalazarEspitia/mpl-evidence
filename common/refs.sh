@@ -413,3 +413,9 @@ ev_def u32-fix a9f9ef9b6f97f39772e0d29fcc5f9de2041abeba \
   "upstream main 330541cb9 + PR 316's new head"
 ev_def ccj-up313 5fe2176658f30537310da2f9d08bb44a7fcd9ef3 "fork:c975eb9b373c6fa8896c012ba86ea527e3a798d2" \
   "upstream main 330541cb9 + probe-cc-join (test only)"
+ev_def bt-23 8c54b6a5f0d802ddc82e21260dc249fe828d5412 \
+  "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:a5113860bfb3de1cf3783a97f9d6fd3daf4222fa" "upstream main 330541cb9 + fork PR 23"
+ev_def bt-34 0a086a0a4558d3e048554dcb9260ff4fb7af466d \
+  "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:21f18616466fafe0a290d978c6c0c16e165ded60" "upstream main 330541cb9 + fork PR 34"
+ev_def bt-35 0cc5a7e1befeab8d8f78091c4b6d980e8c44762a \
+  "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:dcb5323d6baebe7bbf23da0b0f90ee9ded433299" "upstream main 330541cb9 + fork PR 35"
