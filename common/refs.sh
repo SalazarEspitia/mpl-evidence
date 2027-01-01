@@ -397,6 +397,8 @@ ev_def vcas-1989 4a9a562eacb3d0a750cc836176cdd0c9e6ff98f8 "fork:198904085fc069bb
   "fix-vibe-arm64-ignored-cas 198904085 (fork PR 86, one commit on main 45d66a4e0)"
 ev_def pcl-e882 c58b7ead5ea750400f02fdd300d23476b08f8017 "fork:e8823b2b6e1787e0ec152a4481843911950d10bd" \
   "fix-parclear-no-lgc e8823b2b6 (fork PR 87, one commit on main 45d66a4e0)"
+ev_def pcl-2129 a2708579606435f73f947a83d2bd398bbd5cb4e7 "fork:2129a7cbfb0240054f172dcf17827141e598b6ad" \
+  "fix-parclear-runtime 2129a7cbf (fork PR 88, the same fix in the runtime, one commit on main 45d66a4e0)"
 ev_def seqloop 55aca6e7e1f0e2fd45abfd92ccca23d60019995e "fork:5f2400600d8257251535b1129f8d9f0fbae07f18" \
   "fix-seqcopy-barrier 5f2400600 (fork PR 60, one commit on main 45d66a4e0)"
 
