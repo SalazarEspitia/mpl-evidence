@@ -1,0 +1,126 @@
+write, procs 4	crashed	78	SIGSEGV in Parallel_run < Parallel_run < MLton_threadFunc < _pthread_start	30	139
+read, procs 4	crashed	223	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < _pthread_start	31	139
+posix, procs 4	right	447		47	0
+lock, procs 4	crashed	130	SIGSEGV in Chunk_1 < MLton_threadFunc < MLton_main < start	33	139
+outside, procs 4	right	434		38	0
+lost output, procs 4	wrong	1167	3 of 200 files wrong	95	0
+write, procs 1	right	771		16	0
+lost output, procs 1	right	1379		16	0
+forced order, procs 4	crashed	53	SIGBUS in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	6	138
+forced order, control, procs 4	right	147		6	0
+addExnMessager's list, procs 4	wrong	31	LOST 50 of 50	24	0
+atExit's list, procs 4	wrong	27	the write was LOST	15	0
+write, procs 4	crashed	58	SIGBUS in GC_collect < GC_collect < Chunk_1 < Parallel_run	29	138
+read, procs 4	crashed	201	SIGBUS in forwardHHObjptr < foreachObjptrInObject < HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances	30	138
+posix, procs 4	right	438		41	0
+lock, procs 4	crashed	59	SIGSEGV in GC_collect < GC_collect < Chunk_1 < Parallel_run	35	139
+outside, procs 4	right	495		44	0
+lost output, procs 4	right	1365		100	0
+write, procs 1	right	760		16	0
+lost output, procs 1	right	1461		16	0
+forced order, procs 4	crashed	44	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	6	139
+forced order, control, procs 4	right	143		6	0
+addExnMessager's list, procs 4	wrong	31	LOST 50 of 50	24	0
+atExit's list, procs 4	wrong	20	the write was LOST	15	0
+write, procs 4	crashed	55	SIGABRT	28	134
+read, procs 4	crashed	223	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < _pthread_start	33	139
+posix, procs 4	right	434		45	0
+lock, procs 4	crashed	77	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < _pthread_start	38	139
+outside, procs 4	right	438		46	0
+lost output, procs 4	right	1378		69	0
+write, procs 1	right	646		15	0
+lost output, procs 1	right	1271		14	0
+forced order, procs 4	crashed	42	SIGBUS in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	6	138
+forced order, control, procs 4	right	164		6	0
+addExnMessager's list, procs 4	wrong	32	LOST 50 of 50	23	0
+atExit's list, procs 4	wrong	26	the write was LOST	16	0
+write, procs 4	crashed	76	SIGBUS in HM_HHC_collectLocal < HM_ensureHierarchicalHeapAssurances < GC_collect < Chunk_1	39	138
+read, procs 4	crashed	226	SIGSEGV in phaseLoop < phaseLoop < LGC_markAndScan < HM_HHC_collectLocal	34	139
+posix, procs 4	right	459		44	0
+lock, procs 4	crashed	67	SIGSEGV in phaseLoop < phaseLoop < LGC_markAndScan < HM_HHC_collectLocal	35	139
+outside, procs 4	right	457		45	0
+lost output, procs 4	wrong	1351	2 of 200 files wrong	70	0
+write, procs 1	right	643		15	0
+lost output, procs 1	right	1350		15	0
+forced order, procs 4	crashed	55	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	6	139
+forced order, control, procs 4	right	166		6	0
+addExnMessager's list, procs 4	wrong	47	LOST 50 of 50	24	0
+atExit's list, procs 4	wrong	25	the write was LOST	16	0
+write, procs 4	crashed	75	SIGSEGV in 43206	41	139
+read, procs 4	crashed	246	SIGBUS in phaseLoop < phaseLoop < LGC_markAndScan < HM_HHC_collectLocal	36	138
+posix, procs 4	right	478		42	0
+lock, procs 4	crashed	113	SIGSEGV in phaseLoop < phaseLoop < LGC_markAndScan < HM_HHC_collectLocal	31	139
+outside, procs 4	right	798		46	0
+lost output, procs 4	right	1379		58	0
+write, procs 1	right	624		16	0
+lost output, procs 1	right	1219		14	0
+forced order, procs 4	crashed	57	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	6	139
+forced order, control, procs 4	right	175		6	0
+addExnMessager's list, procs 4	wrong	43	LOST 50 of 50	23	0
+atExit's list, procs 4	wrong	45	the write was LOST	16	0
+write, procs 4	crashed	65	SIGBUS in GC_collect < GC_collect < Chunk_1 < Parallel_run	32	138
+read, procs 4	crashed	292	SIGBUS in GC_collect < GC_collect < Chunk_1 < Parallel_run	25	138
+posix, procs 4	right	624		52	0
+lock, procs 4	crashed	82	SIGSEGV in phaseLoop < phaseLoop < LGC_markAndScan < HM_HHC_collectLocal	32	139
+outside, procs 4	right	582		44	0
+lost output, procs 4	wrong	1578	1 of 200 files wrong	82	0
+write, procs 1	right	775		16	0
+lost output, procs 1	right	1659		16	0
+forced order, procs 4	crashed	57	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	6	139
+forced order, control, procs 4	right	150		6	0
+addExnMessager's list, procs 4	wrong	44	LOST 50 of 50	25	0
+atExit's list, procs 4	wrong	27	the write was LOST	15	0
+write, procs 4	crashed	121	SIGSEGV in GC_collect < GC_collect < Chunk_1 < Parallel_run	32	139
+read, procs 4	crashed	273	SIGBUS in GC_collect < GC_collect < Chunk_1 < Parallel_run	36	138
+posix, procs 4	right	669		42	0
+lock, procs 4	crashed	84	SIGSEGV in phaseLoop < phaseLoop < LGC_markAndScan < HM_HHC_collectLocal	29	139
+outside, procs 4	right	624		42	0
+lost output, procs 4	wrong	1558	1 of 200 files wrong	78	0
+write, procs 1	right	660		15	0
+lost output, procs 1	right	1662		16	0
+forced order, procs 4	crashed	66	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	6	139
+forced order, control, procs 4	right	172		6	0
+addExnMessager's list, procs 4	wrong	41	LOST 50 of 50	24	0
+atExit's list, procs 4	wrong	28	the write was LOST	16	0
+write, procs 4	crashed	90	SIGBUS in phaseLoop < phaseLoop < LGC_markAndScan < HM_HHC_collectLocal	34	138
+read, procs 4	crashed	273	SIGBUS in GC_collect < GC_collect < Chunk_1 < Parallel_run	34	138
+posix, procs 4	right	818		52	0
+lock, procs 4	crashed	107	SIGSEGV in 50260	38	139
+outside, procs 4	right	667		38	0
+lost output, procs 4	wrong	1714	4 of 200 files wrong	105	0
+write, procs 1	right	752		16	0
+lost output, procs 1	right	1732		16	0
+forced order, procs 4	crashed	58	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	6	139
+forced order, control, procs 4	right	258		6	0
+addExnMessager's list, procs 4	wrong	38	LOST 50 of 50	23	0
+atExit's list, procs 4	wrong	30	the write was LOST	15	0
+write, procs 4	crashed	74	SIGSEGV in Chunk_1 < MLton_threadFunc < MLton_main < start	32	139
+read, procs 4	crashed	213	SIGSEGV in MLton_threadFunc < MLton_threadFunc < MLton_main < 52208	33	139
+posix, procs 4	right	555		50	0
+lock, procs 4	hung	60000	killed at 60 s	41	137
+outside, procs 4	right	520		39	0
+lost output, procs 4	wrong	1394	1 of 200 files wrong	63	0
+write, procs 1	right	592		15	0
+lost output, procs 1	right	1322		16	0
+forced order, procs 4	crashed	53	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	6	139
+forced order, control, procs 4	right	176		6	0
+addExnMessager's list, procs 4	wrong	58	LOST 50 of 50	23	0
+atExit's list, procs 4	wrong	25	the write was LOST	15	0
+write, procs 4	crashed	69	SIGBUS in 58294	32	138
+read, procs 4	crashed	207	SIGSEGV in allocateBlocksWithPurpose < HM_HH_extend < HM_ensureHierarchicalHeapAssurances < GC_collect	41	139
+posix, procs 4	right	569		47	0
+lock, procs 4	crashed	72	SIGSEGV in phaseLoop < phaseLoop < LGC_markAndScan < HM_HHC_collectLocal	35	139
+outside, procs 4	right	500		45	0
+lost output, procs 4	wrong	1282	1 of 200 files wrong	59	0
+write, procs 1	right	825		16	0
+lost output, procs 1	right	1614		14	0
+forced order, procs 4	crashed	91	SIGSEGV in tryMarkAndAddToWorkList < markLoop < CC_collectWithRoots < CC_collectAtRoot	6	139
+forced order, control, procs 4	right	193		6	0
+addExnMessager's list, procs 4	wrong	49	LOST 50 of 50	23	0
+atExit's list, procs 4	wrong	51	the write was LOST	15	0
+write, debug runtime, procs 4	crashed	140	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < _pthread_start	27	139
+read, debug runtime, procs 4	crashed	2575	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < _pthread_start	29	139
+write, debug runtime, procs 4	crashed	155	SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC)	30	134
+read, debug runtime, procs 4	crashed	2516	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < _pthread_start	29	139
+write, debug runtime, procs 4	crashed	149	SIGSEGV in Chunk_1 < MLton_threadFunc < MLton_main < start	27	139
+read, debug runtime, procs 4	crashed	2518	SIGSEGV in Chunk_1 < Parallel_run < MLton_threadFunc < _pthread_start	27	139

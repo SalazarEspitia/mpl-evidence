@@ -1,0 +1,5 @@
+cc-chain-overlap	the issue's program, default	darwin-arm64	16 right of 20; 4 wrong	0.47 s	wrong or crashed in some runs (it depends on timing)	yes
+cc-chain-overlap	the issue's program, chain length 1	darwin-arm64	20 right of 20	0.49 s	right	yes
+cc-chain-overlap	the control, default	darwin-arm64	10 right of 10	0.54 s	right	yes
+cc-chain-overlap	the filter's other case, default	darwin-arm64	0 right of 10; 9 crashed (SIGSEGV in tryMarkAndAddToWorkList x5, SIGBUS in tryMarkAndAddToWorkList x3, exit 1); 1 wrong	-	wrong or crashed in most runs	yes
+cc-chain-overlap	the filter's other case, chain length 1	darwin-arm64	10 right of 10	1.71 s	right	yes

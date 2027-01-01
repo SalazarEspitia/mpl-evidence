@@ -1,0 +1,17 @@
+textio-parallel	write, procs 4	darwin-arm64	0 right of 10; 10 crashed (SIGSEGV in Parallel_run, SIGBUS in GC_collect x2, SIGABRT, SIGBUS in HM_HHC_collectLocal, SIGSEGV in 43206, SIGSEGV in GC_collect, SIGBUS in phaseLoop, SIGSEGV in Chunk_1, SIGBUS in 58294)	-	crashes, or hangs until the time limit	yes
+textio-parallel	read, procs 4	darwin-arm64	0 right of 10; 10 crashed (SIGSEGV in Chunk_1 x2, SIGBUS in forwardHHObjptr, SIGSEGV in phaseLoop, SIGBUS in phaseLoop, SIGBUS in GC_collect x3, SIGSEGV in MLton_threadFunc, SIGSEGV in allocateBlocksWithPurpose)	-	crashes, or hangs until the time limit	yes
+textio-parallel	write, debug runtime, procs 4	darwin-arm64	0 right of 3; 3 crashed (SIGSEGV in Chunk_1 x2, SIGABRT: Assertion failed: (chunk->magic == CHUNK_MAGIC))	-	a failed assertion or a crash	yes
+textio-parallel	read, debug runtime, procs 4	darwin-arm64	0 right of 3; 3 crashed (SIGSEGV in Chunk_1 x3)	-	a failed assertion or a crash	yes
+textio-parallel	write, procs 1	darwin-arm64	10 right of 10	0.71 s	right	yes
+textio-parallel	posix, procs 4	darwin-arm64	10 right of 10	0.52 s	right	yes
+textio-parallel	lock, procs 4	darwin-arm64	0 right of 10; 9 crashed (SIGSEGV in Chunk_1 x2, SIGSEGV in GC_collect, SIGSEGV in phaseLoop x5, SIGSEGV in 50260); 1 hung	-	crashes: a lock doesn't help	yes
+textio-parallel	outside, procs 4	darwin-arm64	10 right of 10	0.51 s	right	yes
+textio-parallel	forced order, procs 4	darwin-arm64	0 right of 10; 10 crashed (SIGBUS in tryMarkAndAddToWorkList x2, SIGSEGV in tryMarkAndAddToWorkList x8)	-	crashes in many runs	yes
+textio-parallel	forced order, control, procs 4	darwin-arm64	10 right of 10	0.17 s	right	yes
+textio-parallel	lost output, procs 4	darwin-arm64	3 right of 10; 7 wrong	1.38 s	exit code 0 with empty files in some runs (it depends on timing)	yes
+textio-parallel	lost output, procs 1	darwin-arm64	10 right of 10	1.42 s	right	yes
+textio-parallel	addExnMessager's list, procs 4	darwin-arm64	0 right of 10; 10 wrong	-	writes are lost, with exit code 0	yes
+textio-parallel	atExit's list, procs 4	darwin-arm64	0 right of 10; 10 wrong	-	writes are lost, with exit code 0	yes
+textio-parallel	memory, out, procs 1	darwin-arm64	8 MB after 1,000 opens, 319 MB after 60,000 (exit codes 0 and 0); grows by more than 64 MB: yes	-	grows	yes
+textio-parallel	memory, in, procs 1	darwin-arm64	13 MB after 1,000 opens, 633 MB after 60,000 (exit codes 0 and 0); grows by more than 64 MB: yes	-	grows	yes
+textio-parallel	memory, posix, procs 1	darwin-arm64	3 MB after 1,000 opens, 4 MB after 60,000 (exit codes 0 and 0); grows by more than 64 MB: no	-	doesn't grow	yes

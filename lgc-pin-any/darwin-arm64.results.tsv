@@ -1,6 +1,6 @@
-lgc-pin-any	t269s vvec1: main, procs 8	darwin-arm64	0 right of 5; 5 crashed (SIGSEGV in Chunk_3 x3, SIGSEGV in phaseLoop, SIGSEGV in copyStackObject)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
-lgc-pin-any	t269s vvec1: fix, procs 8	darwin-arm64	5 right of 5	0.84 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
-lgc-pin-any	t269s vtup2: main, procs 8	darwin-arm64	0 right of 5; 5 crashed (SIGABRT, SIGSEGV in relocateObject, SIGSEGV in copyStackObject x2, SIGBUS in markAndAdd)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
-lgc-pin-any	t269s vtup2: fix, procs 8	darwin-arm64	5 right of 5	2.36 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
-lgc-pin-any	t269s vlist: main, procs 8	darwin-arm64	5 right of 5	0.88 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	no (soft): bad>=1
-lgc-pin-any	t269s vlist: fix, procs 8	darwin-arm64	5 right of 5	0.93 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vvec1: main, procs 8	darwin-arm64	0 right of 5; 5 crashed (SIGSEGV in phaseLoop, SIGSEGV in copyStackObject, SIGSEGV in Chunk_3 x2, SIGSEGV in make_entangled)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vvec1: fix, procs 8	darwin-arm64	5 right of 5	0.85 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vtup2: main, procs 8	darwin-arm64	0 right of 5; 5 crashed (SIGSEGV in copyStackObject, SIGBUS in makeInitialElem, SIGSEGV in tryMarkAndAddToWorkList x3)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vtup2: fix, procs 8	darwin-arm64	5 right of 5	3.14 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vlist: main, procs 8	darwin-arm64	3 right of 5; 2 wrong	1.19 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vlist: fix, procs 8	darwin-arm64	5 right of 5	1.23 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
