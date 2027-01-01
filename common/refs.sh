@@ -419,3 +419,5 @@ ev_def bt-34 0a086a0a4558d3e048554dcb9260ff4fb7af466d \
   "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:21f18616466fafe0a290d978c6c0c16e165ded60" "upstream main 330541cb9 + fork PR 34"
 ev_def bt-35 0cc5a7e1befeab8d8f78091c4b6d980e8c44762a \
   "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:dcb5323d6baebe7bbf23da0b0f90ee9ded433299" "upstream main 330541cb9 + fork PR 35"
+ev_def cw-3305 6a6260f568124e1db80cd37f1debeaf080ddd5e7 "fork:27268c8137b824df284f415da5454c0101e028f1" \
+  "upstream main 330541cb9 + PR 35's stack of idle C-call workers alone (cand-ccall-workers)"
