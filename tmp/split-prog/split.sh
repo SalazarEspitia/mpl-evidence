@@ -7,7 +7,7 @@
 set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 . "$HERE/../../common/lib.sh"
-NAME=$1; MODE=$2; SET=${3:-}; BAD=0
+NAME=$1; MODE=$2; SET=${3:-}; BAD=0; B=${4:-cfn}
 flags() {
   case $1 in
     off) echo "-type-check true" ;;
@@ -27,7 +27,7 @@ rec() { printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$1" "$2" 0 "$3" 0 0 >> "$EV_O/runs.ts
 prog() {
   local W=$EV_O/work b m k f n g ref got rc why p row
   mkdir -p "$W"
-  for b in st cfn; do
+  for b in $BUILDS; do
     m=$(ev_mpl $b) || exit 1
     for f in "$EV_ROOT"/findings/splittypes-cas/*.mlb "$HERE"/*.mlb; do
       for k in off s1 s2 both; do
@@ -55,7 +55,7 @@ prog() {
     done
   done
   for g in "CAS programs" "fork-join programs"; do
-    for k in off s1 s2 both; do for b in st cfn; do ev_row "$g, $k: $b" "-"; done; done
+    for k in off s1 s2 both; do for b in $BUILDS; do ev_row "$g, $k: $b" "-"; done; done
   done
 }
 
@@ -74,15 +74,29 @@ against() { # against LABEL TOOL SETTING: compare its run with off's
 case $MODE in
   prog) prog ;;
   ex)
-    m=$(ev_mpl cfn) || exit 1; s=$(cd "$(dirname "$m")/.." && pwd)/src/examples
+    m=$(ev_mpl $B) || exit 1; s=$(cd "$(dirname "$m")/.." && pwd)/src/examples
     for k in off s1 s2 both; do
       EX_SRC=$s EX_FLAVOURS=rel "$EV_ROOT/common/examples.sh" run "$(wrapper "$m" $k)" "$EV_O/examples/$k" > "$EV_O/runs/ex-$k.log" 2>&1
       [ -s "$EV_O/examples/$k/results.txt" ] || { tail -20 "$EV_O/runs/ex-$k.log" >&2; BAD=1; }
     done
     for k in s1 s2 both; do against examples examples $k; done ;;
+  size) # code size (text) of MPL's examples with both passes on, by build, and with the passes off
+    for b in $BUILDS; do
+      m=$(ev_mpl $b) || exit 1; s=$(cd "$(dirname "$m")/.." && pwd)/src/examples
+      for k in off both; do
+        d=$EV_O/size/$b.$k; mkdir -p "$d"
+        for f in "$s"/src/*/sources.mlb; do
+          while [ "$(jobs -rp | wc -l)" -ge 4 ]; do wait -n; done
+          compile "$m" "$d/$(basename "$(dirname "$f")")" "$f" "$(flags $k) -default-type int64 -default-type word64" &
+        done; wait
+        t=0; n=0; for f in "$d"/*.ok; do t=$((t + $(size "${f%.ok}" | awk 'NR==2 { print $1 }'))); n=$((n+1)); done
+        ev_row_text "code of the examples, passes $k: $b" "$n programs, $t bytes" "-"
+        (cd "$d" && for f in *.ok; do echo "SIZE $b $k ${f%.ok} $(size "${f%.ok}" | awk 'NR==2 { print $1, $2 }')"; done)
+      done
+    done ;;
   suite)
     for k in off "$SET"; do
-      REG_FLAGS=$(flags "$k") "$EV_ROOT/common/regsuite.sh" run cfn "$EV_O/regsuite/$k" > "$EV_O/runs/suite-$k.log" 2>&1
+      REG_FLAGS=$(flags "$k") "$EV_ROOT/common/regsuite.sh" run $B "$EV_O/regsuite/$k" > "$EV_O/runs/suite-$k.log" 2>&1
       [ -s "$EV_O/regsuite/$k/results.txt" ] || { tail -20 "$EV_O/runs/suite-$k.log" >&2; BAD=1; }
     done
     against "regression suite" regsuite "$SET" ;;
