@@ -403,3 +403,6 @@ ev_def seqloop 55aca6e7e1f0e2fd45abfd92ccca23d60019995e "fork:5f2400600d82572515
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
+
+# --- TEMPORARY (branch tmp-rootassert, not for merging), for tmp/root-assert/
+ev_def up-3305 7c61b88073334cbef83245a64e9f3ca370147099 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1" "upstream main 330541cb9"
