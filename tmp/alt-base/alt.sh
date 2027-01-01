@@ -23,7 +23,7 @@ med() { sort -n | awk '{ a[NR] = $1 } END { if (NR) print a[int((NR + 1) / 2)] }
 timed() { # timed PROGRAM BUILDS MODES ARG...: REPS rounds, builds in turn
   local p=$1 bs=$2 ms=$3 b i k; shift 3
   for i in $(seq 1 "${REPS:-7}"); do for b in $bs; do
-    timeout 300 "$EV_O/bin/$p.$b" @mpl procs 1 -- "$@" > "$EV_O/runs/$p.$b.$i.txt" 2>&1 || ev_say "  $p $b run $i: exit $?"
+    timeout 300 "$EV_O/bin/$p.$b" @mpl procs 1 -- "$@" > "$EV_O/runs/$p.$b.$i.txt" 2>&1 || { ev_say "  $p $b run $i: exit $?: $(tail -1 "$EV_O/runs/$p.$b.$i.txt")"; BAD=1; }
   done; done
   for k in $ms; do
     for b in $bs; do
@@ -60,7 +60,7 @@ case $MODE in
     done; done ;;
   stores)
     BS="up-41db rbf-1ee3 a58m p59 a59p a59f p69 a69"
-    for b in $BS; do comp "$b" "wrloop.$b" "$HERE/wrloop.mlb"; done
+    for b in $BS; do comp "$b" "wrloop.$b" "$HERE/wrloop.mlb" -default-type int64 -default-type word64; done
     timed wrloop "$BS" "int nil same dense up rw sort down" 1 10000000 3 200000 ;;
   num)
     BS="up-41db p67 a67"
@@ -103,7 +103,7 @@ case $MODE in
   addr) # the native code generator on arm64: plain loads (main), ldar (PR 58), an address dependency
     BS="up-41db rbf-1ee3 a58d"; EV_TLIMIT=200
     for b in $BS; do
-      comp "$b" "rb.$b" "$F/rb-fastpath/rbrepro.mlb" -codegen vibe-arm64; comp "$b" "rdloop.$b" "$HERE/rdloop.mlb" -codegen vibe-arm64
+      comp "$b" "rb.$b" "$F/rb-fastpath/rbrepro.mlb" -codegen vibe-arm64; comp "$b" "rdloop.$b" "$HERE/rdloop.mlb" -codegen vibe-arm64 -default-type int64 -default-type word64
       d=$EV_O/runs/asm-$b; mkdir -p "$d"; cp "$F/rb-fastpath/rbmp.sml" "$F/rb-fastpath/rbmp.mlb" "$d/"
       (cd "$d" && "$(ev_mpl "$b")" -codegen vibe-arm64 -detect-entanglement true "${CC[@]}" -keep g -output rbmp rbmp.mlb) > "$d/compile.log" 2>&1
       ev_row_text "rbmp's code: $b" "ldar $(cat "$d"/rbmp.*.s | grep -c '^[[:space:]]*ldar[[:space:]]'), eor of a register with itself $(cat "$d"/rbmp.*.s | grep -c -E '^[[:space:]]*eor[[:space:]]+x7, *(x[0-9]+), *\1[[:space:]]*$')" "-"
@@ -122,6 +122,13 @@ case $MODE in
         if (cd "$HERE" && "$m" $fl -output "$o" $x.mlb) > "$EV_O/runs/$x.$b.$k.log" 2>&1; then r="prints $("$o" 2>&1 | head -2 | tr '\n' ' ')"
         else r="compile fails: $(grep -a -o -E 'Fail: .*|[A-Za-z_0-9]+ has no .*|TypeError.*|bug found in.*' "$EV_O/runs/$x.$b.$k.log" | head -1 | cut -c1-120)"; fi
         ev_row_text "$x, $k: $b" "$r" "-"; done; done; done ;;
+  ctl) # findings/src-acq's control (r in the parent's heap), which crashed on main 330541cb9 on GitHub's Mac: older mains, and PRs 58 and 52
+    BS="old41 old45 old78 up-41db rbf-1ee3 p52-1603"; EV_TLIMIT=200
+    for b in $BS; do comp "$b" "srcacq.$b" "$F/src-acq/srcacq.mlb"; done
+    for i in $(seq 1 "${RUNS:-6}"); do for b in $BS; do
+      ev_run "control, procs 4: $b" '^srcacq .* ok$' "$EV_O/bin/srcacq.$b" @mpl procs 4 -- arr 10 5000 700 1000 1 8 0 1; done; done
+    for b in $BS; do ev_row "control, procs 4: $b" "-"; done ;;
   *) echo "unknown mode: $MODE" >&2; exit 2 ;;
 esac
 ev_finish
+exit "${BAD:-0}"

@@ -456,3 +456,7 @@ ev_def a310n 721c15e5051c86f9a2b3f8b6266b0fa63d846685 "fork:b38f20ba1d9076f3d252
 ev_def a310e b41eb1d37b97a70f60779f31665678c8fc297ef8 "fork:dc8087efeff67d9f008ec453f51c23c4c6bf9388" "issue 310: a fresh chunk at every fork"
 ev_def a58d 01000640668ccf40e4edcaf432eda6ef46bf942d "fork:3f636520527a4c8652db5c66667df55f27ee65f9" "PR 58 alternative: an address dependency in vibe-arm64"
 ev_def pr10 61ebca4e2e26d979bf1c0a8d702ecd9d240b45a1 "fork:a7d5f24a8ae2ddec4f130b12b263fbc0e46b8e7e" "fork PR 10's head"
+# older mains under names of their own (up-41db and up-45d6 above are redefined as 330541cb9)
+ev_def old41 36c0dfdb76bed52e363d310f06530d98f73eb333 "up:41dbc1ad9dc1bea9e97898f9a84aa973d7a9e202" "upstream main 41dbc1ad9"
+ev_def old45 9daa86063da3469cd6a67fef81d324036a39f9c7 "up:45d66a4e02212a4f142479490f28f71154cbd059" "upstream main 45d66a4e0"
+ev_def old78 45c8de2e57481fcca47800921a25874e7457645f "up:78177114ad3defe38188999c3ab511a945822421" "upstream main 78177114a"
