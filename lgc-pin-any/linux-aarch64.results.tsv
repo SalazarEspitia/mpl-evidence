@@ -1,6 +1,6 @@
-lgc-pin-any	t269s vvec1: main, procs 8	linux-aarch64	2 right of 5; 3 crashed (SIGSEGV in Chunk_1 x3)	0.43 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vvec1: main, procs 8	linux-aarch64	0 right of 5; 5 crashed (SIGABRT, SIGSEGV in Chunk_1 x4)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
 lgc-pin-any	t269s vvec1: fix, procs 8	linux-aarch64	5 right of 5	0.42 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
-lgc-pin-any	t269s vtup2: main, procs 8	linux-aarch64	0 right of 5; 5 crashed (SIGSEGV in computeObjectCopyParameters, SIGSEGV in saveNoForward, SIGSEGV in makeInitialElem x2, SIGSEGV in markAndAdd)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
-lgc-pin-any	t269s vtup2: fix, procs 8	linux-aarch64	5 right of 5	0.77 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
-lgc-pin-any	t269s vlist: main, procs 8	linux-aarch64	4 right of 5; 1 crashed (SIGSEGV in copyNonStackObject)	0.39 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
-lgc-pin-any	t269s vlist: fix, procs 8	linux-aarch64	5 right of 5	0.36 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vtup2: main, procs 8	linux-aarch64	0 right of 5; 5 crashed (SIGABRT x2, SIGSEGV in makeInitialElem, SIGSEGV in computeObjectCopyParameters, SIGSEGV in saveNoForward)	-	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vtup2: fix, procs 8	linux-aarch64	5 right of 5	0.80 s	all right (macOS 15 of 15, Linux 30 of 30)	yes
+lgc-pin-any	t269s vlist: main, procs 8	linux-aarch64	2 right of 5; 2 crashed (SIGSEGV in Chunk_1 x2); 1 wrong	0.36 s	wrong or crashed in most runs (macOS procs 8: 4 of 15 right over the three payloads; Linux x86-64 procs 8 and 16: 7 of 30)	yes
+lgc-pin-any	t269s vlist: fix, procs 8	linux-aarch64	5 right of 5	0.40 s	all right (macOS 15 of 15, Linux 30 of 30)	yes

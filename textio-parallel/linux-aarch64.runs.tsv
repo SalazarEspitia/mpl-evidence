@@ -1,0 +1,126 @@
+write, procs 4	crashed	280	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x50cf4 < streams-par+0x511c4	31	139
+read, procs 4	crashed	539	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x50cf4 < streams-par+0x511c4	37	139
+posix, procs 4	right	234		40	0
+lock, procs 4	hung	60000	killed at 60 s	42	137
+outside, procs 4	right	219		45	0
+lost output, procs 4	right	479		74	0
+write, procs 1	right	376		16	0
+lost output, procs 1	right	538		27	0
+forced order, procs 4	right	61		7	0
+forced order, control, procs 4	right	62		7	0
+addExnMessager's list, procs 4	wrong	56	LOST 50 of 50	20	0
+atExit's list, procs 4	wrong	13	the write was LOST	17	0
+write, procs 4	crashed	327	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x50cf4 < streams-par+0x511c4	38	139
+read, procs 4	crashed	567	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x1ce04 < streams-par+0x13924	41	139
+posix, procs 4	right	237		59	0
+lock, procs 4	crashed	243	SIGSEGV in streams-opt+0x4320c < __kernel_rt_sigreturn < streams-opt+0x44244 < streams-opt+0x458fc	26	139
+outside, procs 4	right	220		49	0
+lost output, procs 4	right	483		86	0
+write, procs 1	right	381		15	0
+lost output, procs 1	right	545		27	0
+forced order, procs 4	right	61		7	0
+forced order, control, procs 4	right	64		7	0
+addExnMessager's list, procs 4	wrong	55	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	13	the write was LOST	17	0
+write, procs 4	crashed	287	SIGSEGV in core < dumped	31	139
+read, procs 4	crashed	573	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x1ce00 < streams-par+0x13924	41	139
+posix, procs 4	right	240		51	0
+lock, procs 4	crashed	318	SIGABRT	38	134
+outside, procs 4	right	224		44	0
+lost output, procs 4	right	482		78	0
+write, procs 1	right	380		14	0
+lost output, procs 1	right	539		27	0
+forced order, procs 4	right	61		7	0
+forced order, control, procs 4	right	64		7	0
+addExnMessager's list, procs 4	wrong	55	LOST 50 of 50	20	0
+atExit's list, procs 4	wrong	14	the write was LOST	17	0
+write, procs 4	hung	60000	killed at 60 s	35	137
+read, procs 4	crashed	466	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x49ce4 < streams-par+0x5aa20	26	139
+posix, procs 4	right	218		46	0
+lock, procs 4	crashed	317	SIGSEGV in core < dumped	37	139
+outside, procs 4	right	224		62	0
+lost output, procs 4	right	482		107	0
+write, procs 1	right	374		16	0
+lost output, procs 1	right	532		23	0
+forced order, procs 4	right	61		7	0
+forced order, control, procs 4	right	59		7	0
+addExnMessager's list, procs 4	wrong	55	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	13	the write was LOST	17	0
+write, procs 4	crashed	321	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x1de24 < streams-par+0x13924	39	139
+read, procs 4	crashed	557	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x50cf4 < streams-par+0x511c4	41	139
+posix, procs 4	right	225		52	0
+lock, procs 4	hung	60000	killed at 60 s	33	137
+outside, procs 4	right	213		43	0
+lost output, procs 4	right	473		82	0
+write, procs 1	right	377		16	0
+lost output, procs 1	right	526		27	0
+forced order, procs 4	right	62		7	0
+forced order, control, procs 4	right	61		7	0
+addExnMessager's list, procs 4	wrong	55	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	13	the write was LOST	17	0
+write, procs 4	crashed	275	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x50cf4 < streams-par+0x511c4	30	139
+read, procs 4	crashed	473	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x44124 < streams-par+0x497cc	25	139
+posix, procs 4	right	221		54	0
+lock, procs 4	crashed	291	SIGSEGV in streams-opt+0x4320c < __kernel_rt_sigreturn < streams-opt+0x1b89c < streams-opt+0x144e4	32	139
+outside, procs 4	right	213		49	0
+lost output, procs 4	right	482		120	0
+write, procs 1	right	377		14	0
+lost output, procs 1	right	531		27	0
+forced order, procs 4	right	62		7	0
+forced order, control, procs 4	right	63		6	0
+addExnMessager's list, procs 4	wrong	57	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	13	the write was LOST	17	0
+write, procs 4	crashed	315	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x50cf4 < streams-par+0x511c4	35	139
+read, procs 4	crashed	564	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x1ce00 < streams-par+0x13b30	39	139
+posix, procs 4	right	239		43	0
+lock, procs 4	crashed	333	SIGBUS in streams-opt+0x4320c < __kernel_rt_sigreturn < streams-opt+0x538f4 < streams-opt+0x53dc4	39	135
+outside, procs 4	right	230		57	0
+lost output, procs 4	right	550		72	0
+write, procs 1	right	383		16	0
+lost output, procs 1	right	530		27	0
+forced order, procs 4	right	60		7	0
+forced order, control, procs 4	right	62		6	0
+addExnMessager's list, procs 4	wrong	55	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	12	the write was LOST	17	0
+write, procs 4	crashed	280	SIGBUS in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x50cf4 < streams-par+0x511c4	31	135
+read, procs 4	crashed	463	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x50cf4 < streams-par+0x511c4	26	139
+posix, procs 4	right	210		41	0
+lock, procs 4	crashed	245	SIGSEGV in streams-opt+0x4320c < __kernel_rt_sigreturn < streams-opt+0x538f4 < streams-opt+0x53dc4	26	139
+outside, procs 4	right	214		58	0
+lost output, procs 4	wrong	491	1 of 200 files wrong	124	0
+write, procs 1	right	375		14	0
+lost output, procs 1	right	531		27	0
+forced order, procs 4	crashed	145	SIGSEGV in forced+0x4532c < __kernel_rt_sigreturn < forced+0x4a700 < forced+0x4ab6c	5	139
+forced order, control, procs 4	right	61		6	0
+addExnMessager's list, procs 4	wrong	55	LOST 49 of 50	20	0
+atExit's list, procs 4	wrong	13	the write was LOST	17	0
+write, procs 4	crashed	288	SIGSEGV in core < dumped	32	139
+read, procs 4	crashed	520	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x41700 < streams-par+0x42cfc	34	139
+posix, procs 4	right	215		73	0
+lock, procs 4	crashed	322	SIGSEGV in streams-opt+0x4320c < __kernel_rt_sigreturn < streams-opt+0x1b89c < streams-opt+0x146f0	38	139
+outside, procs 4	right	222		41	0
+lost output, procs 4	right	484		75	0
+write, procs 1	right	376		13	0
+lost output, procs 1	right	533		23	0
+forced order, procs 4	right	63		7	0
+forced order, control, procs 4	right	58		7	0
+addExnMessager's list, procs 4	wrong	56	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	13	the write was LOST	17	0
+write, procs 4	hung	60000	killed at 60 s	33	137
+read, procs 4	crashed	479	SIGSEGV in streams-par+0x4060c < __kernel_rt_sigreturn < streams-par+0x50cf4 < streams-par+0x511c4	26	139
+posix, procs 4	right	214		40	0
+lock, procs 4	crashed	248	SIGSEGV in streams-opt+0x4320c < __kernel_rt_sigreturn < streams-opt+0x4c8a4 < streams-opt+0x5d620	27	139
+outside, procs 4	right	213		54	0
+lost output, procs 4	right	489		129	0
+write, procs 1	right	380		16	0
+lost output, procs 1	right	536		28	0
+forced order, procs 4	right	60		7	0
+forced order, control, procs 4	right	60		6	0
+addExnMessager's list, procs 4	wrong	55	LOST 50 of 50	21	0
+atExit's list, procs 4	wrong	13	the write was LOST	17	0
+write, debug runtime, procs 4	crashed	24504	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	24	134
+read, debug runtime, procs 4	crashed	31051	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	23	134
+write, debug runtime, procs 4	crashed	24704	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	24	134
+read, debug runtime, procs 4	crashed	31131	SIGABRT: Assertion !hasFwdPtr(objptrToPointer(fop, NULL)) failed.	24	134
+write, debug runtime, procs 4	crashed	24318	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	24	134
+read, debug runtime, procs 4	crashed	31031	SIGABRT: Assertion chunk->magic == CHUNK_MAGIC failed.	24	134

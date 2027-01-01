@@ -1,6 +1,6 @@
 ### Write barrier: issue 270's reproducers on main 8fc581924 and with the depth cap
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-29 06:44 UTC, 658 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2027-01-01 06:32 UTC, 647 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -32,12 +32,12 @@ Builds:
 - `cap`: `fix-entangled-unpin-depth (fork PR 50)` (fork:358949955fd6803c7545e03818239f78e5500224), tree 883fe9e8c, built by common/build.sh (fresh)
 - `m8fc`: `upstream main 8fc581924 (PR 278's merge)` (up:8fc5819248dfadc78eabec06a4f8350ad98ddbf3), tree 420e71a5f, built by common/build.sh (fresh)
 
-Peak memory per run (MB, from /usr/bin/time -v): largest 3328; each run's in runs.tsv.
+Peak memory per run (MB, from /usr/bin/time -v): largest 3377; each run's in runs.tsv.
 
 <details><summary>Crashes with a backtrace (3)</summary>
 
 ```
-main: wb217b write, release run 2: SIGSEGV, fault address 0x8, frames: Chunk_125 < Parallel_run < MLton_threadFunc < libc.so.6+0x857bc
+main: wb217b write, release run 2: SIGSEGV, fault address 0x198, frames: Chunk_125 < Parallel_run < MLton_threadFunc < libc.so.6+0x857bc
 main: gcbefore write, release run 1: SIGSEGV, fault address 0x4043ff540000a8, frames: HM_storeInChunkListWithPurpose < tryUnpinOrKeepPinned < HM_foreachPrivate < HM_HHC_collectLocal
 main: gcbefore write, release run 2: SIGSEGV, fault address 0x4043ff540000a8, frames: HM_storeInChunkListWithPurpose < tryUnpinOrKeepPinned < HM_foreachPrivate < HM_HHC_collectLocal
 ```

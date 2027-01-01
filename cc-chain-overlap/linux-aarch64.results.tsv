@@ -1,0 +1,5 @@
+cc-chain-overlap	the issue's program, default	linux-aarch64	10 right of 20; 3 crashed (exit 1 x3); 7 wrong	0.42 s	wrong or crashed in some runs (it depends on timing)	yes
+cc-chain-overlap	the issue's program, chain length 1	linux-aarch64	20 right of 20	0.46 s	right	yes
+cc-chain-overlap	the control, default	linux-aarch64	10 right of 10	0.44 s	right	yes
+cc-chain-overlap	the filter's other case, default	linux-aarch64	0 right of 10; 5 crashed (SIGSEGV in tryMarkAndAddToWorkList x4, SIGABRT); 5 wrong	-	wrong or crashed in most runs	yes
+cc-chain-overlap	the filter's other case, chain length 1	linux-aarch64	10 right of 10	1.35 s	right	yes

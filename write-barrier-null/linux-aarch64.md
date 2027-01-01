@@ -1,6 +1,6 @@
 ### Debug write barrier: NULL passed to traverseAndCheck (issue 286)
 
-Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2026-12-29 06:44 UTC, 147 s.
+Platform: `linux-aarch64` (Linux 7.0.0-1020-azure aarch64, 4 cores), 2027-01-01 06:24 UTC, 123 s.
 
 | Run | Result | Median time of the right runs | Expected | Matches expected |
 |---|---|---|---|---|
@@ -20,4 +20,11 @@ Builds:
 - `w286`: `fix-wb-traverse-null (fork PR 46)` (fork:e42102522dc5273b472969616f09231d7e68a350), tree f356e4a12, built by common/build.sh (fresh)
 
 Peak memory per run (MB, from /usr/bin/time -v): largest 8; each run's in runs.tsv.
+
+<details><summary>Crashes with a backtrace (1)</summary>
+
+```
+main: wnull2, debug runtime run 2: SIGSEGV, fault address (nil), frames: none
+```
+</details>
 
