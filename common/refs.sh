@@ -454,3 +454,4 @@ ev_def a310s 48760843b5c62ef56ab5d4995a8643eba83d9647 "fork:919aab829fe27cb87418
 ev_def a310k fc34845f146772f8f6434ce03188ae1f62ab8360 "fork:a71ef96aa41b11b37f016490eafe9e75e027a186" "issue 310: the depth-0 check"
 ev_def a310n 721c15e5051c86f9a2b3f8b6266b0fa63d846685 "fork:b38f20ba1d9076f3d252dd35db53cea0a7374d80" "issue 310: never resume in a shallower chunk"
 ev_def a310e b41eb1d37b97a70f60779f31665678c8fc297ef8 "fork:dc8087efeff67d9f008ec453f51c23c4c6bf9388" "issue 310: a fresh chunk at every fork"
+ev_def a58d 01000640668ccf40e4edcaf432eda6ef46bf942d "fork:3f636520527a4c8652db5c66667df55f27ee65f9" "PR 58 alternative: an address dependency in vibe-arm64"

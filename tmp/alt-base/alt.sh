@@ -100,6 +100,19 @@ case $MODE in
     for i in 1 2 3; do for b in $BS; do EX_FLAVOURS=rel "$EV_ROOT/common/examples.sh" run "$b" "$EV_O/ex-$b.$i" > "$EV_O/runs/ex-$b.$i.log" 2>&1; done; done
     for b in $BS; do for p in 1 4; do
       ev_row_text "13 examples, procs $p: $b" "$(for i in 1 2 3; do awk -F'\t' -v p=$p 'NR > 1 && $2 == p { n += ($4 == "PASS"); t += $6; m += $7 } END { printf "%d pass, %.1f s, peaks add up to %d MB; ", n, t / 1000, m }' "$EV_O/ex-$b.$i/results.tsv"; done)" "13 pass"; done; done ;;
+  addr) # the native code generator on arm64: plain loads (main), ldar (PR 58), an address dependency
+    BS="up-41db rbf-1ee3 a58d"; EV_TLIMIT=200
+    for b in $BS; do
+      comp "$b" "rb.$b" "$F/rb-fastpath/rbrepro.mlb" -codegen vibe-arm64; comp "$b" "rdloop.$b" "$HERE/rdloop.mlb" -codegen vibe-arm64
+      d=$EV_O/runs/asm-$b; mkdir -p "$d"; cp "$F/rb-fastpath/rbmp.sml" "$F/rb-fastpath/rbmp.mlb" "$d/"
+      (cd "$d" && "$(ev_mpl "$b")" -codegen vibe-arm64 -detect-entanglement true "${CC[@]}" -keep g -output rbmp rbmp.mlb) > "$d/compile.log" 2>&1
+      ev_row_text "rbmp's code: $b" "ldar $(cat "$d"/rbmp.*.s | grep -c '^[[:space:]]*ldar[[:space:]]'), eor of a register with itself $(cat "$d"/rbmp.*.s | grep -c -E '^[[:space:]]*eor[[:space:]]+x7, *(x[0-9]+), *\1[[:space:]]*$')" "-"
+    done
+    for i in $(seq 1 "${RUNS:-8}"); do for p in 2 3; do for b in $BS; do
+      ev_run "no round skips the barrier, procs $p: $b" ' skips 0 ' "$EV_O/bin/rb.$b" @mpl procs $p -- wit 200 5000; done; done; done
+    for p in 2 3; do for b in $BS; do ev_row "no round skips the barrier, procs $p: $b" "-"
+      ev_row_text "skips, procs $p: $b" "$(cat "$EV_O"/runs/no_round_skips_the_barrier__procs_${p}__"$b".*.txt 2>/dev/null | sed -n 's/.*rounds \([0-9]*\) skips \([0-9]*\) .*/\2/p' | tr '\n' ' ')" "-"; done; done
+    timed rdloop "$BS" "near far" 50000000 3 ;;
   *) echo "unknown mode: $MODE" >&2; exit 2 ;;
 esac
 ev_finish
