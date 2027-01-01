@@ -413,4 +413,4 @@ ev_def st 8788a05b26829105bec2e0adc0fd77ea405863ab "up:330541cb91e1e3aed2499f661
 ev_def cfn f23b83a89a0161ee54efe8c1716e797ce01f1398 "fork:ce891d6820d55473b3d5bb4d15f5504aee601e05" "fork PR 10 on upstream main 330541cb9 + cand-split-cfunction"
 # the two alternatives to cand-split-cfunction
 ev_def spc d6aa32ecc9cce326dcb9f069058035dcb3178f44 "fork:e024e0f30ee55525689e38f8b92b59b866f1a4a9" "fork PR 10 on upstream main 330541cb9 + alt-split-percall (the values of one C call share a type)"
-ev_def swh 2fc055fee79283e83c4c8680d6b0a303635f36e2 "fork:ec6aa65e57a24bb5212206200d204206f6f31b3f" "fork PR 10 on upstream main 330541cb9 + alt-split-whole (datatypes that reach C functions are not split)"
+ev_def swh da7989b32c3fd6bd752db6455626eadfbbcd331b "fork:d6b983198392bfdbdc3b77cf6be87b0ee7f25847" "fork PR 10 on upstream main 330541cb9 + alt-split-whole (datatypes that reach C functions are not split)"
