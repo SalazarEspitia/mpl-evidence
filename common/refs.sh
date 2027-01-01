@@ -403,3 +403,17 @@ ev_def seqloop 55aca6e7e1f0e2fd45abfd92ccca23d60019995e "fork:5f2400600d82572515
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
+
+# --- TEMPORARY (branch tmp-mm3305, not for merging): the builds of fork PRs 10, 18, 24-29, 38 and 40 redefined (the last definition counts) as each
+#     PR with upstream main 330541cb9 merged in, and main as that main, so that their folders in findings/ run on it unchanged
+ev_def main 7c61b88073334cbef83245a64e9f3ca370147099 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1" "upstream main 330541cb9"
+ev_def st 8788a05b26829105bec2e0adc0fd77ea405863ab "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:0c0c65234e285edff6cca4f059b3c5644338e56e" "upstream main 330541cb9 + fix-splittypes-cas (fork PR 10)"
+ev_def rd 0b45f7cde3650b86f837ad6d8d9d3da79e5ef1e6 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:e93f529c8e1b0e461367a725d76c2c68799bdba7" "upstream main 330541cb9 + hh-retire-dependants (fork PR 18)"
+ev_def gcs-24 9375fb54d1e883347a54965292da9aa9babe145f "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:6f729043693dfb1e4f7e5b15b300acf496866ec4" "upstream main 330541cb9 + gc-current-heap-size (fork PR 24)"
+ev_def gcs-25 ac202ce032e7034205c75b9f70f2b99bcff7b163 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:daf0b4f033115b6981888bd6eadd6161c8b8800c" "upstream main 330541cb9 + gc-max-heap-size (fork PR 25)"
+ev_def gcs-26 eb6da9b06c1edc3b92d5367f9653cc9d25a7182d "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:b5935445ca4f8c120e672fe4f1669a8a7b1a9835" "upstream main 330541cb9 + gc-summary-heap-size (fork PR 26)"
+ev_def gcs-27 97546da67c1ebb16f7b1618ae8105f42ceeeb7f2 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:35f7db4577efdf2d961f62f1786a2ec0f3155d80" "upstream main 330541cb9 + gc-cpu-time (fork PR 27)"
+ev_def gcs-28 2ea5ec15601aa3e22056abfe5f81dc8638c75ded "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:3aee0f618cdcc3585e4f56aab21928ab6b57bc1d" "upstream main 330541cb9 + gc-retire-dead-stats (fork PR 28)"
+ev_def gcs-29 d6531e624eb970f82e8bf96cd5bcd9a634f98ab6 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:7aafbf3b49759465b0048e9d8fc3780b3971ed4c" "upstream main 330541cb9 + gc-stat-counter-fixes (fork PR 29)"
+ev_def mes e875a508ff066536287a897aac8676793bcab5c0 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:367c00db7622a481c2f4081289d17946e9697993" "upstream main 330541cb9 + fix-make-entangled-worklist (fork PR 38)"
+ev_def pir 3cc00233a963a5c0ec58ecddbb18b6d5febef1e4 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:154cc96c7236dc1f78079c6f5db69361f0725b67" "upstream main 330541cb9 + fix-proc-init-release (fork PR 40)"
