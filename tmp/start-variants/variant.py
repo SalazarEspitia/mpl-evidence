@@ -11,9 +11,9 @@ def r(a, b):
     s = s.replace(a, b)
 
 
-r("static volatile bool Proc_beginInit = FALSE;", "static volatile bool Proc_beginInit __attribute__ ((aligned (64))) = FALSE;")
+r("static volatile bool Proc_beginInit = FALSE;", "static volatile bool Proc_beginInit __attribute__ ((aligned (256))) = FALSE;")
 start = "1" if name == "apart-one" else "0"
-r("static volatile uint32_t Proc_initializedCount = 0;", "static volatile uint32_t Proc_initializedCount __attribute__ ((aligned (64))) = %s;" % start)
+r("static volatile uint32_t Proc_initializedCount = 0;", "static volatile uint32_t Proc_initializedCount __attribute__ ((aligned (256))) = %s;" % start)
 if name in ("apart-pr", "apart-flag"):
     r("while (!Proc_beginInit) {", "while (!__atomic_load_n (&Proc_beginInit, __ATOMIC_ACQUIRE)) {")
     r("  Proc_beginInit = TRUE;", "  __atomic_store_n (&Proc_beginInit, TRUE, __ATOMIC_RELEASE);")

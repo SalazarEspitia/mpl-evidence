@@ -11,6 +11,10 @@ hangs = {r[0]: 0 for r in rows}
 def trace(pid, row):
     cmds = ["set pagination off", "info threads", "thread apply all bt 12",
             "x/dw &Proc_initializedCount", "x/dw &Proc_beginInit"]
+    if sys.platform == "darwin":
+        o = subprocess.run(["sudo", "sample", str(pid), "1"], capture_output=True, text=True)
+        print("=== hang: %s\n%s\n=== end" % (row, o.stdout[:3000] + o.stderr[-300:]), file=sys.stderr, flush=True)
+        return
     a = ["sudo", "gdb", "-q", "-batch", "-p", str(pid)]
     for c in cmds:
         a += ["-ex", c]
