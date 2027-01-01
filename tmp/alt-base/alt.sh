@@ -100,5 +100,6 @@ case $MODE in
     for i in 1 2 3; do for b in $BS; do EX_FLAVOURS=rel "$EV_ROOT/common/examples.sh" run "$b" "$EV_O/ex-$b.$i" > "$EV_O/runs/ex-$b.$i.log" 2>&1; done; done
     for b in $BS; do for p in 1 4; do
       ev_row_text "13 examples, procs $p: $b" "$(for i in 1 2 3; do awk -F'\t' -v p=$p 'NR > 1 && $2 == p { n += ($4 == "PASS"); t += $6; m += $7 } END { printf "%d pass, %.1f s, peaks add up to %d MB; ", n, t / 1000, m }' "$EV_O/ex-$b.$i/results.tsv"; done)" "13 pass"; done; done ;;
+  *) echo "unknown mode: $MODE" >&2; exit 2 ;;
 esac
 ev_finish
