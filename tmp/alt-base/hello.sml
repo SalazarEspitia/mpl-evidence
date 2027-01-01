@@ -1,2 +1,1 @@
-val () = print "hi
-"
+val () = print "hi\n"
