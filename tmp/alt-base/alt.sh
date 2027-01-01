@@ -90,5 +90,15 @@ case $MODE in
     EV_TLIMIT=40
     for i in $(seq 1 "${SRUNS:-40}"); do for b in up-41db r56-b9ba a56; do ev_run "stalesrc, debug runtime: $b" '^end$' "$EV_O/bin/stalesrc.$b.dbg" @mpl procs 4 -- write; done; done
     for b in up-41db r56-b9ba a56; do for p in rootentry rootimm; do ev_row "$p, debug runtime: $b" "-"; ev_row "$p, release: $b" "-"; done; ev_row "stalesrc, debug runtime: $b" "-"; done ;;
+  acd) # issue 310's program, and the examples' total time and peak memory, builds one after the other (a shared GitHub machine)
+    BS="up-41db a310s a310k a310n a310e"; EV_TLIMIT=120
+    for b in $BS; do comp "$b" "top.$b" "$F/ancestor-chunk-depth0/top-ref-gc.mlb" -default-type int64; done
+    for i in $(seq 1 "${RUNS:-3}"); do for p in 1 4; do for b in $BS; do
+      ev_run "min-collection-depth 1, procs $p: $b" '^5050$' "$EV_O/bin/top.$b" @mpl procs $p min-collection-depth 1 -- 100000; done; done; done
+    for p in 1 4; do for b in $BS; do r="min-collection-depth 1, procs $p: $b"; ev_row "$r" "-"
+      ev_row_text "peak MB, procs $p: $b" "$(awk -F'\t' -v r="$r" '$1 == r { print $5 }' "$EV_O/runs.tsv" | sort -n | tr '\n' ' ')" "-"; done; done
+    for i in 1 2 3; do for b in $BS; do EX_FLAVOURS=rel "$EV_ROOT/common/examples.sh" run "$b" "$EV_O/ex-$b.$i" > "$EV_O/runs/ex-$b.$i.log" 2>&1; done; done
+    for b in $BS; do for p in 1 4; do
+      ev_row_text "13 examples, procs $p: $b" "$(for i in 1 2 3; do awk -F'\t' -v p=$p 'NR > 1 && $2 == p { n += ($4 == "PASS"); t += $6; m += $7 } END { printf "%d pass, %.1f s, peaks add up to %d MB; ", n, t / 1000, m }' "$EV_O/ex-$b.$i/results.tsv"; done)" "13 pass"; done; done ;;
 esac
 ev_finish

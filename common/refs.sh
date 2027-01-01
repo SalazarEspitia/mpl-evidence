@@ -449,3 +449,8 @@ ev_def a67 ce043c7e0c4ea34419548b13af47ed87af26b6a2 "fork:bce2e57b5c8a998a018c5b
 ev_def a69 3ad2a49ffab7fab1f871e097c02a210d37b1c399 "fork:e9020fc507f309155c77c7950ae044cc1e843d3c" "PR 69 + acquire load in HM_getLevelHead"
 ev_def p67 aa57a26348d30d4a6a0fcae26a557f69f7aa486f "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:123aa3e4784338f6f5174783f8589f3ae961b552" "upstream main 330541cb9 + fork PR 67"
 ev_def p69 7d47d50522c32aebe11a65e7de6daa4013d0b8a6 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:efca52cf1f543b86553147963e2dafa105d8c15c" "upstream main 330541cb9 + fork PR 69"
+# issue 310's options
+ev_def a310s 48760843b5c62ef56ab5d4995a8643eba83d9647 "fork:919aab829fe27cb874186f8bf91f899f7f092341" "issue 310: runtime version of PR 297"
+ev_def a310k fc34845f146772f8f6434ce03188ae1f62ab8360 "fork:a71ef96aa41b11b37f016490eafe9e75e027a186" "issue 310: the depth-0 check"
+ev_def a310n 721c15e5051c86f9a2b3f8b6266b0fa63d846685 "fork:b38f20ba1d9076f3d252dd35db53cea0a7374d80" "issue 310: never resume in a shallower chunk"
+ev_def a310e b41eb1d37b97a70f60779f31665678c8fc297ef8 "fork:dc8087efeff67d9f008ec453f51c23c4c6bf9388" "issue 310: a fresh chunk at every fork"
