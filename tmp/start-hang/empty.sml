@@ -1,2 +1,1 @@
-val () = print "46368
-"
+val () = print "46368\n"

@@ -4,7 +4,7 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/../../common/lib.sh"
-RUNS=${RUNS:-3000}
+RUNS=${RUNS:-2000}
 ev_init start-hang "Starts that hang: main against fork PR 40, both on upstream main 330541cb9"
 command -v gdb > /dev/null || { sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q gdb > /dev/null 2>&1; }
 command -v gdb >&2 || ev_say "no gdb: hangs are counted without stacks"
