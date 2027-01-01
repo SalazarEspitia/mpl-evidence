@@ -403,3 +403,13 @@ ev_def seqloop 55aca6e7e1f0e2fd45abfd92ccca23d60019995e "fork:5f2400600d82572515
 # --- more definitions from a file, sourced last so that they win (./ev watch redefines main as upstream main's
 #     head this way, for the folders' run.sh)
 if [ -n "${EV_REFS_EXTRA:-}" ]; then . "$EV_REFS_EXTRA"; fi
+
+# --- TEMPORARY (branch tmp-u32, not for merging), for tmp/u32-*/: upstream main 330541cb9 (with PRs 313, 315, 320 and 321); onto it, PR 316's
+#     head with the uint32_t field (fork branch cand-cc-depth-u32); and the probe of cc-rootlist-entangled on that main (probe-cc-join-3305)
+ev_def up-3305 7c61b88073334cbef83245a64e9f3ca370147099 "up:330541cb91e1e3aed2499f6619ac0942d126f7b1" \
+  "upstream main 330541cb9"
+ev_def u32-fix a9f9ef9b6f97f39772e0d29fcc5f9de2041abeba \
+  "up:330541cb91e1e3aed2499f6619ac0942d126f7b1 + fork:8c61c90ce59b5fcafdb8b4166029b74ff1503525" \
+  "upstream main 330541cb9 + PR 316's new head"
+ev_def ccj-up313 5fe2176658f30537310da2f9d08bb44a7fcd9ef3 "fork:c975eb9b373c6fa8896c012ba86ea527e3a798d2" \
+  "upstream main 330541cb9 + probe-cc-join (test only)"
