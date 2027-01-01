@@ -100,6 +100,7 @@ case $MODE in
       [ -s "$EV_O/regsuite/$k/results.txt" ] || { tail -20 "$EV_O/runs/suite-$k.log" >&2; BAD=1; }
     done
     against "regression suite" regsuite "$SET" ;;
+  *) echo "unknown mode: $MODE" >&2; exit 2 ;;
 esac
 ev_finish
 exit $BAD
