@@ -31,6 +31,10 @@ else
   for k in single mut list again; do for b in $BS; do
     ev_row_text "pin, $k: $b" "$(for i in $(seq 1 9); do sed -n "s/^$k ns \(.*\) sum.*/\1/p" "$EV_O/runs/pin.$b.$i.txt" | tr ' ' '\n' | grep . | med; done | med) ns an object (median of 9 runs)" "-"
     ev_row_text "entanglements in one run, $k: $b" "$(sed -n "s/^$k ns .* entangled //p" "$EV_O/runs/pin.$b.1.txt")" "-"; done; done
+  # short lists: one read pins K objects, so a cost per call shows most at K 1
+  for i in $(seq 1 9); do for k in 1 2 10; do for b in $BS; do lim 120 "$EV_O/bin/pin.$b" @mpl procs 2 -- 20000 9 $k > "$EV_O/runs/pinK$k.$b.$i.txt" 2>&1 || { ev_say "pin K $k $b run $i: exit $?"; BAD=1; }; done; done; done
+  for k in 1 2 10; do for b in $BS; do
+    ev_row_text "pin, lists of $k: $b" "$(for i in $(seq 1 9); do sed -n "s/^list ns \(.*\) sum.*/\1/p" "$EV_O/runs/pinK$k.$b.$i.txt" | tr ' ' '\n' | grep . | med; done | med) ns an object (median of 9 runs)" "-"; done; done
   # parallel-ml-bench, with its library from the commit its sml.pkg pins (as findings/rb-fastpath does)
   S=$EV_O/src; mkdir -p "$S"
   fetch() { mkdir -p "$3" && git -C "$3" init -q && git -C "$3" fetch -q --depth 1 "$1" "$2" && git -C "$3" checkout -q FETCH_HEAD; }
