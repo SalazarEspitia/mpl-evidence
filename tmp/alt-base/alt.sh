@@ -23,7 +23,7 @@ med() { sort -n | awk '{ a[NR] = $1 } END { if (NR) print a[int((NR + 1) / 2)] }
 timed() { # timed PROGRAM BUILDS MODES ARG...: REPS rounds, builds in turn
   local p=$1 bs=$2 ms=$3 b i k; shift 3
   for i in $(seq 1 "${REPS:-7}"); do for b in $bs; do
-    timeout 300 "$EV_O/bin/$p.$b" @mpl procs 1 -- "$@" > "$EV_O/runs/$p.$b.$i.txt" 2>&1 || { ev_say "  $p $b run $i: exit $?: $(tail -1 "$EV_O/runs/$p.$b.$i.txt")"; BAD=1; }
+    perl -e 'alarm shift; exec @ARGV' 300 "$EV_O/bin/$p.$b" @mpl procs 1 -- "$@" > "$EV_O/runs/$p.$b.$i.txt" 2>&1 || { ev_say "  $p $b run $i: exit $?: $(tail -1 "$EV_O/runs/$p.$b.$i.txt")"; BAD=1; }
   done; done
   for k in $ms; do
     for b in $bs; do
